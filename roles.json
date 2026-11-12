@@ -1,0 +1,14 @@
+{
+  "roles": {
+    "founder": {"title": "Vacua (Owner)", "perms": ["*"]},
+    "writer": {"title": "Writer", "perms": ["script.write", "outline.write", "repo.pr"]},
+    "penciller": {"title": "Penciller", "perms": ["panels.write", "repo.pr"]},
+    "inker": {"title": "Inker", "perms": ["panels.write", "repo.pr"]},
+    "colorist": {"title": "Colorist", "perms": ["panels.write", "repo.pr"]},
+    "letterer": {"title": "Letterer", "perms": ["lettering.write", "repo.pr"]},
+    "guest": {"title": "Observer", "perms": ["repo.read"]}
+  },
+  "members": {
+    "KingVacua": {"role": "founder"}
+  }
+}
