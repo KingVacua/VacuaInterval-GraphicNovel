@@ -5,3 +5,4 @@ Thumbs.db
 .env
 *.key
 __pycache__/
+.pre-push-audit.conf
