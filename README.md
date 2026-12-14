@@ -14,3 +14,13 @@ Production repo for the VacuaInterval graphic novel. Runs in parallel with the R
 2. Art in `panels/issue-XX/`, lettering after art is approved.
 3. Everything lands through pull requests approved by the owner.
 4. If a story beat changes canon, open the change in the Canon repo first and note it in CANON-CHANGELOG.md.
+
+## What the check does, and does not do
+
+`scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
+push and pull request.
+
+The content folders are empty: `script/` holds only a template and a README,
+`panels/`, `lettering/` and `story-bible/` hold only READMEs. So a green check
+means the rules ran. It does not mean an issue script or art has passed review,
+because nothing has been written yet.
