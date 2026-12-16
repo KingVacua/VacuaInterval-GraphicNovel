@@ -24,11 +24,10 @@ def fail(message):
 
 def issue_name(arg):
     raw = arg.strip()
-    if re.fullmatch(r"issue-\d+", raw):
-        return raw
-    if not re.fullmatch(r"\d+", raw):
+    match = re.fullmatch(r"(?:issue-)?(\d+)", raw)
+    if not match:
         fail(f"issue number '{raw}' is not a whole number")
-    number = int(raw)
+    number = int(match.group(1))
     if number < 1:
         fail(f"issue number '{raw}' must be a whole number of 1 or more")
     return f"issue-{number:02d}"

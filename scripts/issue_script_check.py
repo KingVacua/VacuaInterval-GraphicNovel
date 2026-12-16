@@ -106,8 +106,29 @@ def check_script(issue, path):
     return errors
 
 
+def parse_root(argv):
+    if len(argv) <= 1:
+        return Path(".")
+    if len(argv) > 2:
+        print("Error: expected at most one folder name")
+        sys.exit(1)
+    raw = argv[1]
+    if raw.startswith("-") or "/" in raw or "\\" in raw or ".." in raw:
+        print(
+            f"Error: invalid path '{raw}': must be a single folder name "
+            "inside the repository"
+        )
+        sys.exit(1)
+    cwd = Path.cwd().resolve()
+    root = (cwd / raw).resolve()
+    if root != cwd and cwd not in root.parents:
+        print(f"Error: invalid path '{raw}': must stay inside the repository")
+        sys.exit(1)
+    return Path(raw)
+
+
 def main():
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
+    root = parse_root(sys.argv)
     script_dir = root / "script"
     errors = []
     if not script_dir.is_dir():
