@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
 """Check that changed files only touch areas allowed by roles.json.
 
-Areas and permissions come from roles.json and the README workflow:
-  script/       script.write     writer
-  story-bible/  outline.write    writer
-  panels/       panels.write     penciller, inker, colorist
-  lettering/    lettering.write  letterer
-  rest of repo  *                founder only
+Area map (permissions come from roles.json; founder and editor hold "*"):
+  script/ or issues/ (issue scripts)       -> script.write; writer or editor
+  story-bible/ (outlines)                  -> outline.write; writer or editor
+  panels/ or art/ stage folders:
+    pencils/ or *_pencils.*                -> panels.write; penciller or editor
+    inks/ or *_inks.*                      -> panels.write; inker or editor
+    colors/ or *_colors.*, flats/ or *_flats.* -> panels.write; colorist or editor
+    other art files                        -> panels.write; penciller, inker, colorist or editor
+  lettering/                               -> lettering.write; letterer or editor
+  roles.json, .github/workflows/, repo root -> *; editor or founder only
+  docs/ and tests/                         -> any listed member
+  anything else (fallback)                 -> *; editor only (founder "*" also passes)
 Any member whose role has "*" may change every area.
 """
 import argparse
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -22,6 +30,7 @@ REQUIRED_ROLES = (
     "inker",
     "colorist",
     "letterer",
+    "editor",
     "guest",
 )
 AREA_PERMS = (
@@ -29,8 +38,15 @@ AREA_PERMS = (
     ("story-bible/", "outline.write"),
     ("panels/", "panels.write"),
     ("lettering/", "lettering.write"),
-    ("rest of repo", "*"),
+    ("roles.json, .github/workflows/ and repo root", "*"),
 )
+STAGE_ROLES = {
+    "pencils": ("pencils", "penciller"),
+    "inks": ("inks", "inker"),
+    "colors": ("colors", "colorist"),
+    "flats": ("flats", "colorist"),
+}
+ART_ROOTS = ("panels", "art")
 
 
 def load_roles(path):
@@ -124,26 +140,162 @@ def checked_changed_file(raw):
     return path
 
 
+def art_stage(path):
+    parts = [part.lower() for part in path.split("/")]
+    for part in parts[:-1]:
+        if part in STAGE_ROLES:
+            return part
+    name = parts[-1]
+    for stage in STAGE_ROLES:
+        if f"_{stage}." in name or f"_{stage}_" in name or name.endswith(f"_{stage}"):
+            return stage
+    return None
+
+
 def area_for(path):
-    for area, perm in AREA_PERMS:
-        if area == "rest of repo":
+    parts = path.split("/")
+    first = parts[0]
+    if first in ("docs", "tests") and len(parts) > 1:
+        return {
+            "area": f"{first}/",
+            "perm": None,
+            "roles": None,
+            "any_listed": True,
+            "fallback": False,
+        }
+    if path == "roles.json":
+        return {
+            "area": "roles.json",
+            "perm": "*",
+            "roles": {"editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    if path == ".github/workflows" or path.startswith(".github/workflows/"):
+        return {
+            "area": ".github/workflows/",
+            "perm": "*",
+            "roles": {"editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    if len(parts) == 1:
+        return {
+            "area": "repo root",
+            "perm": "*",
+            "roles": {"editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    if first in ("script", "issues"):
+        return {
+            "area": f"{first}/",
+            "perm": "script.write",
+            "roles": {"writer", "editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    if first == "story-bible":
+        return {
+            "area": "story-bible/",
+            "perm": "outline.write",
+            "roles": {"writer", "editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    if first == "lettering":
+        return {
+            "area": "lettering/",
+            "perm": "lettering.write",
+            "roles": {"letterer", "editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    if first in ART_ROOTS:
+        stage = art_stage(path)
+        if stage in STAGE_ROLES:
+            stage_name, role = STAGE_ROLES[stage]
+            return {
+                "area": f"{first}/ ({stage_name})",
+                "perm": "panels.write",
+                "roles": {role, "editor"},
+                "any_listed": False,
+                "fallback": False,
+            }
+        return {
+            "area": f"{first}/",
+            "perm": "panels.write",
+            "roles": {"penciller", "inker", "colorist", "editor"},
+            "any_listed": False,
+            "fallback": False,
+        }
+    return {
+        "area": "not in the area map",
+        "perm": "*",
+        "roles": {"editor"},
+        "any_listed": False,
+        "fallback": True,
+    }
+
+
+def role_perms(roles, role_name):
+    info = roles.get(role_name)
+    if not isinstance(info, dict):
+        return []
+    perms = info.get("perms")
+    return perms if isinstance(perms, list) else []
+
+
+def allowed_for_area(area, roles, members):
+    if area["any_listed"]:
+        allowed_members = []
+        used_roles = set()
+        for person in sorted(members):
+            info = members[person]
+            if not isinstance(info, dict):
+                continue
+            role_name = info.get("role")
+            allowed_members.append(f"{person} ({role_name})")
+            if role_name in roles:
+                used_roles.add(role_name)
+        allowed_roles = sorted(used_roles) if used_roles else sorted(roles)
+        return allowed_roles, allowed_members
+
+    allowed_roles = []
+    for role_name, info in sorted(roles.items()):
+        if not isinstance(info, dict):
             continue
-        if path == area.rstrip("/") or path.startswith(area):
-            return area, perm
-    return "rest of repo", "*"
+        perms = info.get("perms", [])
+        if "*" in perms:
+            allowed_roles.append(role_name)
+        elif area["perm"] in perms and (
+            area["roles"] is None or role_name in area["roles"]
+        ):
+            allowed_roles.append(role_name)
 
-
-def allowed_people(roles, members, perm):
-    people = []
+    allowed_members = []
+    allowed_set = set(allowed_roles)
     for person in sorted(members):
         info = members[person]
         if not isinstance(info, dict):
             continue
-        role = info.get("role")
-        perms = roles.get(role, {}).get("perms", [])
-        if "*" in perms or perm in perms:
-            people.append(f"{person} ({role})")
-    return people
+        role_name = info.get("role")
+        if role_name in allowed_set:
+            allowed_members.append(f"{person} ({role_name})")
+    return allowed_roles, allowed_members
+
+
+def is_allowed(area, role_name, roles):
+    if area["any_listed"]:
+        return True
+    perms = role_perms(roles, role_name)
+    if "*" in perms:
+        return True
+    if area["perm"] not in perms:
+        return False
+    if area["roles"] is not None and role_name not in area["roles"]:
+        return False
+    return True
 
 
 def fail(errors):
@@ -153,24 +305,58 @@ def fail(errors):
     sys.exit(1)
 
 
+def git_changed_files(root):
+    cwd = root if root.is_dir() else Path(".")
+    base = os.environ.get("BASE_SHA", "").strip()
+    commands = []
+    if base:
+        commands.append(["git", "diff", "--name-only", f"{base}...HEAD"])
+    commands.extend(
+        [
+            ["git", "show", "--pretty=", "--name-only", "HEAD"],
+            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
+        ]
+    )
+    for command in commands:
+        try:
+            result = subprocess.run(
+                command,
+                cwd=cwd,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        except OSError:
+            continue
+        if result.returncode == 0:
+            return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    return []
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--actor", required=True, help="person making the change")
+    parser.add_argument("--actor", help="person making the change")
     parser.add_argument("--root", default=".", help="repository root")
     parser.add_argument("--files-from", help="file with one changed path per line")
     parser.add_argument("files", nargs="*", help="changed files")
     args = parser.parse_args()
 
     root = single_path(args.root, "--root")
-    actor = args.actor.strip()
+    actor_raw = (
+        args.actor
+        if args.actor is not None
+        else os.environ.get("ACTOR", os.environ.get("GITHUB_ACTOR", ""))
+    )
+    actor = actor_raw.strip()
+    if not actor:
+        fail(["missing actor: pass --actor or set ACTOR or GITHUB_ACTOR"])
     if (
-        not actor
-        or actor.startswith("-")
+        actor.startswith("-")
         or "/" in actor
         or "\\" in actor
         or ".." in actor
     ):
-        fail([f"invalid actor '{args.actor}': must be a plain member name"])
+        fail([f"invalid actor '{actor_raw}': must be a plain member name"])
     data, errors = load_roles(root / "roles.json")
     if data is None:
         fail(errors)
@@ -187,22 +373,81 @@ def main():
         changed.extend(
             checked_changed_file(line) for line in lines if line.strip()
         )
+    if not changed and not args.files_from:
+        changed = [
+            checked_changed_file(path)
+            for path in git_changed_files(root)
+        ]
+    seen = set()
+    changed = [path for path in changed if not (path in seen or seen.add(path))]
 
     errors = []
     if actor not in members:
-        errors.append(f"{LABEL}: member '{actor}' is not listed (missing role)")
+        if not changed:
+            errors.append(f"{LABEL}: member '{actor}' is not listed (missing role)")
+        for path in changed:
+            area = area_for(path)
+            allowed_roles, allowed_members = allowed_for_area(area, roles, members)
+            roles_text = (
+                ", ".join(allowed_roles)
+                if allowed_roles
+                else "no role in roles.json"
+            )
+            members_text = (
+                ", ".join(allowed_members)
+                if allowed_members
+                else "no member in roles.json"
+            )
+            perm_text = (
+                "any listed role"
+                if area["any_listed"]
+                else f"'{area['perm']}'"
+            )
+            if area["fallback"]:
+                prefix = (
+                    "not in the area map; fallback allows editor only "
+                    "(founder '*' also allowed); "
+                )
+            else:
+                prefix = f"area '{area['area']}' needs {perm_text}; "
+            errors.append(
+                f"{path}: {prefix}{LABEL}: member '{actor}' is not listed "
+                f"(missing role); actor '{actor}' is an unlisted person; "
+                f"allowed roles: {roles_text}; allowed members: {members_text}"
+            )
     else:
         role_name = members[actor].get("role")
-        perms = roles.get(role_name, {}).get("perms", [])
         for path in changed:
-            area, perm = area_for(path)
-            if "*" in perms or perm in perms:
+            area = area_for(path)
+            if is_allowed(area, role_name, roles):
                 continue
-            allowed = allowed_people(roles, members, perm)
-            allowed_text = ", ".join(allowed) if allowed else "no member in roles.json"
+            allowed_roles, allowed_members = allowed_for_area(area, roles, members)
+            roles_text = (
+                ", ".join(allowed_roles)
+                if allowed_roles
+                else "no role in roles.json"
+            )
+            members_text = (
+                ", ".join(allowed_members)
+                if allowed_members
+                else "no member in roles.json"
+            )
+            perm_text = (
+                "any listed role"
+                if area["any_listed"]
+                else f"'{area['perm']}'"
+            )
+            if area["fallback"]:
+                prefix = (
+                    "not in the area map; fallback allows editor only "
+                    "(founder '*' also allowed); "
+                )
+            else:
+                prefix = f"area '{area['area']}' needs {perm_text}; "
             errors.append(
-                f"{path}: area '{area}' needs '{perm}'; actor '{actor}' "
-                f"(role '{role_name}') may not change it; allowed: {allowed_text}"
+                f"{path}: {prefix}actor '{actor}' (role '{role_name}') "
+                f"may not change it; allowed roles: {roles_text}; "
+                f"allowed members: {members_text}"
             )
 
     if errors:
