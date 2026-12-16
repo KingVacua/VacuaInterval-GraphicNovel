@@ -193,6 +193,9 @@ def render_issue(root, issue, output_path):
 
 
 def main():
+    if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
+        print("Usage: python scripts/build_preview.py [issue-number]")
+        return
     root = Path(".")
     script_dir = root / "script"
     if len(sys.argv) > 1:

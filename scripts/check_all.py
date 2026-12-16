@@ -44,11 +44,15 @@ def build_checks():
         ("preview build", [sys.executable, "scripts/build_preview.py"]),
         ("book summary", [sys.executable, "scripts/book_summary.py"]),
         ("readiness", [sys.executable, "scripts/readiness.py"]),
+        ("doc truth", [sys.executable, "scripts/doc_truth_check.py"]),
         ("tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"]),
     ]
 
 
 def main():
+    if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
+        print("Usage: python scripts/check_all.py")
+        return
     checks = build_checks()
     failures = []
     for name, command in checks:
