@@ -20,6 +20,10 @@ Production repo for the VacuaInterval graphic novel. Runs in parallel with the R
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
 push and pull request.
 
+`scripts/issue_script_check.py` checks every folder under `script/`: it requires
+`script.md` with the template sections, page and panel numbers in order with no gaps
+or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
+
 The content folders are empty: `script/` holds only a template and a README,
 `panels/` and `lettering/` hold only READMEs, and `story-bible/` holds the
 narrative standard and its README. So a green check

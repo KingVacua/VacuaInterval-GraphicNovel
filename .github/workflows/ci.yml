@@ -22,3 +22,7 @@ jobs:
           python-version: '3.12'
       - name: Repo checks
         run: python scripts/ci_check.py
+      - name: Issue script checks
+        run: python scripts/issue_script_check.py
+      - name: Tests
+        run: python -m unittest discover -s tests -v
