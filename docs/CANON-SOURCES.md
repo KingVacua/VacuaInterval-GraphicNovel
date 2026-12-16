@@ -41,7 +41,7 @@ This repo serves both the graphic novel and the game.
 - `BOUNDARIES.md` sets who owns what, how a source tag works, and the change process. It says:
   - Canon owns character identity, factions, world rules, timeline and the visual style guide. The graphic novel reads them and owns issue scripts, pages, panels, lettering, arcs and pacing.
   - Every entry carries one scope tag: shared, book-only or game-only. Each may carry a Reveal line and an Alt-continuity line.
-  - When sources conflict, precedence runs: 1. Canon repo approved entries, 2. published graphic novel pages, 3. shipped game content, 4. drafts in any repo. "The owner (Vacua) resolves disputes and records the outcome in CANON-CHANGELOG.md."
+  - When sources conflict, precedence runs: 1. LOCKED facts in canon/BRAIN.md, 2. approved entries in this repo, 3. published graphic novel pages, 4. shipped game content, 5. drafts in any repo. "The owner (Vacua) resolves disputes and records the outcome in CANON-CHANGELOG.md."
 - `characters/_TEMPLATE.md` and `factions/README.md` define the fields; `CANON-CHANGELOG.md` records every change; `roles.json` lists who may change what. The content folders are empty today.
 - Since this week the repo also checks each entry: required fields, a unique `Canon ID` of the form CHR-NNN, scope, and a changelog line.
 
@@ -56,14 +56,13 @@ This repo serves both the graphic novel and the game.
 - A book script may cite only what exists in the Canon repo. Today that repo has no entries, so any non-empty canon reference fails the book's check. Blank or "none" passes.
 - The game draws the same shared canon and never redefines it. Its own living world work (the server clock, townspeople, market) is game content and adds no canon text.
 
-## The one open clash
+## The clash is decided
 
-Two files each call themselves the top rule:
+Jermont decided on 2026-12-16: BRAIN wins over canon.
 
-- `VacuaInterval/canon/BRAIN.md` calls itself "the one file", where only Vacua sets LOCKED.
-- `VacuaInterval-Canon/BOUNDARIES.md` sets an order that puts "Canon repo, approved entries" first and drafts in any repo last.
-
-Nothing written so far says which of those two wins when they disagree. Until Jermont decides, the safe reading costs nothing: a fact enters the book as canon only when it is LOCKED in BRAIN.md and also recorded as an approved entry in the Canon repo with a changelog line. One decision, written into `CANON-CHANGELOG.md`, would close the gap.
+1. LOCKED facts in `canon/BRAIN.md` in `KingVacua/VacuaInterval` come first.
+2. Approved entries in `KingVacua/VacuaInterval-Canon` come after BRAIN.md.
+3. When they disagree, the Canon entry is corrected to match BRAIN.md or marked, and the change is recorded in `CANON-CHANGELOG.md`.
 
 ## What this page is
 
