@@ -192,7 +192,7 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
 
         check = self.run_script("scripts/check_all.py")
         self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
-        self.assertIn("OK: all 12 checks passed", check.stdout)
+        self.assertIn("OK: all 13 checks passed", check.stdout)
 
         preview = self.run_script("scripts/build_preview.py")
         self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
