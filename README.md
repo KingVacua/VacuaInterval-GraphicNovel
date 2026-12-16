@@ -4,6 +4,8 @@ Production repo for the VacuaInterval graphic novel. Runs in parallel with the R
 
 See [docs/STATUS.md](docs/STATUS.md) for the one-page status of the book and canon.
 
+See [docs/layout-sample.html](docs/layout-sample.html) for a sample page layout sheet; open the raw file on a phone.
+
 See [docs/HOW-THE-BOOK-IS-MADE.md](docs/HOW-THE-BOOK-IS-MADE.md) for the folders, roles, commands and canon rule in one page.
 
 See [docs/FIRST-ISSUE.md](docs/FIRST-ISSUE.md) for a step-by-step walkthrough from an empty repo to issue 1.

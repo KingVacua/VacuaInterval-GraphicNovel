@@ -1,4 +1,4 @@
-# Purpose: Refresh docs/STATUS.md from the book and canon repositories.
+# Purpose: Refresh docs/STATUS.md and docs/layout-sample.html from the book and canon repositories.
 # State: live
 name: status
 
@@ -39,14 +39,16 @@ jobs:
         env:
           STATUS_INCLUDE_TESTS: '1'
         run: python scripts/write_status.py
-      - name: Commit docs/STATUS.md
+      - name: Write docs/layout-sample.html
+        run: python scripts/layout_sheet.py --sample --output docs/layout-sample.html
+      - name: Commit docs/STATUS.md and docs/layout-sample.html
         run: |
           git config user.name "KingVacua"
           git config user.email "powellmonty13@gmail.com"
-          git add docs/STATUS.md
+          git add docs/STATUS.md docs/layout-sample.html
           if git diff --cached --quiet; then
-            echo "docs/STATUS.md is up to date"
+            echo "docs/STATUS.md and docs/layout-sample.html are up to date"
             exit 0
           fi
-          git commit -m "Update docs/STATUS.md"
+          git commit -m "Update docs/STATUS.md and docs/layout-sample.html"
           git push
