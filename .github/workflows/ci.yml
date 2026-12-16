@@ -30,6 +30,10 @@ jobs:
         run: python scripts/art_check.py
       - name: Preview build
         run: python scripts/build_preview.py
+      - name: Wiring check
+        run: python scripts/wiring_check.py
+      - name: Book summary
+        run: python scripts/book_summary.py
       - name: Role checks
         env:
           ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
@@ -44,3 +48,7 @@ jobs:
           python scripts/roles_check.py --actor "$ACTOR" --files-from changed-files.txt
       - name: Tests
         run: python -m unittest discover -s tests -v
+      - name: Check all
+        env:
+          CHECK_ALL_ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
+        run: python scripts/check_all.py
