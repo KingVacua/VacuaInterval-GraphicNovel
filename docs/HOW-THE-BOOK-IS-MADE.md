@@ -41,7 +41,6 @@ enforces these areas:
 | Area | Permission | Roles that may change it |
 | --- | --- | --- |
 | `script/` or `issues/` | `script.write` | writer, editor (`*`), founder (`*`) |
-| `script/` or `issues/` | `script.write` | writer, editor (`*`), founder (`*`) |
 | `story-bible/` | `outline.write` | writer, editor (`*`), founder (`*`) |
 | `panels/` art (`pencils/`, `inks/`, `colors/`, `flats/`) | `panels.write` | penciller, inker or colorist for that stage, editor (`*`), founder (`*`) |
 | `lettering/` | `lettering.write` | letterer, editor (`*`), founder (`*`) |
