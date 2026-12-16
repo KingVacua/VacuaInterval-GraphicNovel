@@ -2,6 +2,8 @@
 
 Production repo for the VacuaInterval graphic novel. Runs in parallel with the Rift Wardens game. Shared lore lives in the VacuaInterval-Canon repo and is never redefined here.
 
+See [docs/HOW-THE-BOOK-IS-MADE.md](docs/HOW-THE-BOOK-IS-MADE.md) for the folders, roles, commands and canon rule in one page.
+
 ## Structure
 - `script/` one folder per issue, written from `_ISSUE_TEMPLATE.md`
 - `panels/` pencils, inks, colors (large files tracked with Git LFS)

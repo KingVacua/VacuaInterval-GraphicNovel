@@ -52,3 +52,23 @@ jobs:
         env:
           CHECK_ALL_ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
         run: python scripts/check_all.py
+      - name: Build preview for artifact
+        run: |
+          python scripts/build_preview.py
+          if [ -z "$(ls -A build 2>/dev/null)" ]; then
+            mkdir -p build
+            printf '%s\n' \
+              '<!doctype html>' \
+              '<html lang="en">' \
+              '<head><meta charset="utf-8"><title>VacuaInterval preview</title></head>' \
+              '<body><h1>VacuaInterval preview</h1>' \
+              '<p>No issues yet.</p></body>' \
+              '</html>' > build/index.html
+          fi
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build
+          if-no-files-found: error
+          retention-days: 14
