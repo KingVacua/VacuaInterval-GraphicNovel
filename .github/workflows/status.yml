@@ -16,8 +16,7 @@ on:
       - 'roles.json'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: status-${{ github.ref }}
@@ -25,6 +24,8 @@ concurrency:
 
 jobs:
   status:
+    permissions:
+      contents: write   # commit docs/STATUS.md and docs/layout-sample.html
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
