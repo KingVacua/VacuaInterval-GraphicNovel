@@ -94,7 +94,7 @@ class TestRolesCheck(unittest.TestCase):
                 "--actor",
                 "Alex",
                 "--files-from",
-                str(listing),
+                "changed.txt",
             ],
             cwd=root,
             capture_output=True,
@@ -103,6 +103,57 @@ class TestRolesCheck(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1)
         self.assertIn("lettering/", result.stdout)
+
+    def test_bad_files_from_path_refused(self):
+        root = self.make_repo()
+        for bad in ("../outside.txt", "sub/list.txt", "/etc/passwd", "-bad.txt", "a\\b.txt"):
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(CHECK),
+                    "--actor",
+                    "KingVacua",
+                    f"--files-from={bad}",
+                ],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1, bad)
+            self.assertIn("invalid path", result.stdout, bad)
+
+    def test_bad_changed_file_refused(self):
+        root = self.make_repo()
+        for bad in ("../outside", "/etc/passwd", "script/../x", "script\\x", "C:/x", "-bad"):
+            result = subprocess.run(
+                [sys.executable, str(CHECK), "--actor", "KingVacua", "--", bad],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1, bad)
+            self.assertIn("invalid changed file", result.stdout, bad)
+
+    def test_bad_root_refused(self):
+        root = self.make_repo()
+        for bad in ("..", "../outside", "sub/dir", "-x"):
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    str(CHECK),
+                    "--actor",
+                    "KingVacua",
+                    f"--root={bad}",
+                ],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1, bad)
+            self.assertIn("invalid path", result.stdout, bad)
 
     def test_unknown_actor_fails(self):
         root = self.make_repo()

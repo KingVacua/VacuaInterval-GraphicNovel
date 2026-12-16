@@ -35,7 +35,8 @@ panel.
 `scripts/art_check.py` checks that every scripted panel has an image in
 `panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
 existing rule `issue-NN_pPP_<stage>.<ext>` (for example `issue-01_p03_inks.png`),
-where `PP` is the panel number in reading order across the issue.
+where `PP` is the panel number in reading order across the issue. When a script
+says `Status: final`, every panel also needs a `colors` image.
 
 `python scripts/build_preview.py [issue-number]` builds a read-only HTML preview
 at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows
@@ -46,6 +47,16 @@ and its lettering entry.
 change may change each touched area: `script/`, `story-bible/`, `panels/`,
 `lettering/`, or the rest of the repo. It fails, and names who is allowed, when a
 change is outside that person's role.
+
+`python scripts/check_all.py` runs every check and all tests in a fixed order,
+prints one line per check, and exits 1 if any fails.
+
+`scripts/wiring_check.py` fails if a check or test file is not run by `ci.yml`,
+or if `ci.yml` runs a file that does not exist.
+
+`python scripts/book_summary.py` prints a plain summary of how much of the book
+exists: issues, pages, panels scripted, panels with art and panels with lettering.
+It reports without failing on an empty repo.
 
 The content folders are empty: `script/` holds only a template and a README,
 `panels/` and `lettering/` hold only READMEs, and `story-bible/` holds the

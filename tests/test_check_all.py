@@ -1,0 +1,74 @@
+"""Tests for scripts/check_all.py, the single entry point."""
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+CHECK_ALL = REPO / "scripts" / "check_all.py"
+
+SCRIPT_NAMES = (
+    "ci_check.py",
+    "wiring_check.py",
+    "issue_script_check.py",
+    "lettering_check.py",
+    "art_check.py",
+    "roles_check.py",
+    "build_preview.py",
+    "book_summary.py",
+)
+
+
+class TestCheckAll(unittest.TestCase):
+    def make_repo(self, failing=None):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        (root / "scripts").mkdir()
+        (root / "tests").mkdir()
+        for name in SCRIPT_NAMES:
+            if name == failing:
+                content = "import sys\nprint('ERROR: broken check')\nsys.exit(1)\n"
+            else:
+                content = "print('OK')\n"
+            (root / "scripts" / name).write_text(content, encoding="utf-8")
+        (root / "tests" / "test_ok.py").write_text(
+            "import unittest\n\n"
+            "class TestOk(unittest.TestCase):\n"
+            "    def test_ok(self):\n"
+            "        pass\n",
+            encoding="utf-8",
+        )
+        return root
+
+    @staticmethod
+    def run_all(root):
+        return subprocess.run(
+            [sys.executable, str(CHECK_ALL)],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    def test_all_checks_pass(self):
+        root = self.make_repo()
+        result = self.run_all(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("PASS repo integrity", result.stdout)
+        self.assertIn("PASS tests", result.stdout)
+        self.assertIn("OK: all 9 checks passed", result.stdout)
+
+    def test_failing_check_is_named_and_output_shown(self):
+        root = self.make_repo(failing="lettering_check.py")
+        result = self.run_all(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("FAIL lettering", result.stdout)
+        self.assertIn("ERROR: broken check", result.stdout)
+        self.assertIn("FAILED: 1 check(s) failed: lettering", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

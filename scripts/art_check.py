@@ -6,6 +6,7 @@ issue-NN_pPP_<stage>.<ext> (for example issue-01_p03_inks.png).
 PP is the panel number in reading order across the issue (1-based:
 Page 1 Panel 1 = p01, Page 1 Panel 2 = p02, Page 2 Panel 1 = p03).
 Stage is pencils, inks, colors or flats. Any one image per panel is enough.
+When a script says "Status: final", every panel also needs a colors image.
 """
 import re
 import sys
@@ -28,6 +29,7 @@ PANEL_FILE_RE = re.compile(
 )
 PAGE_RE = re.compile(r"^##\s+Page\s+(\d+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+(\d+)\s*$")
+STATUS_FINAL_RE = re.compile(r"^Status:\s*final\b", re.M | re.I)
 
 
 def script_panels(path):
@@ -84,9 +86,14 @@ def main():
     for issue in sorted(set(script_issues) | set(panel_issue_dirs)):
         script_file = script_issues.get(issue)
         panels = script_panels(script_file) if script_file else []
+        final = False
+        if script_file:
+            text = script_file.read_text(encoding="utf-8", errors="replace")
+            final = STATUS_FINAL_RE.search(text) is not None
         panel_map = {index: pair for index, pair in enumerate(panels, start=1)}
         images = art_files(panel_issue_dirs.get(issue, panels_root / issue))
         image_panels = set()
+        panel_stages = {}
 
         for path in images:
             match = PANEL_FILE_RE.match(path.name)
@@ -105,14 +112,20 @@ def main():
                 )
                 continue
             image_panels.add(index)
+            panel_stages.setdefault(index, set()).add(match.group(3))
 
         for index in sorted(panel_map):
+            page, panel = panel_map[index]
             if index not in image_panels:
-                page, panel = panel_map[index]
                 errors.append(
                     f"panels/{issue}: {issue} page {page} panel {panel}: "
                     f"missing panel image for panel p{index:02d} "
                     f"(expected like {issue}_p{index:02d}_inks.png)"
+                )
+            if final and "colors" not in panel_stages.get(index, set()):
+                errors.append(
+                    f"panels/{issue}: {issue} page {page} panel {panel}: "
+                    f"missing colors image for final issue (panel p{index:02d})"
                 )
 
     if errors:

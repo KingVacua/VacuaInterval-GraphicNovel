@@ -114,6 +114,34 @@ class TestArtCheck(unittest.TestCase):
         result = self.run_check(root)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_final_issue_needs_colors_image(self):
+        root = self.make_repo()
+        script_file = root / "script" / "issue-01" / "script.md"
+        script_file.write_text(
+            SCRIPT.replace("Status: script", "Status: final"), encoding="utf-8"
+        )
+        self.add_image(root, 1, "pencils")
+        self.add_image(root, 2, "inks")
+        self.add_image(root, 3, "inks")
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 2", result.stdout)
+        self.assertIn("missing colors image", result.stdout)
+        self.assertIn("final", result.stdout)
+
+    def test_final_issue_with_colors_passes(self):
+        root = self.make_repo()
+        script_file = root / "script" / "issue-01" / "script.md"
+        script_file.write_text(
+            SCRIPT.replace("Status: script", "Status: final"), encoding="utf-8"
+        )
+        self.add_image(root, 1, "colors")
+        self.add_image(root, 2, "inks")
+        self.add_image(root, 2, "colors")
+        self.add_image(root, 3, "colors")
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

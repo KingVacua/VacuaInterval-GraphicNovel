@@ -84,10 +84,43 @@ def load_roles(path):
     return {"roles": valid_roles, "members": members}, []
 
 
-def normalise(path):
-    path = path.strip().replace("\\", "/")
-    while path.startswith("./"):
-        path = path[2:]
+def single_path(raw, label):
+    if (
+        not raw
+        or raw.startswith("-")
+        or "/" in raw
+        or "\\" in raw
+        or ".." in raw
+    ):
+        fail(
+            [
+                f"invalid path '{raw}' for {label}: "
+                "must be a single name inside the repository"
+            ]
+        )
+    cwd = Path.cwd().resolve()
+    resolved = (cwd / raw).resolve()
+    if resolved != cwd and cwd not in resolved.parents:
+        fail([f"invalid path '{raw}' for {label}: must stay inside the repository"])
+    return Path(raw)
+
+
+def checked_changed_file(raw):
+    path = raw.strip()
+    if (
+        not path
+        or path.startswith("-")
+        or path.startswith("/")
+        or "\\" in path
+        or ".." in path.split("/")
+        or (len(path) > 1 and path[1] == ":")
+    ):
+        fail(
+            [
+                f"invalid changed file '{raw}': "
+                "must be a relative path inside the repository"
+            ]
+        )
     return path
 
 
@@ -128,26 +161,38 @@ def main():
     parser.add_argument("files", nargs="*", help="changed files")
     args = parser.parse_args()
 
-    root = Path(args.root)
+    root = single_path(args.root, "--root")
+    actor = args.actor.strip()
+    if (
+        not actor
+        or actor.startswith("-")
+        or "/" in actor
+        or "\\" in actor
+        or ".." in actor
+    ):
+        fail([f"invalid actor '{args.actor}': must be a plain member name"])
     data, errors = load_roles(root / "roles.json")
     if data is None:
         fail(errors)
 
     roles = data["roles"]
     members = data["members"]
-    changed = [normalise(path) for path in args.files]
+    changed = [checked_changed_file(path) for path in args.files]
     if args.files_from:
+        listing = single_path(args.files_from, "--files-from")
         try:
-            lines = Path(args.files_from).read_text(encoding="utf-8").splitlines()
+            lines = listing.read_text(encoding="utf-8").splitlines()
         except OSError as exc:
             fail([f"cannot read changed files list: {exc}"])
-        changed.extend(normalise(line) for line in lines if line.strip())
+        changed.extend(
+            checked_changed_file(line) for line in lines if line.strip()
+        )
 
     errors = []
-    if args.actor not in members:
-        errors.append(f"{LABEL}: member '{args.actor}' is not listed (missing role)")
+    if actor not in members:
+        errors.append(f"{LABEL}: member '{actor}' is not listed (missing role)")
     else:
-        role_name = members[args.actor].get("role")
+        role_name = members[actor].get("role")
         perms = roles.get(role_name, {}).get("perms", [])
         for path in changed:
             area, perm = area_for(path)
@@ -156,14 +201,14 @@ def main():
             allowed = allowed_people(roles, members, perm)
             allowed_text = ", ".join(allowed) if allowed else "no member in roles.json"
             errors.append(
-                f"{path}: area '{area}' needs '{perm}'; actor '{args.actor}' "
+                f"{path}: area '{area}' needs '{perm}'; actor '{actor}' "
                 f"(role '{role_name}') may not change it; allowed: {allowed_text}"
             )
 
     if errors:
         fail(errors)
     print(
-        f"OK: role check passed for {args.actor} "
+        f"OK: role check passed for {actor} "
         f"({len(changed)} changed file(s))"
     )
 

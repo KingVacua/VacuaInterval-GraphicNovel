@@ -114,9 +114,18 @@ class TestPreviewBuilder(unittest.TestCase):
 
     def test_bad_input_fails(self):
         root = self.make_repo()
-        result = self.run_builder(root, "abc")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("whole number", result.stdout)
+        for bad in (
+            "abc",
+            "..",
+            "../issue-01",
+            "1/2",
+            "-1",
+            "issue-../x",
+        ):
+            result = self.run_builder(root, bad)
+            self.assertEqual(result.returncode, 1, bad)
+            self.assertIn("whole number", result.stdout, bad)
+        self.assertFalse((root / "build").exists())
         result = self.run_builder(root, "99")
         self.assertEqual(result.returncode, 1)
         self.assertIn("not found", result.stdout)

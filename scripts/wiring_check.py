@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Check that ci.yml runs every check and test file, and only existing files."""
+import re
+import sys
+from pathlib import Path
+
+# Scaffolder tool, not a check. It is covered by tests.
+NON_CHECK_SCRIPTS = {"new_issue.py"}
+PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
+
+
+def main():
+    root = Path(".")
+    ci_file = root / ".github" / "workflows" / "ci.yml"
+    if not ci_file.is_file():
+        print("Error: .github/workflows/ci.yml is missing")
+        sys.exit(1)
+    text = ci_file.read_text(encoding="utf-8", errors="replace")
+    errors = []
+
+    for ref in sorted(set(PATH_REF_RE.findall(text))):
+        if not (root / ref).is_file():
+            errors.append(
+                f".github/workflows/ci.yml runs '{ref}', but that file does not exist"
+            )
+
+    scripts_dir = root / "scripts"
+    if scripts_dir.is_dir():
+        for path in sorted(scripts_dir.glob("*.py")):
+            if path.name in NON_CHECK_SCRIPTS:
+                continue
+            rel = f"scripts/{path.name}"
+            if rel not in text:
+                errors.append(
+                    f"{rel}: check file is not run by .github/workflows/ci.yml"
+                )
+
+    tests_dir = root / "tests"
+    test_files = sorted(tests_dir.rglob("*.py")) if tests_dir.is_dir() else []
+    discover = any(
+        "unittest" in line and "discover" in line and "tests" in line
+        for line in text.splitlines()
+    )
+    for path in test_files:
+        rel = path.relative_to(root).as_posix()
+        if rel in text:
+            continue
+        if discover and path.name.startswith("test") and path.suffix == ".py":
+            continue
+        errors.append(
+            f"{rel}: test file is not run by .github/workflows/ci.yml"
+        )
+
+    if errors:
+        print(f"{len(errors)} problem(s):")
+        for error in errors:
+            print(" -", error)
+        sys.exit(1)
+    print("OK: all check and test files are wired in ci.yml")
+
+
+if __name__ == "__main__":
+    main()

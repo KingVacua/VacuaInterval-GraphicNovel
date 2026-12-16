@@ -77,11 +77,30 @@ class TestNewIssue(unittest.TestCase):
 
     def test_bad_number_refused(self):
         root = self.make_repo()
-        for bad in ("abc", "1.5", "-1", "0"):
+        for bad in (
+            "abc",
+            "1.5",
+            "-1",
+            "-x",
+            "0",
+            "..",
+            "../outside",
+            "1/2",
+            "issue/01",
+            "..\\outside",
+        ):
             result = self.run_tool(root, bad)
             self.assertEqual(result.returncode, 1, bad)
             self.assertIn("whole number", result.stdout, bad)
         self.assertEqual(list((root / "script").glob("issue-*")), [])
+
+    def test_bad_number_writes_nothing_outside(self):
+        root = self.make_repo()
+        before = sorted(p.name for p in root.iterdir())
+        result = self.run_tool(root, "../outside-issue")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("whole number", result.stdout)
+        self.assertEqual(sorted(p.name for p in root.iterdir()), before)
 
     def test_two_digit_folder_name(self):
         root = self.make_repo()
