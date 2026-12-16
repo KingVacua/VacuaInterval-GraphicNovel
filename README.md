@@ -24,6 +24,11 @@ push and pull request.
 `script.md` with the template sections, page and panel numbers in order with no gaps
 or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
 
+`scripts/roles_check.py` reads `roles.json` and checks that the person who made a
+change may change each touched area: `script/`, `story-bible/`, `panels/`,
+`lettering/`, or the rest of the repo. It fails, and names who is allowed, when a
+change is outside that person's role.
+
 The content folders are empty: `script/` holds only a template and a README,
 `panels/` and `lettering/` hold only READMEs, and `story-bible/` holds the
 narrative standard and its README. So a green check
