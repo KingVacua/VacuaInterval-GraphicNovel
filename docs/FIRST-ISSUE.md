@@ -7,11 +7,12 @@ Run commands from the repo root. Do the steps in order.
 
 Open `roles.json` in the book repo and `roles.json` in the Canon repo.
 
-In the book `roles.json`, the roles are `founder`, `writer`, `penciller`,
-`inker`, `colorist`, `letterer` and `guest`. The file already lists
+In the book `roles.json`, the roles are `founder`, `editor`, `writer`,
+`penciller`, `inker`, `colorist`, `letterer` and `guest`. The file already lists
 `KingVacua` as `founder`. Add each person under `members` with one role from
 `roles`, for example `"<name>": {"role": "writer"}`. The book needs a writer,
-penciller, inker, colorist and letterer. `guest` can only read.
+penciller, inker, colorist and letterer. `editor` holds `*` and may change every
+area. `guest` can only read, but `docs/` and `tests/` accept anyone listed.
 
 In the Canon `roles.json`, the roles are `founder`, `writer`, `game_designer`,
 `artist` and `guest`. The file already lists `KingVacua` as `founder`. Add

@@ -52,9 +52,21 @@ each page and panel with its script text, its panel image or a `missing` mark,
 and its lettering entry.
 
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
-change may change each touched area: `script/`, `story-bible/`, `panels/`,
-`lettering/`, or the rest of the repo. It fails, and names who is allowed, when a
-change is outside that person's role.
+change may change each touched area:
+
+- issue scripts under `script/` or `issues/` -> writer or editor (`script.write`)
+- outlines under `story-bible/` -> writer or editor (`outline.write`)
+- art under `panels/` (or `art/`) -> penciller for `pencils/`, inker for `inks/`,
+  colorist for `colors/` or `flats/`, or editor (`panels.write`)
+- `lettering/` files -> letterer or editor (`lettering.write`)
+- `roles.json`, `.github/workflows/` and the repo root -> editor or founder only (`*`)
+- `docs/` and `tests/` -> anyone listed in `roles.json`
+- any other file not in the map -> editor only fallback (founder `*` also passes)
+
+It fails and names the file, the person, the permission needed and who is
+allowed when a change is outside that person's role. An unlisted person fails by
+name. A missing, malformed or incomplete `roles.json` fails with the missing
+part named.
 
 `python scripts/check_all.py` runs every check and all tests in a fixed order,
 prints one line per check, and exits 1 if any fails.

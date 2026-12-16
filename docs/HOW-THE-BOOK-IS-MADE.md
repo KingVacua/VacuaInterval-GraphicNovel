@@ -39,14 +39,17 @@ enforces these areas:
 
 | Area | Permission | Roles that may change it |
 | --- | --- | --- |
-| `script/` | `script.write` | writer, founder (`*`) |
-| `story-bible/` | `outline.write` | writer, founder (`*`) |
-| `panels/` | `panels.write` | penciller, inker, colorist, founder (`*`) |
-| `lettering/` | `lettering.write` | letterer, founder (`*`) |
-| rest of repo | `*` | founder only |
+| `script/` or `issues/` | `script.write` | writer, editor (`*`), founder (`*`) |
+| `story-bible/` | `outline.write` | writer, editor (`*`), founder (`*`) |
+| `panels/` art (`pencils/`, `inks/`, `colors/`, `flats/`) | `panels.write` | penciller, inker or colorist for that stage, editor (`*`), founder (`*`) |
+| `lettering/` | `lettering.write` | letterer, editor (`*`), founder (`*`) |
+| `roles.json`, `.github/workflows/` and repo root | `*` | editor (`*`), founder (`*`) |
+| `docs/` and `tests/` | any listed role | anyone listed in `members` |
+| any other file (fallback) | `*` | editor only (founder `*` also passes) |
 
 Current members in `roles.json`: `KingVacua` is the founder and holds `*`. No
-other members are listed. `guest` has `repo.read` only and has no write area.
+other members are listed. `editor` also holds `*`. `guest` has `repo.read` only
+and can change only `docs/` and `tests/`.
 
 ## Commands
 
