@@ -1,7 +1,5 @@
 """Tests for scripts/canon_ref_check.py, the canon reference check."""
 
-import base64
-import json
 import os
 import socket
 import subprocess
@@ -10,6 +8,7 @@ import tempfile
 import threading
 import unittest
 import urllib.parse
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -51,53 +50,40 @@ class TestCanonRefCheck(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.fixture = Path(temp.name) / "canon"
+        fixture = Path(temp.name) / "canon"
         for rel, text in CANON_FILES.items():
-            path = self.fixture / rel
+            path = fixture / rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
-        self.server = self.start_server(self.fixture)
+        archive_path = Path(temp.name) / "canon.zip"
+        with zipfile.ZipFile(archive_path, "w") as archive:
+            for path in sorted(fixture.rglob("*")):
+                if path.is_file():
+                    rel = path.relative_to(fixture).as_posix()
+                    archive.write(path, f"VacuaInterval-Canon-main/{rel}")
+        self.archive_bytes = archive_path.read_bytes()
+        self.server = self.start_server(self.archive_bytes)
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
-        self.api_base = f"http://127.0.0.1:{self.server.server_address[1]}"
+        port = self.server.server_address[1]
+        self.archive_url = f"http://127.0.0.1:{port}/archive/refs/heads/main.zip"
 
     @staticmethod
-    def start_server(fixture):
-        root = fixture.resolve()
-
+    def start_server(archive_bytes):
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, format, *args):
                 pass
 
             def do_GET(self):
                 parsed = urllib.parse.urlparse(self.path)
-                if parsed.path == "/git/trees/main":
-                    tree = []
-                    for path in sorted(fixture.rglob("*")):
-                        if path.is_file():
-                            rel = path.relative_to(fixture).as_posix()
-                            tree.append({"path": rel, "type": "blob"})
-                    self.send_json({"tree": tree, "truncated": False})
-                    return
-                prefix = "/contents/"
-                if parsed.path.startswith(prefix):
-                    rel = urllib.parse.unquote(parsed.path[len(prefix):])
-                    target = (fixture / rel).resolve()
-                    if root not in target.parents or not target.is_file():
-                        self.send_error(404)
-                        return
-                    content = base64.b64encode(target.read_bytes()).decode("ascii")
-                    self.send_json({"encoding": "base64", "content": content})
+                if parsed.path == "/archive/refs/heads/main.zip":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/zip")
+                    self.send_header("Content-Length", str(len(archive_bytes)))
+                    self.end_headers()
+                    self.wfile.write(archive_bytes)
                     return
                 self.send_error(404)
-
-            def send_json(self, payload):
-                body = json.dumps(payload).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
 
         server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -120,9 +106,9 @@ class TestCanonRefCheck(unittest.TestCase):
                 )
         return root
 
-    def run_check(self, root, api_base=None):
+    def run_check(self, root, archive_url=None):
         env = os.environ.copy()
-        env["CANON_API_BASE"] = api_base or self.api_base
+        env["CANON_ARCHIVE_URL"] = archive_url or self.archive_url
         return subprocess.run(
             [sys.executable, str(CHECK)],
             cwd=root,
@@ -186,7 +172,8 @@ class TestCanonRefCheck(unittest.TestCase):
         with socket.socket() as sock:
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
-        result = self.run_check(root, api_base=f"http://127.0.0.1:{port}")
+        url = f"http://127.0.0.1:{port}/archive/refs/heads/main.zip"
+        result = self.run_check(root, archive_url=url)
         self.assertEqual(result.returncode, 1)
         lines = result.stdout.strip().splitlines()
         self.assertEqual(len(lines), 1, result.stdout)
