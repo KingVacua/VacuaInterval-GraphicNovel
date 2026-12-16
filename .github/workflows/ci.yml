@@ -24,5 +24,17 @@ jobs:
         run: python scripts/ci_check.py
       - name: Issue script checks
         run: python scripts/issue_script_check.py
+      - name: Role checks
+        env:
+          ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ] || git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            git diff --name-only "$BASE_SHA...HEAD" > changed-files.txt
+          else
+            git diff-tree --no-commit-id --name-only -r HEAD > changed-files.txt
+          fi
+          python scripts/roles_check.py --actor "$ACTOR" --files-from changed-files.txt
       - name: Tests
         run: python -m unittest discover -s tests -v
