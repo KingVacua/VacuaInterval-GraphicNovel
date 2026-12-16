@@ -4,6 +4,8 @@ Production repo for the VacuaInterval graphic novel. Runs in parallel with the R
 
 See [docs/HOW-THE-BOOK-IS-MADE.md](docs/HOW-THE-BOOK-IS-MADE.md) for the folders, roles, commands and canon rule in one page.
 
+See [docs/CANON-SOURCES.md](docs/CANON-SOURCES.md) for the canon map: what sets canon, what is open working material, and what is shared source.
+
 ## Structure
 - `script/` one folder per issue, written from `_ISSUE_TEMPLATE.md`
 - `panels/` pencils, inks, colors (large files tracked with Git LFS)

@@ -37,6 +37,7 @@ def build_checks():
         ("wiring", [sys.executable, "scripts/wiring_check.py"]),
         ("issue scripts", [sys.executable, "scripts/issue_script_check.py"]),
         ("canon references", [sys.executable, "scripts/canon_ref_check.py"]),
+        ("canon sources", [sys.executable, "scripts/canon_sources_check.py"]),
         ("lettering", [sys.executable, "scripts/lettering_check.py"]),
         ("panel art", [sys.executable, "scripts/art_check.py"]),
         ("roles", roles_cmd),
