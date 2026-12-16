@@ -9,7 +9,7 @@ Canon entries: 0 characters, 0 factions exist. None yet.
 Issues: 0 issues, 0 pages, 0 panels scripted. None yet.
 
 ## Checks
-PASS: repo integrity, wiring, issue scripts, canon references, canon sources, lettering, panel art, roles, preview build, book summary, readiness, tests
+PASS: repo integrity, wiring, issue scripts, canon references, canon sources, lettering, panel art, roles, preview build, book summary, readiness, doc truth, tests
 FAIL: none
 
 ## Next steps
