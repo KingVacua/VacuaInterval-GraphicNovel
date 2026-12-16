@@ -7,22 +7,22 @@ Canon uses one file per entry, with no index or ledger:
 
 A reference passes only when it exactly matches a character Canon ID or the
 file name stem of a character or faction entry. Nothing is guessed or fuzzy
-matched. CANON_API_BASE overrides the API base for tests.
+matched. The current canon archive is fetched fresh on each run; only
+character and faction entry files are read. CANON_ARCHIVE_URL overrides the
+archive URL for tests.
 """
-import base64
-import binascii
-import json
+import io
 import os
 import re
 import sys
 import urllib.error
-import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path, PurePosixPath
 
 CANON_REPO = "KingVacua/VacuaInterval-Canon"
-DEFAULT_API_BASE = f"https://api.github.com/repos/{CANON_REPO}"
-TIMEOUT = 15
+DEFAULT_ARCHIVE_URL = f"https://github.com/{CANON_REPO}/archive/refs/heads/main.zip"
+TIMEOUT = 20
 REF_LINE_RE = re.compile(r"^Canon references[^:]*:\s*(.*)$")
 CANON_ID_RE = re.compile(r"^Canon ID:\s*(CHR-\d{3})\s*$", re.M)
 TEMPLATE_ID = "CHR-000"
@@ -33,69 +33,59 @@ def fail_unreachable(reason):
     sys.exit(1)
 
 
-def api_get(url):
+def fetch_archive(url):
     request = urllib.request.Request(
         url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "User-Agent": "VacuaInterval-GraphicNovel-canon-ref-check",
-            "X-GitHub-Api-Version": "2022-11-28",
-        },
+        headers={"User-Agent": "VacuaInterval-GraphicNovel-canon-ref-check"},
     )
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            return json.loads(response.read().decode("utf-8"))
+            return response.read()
     except urllib.error.HTTPError as exc:
         fail_unreachable(f"HTTP {exc.code}")
     except (urllib.error.URLError, OSError, TimeoutError) as exc:
         reason = getattr(exc, "reason", exc)
         fail_unreachable(str(reason))
-    except (ValueError, UnicodeDecodeError) as exc:
-        fail_unreachable(f"invalid response: {exc}")
 
 
-def load_tree(api_base):
-    data = api_get(f"{api_base}/git/trees/main?recursive=1")
-    if not isinstance(data, dict) or not isinstance(data.get("tree"), list):
-        fail_unreachable("tree response is not a file list")
-    if data.get("truncated"):
-        fail_unreachable("canon file list is truncated")
-    paths = []
-    for item in data["tree"]:
-        if (
-            isinstance(item, dict)
-            and item.get("type") == "blob"
-            and isinstance(item.get("path"), str)
-        ):
-            paths.append(item["path"])
-    return paths
-
-
-def entry_stem(path, folder):
-    entry = PurePosixPath(path)
-    if len(entry.parts) != 2 or entry.parts[0] != folder:
+def archive_entry(filename):
+    if filename.endswith("/") or "/" not in filename:
         return None
-    if entry.suffix != ".md" or entry.name.startswith("_") or entry.name == "README.md":
+    rel = filename.split("/", 1)[1]
+    if not rel or rel.startswith("/") or "\\" in rel:
         return None
-    return entry.stem
+    entry = PurePosixPath(rel)
+    if len(entry.parts) != 2:
+        return None
+    return entry
 
 
-def character_ids(api_base, character_paths):
-    ids = set()
-    for path in character_paths:
-        url = f"{api_base}/contents/{urllib.parse.quote(path)}?ref=main"
-        data = api_get(url)
-        content = data.get("content") if isinstance(data, dict) else None
-        if not isinstance(content, str):
-            fail_unreachable(f"cannot read {path}")
-        try:
-            text = base64.b64decode(content).decode("utf-8", errors="replace")
-        except (ValueError, binascii.Error) as exc:
-            fail_unreachable(f"cannot read {path}: {exc}")
-        match = CANON_ID_RE.search(text)
-        if match and match.group(1) != TEMPLATE_ID:
-            ids.add(match.group(1))
-    return ids
+def read_canon_entries(archive_bytes, need_ids):
+    known = set()
+    try:
+        with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
+            for info in archive.infolist():
+                entry = archive_entry(info.filename)
+                if entry is None:
+                    continue
+                if (
+                    entry.suffix != ".md"
+                    or entry.name.startswith("_")
+                    or entry.name == "README.md"
+                ):
+                    continue
+                if entry.parts[0] == "characters":
+                    known.add(entry.stem)
+                    if need_ids:
+                        text = archive.read(info).decode("utf-8", errors="replace")
+                        match = CANON_ID_RE.search(text)
+                        if match and match.group(1) != TEMPLATE_ID:
+                            known.add(match.group(1))
+                elif entry.parts[0] == "factions":
+                    known.add(entry.stem)
+    except (zipfile.BadZipFile, OSError, KeyError, RuntimeError) as exc:
+        fail_unreachable(f"invalid archive: {exc}")
+    return known
 
 
 def script_references(root):
@@ -124,25 +114,12 @@ def script_references(root):
 def main():
     root = Path(".")
     refs = script_references(root)
-    api_base = os.environ.get("CANON_API_BASE", "").strip().rstrip("/")
-    if not api_base:
-        api_base = DEFAULT_API_BASE
+    archive_url = os.environ.get("CANON_ARCHIVE_URL", "").strip()
+    if not archive_url:
+        archive_url = DEFAULT_ARCHIVE_URL
 
-    paths = load_tree(api_base)
-    known = set()
-    character_paths = []
-    for path in paths:
-        stem = entry_stem(path, "characters")
-        if stem:
-            known.add(stem)
-            character_paths.append(path)
-            continue
-        stem = entry_stem(path, "factions")
-        if stem:
-            known.add(stem)
-
-    if refs:
-        known |= character_ids(api_base, character_paths)
+    archive_bytes = fetch_archive(archive_url)
+    known = read_canon_entries(archive_bytes, bool(refs))
 
     errors = []
     seen = set()
