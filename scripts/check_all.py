@@ -42,6 +42,7 @@ def build_checks():
         ("roles", roles_cmd),
         ("preview build", [sys.executable, "scripts/build_preview.py"]),
         ("book summary", [sys.executable, "scripts/book_summary.py"]),
+        ("readiness", [sys.executable, "scripts/readiness.py"]),
         ("tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"]),
     ]
 

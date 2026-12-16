@@ -19,6 +19,7 @@ SCRIPT_NAMES = (
     "roles_check.py",
     "build_preview.py",
     "book_summary.py",
+    "readiness.py",
 )
 
 
@@ -60,7 +61,7 @@ class TestCheckAll(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("PASS repo integrity", result.stdout)
         self.assertIn("PASS tests", result.stdout)
-        self.assertIn("OK: all 10 checks passed", result.stdout)
+        self.assertIn("OK: all 11 checks passed", result.stdout)
 
     def test_failing_check_is_named_and_output_shown(self):
         root = self.make_repo(failing="lettering_check.py")
