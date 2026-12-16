@@ -29,6 +29,9 @@ push and pull request.
 `script.md` with the template sections, page and panel numbers in order with no gaps
 or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
 
+`scripts/canon_ref_check.py` checks every issue's `Canon references` line against
+`KingVacua/VacuaInterval-Canon`; it fails on an unknown reference or an unreachable canon source.
+
 `scripts/lettering_check.py` checks that each issue's lettering matches the panels
 the script asks to letter, and fails when an entry is missing or extra. The file
 shape is `lettering/issue-NN.md` with one `## Page N` / `### Panel N` entry per
@@ -37,8 +40,7 @@ panel.
 `scripts/art_check.py` checks that every scripted panel has an image in
 `panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
 existing rule `issue-NN_pPP_<stage>.<ext>` (for example `issue-01_p03_inks.png`),
-where `PP` is the panel number in reading order across the issue. When a script
-says `Status: final`, every panel also needs a `colors` image.
+where `PP` is the panel number in reading order across the issue.
 
 `python scripts/build_preview.py [issue-number]` builds a read-only HTML preview
 at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows
