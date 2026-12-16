@@ -32,6 +32,16 @@ the script asks to letter, and fails when an entry is missing or extra. The file
 shape is `lettering/issue-NN.md` with one `## Page N` / `### Panel N` entry per
 panel.
 
+`scripts/art_check.py` checks that every scripted panel has an image in
+`panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
+existing rule `issue-NN_pPP_<stage>.<ext>` (for example `issue-01_p03_inks.png`),
+where `PP` is the panel number in reading order across the issue.
+
+`python scripts/build_preview.py [issue-number]` builds a read-only HTML preview
+at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows
+each page and panel with its script text, its panel image or a `missing` mark,
+and its lettering entry.
+
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area: `script/`, `story-bible/`, `panels/`,
 `lettering/`, or the rest of the repo. It fails, and names who is allowed, when a

@@ -26,6 +26,10 @@ jobs:
         run: python scripts/issue_script_check.py
       - name: Lettering checks
         run: python scripts/lettering_check.py
+      - name: Panel art checks
+        run: python scripts/art_check.py
+      - name: Preview build
+        run: python scripts/build_preview.py
       - name: Role checks
         env:
           ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
