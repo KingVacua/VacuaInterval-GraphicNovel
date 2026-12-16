@@ -69,7 +69,8 @@ jobs:
               '<!doctype html>' \
               '<html lang="en">' \
               '<head><meta charset="utf-8"><title>VacuaInterval preview</title></head>' \
-              '<body><h1>VacuaInterval preview</h1></body>' \
+              '<body><h1>VacuaInterval preview</h1>' \
+              '<p>No issues yet.</p></body>' \
               '</html>' > build/index.html
           fi
       - name: Upload preview artifact
