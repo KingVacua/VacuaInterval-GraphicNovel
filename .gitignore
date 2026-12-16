@@ -6,3 +6,4 @@ Thumbs.db
 *.key
 __pycache__/
 .pre-push-audit.conf
+build/
