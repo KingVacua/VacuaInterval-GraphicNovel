@@ -36,6 +36,8 @@ or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
 `scripts/canon_ref_check.py` checks every issue's `Canon references` line against
 `KingVacua/VacuaInterval-Canon`; it fails on an unknown reference or an unreachable canon source.
 
+`python scripts/canon_live_check.py --canon ../VacuaInterval-Canon` checks live canon paths, Canon IDs and changelog lines from a local clone path; without a clone it prints one line and exits 0, and CI runs it with the Canon repo checked out beside the book.
+
 `scripts/lettering_check.py` checks that each issue's lettering matches the panels
 the script asks to letter, and fails when an entry is missing or extra. The file
 shape is `lettering/issue-NN.md` with one `## Page N` / `### Panel N` entry per

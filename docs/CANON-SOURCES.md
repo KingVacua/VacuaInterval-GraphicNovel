@@ -44,6 +44,7 @@ This repo serves both the graphic novel and the game.
   - When sources conflict, precedence runs: 1. LOCKED facts in canon/BRAIN.md, 2. approved entries in this repo, 3. published graphic novel pages, 4. shipped game content, 5. drafts in any repo. "The owner (Vacua) resolves disputes and records the outcome in CANON-CHANGELOG.md."
 - `characters/_TEMPLATE.md` and `factions/README.md` define the fields; `CANON-CHANGELOG.md` records every change; `roles.json` lists who may change what. The content folders are empty today.
 - Since this week the repo also checks each entry: required fields, a unique `Canon ID` of the form CHR-NNN, scope, and a changelog line.
+- Run `python scripts/canon_live_check.py --canon ../VacuaInterval-Canon` from the book repo with a local clone path to check every referenced canon file, its Canon ID and its changelog line; when no clone is available it prints one line and exits 0.
 
 ### 4. The book's own working rules: `KingVacua/VacuaInterval-GraphicNovel`
 
