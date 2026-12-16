@@ -162,6 +162,19 @@ class TestIssueScriptCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("issue-01 page 3: page number gap", result.stdout)
 
+    def test_bad_root_refused(self):
+        root = self.make_repo()
+        for bad in ("..", "../outside", "sub/dir", "-x", "a\\b"):
+            result = subprocess.run(
+                [sys.executable, str(CHECK), bad],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 1, bad)
+            self.assertIn("invalid path", result.stdout, bad)
+
 
 if __name__ == "__main__":
     unittest.main()
