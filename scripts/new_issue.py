@@ -40,6 +40,9 @@ def build_script(template_text, label):
 
 
 def main():
+    if len(sys.argv) == 2 and sys.argv[1] in ("-h", "--help"):
+        print("Usage: python scripts/new_issue.py <issue-number>")
+        return
     if len(sys.argv) != 2:
         fail("usage: python scripts/new_issue.py <issue-number>")
     raw = sys.argv[1].strip()

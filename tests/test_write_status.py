@@ -119,7 +119,7 @@ class TestWriteStatus(unittest.TestCase):
             REPO,
             self.repo,
             ignore=shutil.ignore_patterns(
-                ".git", "build", "__pycache__", "*.pyc", "STATUS.md"
+                ".git", "build", "__pycache__", "*.pyc"
             ),
         )
         for pattern in (
@@ -262,6 +262,8 @@ class TestWriteStatus(unittest.TestCase):
         self.assertIn("PASS: ", text)
 
     def test_write_failure_exits_1(self):
+        if self.status_path().is_file():
+            self.status_path().unlink()
         self.status_path().mkdir(parents=True)
         result = self.run_status()
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)

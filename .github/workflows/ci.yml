@@ -1,4 +1,4 @@
-# Purpose: Run graphic novel repository, canon, lettering and page checks.
+# Purpose: Run graphic novel repository, canon, lettering, page and role checks.
 # State: live
 name: ci
 on:
@@ -54,6 +54,8 @@ jobs:
             git diff-tree --no-commit-id --name-only -r HEAD > changed-files.txt
           fi
           python scripts/roles_check.py --actor "$ACTOR" --files-from changed-files.txt
+      - name: Doc truth check
+        run: python scripts/doc_truth_check.py
       - name: Tests
         run: python -m unittest discover -s tests -v
       - name: Check all

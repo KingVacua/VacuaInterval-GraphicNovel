@@ -21,8 +21,9 @@ This page gathers the folders, roles, commands and canon rule from this repo.
 - `story-bible/` — series arcs, pacing, issue outlines and themes. It also holds
   the narrative standard.
 - `roles.json` — who may change what.
-- `scripts/` and `tests/` — the checks, the preview builder, the issue starter
-  and their tests. `.github/workflows/ci.yml` runs them.
+- `scripts/` and `tests/` — the checks, the preview builder, the issue starter,
+  the status page writer and their tests. `.github/workflows/ci.yml` runs the
+  checks and tests, and `.github/workflows/status.yml` runs the status page writer.
 
 ## Workflow
 
