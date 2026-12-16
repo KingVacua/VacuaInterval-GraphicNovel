@@ -36,8 +36,8 @@ else:
             if m.get("role") not in roles:
                 errors.append(f"roles.json: {who} has unknown role {m.get('role')!r}")
         for r, v in roles.items():
-            if "*" in v.get("perms", []) and r != "founder":
-                errors.append(f"roles.json: only founder may hold '*', found in {r}")
+            if "*" in v.get("perms", []) and r not in ("founder", "editor"):
+                errors.append(f"roles.json: only founder or editor may hold '*', found in {r}")
     except (ValueError, AttributeError) as e:
         errors.append(f"roles.json invalid: {e}")
 

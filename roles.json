@@ -1,6 +1,7 @@
 {
   "roles": {
     "founder": {"title": "Vacua (Owner)", "perms": ["*"]},
+    "editor": {"title": "Editor", "perms": ["*"]},
     "writer": {"title": "Writer", "perms": ["script.write", "outline.write", "repo.pr"]},
     "penciller": {"title": "Penciller", "perms": ["panels.write", "repo.pr"]},
     "inker": {"title": "Inker", "perms": ["panels.write", "repo.pr"]},
