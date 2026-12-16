@@ -62,33 +62,43 @@ def part(count, singular):
     return f"{count} {word}"
 
 
-def main():
-    root = Path(".")
+def collect_totals(root):
     script_dir = root / "script"
-    issues = pages = panels = with_art = with_lettering = 0
+    totals = {
+        "issues": 0,
+        "pages": 0,
+        "panels": 0,
+        "with_art": 0,
+        "with_lettering": 0,
+    }
     if script_dir.is_dir():
         for issue_dir in sorted(p for p in script_dir.iterdir() if p.is_dir()):
             script_file = issue_dir / "script.md"
             if not script_file.is_file():
                 continue
-            issues += 1
+            totals["issues"] += 1
             p, pa, a, l = count_issue(
                 script_file,
                 root / "panels" / issue_dir.name,
                 root / "lettering" / f"{issue_dir.name}.md",
             )
-            pages += p
-            panels += pa
-            with_art += a
-            with_lettering += l
+            totals["pages"] += p
+            totals["panels"] += pa
+            totals["with_art"] += a
+            totals["with_lettering"] += l
+    return totals
 
+
+def main():
+    root = Path(".")
+    totals = collect_totals(root)
     line = ", ".join(
         [
-            part(issues, "issue"),
-            part(pages, "page"),
-            part(panels, "panel") + " scripted",
-            part(with_art, "panel") + " with art",
-            part(with_lettering, "panel") + " with lettering",
+            part(totals["issues"], "issue"),
+            part(totals["pages"], "page"),
+            part(totals["panels"], "panel") + " scripted",
+            part(totals["with_art"], "panel") + " with art",
+            part(totals["with_lettering"], "panel") + " with lettering",
         ]
     )
     print(f"Summary: {line}.")
