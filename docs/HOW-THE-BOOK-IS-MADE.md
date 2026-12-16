@@ -1,0 +1,89 @@
+# How the Book Is Made
+
+This page gathers the folders, roles, commands and canon rule from this repo.
+
+## Folders and what belongs in each
+
+- `script/` — one folder per issue (`issue-01`, `issue-02`, ...), created from
+  `_ISSUE_TEMPLATE.md`. Each issue folder holds its `script.md`. Empty issue
+  folders are allowed while an issue is being started.
+- `panels/` — pencils, inks and colors for each issue in `panels/issue-01/`,
+  with subfolders `pencils/`, `inks/` and `colors/`. Large files go through Git
+  LFS. Image names follow `issue-NN_pPP_<stage>.<ext>` (for example
+  `issue-01_p03_inks.png`), where `PP` is the panel number in reading order
+  across the issue and stage is `pencils`, `inks`, `colors` or `flats`. Every
+  scripted panel needs at least one image. When a script says `Status: final`,
+  every panel also needs a `colors` image.
+- `lettering/` — balloons, captions, SFX and the font list per issue. Each issue
+  has one file, `lettering/issue-NN.md`, with one `## Page N` / `### Panel N`
+  heading for each panel that has lettering. Lettering begins only after the
+  page art is approved.
+- `story-bible/` — series arcs, pacing, issue outlines and themes. It also holds
+  the narrative standard.
+- `roles.json` — who may change what.
+- `scripts/` and `tests/` — the checks, the preview builder, the issue starter
+  and their tests. `.github/workflows/ci.yml` runs them.
+
+## Workflow
+
+1. Outline in `story-bible/`, script in `script/issue-XX/`.
+2. Art in `panels/issue-XX/`, lettering after art is approved.
+3. Everything lands through pull requests approved by the owner.
+4. If a story beat changes canon, open the change in the Canon repo first and
+   note it in `CANON-CHANGELOG.md`.
+
+## Who may change what
+
+`roles.json` defines the roles and permissions. `scripts/roles_check.py`
+enforces these areas:
+
+| Area | Permission | Roles that may change it |
+| --- | --- | --- |
+| `script/` | `script.write` | writer, founder (`*`) |
+| `story-bible/` | `outline.write` | writer, founder (`*`) |
+| `panels/` | `panels.write` | penciller, inker, colorist, founder (`*`) |
+| `lettering/` | `lettering.write` | letterer, founder (`*`) |
+| rest of repo | `*` | founder only |
+
+Current members in `roles.json`: `KingVacua` is the founder and holds `*`. No
+other members are listed. `guest` has `repo.read` only and has no write area.
+
+## Commands
+
+Start a new issue:
+
+`python scripts/new_issue.py <number>` (for example `python scripts/new_issue.py 1`).
+
+It creates `script/issue-01/script.md` from `_ISSUE_TEMPLATE.md` with empty
+fields and no pages yet.
+
+Run every check and all tests:
+
+`python scripts/check_all.py`
+
+It runs in a fixed order, prints one line per check, and exits 1 if any check
+fails.
+
+Build the preview:
+
+`python scripts/build_preview.py` builds every issue.
+`python scripts/build_preview.py [issue-number]` builds one issue.
+
+It writes read-only HTML at `build/issue-NN.html` (ignored by git). On every
+green run, `ci.yml` uploads the `build/` folder as the workflow artifact
+`preview-<run_id>-<run_attempt>` for download from the Actions run.
+
+Print the book summary:
+
+`python scripts/book_summary.py`
+
+It prints issues, pages, panels scripted, panels with art and panels with
+lettering. It reports without failing on an empty repo.
+
+## Story and canon
+
+Shared lore lives in the `VacuaInterval-Canon` repo
+(`KingVacua/VacuaInterval-Canon`) and is never redefined here. Characters,
+factions, timeline and style rules come from that repo. The continuity checks in
+`script.md` ask that characters and timeline match Canon files and that new canon
+facts are logged in `CANON-CHANGELOG.md`.
