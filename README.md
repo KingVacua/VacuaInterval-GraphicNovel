@@ -15,6 +15,9 @@ Production repo for the VacuaInterval graphic novel. Runs in parallel with the R
 3. Everything lands through pull requests approved by the owner.
 4. If a story beat changes canon, open the change in the Canon repo first and note it in CANON-CHANGELOG.md.
 
+Start a new issue with `python scripts/new_issue.py <number>` (for example `python scripts/new_issue.py 1`).
+It creates `script/issue-01/script.md` from `_ISSUE_TEMPLATE.md` with empty fields and no pages yet.
+
 ## What the check does, and does not do
 
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
