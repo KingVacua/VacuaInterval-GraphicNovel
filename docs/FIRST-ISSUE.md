@@ -377,7 +377,7 @@ python scripts/check_all.py
 A green result prints one `PASS` line for each check and ends with:
 
 ```text
-OK: all 12 checks passed
+OK: all 13 checks passed
 ```
 
 A failure prints `FAIL <name> (exit 1)` and ends with:

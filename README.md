@@ -85,6 +85,13 @@ It reports without failing on an empty repo.
 `python scripts/readiness.py` reads the book and canon fresh and prints what is
 missing before issue 1, including counts, empty roles and the first three next actions.
 
+`scripts/doc_truth_check.py` exists so the README, docs and workflow comments do
+not drift from the repo as it grows. It checks that files and scripts named in
+the docs exist, documented commands run with `--help`, stated test and check
+counts match the repo, and named workflows exist in `.github/workflows/`. A
+stated test count may be off by up to two tests. Fix the docs in the same change
+that changes the fact.
+
 The content folders are empty: `script/` holds only a template and a README,
 `panels/` and `lettering/` hold only READMEs, and `story-bible/` holds the
 narrative standard and its README. So a green check
