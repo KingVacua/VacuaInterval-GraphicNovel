@@ -27,6 +27,11 @@ push and pull request.
 `script.md` with the template sections, page and panel numbers in order with no gaps
 or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
 
+`scripts/lettering_check.py` checks that each issue's lettering matches the panels
+the script asks to letter, and fails when an entry is missing or extra. The file
+shape is `lettering/issue-NN.md` with one `## Page N` / `### Panel N` entry per
+panel.
+
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area: `script/`, `story-bible/`, `panels/`,
 `lettering/`, or the rest of the repo. It fails, and names who is allowed, when a
