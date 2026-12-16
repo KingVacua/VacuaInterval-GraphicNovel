@@ -385,6 +385,18 @@ A failure prints `FAIL <name> (exit 1)` and ends with:
 FAILED: <n> check(s) failed: <names>
 ```
 
+To see the counts, run:
+
+```text
+python scripts/book_summary.py
+```
+
+It prints one line, for example:
+
+```text
+Summary: 1 issue, 1 page, 2 panels scripted, 2 panels with art, 2 panels with lettering.
+```
+
 Then run the readiness report:
 
 ```text
