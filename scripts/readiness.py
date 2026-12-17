@@ -3,7 +3,8 @@
 
 Reads the local book repo and the canon repo fresh from GitHub (public archive,
 no secret). Reports counts, roles, issues and the first three next actions.
-Exit 0 when it can report; exit 1 only when the book repo cannot be read.
+Exit 0 when it can report; exit 1 when the book repo cannot be read, or when
+the Canon roles.json is missing or not valid JSON.
 CANON_ARCHIVE_URL overrides the canon archive URL for tests.
 """
 import io
@@ -336,6 +337,9 @@ def build_blockers(
 
 
 def main():
+    if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
+        print("Usage: python scripts/readiness.py")
+        return 0
     root = Path(".")
     try:
         book_roles, roles_error = read_book_roles(root)
@@ -374,6 +378,9 @@ def main():
             )
         else:
             canon_roles, canon_roles_error = roles_result
+            if canon_roles_error is not None:
+                print(f"Error: canon roles.json is not usable: {canon_roles_error}")
+                sys.exit(1)
             print(f"Canon source: reachable ({CANON_REPO}).")
             print(
                 "Canon entries: "
@@ -405,17 +412,13 @@ def main():
     )
 
     if not canon_unreachable:
-        if canon_roles_error is not None:
-            print(f"Roles in canon roles.json: {canon_roles_error}.")
-            print("Roles still empty in canon: unknown.")
-        else:
-            print(f"Roles in canon roles.json: {member_list(canon_roles)}.")
-            canon_empty = empty_canon_roles(canon_roles)
-            print(
-                "Roles still empty in canon: "
-                + (", ".join(canon_empty) if canon_empty else "none")
-                + "."
-            )
+        print(f"Roles in canon roles.json: {member_list(canon_roles)}.")
+        canon_empty = empty_canon_roles(canon_roles)
+        print(
+            "Roles still empty in canon: "
+            + (", ".join(canon_empty) if canon_empty else "none")
+            + "."
+        )
 
     print(
         f"Issues: {part(len(issues), 'issue')} "
