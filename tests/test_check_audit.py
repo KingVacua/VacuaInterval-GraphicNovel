@@ -5,17 +5,18 @@ check_all.py fails and names that check as the only failed check. It also
 checks that each check fails loudly when its input is missing or invalid.
 """
 
-import base64
 import importlib.util
 import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -62,10 +63,26 @@ CANON_ROLES = {
     "members": {"FixtureOwner": {"role": "founder"}},
 }
 
-PNG_1X1 = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk"
-    "+A8AAQUBAScY42YAAAAASUVORK5CYII="
-)
+def make_png(width, height):
+    def chunk(kind, data):
+        crc = zlib.crc32(kind + data) & 0xFFFFFFFF
+        return (
+            struct.pack(">I", len(data))
+            + kind
+            + data
+            + struct.pack(">I", crc)
+        )
+
+    raw = (b"\x00" + b"\x00" * width) * height
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
 
 FAKE_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
 
@@ -191,8 +208,9 @@ class CheckAudit(unittest.TestCase):
         (issue_dir / "script.md").write_text(FAKE_SCRIPT, encoding="utf-8")
         panels = self.repo / "panels" / "issue-01"
         panels.mkdir(parents=True)
-        (panels / "issue-01_p01_inks.png").write_bytes(PNG_1X1)
-        (panels / "issue-01_p02_inks.png").write_bytes(PNG_1X1)
+        png = make_png(1632, 1224)
+        (panels / "issue-01_p01_inks.png").write_bytes(png)
+        (panels / "issue-01_p02_inks.png").write_bytes(png)
         (self.repo / "lettering" / "issue-01.md").write_text(
             FAKE_LETTERING, encoding="utf-8"
         )
@@ -325,8 +343,8 @@ class CheckAudit(unittest.TestCase):
                 / "panels"
                 / "issue-01"
                 / "issue-01_p02_inks.png"
-            ).unlink()
-            return "missing panel image", {}
+            ).write_bytes(make_png(1600, 1200))
+            return "needs 1632 x 1224 pixels", {}
 
         def roles():
             path = self.repo / "roles.json"
