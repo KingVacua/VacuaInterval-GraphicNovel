@@ -1,9 +1,11 @@
 """Tests for scripts/art_check.py, the panel art check."""
 
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -40,6 +42,38 @@ Placeholder summary.
 """
 
 
+def make_png(width, height):
+    def chunk(kind, data):
+        crc = zlib.crc32(kind + data) & 0xFFFFFFFF
+        return (
+            struct.pack(">I", len(data))
+            + kind
+            + data
+            + struct.pack(">I", crc)
+        )
+
+    row = b"\x00" + b"\x00" * width
+    raw = row * height
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
+
+
+def make_jpeg(width, height):
+    sof = (
+        b"\xff\xc0"
+        + struct.pack(">HBHHB", 11, 8, height, width, 1)
+        + b"\x01\x11\x00"
+    )
+    return b"\xff\xd8" + sof + b"\xff\xd9"
+
+
 class TestArtCheck(unittest.TestCase):
     def make_repo(self, with_script=True):
         temp = tempfile.TemporaryDirectory()
@@ -55,14 +89,33 @@ class TestArtCheck(unittest.TestCase):
         return root
 
     @staticmethod
-    def add_image(root, panel_index, stage="inks", subfolder=None):
+    def add_image(
+        root,
+        panel_index,
+        stage="inks",
+        subfolder=None,
+        ext="png",
+        size=None,
+    ):
         folder = root / "panels" / "issue-01"
         if subfolder:
             folder = folder / subfolder
             folder.mkdir(parents=True, exist_ok=True)
-        name = f"issue-01_p{panel_index:02d}_{stage}.png"
+        name = f"issue-01_p{panel_index:02d}_{stage}.{ext}"
         path = folder / name
-        path.write_bytes(b"placeholder")
+        if size is None:
+            size = {
+                1: (1632, 1224),
+                2: (1632, 1224),
+                3: (3384, 2538),
+            }.get(panel_index, (16, 12))
+        width, height = size
+        if ext == "png":
+            path.write_bytes(make_png(width, height))
+        elif ext in ("jpg", "jpeg"):
+            path.write_bytes(make_jpeg(width, height))
+        else:
+            path.write_bytes(make_png(width, height))
         return path
 
     @staticmethod
@@ -84,6 +137,14 @@ class TestArtCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("passed all checks", result.stdout)
 
+    def test_valid_jpeg_passes(self):
+        root = self.make_repo()
+        self.add_image(root, 1, "inks", ext="jpg")
+        self.add_image(root, 2, "inks", ext="jpeg")
+        self.add_image(root, 3, "inks", ext="jpg")
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_missing_image_fails(self):
         root = self.make_repo()
         self.add_image(root, 1)
@@ -93,6 +154,69 @@ class TestArtCheck(unittest.TestCase):
         self.assertIn("issue-01 page 1 panel 2", result.stdout)
         self.assertIn("missing panel image", result.stdout)
         self.assertIn("p02", result.stdout)
+
+    def test_wrong_width_fails_and_names_needed_size(self):
+        root = self.make_repo()
+        self.add_image(root, 1, size=(1600, 1200))
+        self.add_image(root, 2)
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 1", result.stdout)
+        self.assertIn("image is 1600 x 1200 pixels", result.stdout)
+        self.assertIn("needs 1632 x 1224 pixels", result.stdout)
+        self.assertIn("p01", result.stdout)
+
+    def test_wrong_height_fails_and_names_needed_size(self):
+        root = self.make_repo()
+        self.add_image(root, 1)
+        self.add_image(root, 2, size=(1632, 1200))
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 2", result.stdout)
+        self.assertIn("needs 1632 x 1224 pixels", result.stdout)
+
+    def test_below_minimum_size_fails(self):
+        root = self.make_repo()
+        self.add_image(root, 1)
+        self.add_image(root, 2, size=(800, 600))
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 2", result.stdout)
+        self.assertIn("below minimum 1000 x 750 pixels", result.stdout)
+
+    def test_corrupt_png_fails(self):
+        root = self.make_repo()
+        path = self.add_image(root, 1)
+        path.write_bytes(b"not a png")
+        self.add_image(root, 2)
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 1", result.stdout)
+        self.assertIn("not a valid PNG or JPEG", result.stdout)
+
+    def test_corrupt_jpeg_fails(self):
+        root = self.make_repo()
+        path = self.add_image(root, 1, ext="jpg")
+        path.write_bytes(b"\xff\xd8broken")
+        self.add_image(root, 2)
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("not a valid PNG or JPEG", result.stdout)
+
+    def test_other_file_type_fails(self):
+        root = self.make_repo()
+        self.add_image(root, 1, ext="psd")
+        self.add_image(root, 2)
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 1", result.stdout)
+        self.assertIn("must be a valid PNG or JPEG", result.stdout)
 
     def test_extra_image_fails(self):
         root = self.make_repo()

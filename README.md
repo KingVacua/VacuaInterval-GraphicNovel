@@ -12,6 +12,8 @@ See [docs/FIRST-ISSUE.md](docs/FIRST-ISSUE.md) for a step-by-step walkthrough fr
 
 See [docs/CANON-SOURCES.md](docs/CANON-SOURCES.md) for the canon map: what sets canon, what is open working material, and what is shared source.
 
+See [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md) for the panel image sizes, format and check rules.
+
 ## Structure
 - `script/` one folder per issue, written from `_ISSUE_TEMPLATE.md`
 - `panels/` pencils, inks, colors (large files tracked with Git LFS)
@@ -50,7 +52,10 @@ panel.
 `scripts/art_check.py` checks that every scripted panel has an image in
 `panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
 existing rule `issue-NN_pPP_<stage>.<ext>` (for example `issue-01_p03_inks.png`),
-where `PP` is the panel number in reading order across the issue.
+where `PP` is the panel number in reading order across the issue. Every stage
+image must be a valid PNG or JPEG, at least 1000 x 750 pixels, and the exact
+pixel size for its panel. `scripts/panel_spec.py` prints the size for each
+panel from the page layout rules; see [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md).
 
 `python scripts/build_preview.py [issue-number]` builds a read-only HTML preview
 at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows

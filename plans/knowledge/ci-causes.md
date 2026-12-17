@@ -32,3 +32,25 @@ disagreed with its pages.
 - Prevention rule: keep the check table in `docs/CROSS-CHECK.md` in step with
   `scripts/check_all.py`. `scripts/doc_truth_check.py` fails when a row is
   missing, extra, renamed or out of order.
+
+## Cause: panel art check proved only that a file existed
+
+`scripts/art_check.py` passed any file with a panel image name, even a text
+placeholder or a 1x1 pixel image. Tests and the audit fixture used 1x1 PNG
+bytes, so they could not show that an image was a real PNG or JPEG at the
+size the page layout needs. The layout sheet also held its page numbers only
+inside CSS text, so a panel spec could drift from it.
+
+- Prevention rule: a stage image must be a valid PNG or JPEG, at least the set
+  minimum size, and the exact pixel size for its panel. Refuse a wrong size
+  with one line that names the panel and the size it needs.
+- Prevention rule: read the page layout values from one place
+  (`scripts/layout_sheet.py`) in both the layout sheet and `scripts/panel_spec.py`.
+  Keep the panel sizes in `docs/PANEL-ART-SPEC.md` in step with them.
+- Prevention rule: art test fixtures must be real PNG or JPEG images at the
+  spec size, not shared placeholder bytes. When an image rule changes, update
+  every fixture (unit tests, the audit fixture and the end-to-end test) in the
+  same pull request, and add a break that fails the new rule.
+- Prevention rule: a helper script under `scripts/` that is not a check must
+  be listed in `NON_CHECK_SCRIPTS` in `scripts/wiring_check.py` and covered by
+  tests. Do not leave it for the wiring check to find.

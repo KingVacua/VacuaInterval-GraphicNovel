@@ -1,0 +1,73 @@
+# Panel Art Spec
+
+This page tells the artist what size to make each panel image. It uses the same
+page layout rules as `scripts/layout_sheet.py`, so the layout sheet and the art
+check always agree.
+
+## Sizes
+
+The layout sheet sets a page width of 56rem, 1rem padding on each side, a
+0.75rem gap between panels, a 16rem minimum panel column, 0.5rem panel padding,
+a 1px panel border and a 4:3 art frame. The page fits at most three columns.
+Panel art is made at 4 times the layout sheet pixel size. This keeps the 4:3
+frame exact.
+
+| Panels on the page | Image size |
+| --- | --- |
+| 1 panel | 3384 x 2538 pixels |
+| 2 panels | 1632 x 1224 pixels |
+| 3 or more panels | 1048 x 786 pixels |
+
+When a page has 4 or more panels, the first three panels sit in one row and the
+rest wrap to the next row. Each wrapped panel keeps the same size.
+
+Every panel image must also be:
+
+- a valid PNG or JPEG file (`.png`, `.jpg` or `.jpeg`);
+- at least 1000 x 750 pixels;
+- the exact size shown for its panel.
+
+One stage image per panel is enough, and every stage image for a panel must
+have that panel's size. When the script says `Status: final`, each panel also
+needs a `colors` image.
+
+## Print the spec for an issue
+
+Run this from the repo root:
+
+```text
+python scripts/panel_spec.py 1
+```
+
+Use the issue number. With no number it prints the spec for every issue.
+It reads only page and panel headings, so it never prints story text.
+
+It prints one line per panel, for example:
+
+```text
+Panel art spec for issue-01
+Every image must be a valid PNG or JPEG, at least 1000 x 750 pixels, and the size shown.
+Page 1 Panel 1 (panel p01): 1632 x 1224 pixels
+```
+
+## What the check says
+
+`scripts/art_check.py` checks the name, format, size and minimum size of each
+stage image. A wrong size gives one line that names the panel and the size it
+needs:
+
+```text
+panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is 1600 x 1200 pixels, needs 1632 x 1224 pixels (panel p01)
+```
+
+A file that is not a valid PNG or JPEG says so:
+
+```text
+panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is not a valid PNG or JPEG
+```
+
+A file that is too small also names the minimum size:
+
+```text
+panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is 800 x 600 pixels, below minimum 1000 x 750 pixels
+```
