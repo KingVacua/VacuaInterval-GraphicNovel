@@ -4,11 +4,15 @@ Production repo for the VacuaInterval graphic novel. Runs in parallel with the R
 
 See [docs/STATUS.md](docs/STATUS.md) for the one-page status of the book and canon.
 
+See [docs/layout-sample.html](docs/layout-sample.html) for a sample page layout sheet; open the raw file on a phone.
+
 See [docs/HOW-THE-BOOK-IS-MADE.md](docs/HOW-THE-BOOK-IS-MADE.md) for the folders, roles, commands and canon rule in one page.
 
 See [docs/FIRST-ISSUE.md](docs/FIRST-ISSUE.md) for a step-by-step walkthrough from an empty repo to issue 1.
 
 See [docs/CANON-SOURCES.md](docs/CANON-SOURCES.md) for the canon map: what sets canon, what is open working material, and what is shared source.
+
+See [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md) for the panel image sizes, format and check rules.
 
 ## Structure
 - `script/` one folder per issue, written from `_ISSUE_TEMPLATE.md`
@@ -48,7 +52,10 @@ panel.
 `scripts/art_check.py` checks that every scripted panel has an image in
 `panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
 existing rule `issue-NN_pPP_<stage>.<ext>` (for example `issue-01_p03_inks.png`),
-where `PP` is the panel number in reading order across the issue.
+where `PP` is the panel number in reading order across the issue. Every stage
+image must be a valid PNG or JPEG, at least 1000 x 750 pixels, and the exact
+pixel size for its panel. `scripts/panel_spec.py` prints the size for each
+panel from the page layout rules; see [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md).
 
 `python scripts/build_preview.py [issue-number]` builds a read-only HTML preview
 at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows
@@ -75,12 +82,17 @@ part named.
 `python scripts/check_all.py` runs every check and all tests in a fixed order,
 prints one line per check, and exits 1 if any fails.
 
+See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
+in `scripts/check_all.py` and the break it catches.
+
 `scripts/wiring_check.py` fails if a check or test file is not run by a workflow
 in `.github/workflows/`, or if a workflow runs a file that does not exist.
 
 `python scripts/book_summary.py` prints a plain summary of how much of the book
 exists: issues, pages, panels scripted, panels with art and panels with lettering.
-It reports without failing on an empty repo.
+It reports without failing on an empty repo. It exits 1 when `script/` is
+missing, when an issue folder has files but no `script.md`, or when a `Page count`
+line disagrees with the scripted pages.
 
 `python scripts/readiness.py` reads the book and canon fresh and prints what is
 missing before issue 1, including counts, empty roles and the first three next actions.

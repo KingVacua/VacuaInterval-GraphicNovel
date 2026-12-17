@@ -8,6 +8,9 @@ Canon entries: 0 characters, 0 factions exist. None yet.
 ## Book
 Issues: 0 issues, 0 pages, 0 panels scripted. None yet.
 
+## Proposals
+- [AI workforce](proposals/AI-WORKFORCE.md): OPEN, waiting for Jermont.
+
 ## Checks
 PASS: repo integrity, wiring, issue scripts, canon references, canon sources, lettering, panel art, roles, preview build, book summary, readiness, doc truth, tests
 FAIL: none

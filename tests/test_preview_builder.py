@@ -131,6 +131,13 @@ class TestPreviewBuilder(unittest.TestCase):
         self.assertIn("not found", result.stdout)
         self.assertFalse((root / "build" / "issue-99.html").exists())
 
+    def test_cannot_create_build_folder_fails(self):
+        root = self.make_repo()
+        (root / "build").write_text("not a folder\n", encoding="utf-8")
+        result = self.run_builder(root, "1")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("Error: cannot create build/ folder", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

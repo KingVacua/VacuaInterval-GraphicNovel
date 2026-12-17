@@ -8,7 +8,8 @@ claim it can verify:
 - a named command runs with --help and exits 0;
 - a stated test count matches tests/ within TEST_COUNT_TOLERANCE (2 tests);
 - a stated check count matches the check list the repo runs;
-- a stated workflow file exists in .github/workflows/.
+- a stated workflow file exists in .github/workflows/;
+- the check table in docs/CROSS-CHECK.md matches scripts/check_all.py.
 
 Every failure names the doc, the line and what is true now.
 Exit 1 if any claim is false.
@@ -25,6 +26,7 @@ from pathlib import Path
 
 TEST_COUNT_TOLERANCE = 2
 COMMAND_TIMEOUT = 30
+CHECKS_DOC_REL = "docs/CROSS-CHECK.md"
 
 FILE_RE = re.compile(
     r"(?<![A-Za-z0-9_./-])"
@@ -115,7 +117,7 @@ def actual_test_count(root):
     return count
 
 
-def actual_check_count(root):
+def actual_check_names(root):
     check_all = root / "scripts" / "check_all.py"
     if check_all.is_file():
         try:
@@ -131,9 +133,16 @@ def actual_check_count(root):
                     checks = module.build_checks()
                 finally:
                     os.chdir(old)
-                return len(checks), "scripts/check_all.py"
+                return [name for name, _ in checks]
         except Exception:
             pass
+    return None
+
+
+def actual_check_count(root):
+    names = actual_check_names(root)
+    if names is not None:
+        return len(names), "scripts/check_all.py"
     ci_file = root / ".github" / "workflows" / "ci.yml"
     if ci_file.is_file():
         text = ci_file.read_text(encoding="utf-8", errors="replace")
@@ -142,6 +151,87 @@ def actual_check_count(root):
         )
         return len(found), ".github/workflows/ci.yml"
     return 0, "this repo"
+
+
+def check_table_problems(root):
+    doc = root / CHECKS_DOC_REL
+    if not doc.is_file():
+        return []
+    expected = actual_check_names(root)
+    if expected is None:
+        return [
+            f"{CHECKS_DOC_REL}: cannot check its table now: "
+            "scripts/check_all.py is missing or has no build_checks"
+        ]
+    text = doc.read_text(encoding="utf-8", errors="replace")
+    rows = []
+    header_line = None
+    in_table = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+            if not cells:
+                continue
+            first = cells[0].strip("`").strip()
+            if first.lower() == "check" and len(cells) >= 2:
+                in_table = True
+                header_line = line_no
+                rows = []
+                continue
+            if not in_table:
+                continue
+            if all(cell and set(cell) <= set("-: ") for cell in cells):
+                continue
+            name = cells[0].strip("`").strip()
+            detail = cells[1].strip() if len(cells) > 1 else ""
+            rows.append((name, line_no, detail))
+        elif in_table:
+            break
+
+    if header_line is None:
+        return [
+            f"{CHECKS_DOC_REL}: needs a table with header "
+            "'| Check | What break it catches |' now"
+        ]
+    if not rows:
+        return [f"{CHECKS_DOC_REL}:{header_line}: check table has no rows now"]
+
+    problems = []
+    names = [row[0] for row in rows]
+    missing = [name for name in expected if name not in names]
+    extra = [name for name in names if name not in expected]
+    duplicates = sorted({name for name in names if names.count(name) > 1})
+    if missing:
+        problems.append(
+            f"{CHECKS_DOC_REL}: check table is missing check(s) that "
+            f"scripts/check_all.py runs now: {', '.join(missing)}"
+        )
+    if extra:
+        problems.append(
+            f"{CHECKS_DOC_REL}: check table names check(s) that "
+            f"scripts/check_all.py does not run now: {', '.join(extra)}"
+        )
+    if duplicates:
+        problems.append(
+            f"{CHECKS_DOC_REL}: check table repeats check(s) now: "
+            f"{', '.join(duplicates)}"
+        )
+    if not missing and not extra and not duplicates and names != expected:
+        for (name, line_no, _), wanted in zip(rows, expected):
+            if name != wanted:
+                problems.append(
+                    f"{CHECKS_DOC_REL}:{line_no}: check table row '{name}' "
+                    f"should be '{wanted}' to match scripts/check_all.py now"
+                )
+                break
+    for name, line_no, detail in rows:
+        if not detail:
+            problems.append(
+                f"{CHECKS_DOC_REL}:{line_no}: check row '{name}' needs a "
+                "break description now"
+            )
+    return problems
 
 
 def run_help(root, script_rel, cache):
@@ -322,6 +412,7 @@ def check_docs(root):
                         f"{rel}:{line_no}: says {stated} checks, but "
                         f"{check_source} runs {check_count} checks now"
                     )
+    problems.extend(check_table_problems(root))
     return problems
 
 

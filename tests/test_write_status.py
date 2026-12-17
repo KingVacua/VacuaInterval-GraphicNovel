@@ -1,14 +1,15 @@
 """Tests for scripts/write_status.py, the self-writing status page."""
 
-import base64
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -51,10 +52,26 @@ CANON_ROLES = {
     "members": {"KingVacua": {"role": "founder"}},
 }
 
-PNG_1X1 = base64.b64decode(
-    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk"
-    "+A8AAQUBAScY42YAAAAASUVORK5CYII="
-)
+def make_png(width, height):
+    def chunk(kind, data):
+        crc = zlib.crc32(kind + data) & 0xFFFFFFFF
+        return (
+            struct.pack(">I", len(data))
+            + kind
+            + data
+            + struct.pack(">I", crc)
+        )
+
+    raw = (b"\x00" + b"\x00" * width) * height
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
 
 FAKE_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
 
@@ -203,7 +220,10 @@ class TestWriteStatus(unittest.TestCase):
         panels_dir = self.repo / "panels" / "issue-01"
         panels_dir.mkdir(parents=True)
         for index in (1, 2, 3):
-            (panels_dir / f"issue-01_p{index:02d}_inks.png").write_bytes(PNG_1X1)
+            size = (1632, 1224) if index in (1, 2) else (3384, 2538)
+            (panels_dir / f"issue-01_p{index:02d}_inks.png").write_bytes(
+                make_png(*size)
+            )
         (self.repo / "lettering" / "issue-01.md").write_text(
             FAKE_LETTERING, encoding="utf-8"
         )
@@ -221,6 +241,11 @@ class TestWriteStatus(unittest.TestCase):
         )
         self.assertIn("PASS: ", text)
         self.assertIn("FAIL: none", text)
+        self.assertIn(
+            "- [AI workforce](proposals/AI-WORKFORCE.md): "
+            "OPEN, waiting for Jermont.",
+            text,
+        )
         self.assertIn("1. Canon has no characters or factions", text)
         self.assertIn("2. Roles are still empty in the book", text)
         self.assertIn("3. No issue exists", text)
@@ -228,11 +253,13 @@ class TestWriteStatus(unittest.TestCase):
         self.assertNotIn("|", text)
         canon_at = text.index("Canon entries:")
         issues_at = text.index("Issues:")
+        proposals_at = text.index("## Proposals")
         checks_at = text.index("## Checks")
         next_at = text.index("## Next steps")
         steps_at = text.index("1. Canon has no characters or factions")
         self.assertLess(canon_at, issues_at)
-        self.assertLess(issues_at, checks_at)
+        self.assertLess(issues_at, proposals_at)
+        self.assertLess(proposals_at, checks_at)
         self.assertLess(checks_at, next_at)
         self.assertLess(next_at, steps_at)
 

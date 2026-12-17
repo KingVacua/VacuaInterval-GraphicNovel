@@ -42,13 +42,14 @@ This repo serves both the graphic novel and the game.
   - Canon owns character identity, factions, world rules, timeline and the visual style guide. The graphic novel reads them and owns issue scripts, pages, panels, lettering, arcs and pacing.
   - Every entry carries one scope tag: shared, book-only or game-only. Each may carry a Reveal line and an Alt-continuity line.
   - When sources conflict, precedence runs: 1. LOCKED facts in canon/BRAIN.md, 2. approved entries in this repo, 3. published graphic novel pages, 4. shipped game content, 5. drafts in any repo. "The owner (Vacua) resolves disputes and records the outcome in CANON-CHANGELOG.md."
+- Canon index: https://github.com/KingVacua/VacuaInterval-Canon/blob/main/docs/CANON-INDEX.md lists every canon entry by type, with its status and summary.
 - `characters/_TEMPLATE.md` and `factions/README.md` define the fields; `CANON-CHANGELOG.md` records every change; `roles.json` lists who may change what. The content folders are empty today.
 - Since this week the repo also checks each entry: required fields, a unique `Canon ID` of the form CHR-NNN, scope, and a changelog line.
 - Run `python scripts/canon_live_check.py --canon ../VacuaInterval-Canon` from the book repo with a local clone path to check every referenced canon file, its Canon ID and its changelog line; when no clone is available it prints one line and exits 0.
 
 ### 4. The book's own working rules: `KingVacua/VacuaInterval-GraphicNovel`
 
-- Reads canon from the other two and never writes it. `story-bible/` holds arcs, pacing and outlines. `story-bible/NARRATIVE-DIALOGUE-VISUAL-STANDARD.md` is an editorial standard, and says of itself: "It is an editorial standard, not a new set of canonical events."
+- Reads canon from the other two and never writes it. `story-bible/` holds arcs, pacing and outlines. `story-bible/NARRATIVE-DIALOGUE-VISUAL-STANDARD.md` is an editorial standard, and says of itself: "It is an editorial standard, not a set of canonical events."
 - `docs/HOW-THE-BOOK-IS-MADE.md` lists the folders, commands and rules. The book's checks now prove: an issue has the template sections and ordered panels; lettering matches the script; panel art exists; roles are respected; every canon reference points to a real entry in the Canon repo.
 
 ## Where the living world touches canon

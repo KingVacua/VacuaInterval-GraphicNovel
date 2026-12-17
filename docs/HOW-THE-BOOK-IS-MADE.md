@@ -12,8 +12,9 @@ This page gathers the folders, roles, commands and canon rule from this repo.
   LFS. Image names follow `issue-NN_pPP_<stage>.<ext>` (for example
   `issue-01_p03_inks.png`), where `PP` is the panel number in reading order
   across the issue and stage is `pencils`, `inks`, `colors` or `flats`. Every
-  scripted panel needs at least one image. When a script says `Status: final`,
-  every panel also needs a `colors` image.
+  scripted panel needs at least one image, and every image must be a valid PNG
+  or JPEG at the panel size in [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
+  When a script says `Status: final`, every panel also needs a `colors` image.
 - `lettering/` — balloons, captions, SFX and the font list per issue. Each issue
   has one file, `lettering/issue-NN.md`, with one `## Page N` / `### Panel N`
   heading for each panel that has lettering. Lettering begins only after the
@@ -67,6 +68,12 @@ Run every check and all tests:
 
 It runs in a fixed order, prints one line per check, and exits 1 if any check
 fails.
+
+Print the panel image spec for an issue:
+
+`python scripts/panel_spec.py 1` prints the pixel size for each panel in
+issue 1, from the page layout rules in `scripts/layout_sheet.py`. With no
+number it prints every issue. See [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
 
 Build the preview:
 

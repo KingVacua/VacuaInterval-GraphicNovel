@@ -221,7 +221,7 @@ OK: issue scripts passed all checks
 When a page number has a gap it says:
 
 ```text
-script/issue-01/script.md: issue-01 page 2: page number gap: expected page 1, found page 2
+script/issue-01/script.md: issue-01 page 1: page number gap: expected page 1, found page 2
 ```
 
 When a panel number has a gap it says:
@@ -257,6 +257,9 @@ Put panel images under `panels/issue-01/`. Name each image like
 `PP` is the panel number in reading order across the issue: Page 1 Panel 1 is
 `p01`, Page 1 Panel 2 is `p02`, Page 2 Panel 1 is `p03`. Stage is `pencils`,
 `inks`, `colors` or `flats`. Every scripted panel needs at least one image.
+Images must be valid PNG or JPEG files, at least 1000 x 750 pixels, and the
+exact size for their panel. Run `python scripts/panel_spec.py 1` to print the
+size for each panel, or read [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
 When the script says `Status: final`, every panel also needs a `colors` image.
 
 When the art check is right it says:
@@ -287,6 +290,18 @@ When an image name is wrong it says:
 
 ```text
 panels/issue-01/bad.png: issue-01: image name must look like issue-01_p01_inks.png
+```
+
+When an image has the wrong size it says:
+
+```text
+panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is 1600 x 1200 pixels, needs 1632 x 1224 pixels (panel p01)
+```
+
+When an image is not a valid PNG or JPEG it says:
+
+```text
+panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is not a valid PNG or JPEG
 ```
 
 ## 6. Add lettering
@@ -421,4 +436,5 @@ Canon source: cannot be reached (KingVacua/VacuaInterval-Canon: <reason>).
 ```
 
 It still prints the book side. Fix the connection and run it again. The report
-exits 0 when it can report, and exits 1 only when it cannot read the book repo.
+exits 0 when it can report, and exits 1 only when it cannot read the book repo,
+or when the Canon `roles.json` is missing or not valid JSON.

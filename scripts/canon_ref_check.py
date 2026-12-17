@@ -113,6 +113,9 @@ def script_references(root):
 
 def main():
     root = Path(".")
+    if not (root / "script").is_dir():
+        print("Error: script/: folder is missing")
+        sys.exit(1)
     refs = script_references(root)
     archive_url = os.environ.get("CANON_ARCHIVE_URL", "").strip()
     if not archive_url:

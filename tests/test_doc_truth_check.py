@@ -129,6 +129,32 @@ class TestDocTruthCheck(unittest.TestCase):
         self.assertIn("nope.yml", result.stdout)
         self.assertIn("does not exist now", result.stdout)
 
+    def test_broken_markdown_link_fails(self):
+        root = self.make_repo()
+        self.write_readme(root, "See [the missing guide](docs/MISSING.md).\n")
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("README.md:1", result.stdout)
+        self.assertIn("docs/MISSING.md", result.stdout)
+        self.assertIn("does not exist now", result.stdout)
+
+    def test_stale_check_table_fails(self):
+        root = self.make_repo()
+        (root / "docs" / "CROSS-CHECK.md").write_text(
+            "# Check Audit\n\n"
+            "| Check | What break it catches |\n"
+            "| --- | --- |\n"
+            "| one | breaks one. |\n"
+            "| two | breaks two. |\n"
+            "| wrong | breaks three. |\n",
+            encoding="utf-8",
+        )
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("docs/CROSS-CHECK.md", result.stdout)
+        self.assertIn("missing check(s)", result.stdout)
+        self.assertIn("three", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
