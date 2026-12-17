@@ -505,7 +505,7 @@ class CheckAudit(unittest.TestCase):
                 continue
             if all(cell and set(cell) <= set("-: ") for cell in cells):
                 continue
-            rows.append((first, cell[1]))
+            rows.append((first, cells[1]))
         self.assertEqual([row[0] for row in rows], names)
         for name, detail in rows:
             self.assertTrue(detail, f"row '{name}' needs a break description")
