@@ -17,6 +17,10 @@ def pick_actor():
         members = data.get("members", {})
         if isinstance(members, dict) and len(members) == 1:
             return next(iter(members))
+        if isinstance(members, dict):
+            for name, info in members.items():
+                if isinstance(info, dict) and info.get("role") == "founder":
+                    return name
     except (OSError, ValueError, AttributeError):
         pass
     return "unknown"
