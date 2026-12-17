@@ -26,7 +26,7 @@ SCRIPT_NAMES = (
 
 
 class TestCheckAll(unittest.TestCase):
-    def make_repo(self, failing=None):
+    def make_repo(self, failing=None, failing_test=False):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
@@ -38,13 +38,21 @@ class TestCheckAll(unittest.TestCase):
             else:
                 content = "print('OK')\n"
             (root / "scripts" / name).write_text(content, encoding="utf-8")
-        (root / "tests" / "test_ok.py").write_text(
-            "import unittest\n\n"
-            "class TestOk(unittest.TestCase):\n"
-            "    def test_ok(self):\n"
-            "        pass\n",
-            encoding="utf-8",
-        )
+        if failing_test:
+            test_text = (
+                "import unittest\n\n"
+                "class TestFail(unittest.TestCase):\n"
+                "    def test_fail(self):\n"
+                "        self.assertEqual(1, 2)\n"
+            )
+        else:
+            test_text = (
+                "import unittest\n\n"
+                "class TestOk(unittest.TestCase):\n"
+                "    def test_ok(self):\n"
+                "        pass\n"
+            )
+        (root / "tests" / "test_ok.py").write_text(test_text, encoding="utf-8")
         return root
 
     @staticmethod
@@ -72,6 +80,14 @@ class TestCheckAll(unittest.TestCase):
         self.assertIn("FAIL lettering", result.stdout)
         self.assertIn("ERROR: broken check", result.stdout)
         self.assertIn("FAILED: 1 check(s) failed: lettering", result.stdout)
+
+    def test_failing_test_suite_fails_tests_check(self):
+        root = self.make_repo(failing_test=True)
+        result = self.run_all(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("FAIL tests (exit 1)", result.stdout)
+        self.assertIn("FAILED: 1 check(s) failed: tests", result.stdout)
+        self.assertIn("AssertionError", result.stdout)
 
 
 if __name__ == "__main__":

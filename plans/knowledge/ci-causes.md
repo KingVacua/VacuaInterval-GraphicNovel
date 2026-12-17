@@ -54,3 +54,28 @@ inside CSS text, so a panel spec could drift from it.
 - Prevention rule: a helper script under `scripts/` that is not a check must
   be listed in `NON_CHECK_SCRIPTS` in `scripts/wiring_check.py` and covered by
   tests. Do not leave it for the wiring check to find.
+
+## Cause: some checks had no direct proof they fail on their own break
+
+`tests/test_check_audit.py` broke each check through `scripts/check_all.py`,
+but some check test files proved only the passing path. `scripts/book_summary.py`
+had no direct test for a bad `Page count` line. `scripts/build_preview.py` had
+no direct test for a `build` path that is not a folder. `scripts/readiness.py`
+had no direct test for a bad Canon `roles.json`. `scripts/doc_truth_check.py`
+had no direct test for a broken Markdown link or stale check table. The proposal
+doc test did not show a wrong status failing in a temp copy. The `tests` check
+had no small direct test that a failing test file makes it fail.
+
+- Prevention rule: every check in `scripts/check_all.py` must have a direct
+  failure test in its own test file. That test must use a temp folder, break one
+  rule the check exists to catch, run that one check, and assert the exit code
+  and a clear line that names the problem.
+- Prevention rule: keep the direct failure tests fast. Use small fixtures or a
+  copy in a temp folder, local files, and fake archive URLs. Do not use the
+  network or long builds.
+- Prevention rule: keep the check audit (`tests/test_check_audit.py`). It proves
+  the checks fail by name through `scripts/check_all.py`. The direct tests
+  prove each check fails alone with a clear message. Keep both.
+- Prevention rule: when a check gains a new rule, add or extend a direct
+  failure test for that rule and a break in the check audit in the same pull
+  request.

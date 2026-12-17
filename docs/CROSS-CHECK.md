@@ -5,6 +5,10 @@ the repo with one fake issue that passes every check. For each check it breaks
 one rule and asserts that the check fails by name. It also checks that each
 check fails loudly when its input is missing or invalid.
 
+Each check also has a direct failure test in its own test file. That test uses
+a small fixture or a temp copy, breaks one rule for that check, runs that one
+check, and asserts the exit code and a clear error line.
+
 `scripts/doc_truth_check.py` keeps the check table below in step with
 `scripts/check_all.py`. If a check is added, renamed, removed or reordered, this
 page must change in the same pull request.

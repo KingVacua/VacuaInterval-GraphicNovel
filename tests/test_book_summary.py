@@ -97,6 +97,22 @@ class TestBookSummary(unittest.TestCase):
             result.stdout,
         )
 
+    def test_page_count_mismatch_fails_with_clear_line(self):
+        root = self.make_repo()
+        issue_dir = root / "script" / "issue-01"
+        issue_dir.mkdir()
+        (issue_dir / "script.md").write_text(
+            SCRIPT.replace("Page count: 2", "Page count: 99"),
+            encoding="utf-8",
+        )
+        result = self.run_summary(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(
+            "script/issue-01/script.md: Page count line says 99 page(s), "
+            "but the script has 2 page(s)",
+            result.stdout,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
