@@ -4,8 +4,8 @@ import re
 import sys
 from pathlib import Path
 
-# Scaffolder tool, not a check. It is covered by tests.
-NON_CHECK_SCRIPTS = {"new_issue.py"}
+# Helper tools, not checks. They are covered by tests.
+NON_CHECK_SCRIPTS = {"new_issue.py", "panel_spec.py"}
 PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
 
 

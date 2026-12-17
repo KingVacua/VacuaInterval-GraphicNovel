@@ -18,6 +18,16 @@ from pathlib import Path
 PAGE_RE = re.compile(r"^##\s+Page\s+(\d+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+(\d+)\s*$")
 
+# Page layout rules. panel_spec.py and art_check.py read these same values.
+ROOT_FONT_PX = 16
+PAGE_MAX_REM = 56
+PAGE_PADDING_REM = 1
+PANEL_GAP_REM = 0.75
+PANEL_MIN_REM = 16
+PANEL_BORDER_PX = 1
+PANEL_PADDING_REM = 0.5
+ART_RATIO = (4, 3)
+
 SAMPLE_SCRIPT = """# Sample layout, no story
 
 ## Page 1
@@ -107,15 +117,15 @@ def render_sheet(pages, sample=False):
         "<title>Layout sheet</title>",
         "<style>",
         "body{font-family:system-ui,sans-serif;margin:0;padding:1rem;background:#eee;color:#111;line-height:1.4}",
-        "main{max-width:56rem;margin:0 auto}",
+        f"main{{max-width:{PAGE_MAX_REM}rem;margin:0 auto}}",
         ".banner{background:#fff3cd;border:2px solid #b8860b;padding:0.75rem 1rem;font-weight:700;font-size:1.15rem;margin:0 0 1rem}",
         "h1{font-size:1.4rem;margin:0 0 0.25rem}",
         ".count{font-size:1rem;margin:0 0 1rem}",
-        ".page{background:#fff;border:2px solid #333;padding:1rem;margin:0 0 1.5rem}",
+        f".page{{background:#fff;border:2px solid #333;padding:{PAGE_PADDING_REM}rem;margin:0 0 1.5rem}}",
         "h2{font-size:1.2rem;margin:0 0 0.75rem}",
-        ".panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:0.75rem}",
-        ".panel{border:1px solid #444;background:#fafafa;padding:0.5rem}",
-        ".art{background:#c8c8c8;border:1px solid #666;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;margin:0 0 0.5rem}",
+        f".panels{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,{PANEL_MIN_REM}rem),1fr));gap:{PANEL_GAP_REM}rem}}",
+        f".panel{{border:{PANEL_BORDER_PX}px solid #444;background:#fafafa;padding:{PANEL_PADDING_REM}rem}}",
+        f".art{{background:#c8c8c8;border:1px solid #666;aspect-ratio:{ART_RATIO[0]}/{ART_RATIO[1]};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;margin:0 0 0.5rem}}",
         ".caption{background:#fff;border:1px solid #555;padding:0.5rem;font-size:1rem;min-height:2.5rem;margin:0 0 0.5rem}",
         ".line{background:#fff;border:1px solid #555;border-radius:1rem;padding:0.5rem 0.75rem;font-size:1rem;min-height:2.5rem}",
         ".warning{background:#f8d7da;border:1px solid #a00;color:#700;padding:0.5rem;margin:0 0 0.75rem;font-weight:700}",
