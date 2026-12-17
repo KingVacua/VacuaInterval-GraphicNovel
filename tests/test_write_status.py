@@ -241,6 +241,11 @@ class TestWriteStatus(unittest.TestCase):
         )
         self.assertIn("PASS: ", text)
         self.assertIn("FAIL: none", text)
+        self.assertIn(
+            "- [AI workforce](proposals/AI-WORKFORCE.md): "
+            "OPEN, waiting for Jermont.",
+            text,
+        )
         self.assertIn("1. Canon has no characters or factions", text)
         self.assertIn("2. Roles are still empty in the book", text)
         self.assertIn("3. No issue exists", text)
@@ -248,11 +253,13 @@ class TestWriteStatus(unittest.TestCase):
         self.assertNotIn("|", text)
         canon_at = text.index("Canon entries:")
         issues_at = text.index("Issues:")
+        proposals_at = text.index("## Proposals")
         checks_at = text.index("## Checks")
         next_at = text.index("## Next steps")
         steps_at = text.index("1. Canon has no characters or factions")
         self.assertLess(canon_at, issues_at)
-        self.assertLess(issues_at, checks_at)
+        self.assertLess(issues_at, proposals_at)
+        self.assertLess(proposals_at, checks_at)
         self.assertLess(checks_at, next_at)
         self.assertLess(next_at, steps_at)
 

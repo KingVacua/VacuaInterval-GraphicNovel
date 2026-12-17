@@ -31,6 +31,10 @@ CANON_ENV_KEYS = (
     "CANON_LIVE_PATH",
 )
 
+PROPOSALS = (
+    ("AI workforce", "proposals/AI-WORKFORCE.md", "OPEN, waiting for Jermont"),
+)
+
 
 def zip_canon_folder(root):
     data = io.BytesIO()
@@ -225,6 +229,10 @@ def status_text(
     if issues == 0:
         line += " None yet."
     lines.append(line)
+
+    lines.extend(["", "## Proposals"])
+    for title, rel, state in PROPOSALS:
+        lines.append(f"- [{title}]({rel}): {state}.")
 
     lines.extend(["", "## Checks"])
     lines.append("PASS: " + (", ".join(passing) if passing else "none"))

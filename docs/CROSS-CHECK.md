@@ -37,3 +37,11 @@ missing issue script, lettering file or panel image, a missing canon source
 path, a malformed Canon `roles.json`, a missing `docs/CROSS-CHECK.md`, and a
 missing `tests/` folder. Each check must exit 1 with a plain message that names
 what is missing or wrong. It must not pass.
+
+## Proposals
+
+Proposals are open working material, not canon. Only Jermont can accept a
+proposal. Accepted parts go to KingVacua/VacuaInterval-Canon through the phone
+form.
+
+- [AI workforce](proposals/AI-WORKFORCE.md): OPEN, waiting for Jermont.
