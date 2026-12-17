@@ -107,7 +107,7 @@ class TestReadiness(unittest.TestCase):
                     rel = path.relative_to(canon).as_posix()
                     archive.write(path, f"VacuaInterval-Canon-main/{rel}")
         self.archive_bytes = archive_path.read_bytes()
-        self.server = self.start_server(self.archive_bytes)
+        self.server = self.start_server()
         self.addCleanup(self.server.server_close)
         self.addCleanup(self.server.shutdown)
         port = self.server.server_address[1]
@@ -115,8 +115,9 @@ class TestReadiness(unittest.TestCase):
             f"http://127.0.0.1:{port}/archive/refs/heads/main.zip"
         )
 
-    @staticmethod
-    def start_server(archive_bytes):
+    def start_server(self):
+        test = self
+
         class Handler(BaseHTTPRequestHandler):
             def log_message(self, format, *args):
                 pass
@@ -124,11 +125,12 @@ class TestReadiness(unittest.TestCase):
             def do_GET(self):
                 parsed = urllib.parse.urlparse(self.path)
                 if parsed.path == "/archive/refs/heads/main.zip":
+                    data = test.archive_bytes
                     self.send_response(200)
                     self.send_header("Content-Type", "application/zip")
-                    self.send_header("Content-Length", str(len(archive_bytes)))
+                    self.send_header("Content-Length", str(len(data)))
                     self.end_headers()
-                    self.wfile.write(archive_bytes)
+                    self.wfile.write(data)
                     return
                 self.send_error(404)
 
@@ -136,6 +138,17 @@ class TestReadiness(unittest.TestCase):
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         return server
+
+    def rewrite_canon_roles(self, text):
+        canon = self.base / "canon"
+        (canon / "roles.json").write_text(text, encoding="utf-8")
+        archive_path = self.base / "canon.zip"
+        with zipfile.ZipFile(archive_path, "w") as archive:
+            for path in sorted(canon.rglob("*")):
+                if path.is_file():
+                    rel = path.relative_to(canon).as_posix()
+                    archive.write(path, f"VacuaInterval-Canon-main/{rel}")
+        self.archive_bytes = archive_path.read_bytes()
 
     def make_book(self):
         temp = tempfile.TemporaryDirectory()
@@ -234,6 +247,14 @@ class TestReadiness(unittest.TestCase):
         result = self.run_check(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("cannot read own repo", result.stdout)
+
+    def test_bad_canon_roles_json_exits_1(self):
+        root = self.make_book()
+        self.rewrite_canon_roles("not valid json\n")
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("canon roles.json is not usable", result.stdout)
+        self.assertIn("roles.json:", result.stdout)
 
 
 if __name__ == "__main__":
