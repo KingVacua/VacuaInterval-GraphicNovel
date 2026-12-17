@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every scripted panel has art and every art file belongs to one.
+"""Check that every scripted panel has valid art and every art file belongs to one.
 
 Naming follows panels/README.md and scripts/ci_check.py:
 issue-NN_pPP_<stage>.<ext> (for example issue-01_p03_inks.png).
@@ -7,10 +7,21 @@ PP is the panel number in reading order across the issue (1-based:
 Page 1 Panel 1 = p01, Page 1 Panel 2 = p02, Page 2 Panel 1 = p03).
 Stage is pencils, inks, colors or flats. Any one image per panel is enough.
 When a script says "Status: final", every panel also needs a colors image.
+
+Every matching image must be a valid PNG or JPEG, at least the minimum size,
+and the exact pixel size that scripts/panel_spec.py prints for its panel.
 """
 import re
+import struct
 import sys
+import zlib
 from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import panel_spec  # noqa: E402
 
 ART_EXT = {
     ".png",
@@ -24,12 +35,30 @@ ART_EXT = {
     ".ai",
     ".pdf",
 }
+IMAGE_EXT = {".png", ".jpg", ".jpeg"}
 PANEL_FILE_RE = re.compile(
     r"^issue-(\d{2})_p(\d{2,3})_(pencils|inks|colors|flats)\.[a-z]+$"
 )
 PAGE_RE = re.compile(r"^##\s+Page\s+(\d+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+(\d+)\s*$")
 STATUS_FINAL_RE = re.compile(r"^Status:\s*final\b", re.M | re.I)
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+JPEG_SOF_MARKERS = {
+    0xC0,
+    0xC1,
+    0xC2,
+    0xC3,
+    0xC5,
+    0xC6,
+    0xC7,
+    0xC9,
+    0xCA,
+    0xCB,
+    0xCD,
+    0xCE,
+    0xCF,
+}
 
 
 def script_panels(path):
@@ -59,6 +88,91 @@ def art_files(panels_dir):
         if path.suffix.lower() in ART_EXT:
             found.append(path)
     return found
+
+
+def png_size(data):
+    if len(data) < 33 or data[:8] != PNG_SIGNATURE:
+        return None
+    if data[12:16] != b"IHDR" or struct.unpack(">I", data[8:12])[0] != 13:
+        return None
+    width, height = struct.unpack(">II", data[16:24])
+    if width < 1 or height < 1:
+        return None
+    pos = 8
+    seen_idat = False
+    seen_iend = False
+    while pos + 12 <= len(data):
+        length = struct.unpack(">I", data[pos : pos + 4])[0]
+        chunk_type = data[pos + 4 : pos + 8]
+        end = pos + 12 + length
+        if end > len(data):
+            return None
+        stored_crc = struct.unpack(">I", data[pos + 8 + length : end])[0]
+        if zlib.crc32(data[pos + 4 : pos + 8 + length]) & 0xFFFFFFFF != stored_crc:
+            return None
+        if chunk_type == b"IDAT":
+            seen_idat = True
+        if chunk_type == b"IEND":
+            seen_iend = True
+            break
+        pos = end
+    if not seen_idat or not seen_iend:
+        return None
+    return width, height
+
+
+def jpeg_size(data):
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return None
+    pos = 2
+    width = None
+    height = None
+    seen_eoi = False
+    while pos < len(data):
+        if data[pos] != 0xFF:
+            return None
+        while pos < len(data) and data[pos] == 0xFF:
+            pos += 1
+        if pos >= len(data):
+            return None
+        marker = data[pos]
+        pos += 1
+        if marker == 0xD9:
+            seen_eoi = True
+            break
+        if marker in (0x01, 0xD8) or 0xD0 <= marker <= 0xD7:
+            continue
+        if pos + 2 > len(data):
+            return None
+        seg_len = struct.unpack(">H", data[pos : pos + 2])[0]
+        if seg_len < 2 or pos + seg_len > len(data):
+            return None
+        if marker in JPEG_SOF_MARKERS:
+            if seg_len < 7:
+                return None
+            height, width = struct.unpack(">HH", data[pos + 3 : pos + 7])
+        if marker == 0xDA:
+            seen_eoi = data.find(b"\xff\xd9", pos + seg_len) != -1
+            break
+        pos += seg_len
+    if width is None or height is None or width < 1 or height < 1:
+        return None
+    if not seen_eoi:
+        return None
+    return width, height
+
+
+def image_size(path):
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    suffix = path.suffix.lower()
+    if suffix == ".png":
+        return png_size(data)
+    if suffix in (".jpg", ".jpeg"):
+        return jpeg_size(data)
+    return None
 
 
 def main():
@@ -91,6 +205,12 @@ def main():
             text = script_file.read_text(encoding="utf-8", errors="replace")
             final = STATUS_FINAL_RE.search(text) is not None
         panel_map = {index: pair for index, pair in enumerate(panels, start=1)}
+        specs = {}
+        if script_file:
+            specs = {
+                entry["index"]: entry
+                for entry in panel_spec.issue_panels(script_file)
+            }
         images = art_files(panel_issue_dirs.get(issue, panels_root / issue))
         image_panels = set()
         panel_stages = {}
@@ -113,6 +233,40 @@ def main():
                 continue
             image_panels.add(index)
             panel_stages.setdefault(index, set()).add(match.group(3))
+            page, panel = panel_map[index]
+            label = f"{issue} page {page} panel {panel}"
+            if path.suffix.lower() not in IMAGE_EXT:
+                errors.append(
+                    f"{path}: {label}: image must be a valid PNG or JPEG "
+                    f"file, not '{path.suffix}'"
+                )
+                continue
+            size = image_size(path)
+            if size is None:
+                errors.append(
+                    f"{path}: {label}: image is not a valid PNG or JPEG"
+                )
+                continue
+            width, height = size
+            spec = specs.get(index)
+            if spec is not None:
+                need_width = spec["width"]
+                need_height = spec["height"]
+                if width != need_width or height != need_height:
+                    errors.append(
+                        f"{path}: {label}: image is {width} x {height} pixels, "
+                        f"needs {need_width} x {need_height} pixels "
+                        f"(panel p{index:02d})"
+                    )
+            if (
+                width < panel_spec.MIN_WIDTH_PX
+                or height < panel_spec.MIN_HEIGHT_PX
+            ):
+                errors.append(
+                    f"{path}: {label}: image is {width} x {height} pixels, "
+                    f"below minimum {panel_spec.MIN_WIDTH_PX} x "
+                    f"{panel_spec.MIN_HEIGHT_PX} pixels"
+                )
 
         for index in sorted(panel_map):
             page, panel = panel_map[index]
