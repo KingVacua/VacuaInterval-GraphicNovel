@@ -198,6 +198,8 @@ def main():
         return
     root = Path(".")
     script_dir = root / "script"
+    if not script_dir.is_dir():
+        fail("script/: folder is missing")
     if len(sys.argv) > 1:
         targets = []
         for arg in sys.argv[1:]:
@@ -207,13 +209,15 @@ def main():
             targets.append(issue)
     else:
         targets = []
-        if script_dir.is_dir():
-            for issue_dir in sorted(p for p in script_dir.iterdir() if p.is_dir()):
-                if (
-                    issue_dir.name.startswith("issue-")
-                    and (issue_dir / "script.md").is_file()
-                ):
-                    targets.append(issue_dir.name)
+        for issue_dir in sorted(p for p in script_dir.iterdir() if p.is_dir()):
+            if not issue_dir.name.startswith("issue-"):
+                continue
+            entries = [p for p in issue_dir.iterdir() if p.name != ".gitkeep"]
+            if not entries:
+                continue
+            if not (issue_dir / "script.md").is_file():
+                fail(f"script/{issue_dir.name}/script.md is not found")
+            targets.append(issue_dir.name)
         if not targets:
             print("OK: no issues to preview")
             return

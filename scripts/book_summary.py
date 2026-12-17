@@ -2,13 +2,17 @@
 """Print a plain summary of how much of the book exists.
 
 This reports and never fails on an empty repo. A green result does not mean
-the book is done.
+the book is done. It exits 1 with a plain error when the script/ folder is
+missing, when an issue folder has files but no script.md, or when a Page count
+line disagrees with the scripted pages.
 """
 import re
+import sys
 from pathlib import Path
 
 PAGE_RE = re.compile(r"^##\s+Page\s+(\d+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+(\d+)\s*$")
+PAGE_COUNT_RE = re.compile(r"^Page\s+count:\s*(.*?)\s*$")
 IMAGE_RE = re.compile(
     r"^issue-\d{2}_p(\d{2,3})_(pencils|inks|colors|flats)\.[a-z]+$"
 )
@@ -18,6 +22,7 @@ def count_issue(script_file, panels_dir, lettering_file):
     pages = 0
     panels = []
     page = None
+    page_count_line = None
     text = script_file.read_text(encoding="utf-8", errors="replace")
     for line in text.splitlines():
         page_match = PAGE_RE.match(line)
@@ -28,6 +33,24 @@ def count_issue(script_file, panels_dir, lettering_file):
         panel_match = PANEL_RE.match(line)
         if panel_match and page is not None:
             panels.append((page, int(panel_match.group(1))))
+            continue
+        page_count_match = PAGE_COUNT_RE.match(line)
+        if page_count_match and page_count_line is None:
+            page_count_line = page_count_match.group(1).strip()
+
+    if page_count_line:
+        try:
+            stated_pages = int(page_count_line)
+        except ValueError:
+            raise OSError(
+                f"{script_file}: Page count line '{page_count_line}' "
+                "is not a whole number"
+            )
+        if stated_pages != pages:
+            raise OSError(
+                f"{script_file}: Page count line says {stated_pages} "
+                f"page(s), but the script has {pages} page(s)"
+            )
 
     art_indices = set()
     if panels_dir.is_dir():
@@ -64,6 +87,8 @@ def part(count, singular):
 
 def collect_totals(root):
     script_dir = root / "script"
+    if not script_dir.is_dir():
+        raise OSError("script/: folder is missing")
     totals = {
         "issues": 0,
         "pages": 0,
@@ -71,27 +96,38 @@ def collect_totals(root):
         "with_art": 0,
         "with_lettering": 0,
     }
-    if script_dir.is_dir():
-        for issue_dir in sorted(p for p in script_dir.iterdir() if p.is_dir()):
-            script_file = issue_dir / "script.md"
-            if not script_file.is_file():
-                continue
-            totals["issues"] += 1
-            p, pa, a, l = count_issue(
-                script_file,
-                root / "panels" / issue_dir.name,
-                root / "lettering" / f"{issue_dir.name}.md",
+    for issue_dir in sorted(p for p in script_dir.iterdir() if p.is_dir()):
+        entries = [p for p in issue_dir.iterdir() if p.name != ".gitkeep"]
+        if not entries:
+            continue
+        script_file = issue_dir / "script.md"
+        if not script_file.is_file():
+            raise OSError(
+                f"script/{issue_dir.name}: missing required file 'script.md'"
             )
-            totals["pages"] += p
-            totals["panels"] += pa
-            totals["with_art"] += a
-            totals["with_lettering"] += l
+        totals["issues"] += 1
+        p, pa, a, l = count_issue(
+            script_file,
+            root / "panels" / issue_dir.name,
+            root / "lettering" / f"{issue_dir.name}.md",
+        )
+        totals["pages"] += p
+        totals["panels"] += pa
+        totals["with_art"] += a
+        totals["with_lettering"] += l
     return totals
 
 
 def main():
+    if any(arg in ("-h", "--help") for arg in sys.argv[1:]):
+        print("Usage: python scripts/book_summary.py")
+        return 0
     root = Path(".")
-    totals = collect_totals(root)
+    try:
+        totals = collect_totals(root)
+    except OSError as exc:
+        print(f"Error: {exc}")
+        return 1
     line = ", ".join(
         [
             part(totals["issues"], "issue"),
@@ -102,7 +138,8 @@ def main():
         ]
     )
     print(f"Summary: {line}.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
