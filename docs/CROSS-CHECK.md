@@ -1,0 +1,39 @@
+# Check Audit
+
+`tests/test_check_audit.py` runs `scripts/check_all.py` on a throwaway copy of
+the repo with one fake issue that passes every check. For each check it breaks
+one rule and asserts that the check fails by name. It also checks that each
+check fails loudly when its input is missing or invalid.
+
+`scripts/doc_truth_check.py` keeps the check table below in step with
+`scripts/check_all.py`. If a check is added, renamed, removed or reordered, this
+page must change in the same pull request.
+
+Run every check and all tests with `python scripts/check_all.py`.
+
+## Check table
+
+| Check | What break it catches |
+| --- | --- |
+| repo integrity | An unresolved merge conflict marker in a tracked file. |
+| wiring | A check script exists but no workflow runs it. |
+| issue scripts | An issue script is missing a required section. |
+| canon references | An issue script names a canon reference that does not exist. |
+| canon sources | A path named in docs/CANON-SOURCES.md is missing from its source repo. |
+| lettering | A scripted panel with speech, caption or SFX has no lettering entry. |
+| panel art | A scripted panel has no image in panels/issue-NN/. |
+| roles | A person with the wrong role changes an issue script. |
+| preview build | The preview builder cannot create its output folder. |
+| book summary | The Page count line disagrees with the scripted pages. |
+| readiness | The Canon roles.json is missing or not valid JSON. |
+| doc truth | The check table in docs/CROSS-CHECK.md is stale. |
+| tests | A test in the test suite fails. |
+
+## Missing input
+
+The audit test also runs each check on a copy where its input is missing or
+invalid: a missing `roles.json` or workflow file, a missing `script/` folder, a
+missing issue script, lettering file or panel image, a missing canon source
+path, a malformed Canon `roles.json`, a missing `docs/CROSS-CHECK.md`, and a
+missing `tests/` folder. Each check must exit 1 with a plain message that names
+what is missing or wrong. It must not pass.

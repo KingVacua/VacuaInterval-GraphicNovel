@@ -77,12 +77,17 @@ part named.
 `python scripts/check_all.py` runs every check and all tests in a fixed order,
 prints one line per check, and exits 1 if any fails.
 
+See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
+in `scripts/check_all.py` and the break it catches.
+
 `scripts/wiring_check.py` fails if a check or test file is not run by a workflow
 in `.github/workflows/`, or if a workflow runs a file that does not exist.
 
 `python scripts/book_summary.py` prints a plain summary of how much of the book
 exists: issues, pages, panels scripted, panels with art and panels with lettering.
-It reports without failing on an empty repo.
+It reports without failing on an empty repo. It exits 1 when `script/` is
+missing, when an issue folder has files but no `script.md`, or when a `Page count`
+line disagrees with the scripted pages.
 
 `python scripts/readiness.py` reads the book and canon fresh and prints what is
 missing before issue 1, including counts, empty roles and the first three next actions.
