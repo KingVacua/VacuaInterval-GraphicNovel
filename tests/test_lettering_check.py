@@ -63,15 +63,15 @@ LETTERING = """# Lettering: issue-01
 
 ## Page 1
 ### Panel 2
-- Captions:
+- Captions: Placeholder caption.
 
 ### Panel 3
-- Balloons:
-- SFX:
+- Balloons: Placeholder line.
+- SFX: Placeholder sound.
 
 ## Page 2
 ### Panel 1
-- Balloons:
+- Balloons: Placeholder line.
 """
 
 
@@ -110,7 +110,11 @@ class TestLetteringCheck(unittest.TestCase):
 
     def test_missing_entry_fails(self):
         root = self.make_repo()
-        lettering = LETTERING.replace("### Panel 3\n- Balloons:\n- SFX:\n\n", "")
+        lettering = LETTERING.replace(
+            "### Panel 3\n- Balloons: Placeholder line.\n"
+            "- SFX: Placeholder sound.\n\n",
+            "",
+        )
         (root / "lettering" / "issue-01.md").write_text(lettering, encoding="utf-8")
         result = self.run_check(root)
         self.assertEqual(result.returncode, 1)
@@ -126,7 +130,7 @@ class TestLetteringCheck(unittest.TestCase):
 
     def test_entry_for_nonexistent_panel_fails(self):
         root = self.make_repo()
-        lettering = LETTERING + "\n### Panel 9\n- Balloons:\n"
+        lettering = LETTERING + "\n### Panel 9\n- Balloons: Placeholder extra.\n"
         (root / "lettering" / "issue-01.md").write_text(lettering, encoding="utf-8")
         result = self.run_check(root)
         self.assertEqual(result.returncode, 1)
@@ -136,7 +140,7 @@ class TestLetteringCheck(unittest.TestCase):
     def test_entry_for_panel_without_lettering_fails(self):
         root = self.make_repo()
         lettering = LETTERING.replace(
-            "## Page 1\n", "## Page 1\n### Panel 1\n- Art notes:\n\n", 1
+            "## Page 1\n", "## Page 1\n### Panel 1\n- Balloons: Placeholder extra.\n\n", 1
         )
         (root / "lettering" / "issue-01.md").write_text(lettering, encoding="utf-8")
         result = self.run_check(root)

@@ -277,7 +277,11 @@ class TestWriteStatus(unittest.TestCase):
         issue_dir = self.repo / "script" / "issue-01"
         issue_dir.mkdir()
         (issue_dir / "script.md").write_text(
-            "# Broken fixture, not story text.\n", encoding="utf-8"
+            "# Issue 01: Broken fixture, not story text.\n\n"
+            "Status: outline\n"
+            "Page count: 0\n"
+            "Canon references (character and faction IDs): none\n",
+            encoding="utf-8",
         )
         result = self.run_status()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
