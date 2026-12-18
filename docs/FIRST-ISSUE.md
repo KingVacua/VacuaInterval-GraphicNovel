@@ -335,7 +335,9 @@ at `lettering/issue-01.md` in this shape:
 
 Add one `## Page N` / `### Panel N` entry for each panel where the script has
 dialogue, a caption or SFX. Do not add an entry for a panel with none of those.
-The checker checks presence only; it does not judge the words.
+Every field line must be non-empty and at most 200 characters, and a panel
+entry can appear only once. The checker checks presence, duplicate ids, empty
+lines and line length; it does not judge the words.
 
 When the lettering check is right it says:
 
