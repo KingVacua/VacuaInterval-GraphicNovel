@@ -98,6 +98,26 @@ issue 1 and one `Next:` line with the next thing to do. With no issue number it
 lists every issue. `--json` prints the same facts as JSON. It never writes a
 file.
 
+Back up and restore the book's working files:
+
+`python scripts/book_backup.py --out backup.zip` copies the content folders
+that exist (`script/`, `panels/`, `lettering/`, `story-bible/`) plus
+`roles.json` into one `.zip` or `.tar.gz` archive. It adds a JSON manifest with
+each file path, size and sha256, sorted. It skips `.git`, caches and files
+outside those paths, and refuses an `--out` path inside a copied folder. It
+prints one summary line.
+
+`python scripts/book_restore.py --from backup.zip --into restored/` restores
+into a folder that is empty or does not exist. It checks every file's size and
+sha256 against the manifest, refuses paths that would land outside the target,
+refuses a missing or bad manifest, and prints one plain line per refused
+problem. It writes only into the folder you pass.
+
+`python scripts/backup_roundtrip_check.py` builds a temp copy with a fake issue,
+backs it up, restores it to a second temp folder and compares every file byte
+for byte. It prints `PASS` or the first gap. `python scripts/check_all.py` runs
+it as the `backup roundtrip` check.
+
 ## Story and canon
 
 Shared lore lives in the `VacuaInterval-Canon` repo
