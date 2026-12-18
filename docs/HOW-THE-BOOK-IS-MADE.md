@@ -88,8 +88,33 @@ Print the book summary:
 
 `python scripts/book_summary.py`
 
-It prints issues, pages, panels scripted, panels with art and panels with
-lettering. It reports without failing on an empty repo.
+It prints one `Summary:` line with issues, pages, panels scripted, panels with
+art and panels with lettering. Issue folders are read in numeric order, so
+`issue-2` comes before `issue-10`, and other folder names follow by name. It
+reports without failing on an empty repo. A script that is a symlink, is not
+valid UTF-8, cannot be read or has a malformed `Canon references` line prints
+one plain `Error:` line naming its folder, and the summary for the rest still
+prints. A missing `script.md` in an issue folder that holds other files or a
+`Page count` mismatch prints one plain `Error:` line and exits 1. An unknown or
+extra argument prints one plain `Error:` line and exits 1, with no usage text;
+`--help` prints usage.
+
+Write the book status page:
+
+`python scripts/write_status.py`
+
+It writes `docs/STATUS.md`, or the path passed with `--output`, from the book
+and canon counts, check results and next steps. `--root` sets the book root and
+`--canon` sets a local canon clone. It writes through a temp file and a rename
+in the output folder. A read-only status file, a read-only folder or a failed
+write leaves the old file whole and prints one plain `Error:` line. When the
+text is unchanged it does not rewrite the file, prints `Unchanged ...` and
+keeps its modification time. When it writes, only the status file changes; the
+checks run on a temp copy, so `build/` and bytecode do not appear in the book.
+A broken script (a symlink, invalid UTF-8 or a malformed `Canon references`
+line) gets one plain line naming its folder in `Next steps`, and the rest of
+the status page still builds. Bad arguments print one plain `Error:` line and
+exit 1, with no usage text or JSON.
 
 Print the next step for one issue:
 
