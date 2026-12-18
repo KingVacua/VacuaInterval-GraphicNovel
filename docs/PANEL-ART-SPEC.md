@@ -40,7 +40,8 @@ python scripts/panel_spec.py 1
 ```
 
 Use the issue number. With no number it prints the spec for every issue.
-It reads only page and panel headings, so it never prints story text.
+It reads and validates page, panel and spec fields, and it never prints story
+text.
 
 It prints one line per panel, for example:
 
@@ -53,8 +54,9 @@ Page 1 Panel 1 (panel p01): 1632 x 1224 pixels
 ## What the check says
 
 `scripts/art_check.py` checks the name, format, size and minimum size of each
-stage image. A wrong size gives one line that names the panel and the size it
-needs:
+stage image, refuses duplicate stage images and symlinked inputs, and validates
+the script panel fields. A wrong size gives one line that names the panel and
+the size it needs:
 
 ```text
 panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is 1600 x 1200 pixels, needs 1632 x 1224 pixels (panel p01)

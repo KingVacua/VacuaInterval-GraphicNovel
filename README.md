@@ -45,9 +45,10 @@ or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
 `python scripts/canon_live_check.py --canon ../VacuaInterval-Canon` checks live canon paths, Canon IDs and changelog lines from a local clone path; without a clone it prints one line and exits 0, and CI runs it with the Canon repo checked out beside the book.
 
 `scripts/lettering_check.py` checks that each issue's lettering matches the panels
-the script asks to letter, and fails when an entry is missing or extra. The file
-shape is `lettering/issue-NN.md` with one `## Page N` / `### Panel N` entry per
-panel.
+the script asks to letter, and fails when an entry is missing, extra or
+duplicated, when a field line is empty, or when a lettering line is over 200
+characters. The file shape is `lettering/issue-NN.md` with one `## Page N` /
+`### Panel N` entry per panel.
 
 `scripts/art_check.py` checks that every scripted panel has an image in
 `panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
@@ -56,6 +57,8 @@ where `PP` is the panel number in reading order across the issue. Every stage
 image must be a valid PNG or JPEG, at least 1000 x 750 pixels, and the exact
 pixel size for its panel. `scripts/panel_spec.py` prints the size for each
 panel from the page layout rules; see [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md).
+All three refuse symlinked or outside inputs and print plain lines naming bad
+files or fields, with no traceback.
 
 `python scripts/build_preview.py [issue-number]` builds a read-only HTML preview
 at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows
