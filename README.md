@@ -90,9 +90,12 @@ in `.github/workflows/`, or if a workflow runs a file that does not exist.
 
 `python scripts/book_summary.py` prints a plain summary of how much of the book
 exists: issues, pages, panels scripted, panels with art and panels with lettering.
-It reports without failing on an empty repo. It exits 1 when `script/` is
-missing, when an issue folder has files but no `script.md`, or when a `Page count`
-line disagrees with the scripted pages.
+It reports without failing on an empty repo and reads issue folders in numeric
+order. It exits 1 when `script/` is missing, when an issue folder has files but
+no `script.md`, when a `Page count` line disagrees with the scripted pages, or
+when a script is a symlink, is not valid UTF-8, cannot be read or has a malformed
+`Canon references` line. In the last cases it prints one plain line naming the
+folder and still prints the summary for the rest.
 
 `python scripts/readiness.py` reads the book and canon fresh and prints what is
 missing before issue 1, including counts, empty roles and the first three next actions.
