@@ -37,7 +37,7 @@ These are the living, open pages of the book. None of them is LOCKED canon yet, 
 
 This repo serves both the graphic novel and the game.
 
-- README: "Single source of truth for the VacuaInterval universe." Rules: canon changes go through pull requests approved by the owner; every change gets a changelog entry; "Downstream repos (GraphicNovel, RiftWardens) read from here and never redefine canon locally."
+- README: "Single source of truth for the VacuaInterval universe." Rules: canon changes go through pull requests approved by the owner; every change gets a changelog entry; "Downstream repos (GraphicNovel, Unacceptable Online) read from here and never redefine canon locally."
 - `BOUNDARIES.md` sets who owns what, how a source tag works, and the change process. It says:
   - Canon owns character identity, factions, world rules, timeline and the visual style guide. The graphic novel reads them and owns issue scripts, pages, panels, lettering, arcs and pacing.
   - Every entry carries one scope tag: shared, book-only or game-only. Each may carry a Reveal line and an Alt-continuity line.
