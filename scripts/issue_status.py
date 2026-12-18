@@ -17,6 +17,7 @@ import io
 import json
 import os
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -45,6 +46,13 @@ class IssueError(Exception):
     """A missing or malformed issue folder."""
 
 
+class PlainArgumentParser(argparse.ArgumentParser):
+    """Print one plain error line for bad arguments."""
+
+    def error(self, message):
+        raise IssueError(message)
+
+
 def fail(message):
     print(f"Error: {message}")
     sys.exit(1)
@@ -58,7 +66,9 @@ def part(count, singular):
 def issue_label(folder):
     match = re.fullmatch(r"issue-(\d+)", folder)
     if match:
-        return str(int(match.group(1)))
+        number = int(match.group(1))
+        if folder == f"issue-{number:02d}":
+            return str(number)
     return folder
 
 
@@ -66,6 +76,7 @@ def resolve_issue(raw):
     raw = raw.strip()
     if (
         not raw
+        or raw == "."
         or raw.startswith("-")
         or "/" in raw
         or "\\" in raw
@@ -73,14 +84,19 @@ def resolve_issue(raw):
     ):
         fail(f"invalid issue '{raw}': use an issue number or folder name")
     match = ISSUE_RE.fullmatch(raw)
-    if match:
-        number = int(match.group(1))
-        if number < 1:
-            fail(f"issue number '{raw}' must be 1 or more")
-        folder = f"issue-{number:02d}"
+    if match and int(match.group(1)) < 1:
+        fail(f"issue number '{raw}' must be 1 or more")
+    script_dir = Path("script")
+    exact = script_dir / raw
+    if exact.exists():
+        folder = raw
+        issue_dir = exact
+    elif match:
+        folder = f"issue-{int(match.group(1)):02d}"
+        issue_dir = script_dir / folder
     else:
         folder = raw
-    issue_dir = Path("script") / folder
+        issue_dir = exact
     if not issue_dir.exists():
         fail(f"script/{folder} is not found")
     if not issue_dir.is_dir():
@@ -91,12 +107,22 @@ def resolve_issue(raw):
     return folder
 
 
+def folder_sort_key(name):
+    match = re.fullmatch(r"(?:issue-)?(\d+)", name)
+    if match:
+        return (0, int(match.group(1)), name)
+    return (1, 0, name)
+
+
 def list_issue_folders():
     script_dir = Path("script")
     if not script_dir.is_dir():
         raise IssueError("script/: folder is missing")
     folders = []
-    for entry in sorted(script_dir.iterdir()):
+    entries = sorted(
+        script_dir.iterdir(), key=lambda path: folder_sort_key(path.name)
+    )
+    for entry in entries:
         if entry.name.startswith("."):
             continue
         if entry.name.startswith("issue-") and not entry.is_dir():
@@ -253,10 +279,19 @@ def collect_lettering(root, folder, script_file, panels):
     return {"panels": count, "problems": errors}
 
 
-def collect_canon(root, folder):
+def read_canon_references(root):
+    try:
+        return canon_ref_check.script_references(root)
+    except OSError as exc:
+        raise IssueError(f"cannot read script folder: {exc}")
+
+
+def collect_canon(root, folder, references=None):
+    if references is None:
+        references = read_canon_references(root)
     refs = [
         ref
-        for _script, issue, ref in canon_ref_check.script_references(root)
+        for _script, issue, ref in references
         if issue == folder
     ]
     refs = list(dict.fromkeys(refs))
@@ -320,10 +355,9 @@ def collect_preview(root, folder, script_file):
 
 def next_step(status):
     folder = status["issue"]
-    label = status["label"]
     script_rel = f"script/{folder}/script.md"
     if not status["script"]["exists"]:
-        return f"add script.md for issue {label} (see docs/FIRST-ISSUE.md)."
+        return f"add {script_rel} (see docs/FIRST-ISSUE.md)."
     if status["script"]["problems"]:
         first = status["script"]["problems"][0]
         return f"fix {script_rel}: {first} (see docs/FIRST-ISSUE.md)."
@@ -336,9 +370,10 @@ def next_step(status):
         )
     canon = status["canon"]
     if canon["unreachable"]:
+        selector = shlex.quote(folder)
         return (
             f"fix access to {canon_ref_check.CANON_REPO} and run "
-            f"python3 scripts/issue_status.py --issue {label} again."
+            f"python3 scripts/issue_status.py --issue {selector} again."
         )
     if canon["missing"]:
         ref = canon["missing"][0]
@@ -375,7 +410,7 @@ def next_step(status):
     return "run python3 scripts/check_all.py to confirm every check passes."
 
 
-def collect_status(root, folder):
+def collect_status(root, folder, canon_references=None):
     issue_dir = root / "script" / folder
     script_file = issue_dir / "script.md"
     script_exists = script_file.is_file()
@@ -406,7 +441,7 @@ def collect_status(root, folder):
     if script_exists:
         art = collect_art(root, folder, script_file, script_text, panels)
         lettering = collect_lettering(root, folder, script_file, panels)
-        canon = collect_canon(root, folder)
+        canon = collect_canon(root, folder, canon_references)
     else:
         art = {"pencil": 0, "ink": 0, "color": 0, "problems": []}
         lettering = {"panels": 0, "problems": []}
@@ -517,7 +552,7 @@ def print_listing(statuses):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = PlainArgumentParser(description=__doc__)
     parser.add_argument(
         "--issue",
         help="issue number (for example 1) or issue folder name",
@@ -527,10 +562,10 @@ def main():
         action="store_true",
         help="print the facts as JSON",
     )
-    args = parser.parse_args()
 
     root = Path(".")
     try:
+        args = parser.parse_args()
         if args.issue is not None:
             folder = resolve_issue(args.issue)
             status = collect_status(root, folder)
@@ -540,7 +575,11 @@ def main():
                 print_status(status)
             return 0
         folders = list_issue_folders()
-        statuses = [collect_status(root, folder) for folder in folders]
+        canon_references = read_canon_references(root) if folders else []
+        statuses = [
+            collect_status(root, folder, canon_references)
+            for folder in folders
+        ]
     except IssueError as exc:
         print(f"Error: {exc}")
         return 1
