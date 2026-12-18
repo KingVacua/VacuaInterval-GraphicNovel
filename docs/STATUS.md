@@ -12,7 +12,7 @@ Issues: 0 issues, 0 pages, 0 panels scripted. None yet.
 - [AI workforce](proposals/AI-WORKFORCE.md): OPEN, waiting for Jermont.
 
 ## Checks
-PASS: repo integrity, wiring, issue scripts, canon references, canon sources, lettering, panel art, roles, preview build, book summary, readiness, doc truth, tests
+PASS: repo integrity, wiring, issue scripts, canon references, canon sources, lettering, panel art, roles, preview build, book summary, readiness, issue status, doc truth, tests
 FAIL: none
 
 ## Next steps
