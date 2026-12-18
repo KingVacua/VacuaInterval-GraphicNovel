@@ -80,9 +80,38 @@ Build the preview:
 `python scripts/build_preview.py` builds every issue.
 `python scripts/build_preview.py [issue-number]` builds one issue.
 
-It writes read-only HTML at `build/issue-NN.html` (ignored by git). On every
-green run, `ci.yml` uploads the `build/` folder as the workflow artifact
-`preview-<run_id>-<run_attempt>` for download from the Actions run.
+It writes HTML at `build/issue-NN.html` (ignored by git) through a temp file
+and a rename, and replaces an existing preview file. It refuses a symlinked
+`build/` folder or output file, a read-only output file or folder, and a failed
+write leaves the old file whole with no temp file. Story text, titles, issue
+folder names, captions, lettering and alt text are escaped as plain text. The
+page uses inline styles and local images only and loads no remote resource. An
+empty issue folder builds a page with `No pages yet.`. When building every
+issue, a missing script in a folder with other files, a symlinked script, an
+invalid UTF-8 script or a script that cannot be read prints one plain `Error:`
+line naming the folder, skips that issue, builds the rest, and exits 1. A
+missing, unreadable, zero-byte, non-image or symlinked panel image shows
+`missing`; the art check still reports bad art. Bad arguments print one plain
+`Error:` line and exit 1, with no usage text; a sole `--help` or `-h` prints
+usage. On every green run, `ci.yml` uploads the `build/` folder as the workflow
+artifact `preview-<run_id>-<run_attempt>` for download from the Actions run.
+
+Build a layout sheet:
+
+`python scripts/layout_sheet.py 1` builds `build/layout-issue-01.html` from one
+issue script. `python scripts/layout_sheet.py script/issue-01/script.md` uses a
+script path. `python scripts/layout_sheet.py --sample --output
+docs/layout-sample.html` builds the sample sheet used by the status workflow.
+The sheet prints only mechanical labels and never prints story text. It writes
+through a temp file and a rename, and replaces an existing output file at the
+chosen path. It refuses to write inside `script/`, `.git`, `story-bible/`,
+`lettering/`, `panels/` or `canon/`, refuses `roles.json`, and refuses a
+symlink output or parent. A read-only output or folder fails with one plain
+`Error:` line and leaves the old file whole. An empty issue folder builds a
+sheet with `No pages.`; a missing script in a folder with other files or a
+symlinked or outside script prints one plain `Error:` line naming the folder.
+Bad arguments print one plain `Error:` line and exit 1, with no usage text; a
+sole `--help` or `-h` prints usage.
 
 Print the book summary:
 
