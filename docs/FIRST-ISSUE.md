@@ -160,6 +160,20 @@ If the folder already exists it says:
 Error: script/issue-01 already exists; refusing to overwrite
 ```
 
+The tool takes only a positive whole issue number. It does not accept a folder
+name. Names with unicode or a space in the middle are refused, and names with
+spaces at the start or end are refused. Names with a path separator, a newline,
+a control character, a very long value or an empty value are also refused. Each
+bad name prints one plain `Error:` line and exits 1, and it creates no folder.
+
+If a folder, file or symlink already has the target name, it stops with one
+plain line naming `script/issue-01` and does not overwrite or follow it. It
+writes only `script/issue-NN/script.md` for the number you pass. It does not
+choose a number for you, and other folder names do not change the target. A
+missing template or a failed write prints one plain `Error:` line and leaves no
+half-made folder. An unknown extra argument or a missing number also prints one
+plain `Error:` line and exits 1.
+
 Open `script/issue-01/script.md`. The issue script check wants these sections:
 the `# Issue` heading, `Status:`, `Page count:`, `Canon references`,
 `## Summary` and `## Continuity checks`. Keep the template lines too.
