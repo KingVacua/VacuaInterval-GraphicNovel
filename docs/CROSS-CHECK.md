@@ -31,6 +31,7 @@ Run every check and all tests with `python scripts/check_all.py`.
 | book summary | The Page count line disagrees with the scripted pages. |
 | readiness | The Canon roles.json is missing or not valid JSON. |
 | issue status | A malformed issue folder under script/ is not a folder. |
+| backup roundtrip | A restored file differs by one byte from its source. |
 | doc truth | The check table in docs/CROSS-CHECK.md is stale. |
 | tests | A test in the test suite fails. |
 
