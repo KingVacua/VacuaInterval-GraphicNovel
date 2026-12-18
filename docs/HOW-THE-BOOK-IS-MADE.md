@@ -95,8 +95,13 @@ Print the next step for one issue:
 
 `python scripts/issue_status.py --issue 1` prints one plain line per fact for
 issue 1 and one `Next:` line with the next thing to do. With no issue number it
-lists every issue. `--json` prints the same facts as JSON. It never writes a
-file.
+lists every issue in numeric order, with other folder names after them by name.
+`--issue` accepts an issue folder name or a number: an exact folder name wins,
+and a number with no exact folder maps to `issue-NN`. Bad arguments and missing
+issues print one plain `Error:` line and exit 1, with no JSON. `--json` prints
+the same facts in a fixed key order, with relative paths only. It never writes
+a file. A full listing reads canon references once, so a book with 500 issues
+stays quick.
 
 Back up and restore the book's working files:
 
