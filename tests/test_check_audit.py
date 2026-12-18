@@ -375,6 +375,12 @@ class CheckAudit(unittest.TestCase):
             self.write_archives()
             return "canon roles.json is not usable", {}
 
+        def issue_status():
+            (self.repo / "script" / "issue-02").write_text(
+                "not a folder\n", encoding="utf-8"
+            )
+            return "script/issue-02 is not a folder", {}
+
         def doc_truth():
             path = self.repo / "docs" / "CROSS-CHECK.md"
             path.write_text(
@@ -407,6 +413,7 @@ class CheckAudit(unittest.TestCase):
             "preview build": preview_build,
             "book summary": book_summary,
             "readiness": readiness,
+            "issue status": issue_status,
             "doc truth": doc_truth,
             "tests": tests,
         }
@@ -472,6 +479,10 @@ class CheckAudit(unittest.TestCase):
             self.write_archives()
             return "canon roles.json is not usable", {}
 
+        def issue_status():
+            shutil.rmtree(self.repo / "script")
+            return "script/: folder is missing", {}
+
         def doc_truth():
             (self.repo / "docs" / "CROSS-CHECK.md").unlink()
             return "docs/CROSS-CHECK.md", {}
@@ -492,6 +503,7 @@ class CheckAudit(unittest.TestCase):
             "preview build": preview_build,
             "book summary": book_summary,
             "readiness": readiness,
+            "issue status": issue_status,
             "doc truth": doc_truth,
             "tests": tests,
         }

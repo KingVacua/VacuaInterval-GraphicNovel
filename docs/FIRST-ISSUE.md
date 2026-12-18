@@ -392,7 +392,7 @@ python scripts/check_all.py
 A green result prints one `PASS` line for each check and ends with:
 
 ```text
-OK: all 13 checks passed
+OK: all 14 checks passed
 ```
 
 A failure prints `FAIL <name> (exit 1)` and ends with:
@@ -438,3 +438,25 @@ Canon source: cannot be reached (KingVacua/VacuaInterval-Canon: <reason>).
 It still prints the book side. Fix the connection and run it again. The report
 exits 0 when it can report, and exits 1 only when it cannot read the book repo,
 or when the Canon `roles.json` is missing or not valid JSON.
+
+## 9. Check one issue
+
+Run:
+
+```text
+python scripts/issue_status.py --issue 1
+```
+
+It prints one plain line for each fact about issue 1: pages and panels found,
+panels with script, panels with pencil, ink and color art, panels with
+lettering, canon references and whether they match canon, and whether the
+preview would build now. Then it prints exactly one `Next:` line with the one
+next thing to do and the exact command or file path. Run it with no issue
+number to list every issue:
+
+```text
+python scripts/issue_status.py
+```
+
+Add `--json` for machine-readable output. A missing or malformed issue folder
+prints one plain refusal line and exits 1. It never writes a file.
