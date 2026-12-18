@@ -62,7 +62,7 @@ This repo serves both the graphic novel and the game.
 
 Jermont decided on 2026-12-16: BRAIN wins over canon.
 
-1. LOCKED facts in `canon/BRAIN.md` in `KingVacua/VacuaInterval` come before BRAIN.md.
+1. LOCKED facts in `canon/BRAIN.md` in `KingVacua/VacuaInterval` come first.
 2. Approved entries in `KingVacua/VacuaInterval-Canon` come after BRAIN.md.
 3. When they disagree, the Canon entry is corrected to match BRAIN.md or marked, and the change is recorded in `CANON-CHANGELOG.md`.
 
