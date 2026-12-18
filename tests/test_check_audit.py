@@ -381,6 +381,22 @@ class CheckAudit(unittest.TestCase):
             )
             return "script/issue-02 is not a folder", {}
 
+        def backup_roundtrip():
+            path = self.repo / "scripts" / "book_restore.py"
+            text = path.read_text(encoding="utf-8")
+            needle = "                    handle.write(chunk)\n"
+            assert needle in text
+            path.write_text(
+                text.replace(
+                    needle,
+                    "                    handle.write("
+                    "bytes([chunk[0] ^ 1]) + chunk[1:] if chunk else "
+                    "chunk)\n",
+                ),
+                encoding="utf-8",
+            )
+            return "changed file", {}
+
         def doc_truth():
             path = self.repo / "docs" / "CROSS-CHECK.md"
             path.write_text(
@@ -414,6 +430,7 @@ class CheckAudit(unittest.TestCase):
             "book summary": book_summary,
             "readiness": readiness,
             "issue status": issue_status,
+            "backup roundtrip": backup_roundtrip,
             "doc truth": doc_truth,
             "tests": tests,
         }
@@ -483,6 +500,10 @@ class CheckAudit(unittest.TestCase):
             shutil.rmtree(self.repo / "script")
             return "script/: folder is missing", {}
 
+        def backup_roundtrip():
+            (self.repo / "roles.json").unlink()
+            return "roles.json is missing", {}
+
         def doc_truth():
             (self.repo / "docs" / "CROSS-CHECK.md").unlink()
             return "docs/CROSS-CHECK.md", {}
@@ -504,6 +525,7 @@ class CheckAudit(unittest.TestCase):
             "book summary": book_summary,
             "readiness": readiness,
             "issue status": issue_status,
+            "backup roundtrip": backup_roundtrip,
             "doc truth": doc_truth,
             "tests": tests,
         }
