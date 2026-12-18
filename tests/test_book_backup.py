@@ -1,7 +1,9 @@
 """Tests for scripts/book_backup.py and scripts/book_restore.py."""
 
 import hashlib
+import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -116,6 +118,51 @@ def write_zip_items(path, items):
     with zipfile.ZipFile(path, "w") as archive:
         for name, data in items.items():
             archive.writestr(name, data)
+
+
+def write_zip_archive(path, items, dirs=()):
+    with zipfile.ZipFile(path, "w") as archive:
+        for name, data in items.items():
+            archive.writestr(name, data)
+        for name in dirs:
+            info = zipfile.ZipInfo(name if name.endswith("/") else name + "/")
+            info.external_attr = 0o40755 << 16
+            archive.writestr(info, b"")
+
+
+def read_tar_items(path):
+    with tarfile.open(path, "r:gz") as archive:
+        return {
+            member.name: archive.extractfile(member).read()
+            for member in archive.getmembers()
+            if member.isreg()
+        }
+
+
+def write_tar_archive(path, items, extras=()):
+    with tarfile.open(path, "w:gz") as archive:
+        for name, data in items.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            info.mode = 0o644
+            archive.addfile(info, io.BytesIO(data))
+        for name, kind, linkname in extras:
+            info = tarfile.TarInfo(name)
+            info.type = kind
+            info.linkname = linkname
+            archive.addfile(info)
+
+
+def manifest_bytes(entries):
+    return json.dumps({"files": entries}).encode("utf-8")
+
+
+def entry_for(path, data):
+    return {
+        "path": path,
+        "size": len(data),
+        "sha256": hashlib.sha256(data).hexdigest(),
+    }
 
 
 class TestBookBackup(unittest.TestCase):
@@ -388,6 +435,425 @@ class TestBookBackup(unittest.TestCase):
         self.assertEqual(
             (target / "keep.txt").read_text(encoding="utf-8"), "keep\n"
         )
+
+    def test_restore_refuses_tar_symlink_and_hardlink_entries(self):
+        base, root = make_book(self)
+        archive = base / "backup.tar.gz"
+        run_script(BACKUP, ["--out", str(archive)], root).check_returncode()
+        items = read_tar_items(archive)
+        cases = (
+            ("symlink", tarfile.SYMTYPE, str(base / "outside-link.txt")),
+            ("hardlink", tarfile.LNKTYPE, "script/issue-01/script.md"),
+        )
+        for label, kind, linkname in cases:
+            with self.subTest(kind=label):
+                broken = base / f"{label}.tar.gz"
+                write_tar_archive(
+                    broken,
+                    items,
+                    extras=[("script/issue-01/link.md", kind, linkname)],
+                )
+                target = base / f"restored-{label}"
+                result = run_script(
+                    RESTORE,
+                    ["--from", str(broken), "--into", str(target)],
+                    base,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                lines = result.stdout.strip().splitlines()
+                self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+                self.assertIn("unsupported archive entry", lines[0])
+                self.assertFalse(target.exists())
+                self.assertFalse((base / "outside-link.txt").exists())
+
+    def test_restore_refuses_tar_special_entries_and_unsafe_paths(self):
+        base, root = make_book(self)
+        archive = base / "backup.tar.gz"
+        run_script(BACKUP, ["--out", str(archive)], root).check_returncode()
+        items = read_tar_items(archive)
+        special = (
+            ("char", tarfile.CHRTYPE),
+            ("block", tarfile.BLKTYPE),
+            ("fifo", tarfile.FIFOTYPE),
+        )
+        for label, kind in special:
+            with self.subTest(kind=label):
+                broken = base / f"{label}.tar.gz"
+                write_tar_archive(
+                    broken,
+                    items,
+                    extras=[("script/issue-01/special", kind, "")],
+                )
+                target = base / f"restored-{label}"
+                result = run_script(
+                    RESTORE,
+                    ["--from", str(broken), "--into", str(target)],
+                    base,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                lines = result.stdout.strip().splitlines()
+                self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+                self.assertIn("unsupported archive entry", lines[0])
+                self.assertFalse(target.exists())
+        unsafe = (
+            ("absolute", str(base / "abs-escape.txt")),
+            ("dotdot", "./../escape.txt"),
+        )
+        for label, bad_name in unsafe:
+            with self.subTest(path=label):
+                broken = base / f"{label}.tar.gz"
+                bad_items = dict(items)
+                bad_items[bad_name] = b"bad"
+                write_tar_archive(broken, bad_items)
+                target = base / f"restored-{label}"
+                result = run_script(
+                    RESTORE,
+                    ["--from", str(broken), "--into", str(target)],
+                    base,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                lines = result.stdout.strip().splitlines()
+                self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+                self.assertIn("unsafe path in archive", lines[0])
+                self.assertFalse(target.exists())
+                self.assertFalse((base / "abs-escape.txt").exists())
+                self.assertFalse((base / "escape.txt").exists())
+
+    def test_restore_refuses_zip_normalized_duplicate_and_directory_conflict(self):
+        base, root = make_book(self)
+        archive = base / "backup.zip"
+        run_script(BACKUP, ["--out", str(archive)], root).check_returncode()
+        items = zip_items(archive)
+        dot_items = dict(items)
+        dot_items["./script/issue-01/script.md"] = dot_items[
+            "script/issue-01/script.md"
+        ]
+        case_items = dict(items)
+        case_items["Script/issue-01/script.md"] = case_items[
+            "script/issue-01/script.md"
+        ]
+        back_items = dict(items)
+        back_items["script\\issue-01\\script.md"] = back_items[
+            "script/issue-01/script.md"
+        ]
+        dir_items = dict(items)
+        dir_items.pop("script/issue-01/script.md")
+        dir_both_items = dict(items)
+        cases = (
+            ("dot-slash", dot_items, (), "duplicate file in archive"),
+            ("case", case_items, (), "duplicate file in archive"),
+            ("backslash", back_items, (), "unsafe path in archive"),
+            (
+                "dir-conflict",
+                dir_items,
+                ("script/issue-01/script.md/",),
+                "directory conflicts",
+            ),
+            (
+                "dir-and-file",
+                dir_both_items,
+                ("script/issue-01/script.md/",),
+                "directory conflicts",
+            ),
+        )
+        for label, case_items, dirs, needle in cases:
+            with self.subTest(case=label):
+                broken = base / f"{label}.zip"
+                write_zip_archive(broken, case_items, dirs=dirs)
+                target = base / f"restored-{label}"
+                result = run_script(
+                    RESTORE,
+                    ["--from", str(broken), "--into", str(target)],
+                    base,
+                )
+                self.assertNotEqual(result.returncode, 0)
+                lines = result.stdout.strip().splitlines()
+                self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+                self.assertIn(needle, lines[0])
+                self.assertFalse(target.exists())
+
+    def test_restore_refuses_manifest_lies(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            path = "script/issue-01/script.md"
+            data = b"alpha\n"
+            good = entry_for(path, data)
+            second_path = "script/issue-02/script.md"
+            second = entry_for(second_path, b"beta\n")
+            bad_type = dict(good)
+            bad_type["size"] = "1"
+            unknown = dict(good)
+            unknown["mode"] = 420
+            upper = dict(good)
+            upper["sha256"] = upper["sha256"].upper()
+            short = dict(good)
+            short["sha256"] = short["sha256"][:32]
+            negative = dict(good)
+            negative["size"] = -1
+            cases = (
+                (
+                    "missing",
+                    {
+                        path: data,
+                        "manifest.json": manifest_bytes(
+                            [good, entry_for("script/missing.md", b"x")]
+                        ),
+                    },
+                    "missing file in archive",
+                ),
+                (
+                    "extra",
+                    {
+                        path: data,
+                        "script/extra.md": b"x",
+                        "manifest.json": manifest_bytes([good]),
+                    },
+                    "not in manifest",
+                ),
+                (
+                    "bad-type",
+                    {path: data, "manifest.json": manifest_bytes([bad_type])},
+                    "bad size",
+                ),
+                (
+                    "unknown-field",
+                    {
+                        path: data,
+                        "manifest.json": manifest_bytes([unknown]),
+                    },
+                    "unknown field",
+                ),
+                (
+                    "empty",
+                    {"manifest.json": manifest_bytes([])},
+                    "no content files",
+                ),
+                (
+                    "unsorted",
+                    {
+                        path: data,
+                        second_path: b"beta\n",
+                        "manifest.json": manifest_bytes([second, good]),
+                    },
+                    "not sorted",
+                ),
+                (
+                    "duplicate",
+                    {
+                        path: data,
+                        "manifest.json": manifest_bytes([good, good]),
+                    },
+                    "duplicate path",
+                ),
+                (
+                    "upper-hash",
+                    {path: data, "manifest.json": manifest_bytes([upper])},
+                    "bad sha256",
+                ),
+                (
+                    "short-hash",
+                    {path: data, "manifest.json": manifest_bytes([short])},
+                    "bad sha256",
+                ),
+                (
+                    "negative-size",
+                    {
+                        path: data,
+                        "manifest.json": manifest_bytes([negative]),
+                    },
+                    "bad size",
+                ),
+            )
+            for label, archive_items, needle in cases:
+                with self.subTest(case=label):
+                    broken = base / f"{label}.zip"
+                    write_zip_archive(broken, archive_items)
+                    target = base / f"restored-{label}"
+                    result = run_script(
+                        RESTORE,
+                        ["--from", str(broken), "--into", str(target)],
+                        base,
+                    )
+                    self.assertNotEqual(
+                        result.returncode, 0, result.stdout + result.stderr
+                    )
+                    lines = result.stdout.strip().splitlines()
+                    self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+                    self.assertIn(needle, lines[0])
+                    self.assertFalse(target.exists())
+
+    def test_restore_refuses_oversized_manifest_archive_and_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            entries = [
+                {
+                    "path": f"script/f{i}.md",
+                    "size": 0,
+                    "sha256": "0" * 64,
+                }
+                for i in range(100000)
+            ]
+            huge = base / "huge.tar.gz"
+            write_tar_archive(
+                huge,
+                {"manifest.json": json.dumps({"files": entries}).encode("utf-8")},
+            )
+            target = base / "restored-huge"
+            result = run_script(
+                RESTORE, ["--from", str(huge), "--into", str(target)], base
+            )
+            self.assertNotEqual(result.returncode, 0)
+            lines = result.stdout.strip().splitlines()
+            self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+            self.assertTrue(
+                "too large" in lines[0] or "too many" in lines[0], lines[0]
+            )
+            self.assertFalse(target.exists())
+
+            many_items = {
+                f"script/f{i}.md": b"" for i in range(10001)
+            }
+            many_items["manifest.json"] = manifest_bytes(
+                [entry_for("script/f0.md", b"")]
+            )
+            many = base / "many.zip"
+            write_zip_archive(many, many_items)
+            target = base / "restored-many"
+            result = run_script(
+                RESTORE, ["--from", str(many), "--into", str(target)], base
+            )
+            self.assertNotEqual(result.returncode, 0)
+            lines = result.stdout.strip().splitlines()
+            self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+            self.assertIn("too many", lines[0])
+            self.assertFalse(target.exists())
+
+            data = b"abc"
+            big_manifest = manifest_bytes(
+                [
+                    {
+                        "path": "script/issue-01/script.md",
+                        "size": 10**12,
+                        "sha256": hashlib.sha256(data).hexdigest(),
+                    }
+                ]
+            )
+            big = base / "big.zip"
+            write_zip_archive(
+                big,
+                {
+                    "script/issue-01/script.md": data,
+                    "manifest.json": big_manifest,
+                },
+            )
+            target = base / "restored-big"
+            result = run_script(
+                RESTORE, ["--from", str(big), "--into", str(target)], base
+            )
+            self.assertNotEqual(result.returncode, 0)
+            lines = result.stdout.strip().splitlines()
+            self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+            self.assertIn("too large", lines[0])
+            self.assertFalse(target.exists())
+
+    def test_restore_hash_failure_leaves_target_untouched(self):
+        base, root = make_book(self)
+        archive = base / "backup.zip"
+        run_script(BACKUP, ["--out", str(archive)], root).check_returncode()
+        items = zip_items(archive)
+        manifest = json.loads(items["manifest.json"].decode("utf-8"))
+        self.assertGreaterEqual(len(manifest["files"]), 3)
+        third = manifest["files"][2]["path"]
+        data = items[third]
+        items[third] = bytes([data[0] ^ 1]) + data[1:]
+        broken = base / "broken.zip"
+        write_zip_archive(broken, items)
+        missing_target = base / "restored-missing"
+        result = run_script(
+            RESTORE,
+            ["--from", str(broken), "--into", str(missing_target)],
+            base,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("sha256 does not match manifest", result.stdout)
+        self.assertFalse(missing_target.exists())
+        empty_target = base / "restored-empty"
+        empty_target.mkdir()
+        result = run_script(
+            RESTORE,
+            ["--from", str(broken), "--into", str(empty_target)],
+            base,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(list(empty_target.rglob("*")), [])
+
+    def test_backup_refuses_existing_output_without_force(self):
+        base, root = make_book(self)
+        archive = base / "backup.zip"
+        archive.write_bytes(b"old archive\n")
+        result = run_script(BACKUP, ["--out", str(archive)], root)
+        self.assertNotEqual(result.returncode, 0)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+        self.assertIn("already exists", lines[0])
+        self.assertIn("--force", lines[0])
+        self.assertEqual(archive.read_bytes(), b"old archive\n")
+        result = run_script(
+            BACKUP, ["--out", str(archive), "--force"], root
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(len(result.stdout.strip().splitlines()), 1)
+        with zipfile.ZipFile(archive) as zip_archive:
+            names = zip_archive.namelist()
+        self.assertIn("manifest.json", names)
+        self.assertIn("roles.json", names)
+
+    def test_backup_unreadable_source_leaves_no_archive(self):
+        if os.geteuid() == 0:
+            self.skipTest("root can read chmod 000 files")
+        base, root = make_book(self)
+        source = root / "script" / "issue-01" / "script.md"
+        source.chmod(0)
+        self.addCleanup(source.chmod, 0o644)
+        archive = base / "backup.zip"
+        result = run_script(BACKUP, ["--out", str(archive)], root)
+        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+        self.assertIn("Error:", lines[0])
+        self.assertFalse(archive.exists())
+        self.assertEqual(list(base.glob(".backup*")), [])
+
+    def test_backup_skips_content_symlinks_and_refuses_roles_symlink(self):
+        base, root = make_book(self)
+        outside = base / "outside.txt"
+        outside.write_text("outside\n", encoding="utf-8")
+        (root / "script" / "issue-01" / "link.md").symlink_to(outside)
+        (root / "panels" / "linked-panels").symlink_to(
+            root / "panels" / "issue-01"
+        )
+        archive = base / "backup.zip"
+        result = run_script(BACKUP, ["--out", str(archive)], root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        items = zip_items(archive)
+        self.assertNotIn("script/issue-01/link.md", items)
+        self.assertFalse(
+            any(name.startswith("panels/linked-panels/") for name in items)
+        )
+        self.assertNotIn("outside.txt", items)
+        base2, root2 = make_book(self)
+        roles = root2 / "roles.json"
+        real = base2 / "real-roles.json"
+        shutil.copy2(roles, real)
+        roles.unlink()
+        roles.symlink_to(real)
+        archive2 = base2 / "backup.zip"
+        result = run_script(BACKUP, ["--out", str(archive2)], root2)
+        self.assertNotEqual(result.returncode, 0)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(len(lines), 1, result.stdout + result.stderr)
+        self.assertIn("symlink", lines[0])
+        self.assertFalse(archive2.exists())
 
     def test_tampered_byte_makes_roundtrip_check_fail(self):
         with tempfile.TemporaryDirectory() as tmp:

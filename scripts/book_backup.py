@@ -12,6 +12,7 @@ import json
 import os
 import sys
 import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -48,7 +49,7 @@ def collect_files(root):
     files = []
     for folder in CONTENT_FOLDERS:
         base = root / folder
-        if not base.is_dir():
+        if base.is_symlink() or not base.is_dir():
             continue
         for dirpath, dirnames, filenames in os.walk(base, followlinks=False):
             current = Path(dirpath)
@@ -67,6 +68,8 @@ def collect_files(root):
                 files.append((rel, path))
 
     roles = root / ROLES_FILE
+    if roles.is_symlink():
+        raise BackupError(f"{ROLES_FILE} is a symlink; refusing to copy it")
     if not roles.is_file():
         raise BackupError(f"{ROLES_FILE} is missing")
     files.append((ROLES_FILE, roles))
@@ -83,7 +86,7 @@ def archive_format(out):
     raise BackupError("output file must end with .tar.gz or .zip")
 
 
-def check_output_path(out, root):
+def check_output_path(out, root, force=False):
     out_path = out if out.is_absolute() else Path.cwd() / out
     out_resolved = out_path.resolve()
     root_resolved = root.resolve()
@@ -100,6 +103,10 @@ def check_output_path(out, root):
         )
     if out_resolved == (root_resolved / ROLES_FILE).resolve():
         raise BackupError(f"output path '{out}' must not overwrite {ROLES_FILE}")
+    if out_path.exists() and not force:
+        raise BackupError(
+            f"output path '{out}' already exists; use --force to overwrite"
+        )
     return out_path
 
 
@@ -141,20 +148,37 @@ def main():
         required=True,
         help="archive path ending with .tar.gz or .zip",
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="overwrite an existing archive file",
+    )
     args = parser.parse_args()
 
     root = Path(".").resolve()
     try:
         out = Path(args.out)
         fmt = archive_format(out)
-        out_path = check_output_path(out, root)
+        out_path = check_output_path(out, root, args.force)
         files = collect_files(root)
         manifest_bytes, count, total = build_manifest(files)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        if fmt == "zip":
-            write_zip(out_path, files, manifest_bytes)
-        else:
-            write_tar_gz(out_path, files, manifest_bytes)
+        fd, temp_name = tempfile.mkstemp(
+            prefix=f".{out_path.name}.",
+            suffix=".tmp",
+            dir=str(out_path.parent),
+        )
+        os.close(fd)
+        temp_path = Path(temp_name)
+        try:
+            if fmt == "zip":
+                write_zip(temp_path, files, manifest_bytes)
+            else:
+                write_tar_gz(temp_path, files, manifest_bytes)
+            os.replace(temp_path, out_path)
+        except BaseException:
+            temp_path.unlink(missing_ok=True)
+            raise
     except BackupError as exc:
         print(f"Error: {exc}")
         return 1
