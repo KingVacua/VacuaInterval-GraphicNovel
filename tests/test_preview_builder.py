@@ -1,5 +1,6 @@
 """Tests for scripts/build_preview.py, the read-only HTML preview builder."""
 
+import base64
 import subprocess
 import sys
 import tempfile
@@ -8,6 +9,10 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 BUILDER = REPO / "scripts" / "build_preview.py"
+TINY_PNG = base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8"
+    "/x8AAusB9Y9Zt9sAAAAASUVORK5CYII="
+)
 
 SCRIPT = """# Issue 01: Placeholder
 
@@ -63,7 +68,7 @@ class TestPreviewBuilder(unittest.TestCase):
             SCRIPT, encoding="utf-8"
         )
         (root / "panels" / "issue-01" / "issue-01_p01_inks.png").write_bytes(
-            b"placeholder"
+            TINY_PNG
         )
         (root / "lettering" / "issue-01.md").write_text(LETTERING, encoding="utf-8")
         return root
