@@ -17,8 +17,9 @@ This page gathers the folders, roles, commands and canon rule from this repo.
   When a script says `Status: final`, every panel also needs a `colors` image.
 - `lettering/` — balloons, captions, SFX and the font list per issue. Each issue
   has one file, `lettering/issue-NN.md`, with one `## Page N` / `### Panel N`
-  heading for each panel that has lettering. Lettering begins only after the
-  page art is approved.
+  heading for each panel that has lettering. Each field line must be non-empty
+  and at most 200 characters, and a panel entry can appear only once. Lettering
+  begins only after the page art is approved.
 - `story-bible/` — series arcs, pacing, issue outlines and themes. It also holds
   the narrative standard.
 - `roles.json` — who may change what.
@@ -74,6 +75,31 @@ Print the panel image spec for an issue:
 `python scripts/panel_spec.py 1` prints the pixel size for each panel in
 issue 1, from the page layout rules in `scripts/layout_sheet.py`. With no
 number it prints every issue. See [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
+It refuses symlinked inputs and files outside the repo, and validates script
+headings and spec fields before printing. A missing, empty, unreadable,
+oversized, invalid UTF-8 or wrong-type input, or a bad field such as a wrong
+type, unknown field, negative size, control character or very long value,
+prints plain lines naming the file or field. Bad arguments print one plain
+`Error:` line and exit 1 with no usage dump; a sole `--help` or `-h` prints
+usage.
+
+Run the panel art and lettering checks:
+
+`python scripts/art_check.py` checks that every scripted panel has an image at
+the exact size for its panel, that every image belongs to a scripted panel and
+that no stage image is duplicated. `python scripts/lettering_check.py` checks
+that every panel with speech, a caption or SFX has a lettering entry. A
+lettering entry must have a non-empty field line, and each caption, dialogue,
+SFX and lettering line must be at most 200 characters; duplicate panel ids and
+missing or extra entries fail.
+
+Both checks refuse symlinked scripts, lettering files, panel folders and images,
+and never read outside the repo. Missing, empty, unreadable, oversized, invalid
+UTF-8 or wrong-type inputs give plain lines naming the file. They also validate
+the script spec fields and panel fields with `scripts/panel_spec.py`, and print
+all problems in a stable order. They write no file, do not create bytecode and
+accept no arguments. Bad arguments print one plain `Error:` line and exit 1 with
+no usage dump; a sole `--help` or `-h` prints usage.
 
 Build the preview:
 
