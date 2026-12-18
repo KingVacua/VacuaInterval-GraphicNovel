@@ -42,6 +42,8 @@ jobs:
         run: python scripts/book_summary.py
       - name: Readiness report
         run: python scripts/readiness.py
+      - name: Issue status
+        run: python scripts/issue_status.py
       - name: Role checks
         env:
           ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
