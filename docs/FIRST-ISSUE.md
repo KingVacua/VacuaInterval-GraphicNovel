@@ -458,5 +458,18 @@ number to list every issue:
 python scripts/issue_status.py
 ```
 
-Add `--json` for machine-readable output. A missing or malformed issue folder
-prints one plain refusal line and exits 1. It never writes a file.
+The listing is sorted in numeric issue order, then other folder names by name.
+`--issue` takes an issue number or an issue folder name. If a folder has that
+exact name, it is used; otherwise a number maps to `issue-NN` (for example `3`
+or `issue-3` maps to `issue-03`). Folder names with spaces or unicode are
+plain lines too. A folder with no `script.md` gets a Next line with the exact
+missing file path. A folder with panels or lettering but no `script.md` gets
+the same Next line and does not crash. A file where an issue folder should be
+prints one plain refusal line and exits 1.
+
+Add `--json` for machine-readable output. The keys have a fixed order and the
+output has no timestamps or changing paths. A missing or malformed issue
+folder, a bad `--issue` value (missing, zero, negative, not a number, empty or
+a path outside `script/`), an unknown extra argument, and `--json` with a
+missing issue all print one plain `Error:` line and exit 1. They never print
+JSON with the error. It never writes a file.
