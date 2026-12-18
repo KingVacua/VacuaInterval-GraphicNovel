@@ -105,13 +105,18 @@ that exist (`script/`, `panels/`, `lettering/`, `story-bible/`) plus
 `roles.json` into one `.zip` or `.tar.gz` archive. It adds a JSON manifest with
 each file path, size and sha256, sorted. It skips `.git`, caches and files
 outside those paths, and refuses an `--out` path inside a copied folder. It
-prints one summary line.
+refuses to replace an existing archive unless `--force` is given. It skips
+symlinked files, folders and content folders, and refuses a symlink at
+`roles.json`. It builds the archive in a temp file and replaces the output only
+after it is complete. It prints one summary line.
 
 `python scripts/book_restore.py --from backup.zip --into restored/` restores
 into a folder that is empty or does not exist. It checks every file's size and
-sha256 against the manifest, refuses paths that would land outside the target,
-refuses a missing or bad manifest, and prints one plain line per refused
-problem. It writes only into the folder you pass.
+sha256 against the manifest before writing any file. It refuses paths that
+would land outside the target, missing or bad manifests, duplicate or unsorted
+manifest paths, unsupported archive entries and oversized manifests or files.
+It prints one plain line per refused problem and leaves the target unchanged on
+refusal. It writes only into the folder you pass.
 
 `python scripts/backup_roundtrip_check.py` builds a temp copy with a fake issue,
 backs it up, restores it to a second temp folder and compares every file byte
