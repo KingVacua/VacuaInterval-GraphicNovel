@@ -30,6 +30,7 @@ Run every check and all tests with `python scripts/check_all.py`.
 | preview build | The preview builder cannot create its output folder. |
 | book summary | The Page count line disagrees with the scripted pages. |
 | readiness | The Canon roles.json is missing or not valid JSON. |
+| issue status | A malformed issue folder under script/ is not a folder. |
 | doc truth | The check table in docs/CROSS-CHECK.md is stale. |
 | tests | A test in the test suite fails. |
 
@@ -38,8 +39,8 @@ Run every check and all tests with `python scripts/check_all.py`.
 The audit test also runs each check on a copy where its input is missing or
 invalid: a missing `roles.json` or workflow file, a missing `script/` folder, a
 missing issue script, lettering file or panel image, a missing canon source
-path, a malformed Canon `roles.json`, a missing `docs/CROSS-CHECK.md`, and a
-missing `tests/` folder. Each check must exit 1 with a plain message that names
+path, a malformed Canon `roles.json`, a malformed issue folder under `script/`,
+a missing `docs/CROSS-CHECK.md`, and a missing `tests/` folder. Each check must exit 1 with a plain message that names
 what is missing or wrong. It must not pass.
 
 ## Proposals

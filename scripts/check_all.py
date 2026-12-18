@@ -48,6 +48,7 @@ def build_checks():
         ("preview build", [sys.executable, "scripts/build_preview.py"]),
         ("book summary", [sys.executable, "scripts/book_summary.py"]),
         ("readiness", [sys.executable, "scripts/readiness.py"]),
+        ("issue status", [sys.executable, "scripts/issue_status.py"]),
         ("doc truth", [sys.executable, "scripts/doc_truth_check.py"]),
         ("tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"]),
     ]

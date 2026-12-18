@@ -91,6 +91,13 @@ Print the book summary:
 It prints issues, pages, panels scripted, panels with art and panels with
 lettering. It reports without failing on an empty repo.
 
+Print the next step for one issue:
+
+`python scripts/issue_status.py --issue 1` prints one plain line per fact for
+issue 1 and one `Next:` line with the next thing to do. With no issue number it
+lists every issue. `--json` prints the same facts as JSON. It never writes a
+file.
+
 ## Story and canon
 
 Shared lore lives in the `VacuaInterval-Canon` repo
