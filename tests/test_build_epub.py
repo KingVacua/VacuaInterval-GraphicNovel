@@ -363,20 +363,37 @@ class TestBuildEpub(unittest.TestCase):
         page_docs = [
             href for href in spine if href.startswith("page-")
         ]
-        self.assertEqual(len(page_docs), 0)
-        self.assertEqual(spine, ["cover.xhtml", "end.xhtml"])
+        expected_pages = 0
+        for script in sorted(root.glob("script/issue-*/script.md")):
+            expected_pages += len(
+                re.findall(
+                    r"^## Page \d+\s*$",
+                    script.read_text(encoding="utf-8"),
+                    re.M,
+                )
+            )
+        self.assertEqual(len(page_docs), expected_pages)
+        self.assertEqual(
+            spine,
+            ["cover.xhtml"]
+            + [f"page-{number:03d}.xhtml" for number in range(1, expected_pages + 1)]
+            + ["end.xhtml"],
+        )
         self.assertTrue(any(
             item["href"].startswith("cover")
             for item in manifest.values()
         ))
         cover = archive.read("OEBPS/cover.xhtml").decode("utf-8")
         self.assertIn(expected_title, cover)
-        self.assertIn("No pages yet.", cover)
+        if expected_pages == 0:
+            self.assertIn("No pages yet.", cover)
+        else:
+            self.assertNotIn("No pages yet.", cover)
         result = self.run_epub(root)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         line = result.stdout.strip()
-        self.assertIn("0 pages", line)
-        self.assertIn("0 images", line)
+        self.assertIn(f"{expected_pages} pages", line)
+        self.assertIn(f"{expected_pages} images", line)
         self.assertIn(f"{output.stat().st_size} bytes", line)
 
     def test_page_order_entries_breaks_and_navigation(self):
@@ -452,7 +469,7 @@ class TestBuildEpub(unittest.TestCase):
                 1
                 for name in archive.namelist()
                 if name.endswith(".xhtml")
-                and b'epub:type="pagebreak"' in archive.read(name)
+                and eub'epub:type="pagebreak"' in archive.read(name)
             ),
             3,
         )
