@@ -392,8 +392,15 @@ class TestBuildEpub(unittest.TestCase):
         result = self.run_epub(root)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         line = result.stdout.strip()
-        self.assertIn(f"{expected_pages} pages", line)
-        self.assertIn(f"{expected_pages} images", line)
+        page_word = "page" if expected_pages == 1 else "pages"
+        expected_images = sum(
+            1
+            for image in root.glob("panels/*/*")
+            if image.is_file()
+            and image.suffix.lower() in (".png", ".jpg", ".jpeg")
+        )
+        self.assertIn(f"{expected_pages} {page_word},", line)
+        self.assertIn(f"{expected_images} images", line)
         self.assertIn(f"{output.stat().st_size} bytes", line)
 
     def test_page_order_entries_breaks_and_navigation(self):
