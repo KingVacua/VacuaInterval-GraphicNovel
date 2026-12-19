@@ -144,15 +144,24 @@ Build the reader:
 `python scripts/build_reader.py`
 
 It writes one self-contained HTML file at `build/reader.html` (ignored by
-git) with a cover, every page in order, the page and issue section breaks the
-scripts define, and an end page. Panel images are embedded from `panels/` as
-data URLs, so the file needs no network. It uses inline styles, system fonts
-and no JavaScript or links out. Each page is its own screen-width section,
-text is 18 px, and the light and dark reading options follow the device
-setting. It prints one line with the page count, image count and output size.
-It refuses with one plain `Error:` line and exit 1 when a page is missing its
-image, a page file is empty, an image is not an allowed PNG or JPEG type, or
-the output would pass 20 MB. To open the reader from a run, open the run in
+git) with a cover, every page in reading order with its panels in script order,
+the page and issue section breaks the scripts define, and an end page. Panel
+images are embedded from `panels/` as data URLs, so the file needs no network.
+It uses inline styles, inline JavaScript, system fonts, no outside assets and
+no links out. The reader shows one screen at a time on a phone: it prints the
+page count, has Previous and Next buttons, a tap on the left or right half of
+a page and a swipe left or right on the page move one screen at a time, and a
+page-number selector jumps to any page. Each page fits the screen width with
+no sideways scroll: images keep their shape and wide pages scale down, panels
+are never cut, and long text wraps. Controls have 48 px minimum height and
+wrap on narrow screens. Body text is 18 px, captions and body text meet WCAG
+AAA contrast in both light and dark, and the light and dark reading options
+follow the device setting. All JavaScript is inline; no script tag may load
+from an outside address and no outside asset may appear. It is byte-for-byte
+reproducible. It prints one line with the page count, image count and output
+size. It refuses with one plain `Error:` line and exit 1 when a page is missing
+its image, a page file is empty, an image is not an allowed PNG or JPEG type,
+or the output would pass 20 MB. To open the reader from a run, open the run in
 Actions, download the `reader-<run_id>-<run_attempt>` artifact, unzip it and
 open `reader.html` in the phone browser. The existing preview artifact stays
 unchanged beside it.
