@@ -12,6 +12,7 @@ import io
 import os
 import stat
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -179,7 +180,16 @@ def has_symlink_component(path):
         current = current.parent
 
 
-def read_archive_bytes(url):
+def _deadline_timeout(deadline):
+    if deadline is None:
+        return TIMEOUT
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise ArchiveError("unreachable", "fetch timed out")
+    return min(TIMEOUT, max(0.01, remaining))
+
+
+def read_archive_bytes(url, deadline=None):
     problem = url_problem(url)
     if problem:
         raise ArchiveError("unreachable", problem)
@@ -237,7 +247,9 @@ def read_archive_bytes(url):
                 "User-Agent": "VacuaInterval-GraphicNovel-canon-sources-check"
             },
         )
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        with urllib.request.urlopen(
+            request, timeout=_deadline_timeout(deadline)
+        ) as response:
             header = response.headers.get("Content-Length")
             if header:
                 try:
@@ -250,7 +262,25 @@ def read_archive_bytes(url):
                         f"archive is too large ({declared} bytes; "
                         f"max {MAX_ARCHIVE_BYTES})",
                     )
-            data = response.read(MAX_ARCHIVE_BYTES + 1)
+            parts = []
+            total = 0
+            read_chunk = getattr(response, "read1", None) or response.read
+            while True:
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise ArchiveError("unreachable", "fetch timed out")
+                chunk = read_chunk(65536)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > MAX_ARCHIVE_BYTES:
+                    raise ArchiveError(
+                        "archive",
+                        f"archive is too large (over {MAX_ARCHIVE_BYTES} bytes)",
+                    )
+                parts.append(chunk)
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise ArchiveError("unreachable", "fetch timed out")
+            data = b"".join(parts)
     except ArchiveError:
         raise
     except urllib.error.HTTPError as exc:
@@ -263,7 +293,9 @@ def read_archive_bytes(url):
     except http.client.HTTPException as exc:
         reason = one_line(exc) or "HTTP error"
         raise ArchiveError("unreachable", reason)
-    except (OSError, TimeoutError, ValueError, UnicodeError) as exc:
+    except TimeoutError:
+        raise ArchiveError("unreachable", "fetch timed out")
+    except (OSError, ValueError, UnicodeError) as exc:
         reason = one_line(exc) or "cannot reach source"
         raise ArchiveError("unreachable", reason)
     if len(data) == 0:

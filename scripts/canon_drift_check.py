@@ -17,8 +17,10 @@ import json
 import os
 import re
 import stat
+import subprocess
 import sys
 import tempfile
+import time
 import urllib.parse
 import zipfile
 from pathlib import Path
@@ -43,6 +45,20 @@ DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PATH_PART_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 METADATA_FIELDS = ("generated_at", "source_urls")
+FETCH_TIMEOUT_SECONDS = 120
+MAX_FETCH_TIMEOUT_SECONDS = 240
+FETCH_TIMEOUT_ENV = "CANON_DRIFT_TIMEOUT"
+ISSUE_TITLE = "Canon sources changed upstream"
+ISSUE_MARKER = "Canon drift watch managed issue"
+ISSUE_LAST_HANDLED_PREFIX = "Last handled: "
+ISSUE_RECENT_SECONDS = 15 * 60
+ISSUE_STATE_PREFIXES = (
+    "Changed: ",
+    "Added: ",
+    "Removed: ",
+    "Missing upstream: ",
+)
+MAX_ISSUE_PATH_CHARS = 500
 
 
 class DriftError(Exception):
@@ -88,7 +104,7 @@ def parse_baseline_text(text):
         data = {}
         for key, value in pairs:
             if key in data:
-                raise ValueError(f"duplicate key {key!r}")
+                raise ValueError("duplicate key")
             data[key] = value
         return data
 
@@ -152,8 +168,7 @@ def parse_baseline_text(text):
     for key in sorted(urls, key=str):
         if key not in sources.REPOS:
             raise DriftError(
-                f"{BASELINE_SHOWN}: unknown field "
-                f"'source_urls.{sources.one_line(key)}'"
+                f"{BASELINE_SHOWN}: unknown field in 'source_urls'"
             )
     files = {}
     for key in sorted(data):
@@ -161,20 +176,18 @@ def parse_baseline_text(text):
             continue
         if split_baseline_key(key) is None:
             raise DriftError(
-                f"{BASELINE_SHOWN}: invalid path key "
-                f"'{sources.one_line(key)}'"
+                f"{BASELINE_SHOWN}: invalid path key"
             )
         value = data[key]
         if not isinstance(value, str):
             raise DriftError(
                 f"{BASELINE_SHOWN}: invalid JSON: hash for "
-                f"'{sources.one_line(key)}' must be text"
+                "a baseline entry must be text"
             )
         if not SHA256_RE.fullmatch(value):
             raise DriftError(
                 f"{BASELINE_SHOWN}: invalid JSON: hash for "
-                f"'{sources.one_line(key)}' must be 64 lowercase "
-                "hex characters"
+                "a baseline entry must be 64 lowercase hex characters"
             )
         files[key] = value
     return generated, urls, files
@@ -243,7 +256,26 @@ def pinned_keys():
     return sorted(keys)
 
 
-def collect_repo_hashes():
+def fetch_timeout_seconds():
+    raw = os.environ.get(FETCH_TIMEOUT_ENV, "").strip()
+    if not raw:
+        return float(FETCH_TIMEOUT_SECONDS)
+    try:
+        value = float(raw)
+    except ValueError:
+        raise DriftError(
+            f"{FETCH_TIMEOUT_ENV}: must be a positive number of seconds"
+        ) from None
+    if not (0 < value <= MAX_FETCH_TIMEOUT_SECONDS):
+        raise DriftError(
+            f"{FETCH_TIMEOUT_ENV}: must be a positive number of seconds"
+        )
+    return value
+
+
+def collect_repo_hashes(fetch_timeout=None):
+    if fetch_timeout is None:
+        fetch_timeout = fetch_timeout_seconds()
     hashes = {}
     missing = []
     errors = []
@@ -256,7 +288,8 @@ def collect_repo_hashes():
         urls[repo] = url
         shown = shown_source_url(url)
         try:
-            archive_bytes = sources.read_archive_bytes(url)
+            deadline = time.monotonic() + fetch_timeout
+            archive_bytes = sources.read_archive_bytes(url, deadline=deadline)
             present = sources.archive_paths(repo, url, archive_bytes)
             wanted = set(config["paths"])
             entries = {}
@@ -290,6 +323,14 @@ def collect_repo_hashes():
                             "archive",
                             f"archive entry '{path}' has a bad size",
                         )
+                    try:
+                        data.decode("utf-8")
+                    except UnicodeDecodeError:
+                        errors.append(
+                            f"Error: repo source file is not UTF-8: "
+                            f"{repo}: {path}"
+                        )
+                        continue
                     hashes[key] = hashlib.sha256(data).hexdigest()
         except sources.ArchiveError as exc:
             reason = sources.one_line(exc.message)
@@ -391,6 +432,325 @@ def write_baseline_atomic(root, payload):
                 pass
 
 
+def issue_path_text(value, limit=MAX_ISSUE_PATH_CHARS):
+    text = sources.one_line(str(value))
+    text = re.sub(r"[^A-Za-z0-9._/-]", "_", text)
+    if len(text) > limit:
+        if limit <= 3:
+            return "." * limit
+        text = text[: limit - 3] + "..."
+    return text
+
+
+def issue_body(state_lines, handled_at=None):
+    if handled_at is None:
+        handled_at = datetime.datetime.now(
+            datetime.timezone.utc
+        ).strftime("%Y-%m-%dT%H:%M:%SZ")
+    formatted = []
+    for line in state_lines:
+        prefix = next(
+            (item for item in ISSUE_STATE_PREFIXES if line.startswith(item)),
+            None,
+        )
+        if prefix is None:
+            formatted.append("    " + issue_path_text(line))
+        else:
+            formatted.append(
+                "    " + prefix + issue_path_text(line[len(prefix):])
+            )
+    lines = [
+        "Canon drift check found these changes against docs/CANON-BASELINE.json:",
+        "",
+        *formatted,
+        "",
+        "Review the canon change. To accept it, run:",
+        "    python scripts/canon_drift_check.py --update",
+        "and commit the new baseline.",
+        "",
+        ISSUE_MARKER,
+        ISSUE_LAST_HANDLED_PREFIX + handled_at,
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def is_managed_issue(body):
+    return any(
+        line.strip() == ISSUE_MARKER for line in body.splitlines()
+    )
+
+
+def parse_handled_at(body):
+    for line in body.splitlines():
+        cleaned = line.strip()
+        if not cleaned.startswith(ISSUE_LAST_HANDLED_PREFIX):
+            continue
+        value = cleaned[len(ISSUE_LAST_HANDLED_PREFIX):].strip()
+        try:
+            parsed = datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+        except ValueError:
+            return None
+        return parsed.replace(tzinfo=datetime.timezone.utc)
+    return None
+
+
+def classify_drift_output(text, code):
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if code == 0 and lines == ["No canon drift"]:
+        return "clean", []
+    if any(line.startswith("Error:") for line in lines):
+        return "error", []
+    state_lines = [
+        line for line in lines if line.startswith(ISSUE_STATE_PREFIXES)
+    ]
+    if code in (0, 1) and state_lines and len(state_lines) == len(lines):
+        return "drift", state_lines
+    return "error", []
+
+
+def gh_run(args):
+    try:
+        return subprocess.run(
+            ["gh", *args],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=60,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+
+
+def list_open_issues():
+    result = gh_run(
+        [
+            "issue",
+            "list",
+            "--state",
+            "open",
+            "--limit",
+            "100",
+            "--json",
+            "number,title,body",
+        ]
+    )
+    if result is None or result.returncode != 0:
+        return None
+    try:
+        data = json.loads(result.stdout)
+    except ValueError:
+        return None
+    if not isinstance(data, list):
+        return None
+    issues = []
+    for item in data:
+        if not isinstance(item, dict):
+            return None
+        number = item.get("number")
+        title = item.get("title")
+        body = item.get("body")
+        if (
+            isinstance(number, bool)
+            or not isinstance(number, int)
+            or not isinstance(title, str)
+            or not isinstance(body, str)
+        ):
+            return None
+        issues.append({"number": number, "title": title, "body": body})
+    return issues
+
+
+def issue_write_action(args, body):
+    try:
+        with tempfile.TemporaryDirectory(
+            prefix="canon-drift-issue-"
+        ) as folder:
+            path = Path(folder) / "body.md"
+            path.write_text(body, encoding="utf-8")
+            return gh_run([*args, "--body-file", str(path)])
+    except OSError:
+        return None
+
+
+def create_managed_issue(body):
+    result = issue_write_action(
+        ["issue", "create", "--title", ISSUE_TITLE], body
+    )
+    if result is None or result.returncode != 0:
+        return None
+    match = re.search(r"/issues/(\d+)\s*$", result.stdout.strip())
+    return int(match.group(1)) if match else 0
+
+
+def edit_managed_issue(number, body):
+    result = issue_write_action(["issue", "edit", str(number)], body)
+    return result is not None and result.returncode == 0
+
+
+def close_managed_issue(number):
+    result = gh_run(
+        [
+            "issue",
+            "close",
+            str(number),
+            "--comment",
+            "Canon sources match docs/CANON-BASELINE.json again.",
+        ]
+    )
+    return result is not None and result.returncode == 0
+
+
+def issue_action_error(message):
+    print(f"Error: {message}")
+    print("Decision: left issue unchanged (issue action failed)")
+    return 1
+
+
+def issue_action_main(args):
+    if len(args) != 2:
+        print("Error: --issue-action needs a result file and an exit code")
+        print("Decision: left issue unchanged (bad arguments)")
+        return 1
+    raw_file, raw_code = args
+    allowed = (
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-"
+    )
+    if (
+        not raw_file
+        or len(raw_file) > 200
+        or any(char not in allowed for char in raw_file)
+    ):
+        print("Error: --issue-action result file name is invalid")
+        print("Decision: left issue unchanged (bad arguments)")
+        return 1
+    rel = Path(raw_file)
+    if rel.is_absolute() or ".." in rel.parts:
+        print("Error: --issue-action result file name is invalid")
+        print("Decision: left issue unchanged (bad arguments)")
+        return 1
+    try:
+        code = int(raw_code)
+    except ValueError:
+        code = -1
+    if code not in (0, 1):
+        print("Error: --issue-action exit code must be 0 or 1")
+        print("Decision: left issue unchanged (bad arguments)")
+        return 1
+    text, error = safe_read_text(Path.cwd(), rel)
+    if error:
+        print("Error: cannot read canon drift result file")
+        print("Decision: left issue unchanged (bad result file)")
+        return 1
+    kind, state_lines = classify_drift_output(text, code)
+    if kind == "error":
+        print("Decision: left issue unchanged (check failed)")
+        return 1
+    issues = list_open_issues()
+    if issues is None:
+        return issue_action_error("cannot read open issues")
+    matching = sorted(
+        (item for item in issues if item["title"] == ISSUE_TITLE),
+        key=lambda item: item["number"],
+    )
+    managed = [
+        item for item in matching if is_managed_issue(item["body"])
+    ]
+    unowned = [
+        item for item in matching if not is_managed_issue(item["body"])
+    ]
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    def status(issue):
+        handled = parse_handled_at(issue["body"])
+        if handled is None:
+            return "unknown"
+        if (now - handled).total_seconds() < ISSUE_RECENT_SECONDS:
+            return "recent"
+        return "old"
+
+    if kind == "clean":
+        if not managed:
+            extra = ""
+            if unowned:
+                extra = f" (left {len(unowned)} unowned issue(s) open)"
+            print(f"Decision: no managed issue to close{extra}")
+            return 0
+        closed = []
+        skipped = []
+        for item in managed:
+            state = status(item)
+            if state == "old":
+                if not close_managed_issue(item["number"]):
+                    return issue_action_error(
+                        "cannot close canon drift issue"
+                    )
+                closed.append(item["number"])
+            else:
+                skipped.append((item["number"], state))
+        if closed:
+            label = "issue" if len(closed) == 1 else "issues"
+            numbers = ", ".join(f"#{number}" for number in closed)
+            if skipped:
+                skipped_numbers = ", ".join(
+                    f"#{number}" for number, _ in skipped
+                )
+                print(
+                    f"Decision: closed managed {label} {numbers}; "
+                    f"skipped {skipped_numbers}"
+                )
+            else:
+                print(f"Decision: closed managed {label} {numbers}")
+            return 0
+        number, state = skipped[0]
+        if state == "recent":
+            print(
+                f"Decision: skipped closing managed issue #{number} "
+                "(handled recently)"
+            )
+        else:
+            print(
+                f"Decision: skipped closing managed issue #{number} "
+                "(missing last handled time)"
+            )
+        return 0
+
+    if managed:
+        blocked = None
+        for item in managed:
+            state = status(item)
+            if state in ("recent", "unknown"):
+                blocked = (item["number"], state)
+                break
+        if blocked is not None:
+            number, state = blocked
+            if state == "recent":
+                print(
+                    f"Decision: skipped updating managed issue #{number} "
+                    "(handled recently)"
+                )
+            else:
+                print(
+                    f"Decision: skipped updating managed issue #{number} "
+                    "(missing last handled time)"
+                )
+            return code
+        target = managed[0]
+        if not edit_managed_issue(
+            target["number"], issue_body(state_lines)
+        ):
+            return issue_action_error("cannot update canon drift issue")
+        print(f"Decision: updated managed issue #{target['number']}")
+        return code
+    number = create_managed_issue(issue_body(state_lines))
+    if number is None:
+        return issue_action_error("cannot open canon drift issue")
+    if number:
+        print(f"Decision: opened managed issue #{number}")
+    else:
+        print("Decision: opened managed issue")
+    return code
+
+
 def main():
     argv = sys.argv[1:]
     for raw in argv:
@@ -398,6 +758,8 @@ def main():
         if problem:
             print(f"Error: {problem}")
             return 1
+    if argv[:1] == ["--issue-action"]:
+        return issue_action_main(argv[1:])
     if argv in (["-h"], ["--help"]):
         print(
             "Usage: python scripts/canon_drift_check.py [--update]"
@@ -417,6 +779,7 @@ def main():
             return 1
     root = Path.cwd()
     try:
+        fetch_timeout = fetch_timeout_seconds()
         if update:
             problem = baseline_write_problem(root)
             if problem:
@@ -427,7 +790,7 @@ def main():
     except DriftError as exc:
         print(f"Error: {exc}")
         return 1
-    urls, hashes, missing, errors = collect_repo_hashes()
+    urls, hashes, missing, errors = collect_repo_hashes(fetch_timeout)
     if errors:
         for line in sorted(set(errors)):
             print(line)
