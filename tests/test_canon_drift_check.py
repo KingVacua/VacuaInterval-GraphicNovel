@@ -10,8 +10,11 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 import zipfile
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
@@ -31,9 +34,71 @@ CANON_PREFIX = "VacuaInterval-Canon-main"
 ENV_KEYS = (
     "VACUAINTERVAL_ARCHIVE_URL",
     "CANON_ARCHIVE_URL",
+    "CANON_DRIFT_TIMEOUT",
     "PYTHONHASHSEED",
     "PYTHONDONTWRITEBYTECODE",
 )
+
+ISSUE_TITLE = "Canon sources changed upstream"
+ISSUE_MARKER = "Canon drift watch managed issue"
+
+FAKE_GH = '''#!/usr/bin/env python3
+import json
+import os
+import sys
+from pathlib import Path
+
+args = sys.argv[1:]
+state_path = Path(os.environ["FAKE_GH_STATE"])
+log_path = Path(os.environ["FAKE_GH_LOG"])
+if state_path.exists():
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+else:
+    state = {"next_number": 1, "issues": []}
+with log_path.open("a", encoding="utf-8") as handle:
+    handle.write(json.dumps(args) + "\\n")
+
+def save():
+    state_path.write_text(json.dumps(state), encoding="utf-8")
+
+if args[:2] == ["issue", "list"]:
+    print(json.dumps([
+        {"number": item["number"], "title": item["title"], "body": item["body"]}
+        for item in state["issues"]
+        if item.get("state", "open") == "open"
+    ]))
+elif args[:2] == ["issue", "create"]:
+    title = args[args.index("--title") + 1]
+    body_path = args[args.index("--body-file") + 1]
+    body = Path(body_path).read_text(encoding="utf-8")
+    number = state.get("next_number", 1)
+    state["next_number"] = number + 1
+    state["issues"].append(
+        {"number": number, "title": title, "body": body, "state": "open"}
+    )
+    save()
+    print(
+        "https://github.com/KingVacua/VacuaInterval-GraphicNovel/issues/%d"
+        % number
+    )
+elif args[:2] == ["issue", "edit"]:
+    number = int(args[2])
+    body_path = args[args.index("--body-file") + 1]
+    body = Path(body_path).read_text(encoding="utf-8")
+    for item in state["issues"]:
+        if item["number"] == number:
+            item["body"] = body
+    save()
+elif args[:2] == ["issue", "close"]:
+    number = int(args[2])
+    for item in state["issues"]:
+        if item["number"] == number:
+            item["state"] = "closed"
+    save()
+else:
+    print("unsupported fake gh command: %s" % " ".join(args), file=sys.stderr)
+    raise SystemExit(2)
+'''
 
 
 def pinned_keys():
@@ -57,7 +122,7 @@ class DriftFixture(unittest.TestCase):
         self.canon_zip = self.base / "canon.zip"
         self.write_archives()
 
-    def archive_bytes(self, prefix, paths, overrides=None):
+    def archive_bytes(self, prefix, paths, overrides=None, compression=zipfile.ZIP_STORED):
         files = {path: f"v1 content for {path}\n".encode("utf-8") for path in paths}
         for path, content in (overrides or {}).items():
             if content is None:
@@ -67,7 +132,7 @@ class DriftFixture(unittest.TestCase):
             else:
                 files[path] = content.encode("utf-8")
         data = io.BytesIO()
-        with zipfile.ZipFile(data, "w") as archive:
+        with zipfile.ZipFile(data, "w", compression=compression) as archive:
             for path in sorted(files):
                 archive.writestr(f"{prefix}/{path}", files[path])
         return data.getvalue()
@@ -88,7 +153,7 @@ class DriftFixture(unittest.TestCase):
             )
         )
 
-    def run_drift(self, args=(), env_extra=None, cwd=None, seed=None):
+    def run_drift(self, args=(), env_extra=None, cwd=None, seed=None, timeout=30):
         env = os.environ.copy()
         for key in ENV_KEYS:
             env.pop(key, None)
@@ -106,8 +171,63 @@ class DriftFixture(unittest.TestCase):
             capture_output=True,
             text=True,
             check=False,
-            timeout=30,
+            timeout=timeout,
         )
+
+    def make_fake_gh(self):
+        bin_dir = self.base / "bin"
+        bin_dir.mkdir(exist_ok=True)
+        gh = bin_dir / "gh"
+        gh.write_text(FAKE_GH, encoding="utf-8")
+        gh.chmod(0o755)
+        state = self.base / "gh-state.json"
+        log = self.base / "gh-log.jsonl"
+        return bin_dir, state, log
+
+    def run_issue_action(self, output, code=0, bin_dir=None, state=None, log=None):
+        if bin_dir is None or state is None or log is None:
+            bin_dir, state, log = self.make_fake_gh()
+        (self.root / "drift.txt").write_text(output, encoding="utf-8")
+        env = os.environ.copy()
+        for key in ENV_KEYS:
+            env.pop(key, None)
+        env["PATH"] = str(bin_dir) + os.pathsep + env.get("PATH", "")
+        env["FAKE_GH_STATE"] = str(state)
+        env["FAKE_GH_LOG"] = str(log)
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(DRIFT),
+                "--issue-action",
+                "drift.txt",
+                str(code),
+            ],
+            cwd=self.root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=15,
+        )
+        return result, state, log
+
+    def read_gh_state(self, state):
+        if not state.exists():
+            return {"next_number": 1, "issues": []}
+        return json.loads(state.read_text(encoding="utf-8"))
+
+    def write_gh_state(self, state, data):
+        state.write_text(json.dumps(data), encoding="utf-8")
+
+    def gh_calls(self, log):
+        if not log.exists():
+            return []
+        return [
+            json.loads(line)
+            for line in log.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
 
     def assert_plain_error(self, result, needle=None):
         combined = result.stdout + result.stderr
@@ -420,6 +540,406 @@ class TestCanonDriftCheck(DriftFixture):
         self.baseline.write_text(duplicate, encoding="utf-8")
         result = self.run_drift()
         self.assert_plain_error(result, "duplicate key")
+
+    def test_large_source_file_is_refused(self):
+        self.make_baseline()
+        before = self.baseline.read_bytes()
+        huge = b"\0" * (50 * 1024 * 1024)
+        self.book_zip.write_bytes(
+            self.archive_bytes(
+                BOOK_PREFIX,
+                SOURCES.REPOS[BOOK_REPO]["paths"],
+                {"canon/BRAIN.md": huge},
+                compression=zipfile.ZIP_DEFLATED,
+            )
+        )
+        result = self.run_drift()
+        self.assert_plain_error(result, "repo archive is not usable")
+        self.assertIn("too large", result.stdout)
+        self.assertNotIn("No canon drift", result.stdout)
+        self.assertNotIn("Changed:", result.stdout)
+        self.assertEqual(self.baseline.read_bytes(), before)
+
+    def test_non_utf8_source_file_is_refused(self):
+        self.make_baseline()
+        before = self.baseline.read_bytes()
+        self.write_archives({"canon/BRAIN.md": b"\xff\xfe\x80bad\n"})
+        for args in ((), ("--update",)):
+            with self.subTest(args=args):
+                result = self.run_drift(args)
+                self.assert_plain_error(result, "not UTF-8")
+                self.assertNotIn("No canon drift", result.stdout)
+                self.assertNotIn("Changed:", result.stdout)
+                self.assertEqual(self.baseline.read_bytes(), before)
+
+    def test_empty_source_file_is_refused(self):
+        self.make_baseline()
+        before = self.baseline.read_bytes()
+        self.write_archives({"canon/BRAIN.md": b""})
+        for args in ((), ("--update",)):
+            with self.subTest(args=args):
+                result = self.run_drift(args)
+                self.assert_plain_error(result, "source file is empty")
+                self.assertNotIn("No canon drift", result.stdout)
+                self.assertEqual(self.baseline.read_bytes(), before)
+
+    def test_html_200_response_is_refused(self):
+        self.make_baseline()
+        before = self.baseline.read_bytes()
+        page = b"<html><body>Error: page not found</body></html>"
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format, *args):
+                pass
+
+            def do_GET(self):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.send_header("Content-Length", str(len(page)))
+                self.end_headers()
+                self.wfile.write(page)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.daemon_threads = True
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        port = server.server_address[1]
+        result = self.run_drift(
+            env_extra={
+                "VACUAINTERVAL_ARCHIVE_URL": (
+                    f"http://127.0.0.1:{port}/canon.zip"
+                )
+            }
+        )
+        self.assert_plain_error(result, "repo archive is not usable")
+        self.assertNotIn("page not found", result.stdout)
+        self.assertNotIn("No canon drift", result.stdout)
+        self.assertEqual(self.baseline.read_bytes(), before)
+
+    def test_hanging_and_slow_sources_time_out_without_drift(self):
+        self.make_baseline()
+        before = self.baseline.read_bytes()
+        stop = threading.Event()
+        payload = b"PK\x03\x04" + b"a" * 5000
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format, *args):
+                pass
+
+            def do_GET(self):
+                if self.path == "/hang.zip":
+                    stop.wait(30)
+                    return
+                if self.path == "/slow.zip":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/zip")
+                    self.send_header("Content-Length", str(len(payload)))
+                    self.end_headers()
+                    for byte in payload:
+                        if stop.is_set():
+                            break
+                        try:
+                            self.wfile.write(bytes([byte]))
+                            self.wfile.flush()
+                        except OSError:
+                            break
+                        time.sleep(0.05)
+                    return
+                self.send_error(404)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        server.daemon_threads = True
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.addCleanup(stop.set)
+        port = server.server_address[1]
+        for name in ("/hang.zip", "/slow.zip"):
+            with self.subTest(name=name):
+                started = time.monotonic()
+                result = self.run_drift(
+                    env_extra={
+                        "VACUAINTERVAL_ARCHIVE_URL": (
+                            f"http://127.0.0.1:{port}{name}"
+                        ),
+                        "CANON_DRIFT_TIMEOUT": "1",
+                    },
+                    timeout=8,
+                )
+                elapsed = time.monotonic() - started
+                self.assertLess(elapsed, 5, result.stdout + result.stderr)
+                self.assert_plain_error(result, "repo cannot be reached")
+                self.assertNotIn("No canon drift", result.stdout)
+                for prefix in (
+                    "Changed: ",
+                    "Added: ",
+                    "Removed: ",
+                    "Missing upstream: ",
+                ):
+                    self.assertNotIn(prefix, result.stdout)
+                self.assertEqual(self.baseline.read_bytes(), before)
+
+    def test_baseline_problems_are_plain_and_do_not_echo_paths(self):
+        urls = {
+            BOOK_REPO: "https://example.invalid/book.zip",
+            CANON_REPO: "https://example.invalid/canon.zip",
+        }
+        valid = {"generated_at": "2026-12-19", "source_urls": urls}
+        duplicate = (
+            '{"generated_at": "2026-12-19", '
+            '"source_urls": ' + json.dumps(urls) + ", "
+            '"KingVacua/VacuaInterval/canon/bad@dup": '
+            '"' + "a" * 64 + '", '
+            '"KingVacua/VacuaInterval/canon/bad@dup": '
+            '"' + "b" * 64 + '"}'
+        )
+        cases = {
+            "empty": "",
+            "not json": "not json",
+            "duplicate key": duplicate,
+            "null hash": json.dumps(
+                {**valid, f"{BOOK_REPO}/canon/BRAIN.md": None}
+            ),
+            "empty hash": json.dumps(
+                {**valid, f"{BOOK_REPO}/canon/BRAIN.md": ""}
+            ),
+            "absolute path": json.dumps(
+                {**valid, "/etc/passwd": "a" * 64}
+            ),
+            "dotdot path": json.dumps(
+                {**valid, f"{BOOK_REPO}/../../secret": "a" * 64}
+            ),
+            "bad path chars": json.dumps(
+                {
+                    **valid,
+                    f"{BOOK_REPO}/canon/bad@path`x<y>": "a" * 64,
+                }
+            ),
+        }
+        hidden = (
+            "/etc/passwd",
+            "../secret",
+            "bad@",
+            "@dup",
+            "bad@path",
+            "KingVacua/VacuaInterval/canon/BRAIN.md",
+            str(self.base),
+        )
+        for label, text in cases.items():
+            with self.subTest(label=label):
+                self.baseline.write_text(text, encoding="utf-8")
+                result = self.run_drift()
+                self.assert_plain_error(result, "CANON-BASELINE.json")
+                combined = result.stdout + result.stderr
+                for token in hidden:
+                    self.assertNotIn(token, combined)
+                self.assertNotIn("@", combined)
+                self.assertNotIn("`", combined)
+
+    def test_issue_body_sanitizes_hostile_paths(self):
+        bin_dir, state, log = self.make_fake_gh()
+        hostile = "canon/bad`tick<script>@someone" + "x" * 520
+        result, state, log = self.run_issue_action(
+            f"Changed: {BOOK_REPO}/{hostile}\n",
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stderr.strip(), "", result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertTrue(lines[-1].startswith("Decision: opened managed issue"), lines)
+        data = self.read_gh_state(state)
+        self.assertEqual(len(data["issues"]), 1)
+        body = data["issues"][0]["body"]
+        self.assertIn(ISSUE_MARKER, body)
+        self.assertIn("Last handled: ", body)
+        for token in ("@", "`", "<", ">", "http://", "https://"):
+            self.assertNotIn(token, body)
+        changed = next(
+            line for line in body.splitlines() if "Changed:" in line
+        )
+        shown = changed.split("Changed: ", 1)[1]
+        self.assertRegex(shown, r"^[A-Za-z0-9._/-]+$")
+        self.assertLessEqual(len(shown), 500)
+        self.assertLess(len(body), 1200)
+
+    def test_clean_run_never_closes_unowned_issue_and_says_decision(self):
+        bin_dir, state, log = self.make_fake_gh()
+        self.write_gh_state(
+            state,
+            {
+                "next_number": 2,
+                "issues": [
+                    {
+                        "number": 1,
+                        "title": ISSUE_TITLE,
+                        "body": "opened by hand\n",
+                        "state": "open",
+                    }
+                ],
+            },
+        )
+        result, state, log = self.run_issue_action(
+            "No canon drift\n",
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertTrue(lines[-1].startswith("Decision:"), lines)
+        data = self.read_gh_state(state)
+        self.assertEqual(data["issues"][0]["state"], "open")
+        self.assertFalse(
+            any(call[:2] == ["issue", "close"] for call in self.gh_calls(log))
+        )
+
+    def test_clean_run_closes_only_managed_issue_and_says_decision(self):
+        bin_dir, state, log = self.make_fake_gh()
+        owned_body = (
+            "old drift\n\n"
+            f"{ISSUE_MARKER}\n"
+            "Last handled: 2000-01-01T00:00:00Z\n"
+        )
+        self.write_gh_state(
+            state,
+            {
+                "next_number": 3,
+                "issues": [
+                    {
+                        "number": 1,
+                        "title": ISSUE_TITLE,
+                        "body": owned_body,
+                        "state": "open",
+                    },
+                    {
+                        "number": 2,
+                        "title": ISSUE_TITLE,
+                        "body": "opened by hand\n",
+                        "state": "open",
+                    },
+                ],
+            },
+        )
+        result, state, log = self.run_issue_action(
+            "No canon drift\n",
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertTrue(lines[-1].startswith("Decision:"), lines)
+        self.assertIn("#1", lines[-1])
+        data = self.read_gh_state(state)
+        by_number = {item["number"]: item for item in data["issues"]}
+        self.assertEqual(by_number[1]["state"], "closed")
+        self.assertEqual(by_number[2]["state"], "open")
+        close_calls = [
+            call for call in self.gh_calls(log) if call[:2] == ["issue", "close"]
+        ]
+        self.assertEqual(len(close_calls), 1)
+        self.assertEqual(close_calls[0][2], "1")
+
+    def test_second_overlapping_run_skips_issue_actions(self):
+        bin_dir, state, log = self.make_fake_gh()
+        first, state, log = self.run_issue_action(
+            f"Changed: {BOOK_REPO}/canon/BRAIN.md\n",
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
+        data = self.read_gh_state(state)
+        self.assertEqual(len(data["issues"]), 1)
+        body_after_first = data["issues"][0]["body"]
+
+        second, state, log = self.run_issue_action(
+            "No canon drift\n",
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+        second_lines = second.stdout.strip().splitlines()
+        self.assertTrue(
+            second_lines[-1].startswith("Decision: skipped closing"),
+            second_lines,
+        )
+        data = self.read_gh_state(state)
+        self.assertEqual(data["issues"][0]["state"], "open")
+        self.assertEqual(data["issues"][0]["body"], body_after_first)
+        self.assertFalse(
+            any(call[:2] == ["issue", "close"] for call in self.gh_calls(log))
+        )
+
+        third, state, log = self.run_issue_action(
+            f"Added: {BOOK_REPO}/canon/BRAIN.md\n",
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(third.returncode, 0, third.stdout + third.stderr)
+        third_lines = third.stdout.strip().splitlines()
+        self.assertTrue(
+            third_lines[-1].startswith("Decision: skipped updating"),
+            third_lines,
+        )
+        data = self.read_gh_state(state)
+        self.assertEqual(data["issues"][0]["body"], body_after_first)
+        self.assertFalse(
+            any(call[:2] == ["issue", "edit"] for call in self.gh_calls(log))
+        )
+
+    def test_failed_check_leaves_managed_issue_open(self):
+        bin_dir, state, log = self.make_fake_gh()
+        owned_body = (
+            "old drift\n\n"
+            f"{ISSUE_MARKER}\n"
+            "Last handled: 2000-01-01T00:00:00Z\n"
+        )
+        self.write_gh_state(
+            state,
+            {
+                "next_number": 2,
+                "issues": [
+                    {
+                        "number": 1,
+                        "title": ISSUE_TITLE,
+                        "body": owned_body,
+                        "state": "open",
+                    }
+                ],
+            },
+        )
+        result, state, log = self.run_issue_action(
+            "Error: repo cannot be reached: "
+            "KingVacua/VacuaInterval: fetch timed out\n",
+            code=1,
+            bin_dir=bin_dir,
+            state=state,
+            log=log,
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        lines = result.stdout.strip().splitlines()
+        self.assertEqual(lines[-1], "Decision: left issue unchanged (check failed)")
+        data = self.read_gh_state(state)
+        self.assertEqual(data["issues"][0]["state"], "open")
+        self.assertEqual(self.gh_calls(log), [])
+
+    def test_workflow_serializes_runs_and_uses_issue_action(self):
+        workflow = (
+            REPO / ".github" / "workflows" / "canon-drift.yml"
+        ).read_text(encoding="utf-8")
+        self.assertIn("group: canon-drift", workflow)
+        self.assertIn("cancel-in-progress: false", workflow)
+        self.assertIn("timeout-minutes: 10", workflow)
+        self.assertIn("--issue-action drift.txt", workflow)
+        self.assertNotIn("gh issue close", workflow)
 
     def test_output_is_deterministic_under_hash_seeds(self):
         data = self.make_baseline()
