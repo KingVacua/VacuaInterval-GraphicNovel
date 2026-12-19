@@ -365,6 +365,7 @@ class TestCiWorkflowShape(unittest.TestCase):
             "Lettering checks",
             "Panel art checks",
             "Preview build",
+            "Reader build",
             "Wiring check",
             "Book summary",
             "Issue status",
@@ -374,6 +375,7 @@ class TestCiWorkflowShape(unittest.TestCase):
             "Tests",
             "Build preview for artifact",
             "Upload preview artifact",
+            "Upload reader artifact",
         ):
             self.assertIn(wanted, check_names)
         self.assertNotIn("Check all", check_names)
@@ -395,6 +397,7 @@ class TestCiWorkflowShape(unittest.TestCase):
         }
         self.assertIn("scripts/backup_roundtrip_check.py", all_tokens)
         self.assertIn("scripts/build_preview.py", all_tokens)
+        self.assertIn("scripts/build_reader.py", all_tokens)
         for token in covered_scripts():
             self.assertIn(token, all_tokens)
         self.assertTrue(
@@ -410,6 +413,8 @@ class TestCiWorkflowShape(unittest.TestCase):
             if step.get("name") == "Build preview for artifact"
         )
         self.assertNotIn("build_preview.py", artifact.get("run", ""))
+        self.assertIn("name: reader-${{ github.run_id }}-${{ github.run_attempt }}", self.text)
+        self.assertIn("path: build/reader.html", self.text)
 
     def test_workflow_runs_on_every_push_and_pull_request(self):
         before_jobs = self.text.split("\njobs:\n", 1)[0]
