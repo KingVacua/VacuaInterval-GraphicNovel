@@ -162,10 +162,13 @@ class TestCanonRefCheck(unittest.TestCase):
         result = self.run_check(root)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_empty_script_passes(self):
+    def test_empty_script_fails_and_names_the_file(self):
         root = self.make_repo(empty_script=True)
         result = self.run_check(root)
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("script/issue-01/script.md", result.stdout)
+        self.assertIn("empty", result.stdout)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
 
     def test_unreachable_source_fails_with_plain_line(self):
         root = self.make_repo("CHR-001")

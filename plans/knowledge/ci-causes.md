@@ -79,3 +79,35 @@ had no small direct test that a failing test file makes it fail.
 - Prevention rule: when a check gains a new rule, add or extend a direct
   failure test for that rule and a break in the check audit in the same pull
   request.
+
+## Cause: checks trusted hostile inputs and skipped broken files
+
+The readiness and canon checks followed symlinks outside the repo, accepted
+empty or invalid UTF-8 files as empty text, read oversized archives into
+memory, and accepted duplicate or wrong-type JSON fields. A broken issue file
+could stop checks on other issues, and bad flags printed usage dumps. The
+shared helpers in `scripts/panel_spec.py` already refused some of these, but
+the five readiness and canon checks did not apply them to every input.
+
+- Prevention rule: reuse `scripts/panel_spec.py` safe reads and path helpers,
+  and set `sys.dont_write_bytecode = True` before local imports, so checks stay
+  read-only and never write bytecode into the book.
+- Prevention rule: a check must refuse missing, empty, unreadable, invalid
+  UTF-8, wrong-type, oversized and symlinked inputs with one plain line naming
+  the path, and must keep checking other files. Never weaken a check or skip a
+  broken input to make a case pass.
+- Prevention rule: validate JSON with duplicate-key detection, known fields,
+  exact types and bounded names, titles, permissions, IDs and lines. Allow
+  unicode in story prose but reject it in metadata, IDs and archive entry
+  names as the schema requires.
+- Prevention rule: validate archives before use: entry count, per-entry and
+  total size caps, safe paths, no duplicate or symlink entries, strict UTF-8
+  entry text and a valid roles file. Refuse bad arguments with one plain
+  `Error:` line and exit 1, with no usage dump.
+- Prevention rule: every hardened check must give byte-identical sorted
+  output under two `PYTHONHASHSEED` values, and its tests must prove broken,
+  symlinked, oversized, unreadable, invalid-byte and malformed-field inputs
+  fail without a traceback while a valid book and real canon pass.
+- Prevention rule: canon and story text are owned by Jermont, who alone sets
+  LOCKED. Report canon faults as findings and do not edit canon or story files
+  to make a check green.
