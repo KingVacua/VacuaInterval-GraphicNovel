@@ -3,9 +3,9 @@
 This audit covers `scripts/canon_ref_check.py`,
 `scripts/canon_sources_check.py` and `scripts/doc_truth_check.py` on temp
 copies and hostile inputs. Each row is one risk: checked and already safe, or
-fixed in this change. Coverage is in
-`tests/test_doc_truth_hardening.py`. Every fixed row has a test that failed on
-the old scripts and passes now.
+fixed in this change. Coverage is in the test
+module `tests/test_doc_truth_hardening` (Python file). Every fixed row has a
+test that failed on the old scripts and passes now.
 
 | Risk | File | Fix | Test name | Result |
 | --- | --- | --- | --- | --- |
