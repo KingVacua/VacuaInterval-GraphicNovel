@@ -1,0 +1,548 @@
+#!/usr/bin/env python3
+"""Build one self-contained, phone-readable HTML reader at build/reader.html.
+
+Usage:
+  python scripts/build_reader.py
+
+The reader contains a cover, every scripted page in reading order, the page
+and issue breaks the scripts define, and an end page. Panel images are embedded
+from the repository as data URLs. The file uses no JavaScript, no outside
+fonts and no links out. Run it from the repository root.
+"""
+import base64
+import html
+import os
+import re
+import stat
+import sys
+import tempfile
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from panel_spec import (  # noqa: E402
+    has_symlink_component,
+    is_unreadable_dir,
+    is_within,
+)
+
+PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
+PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
+STAGE_PREF = {"colors": 0, "inks": 1, "pencils": 2, "flats": 3}
+ALLOWED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MAX_PAGE_FILE_BYTES = 8 * 1024 * 1024
+MAX_OUTPUT_BYTES = 20_000_000
+OUTPUT_REL = Path("build") / "reader.html"
+
+
+def fail(message):
+    print(f"Error: {message}")
+    sys.exit(1)
+
+
+def has_control(value):
+    return any(ord(char) < 32 or ord(char) == 127 for char in value)
+
+
+def argument_problem(raw):
+    if len(raw) > 4096:
+        return "argument is too long"
+    if has_control(raw):
+        return "argument contains control characters"
+    return None
+
+
+def issue_sort_key(name):
+    match = re.fullmatch(r"issue-(\d+)", name)
+    if match:
+        return (0, int(match.group(1)), name)
+    return (1, 0, name)
+
+
+def is_empty_issue_dir(issue_dir):
+    try:
+        entries = [p for p in issue_dir.iterdir() if p.name != ".gitkeep"]
+    except OSError:
+        return False
+    return not entries
+
+
+def read_page_file(root, rel):
+    """Read one issue script inside the repo or exit with one plain Error."""
+    shown = rel.as_posix()
+    if has_symlink_component(root, rel):
+        fail(f"{shown}: path is a symlink; refusing to read outside the repo")
+    if not is_within(root, rel):
+        fail(f"{shown}: path is outside the repository")
+    try:
+        info = rel.stat()
+    except FileNotFoundError:
+        fail(f"{shown} is not found")
+    except OSError as exc:
+        fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
+    if not stat.S_ISREG(info.st_mode):
+        fail(f"{shown}: not a regular file")
+    if info.st_size == 0:
+        fail(f"{shown}: page file is empty")
+    if info.st_size > MAX_PAGE_FILE_BYTES:
+        fail(f"{shown}: page file is too large ({info.st_size} bytes)")
+    if (info.st_mode & 0o444) == 0:
+        fail(f"{shown}: cannot read: permission denied")
+    try:
+        data = rel.read_bytes()
+    except OSError as exc:
+        fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        fail(f"{shown}: not valid UTF-8: {exc}")
+    if not text.strip():
+        fail(f"{shown}: page file is empty")
+    return text
+
+
+def parse_issue_text(shown, text):
+    """Return the title and pages with panels in reading order."""
+    title = ""
+    pages = []
+    page = None
+    panel = None
+    for line in text.splitlines():
+        if not title and line.startswith("# ") and page is None:
+            title = line[2:].strip()
+            continue
+        page_match = PAGE_RE.match(line)
+        if page_match:
+            page = {
+                "number": int(page_match.group(1)),
+                "panels": [],
+                "notes": [],
+            }
+            pages.append(page)
+            panel = None
+            continue
+        panel_match = PANEL_RE.match(line)
+        if panel_match:
+            if page is None:
+                fail(f"{shown}: panel appears before any page heading")
+            panel = {"number": int(panel_match.group(1)), "lines": []}
+            page["panels"].append(panel)
+            continue
+        if line.startswith("## "):
+            page = None
+            panel = None
+            continue
+        if line.startswith("#"):
+            panel = None
+            continue
+        if not line.strip():
+            continue
+        if panel is not None:
+            panel["lines"].append(line.rstrip())
+        elif page is not None:
+            page["notes"].append(line.rstrip())
+    for page in pages:
+        if not page["panels"] and not page["notes"]:
+            fail(f"{shown}: page {page['number']} is empty")
+    return title, pages
+
+
+def parse_lettering(shown, text):
+    entries = {}
+    page = None
+    key = None
+    buffer = []
+
+    def flush():
+        nonlocal key, buffer
+        if key is not None:
+            entries[key] = "\n".join(buffer).strip()
+        key = None
+        buffer = []
+
+    for line in text.splitlines():
+        page_match = PAGE_RE.match(line)
+        if page_match:
+            flush()
+            page = int(page_match.group(1))
+            continue
+        panel_match = PANEL_RE.match(line)
+        if panel_match:
+            flush()
+            key = (page, int(panel_match.group(1)))
+            continue
+        if line.startswith("#"):
+            flush()
+            continue
+        if key is not None and line.strip():
+            buffer.append(line.rstrip())
+    flush()
+    return entries
+
+
+def read_lettering(root, issue):
+    rel = Path("lettering") / f"{issue}.md"
+    if has_symlink_component(root, rel):
+        return {}
+    if not is_within(root, rel) or not rel.is_file():
+        return {}
+    try:
+        info = rel.stat()
+        if (info.st_mode & 0o444) == 0 or info.st_size == 0:
+            return {}
+        text = rel.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return {}
+    return parse_lettering(rel.as_posix(), text)
+
+
+def image_type(data):
+    if data.startswith(PNG_SIGNATURE):
+        return "image/png"
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    return None
+
+
+def find_panel_images(root, issue, panel_locations):
+    """Return panel index -> embedded data URL, or exit on a bad image.
+
+    Any image named for a scripted panel must be an allowed PNG or JPEG. A
+    missing image for any scripted panel is refused.
+    """
+    panel_numbers = sorted(panel_locations)
+    panels_dir = root / "panels" / issue
+    images = {}
+    bad = {}
+    if panels_dir.is_symlink():
+        fail(
+            f"panels/{issue}: path is a symlink; refusing to read outside the repo"
+        )
+    if not panels_dir.exists() or not panels_dir.is_dir():
+        for number in sorted(panel_numbers):
+            fail(
+                f"script/{issue}/script.md: {panel_locations[number]} "
+                "is missing its image"
+            )
+        return images
+    if not is_within(root, panels_dir):
+        fail(f"panels/{issue}: path is outside the repository")
+    if is_unreadable_dir(panels_dir):
+        fail(f"panels/{issue}: cannot read folder: permission denied")
+    pattern = re.compile(
+        rf"^{re.escape(issue)}_p(\d{{2,3}})_"
+        r"(pencils|inks|colors|flats)\.([A-Za-z0-9]+)$"
+    )
+    try:
+        paths = sorted(panels_dir.rglob("*"))
+    except OSError as exc:
+        fail(f"panels/{issue}: cannot read folder: {exc.strerror or 'cannot read'}")
+    wanted = set(panel_numbers)
+    for path in paths:
+        match = pattern.match(path.name)
+        if not match:
+            continue
+        number = int(match.group(1))
+        if number not in wanted:
+            continue
+        shown = path.as_posix()
+        if path.is_symlink() or has_symlink_component(root, path):
+            fail(f"{shown}: path is a symlink; refusing to read outside the repo")
+        if not is_within(root, path):
+            fail(f"{shown}: path is outside the repository")
+        if not path.is_file():
+            continue
+        suffix = path.suffix.lower()
+        if suffix not in ALLOWED_IMAGE_SUFFIXES:
+            bad.setdefault(
+                number,
+                f"{shown}: image is not an allowed type (PNG or JPEG only)",
+            )
+            continue
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
+        mime = image_type(data)
+        if mime is None:
+            bad.setdefault(
+                number,
+                f"{shown}: image is not an allowed type (PNG or JPEG only)",
+            )
+            continue
+        stage = match.group(2)
+        candidate = (
+            STAGE_PREF.get(stage, 9),
+            shown,
+            f"data:{mime};base64,"
+            + base64.b64encode(data).decode("ascii"),
+        )
+        current = images.get(number)
+        if current is None or candidate[:2] < current[:2]:
+            images[number] = candidate
+    for number in sorted(panel_numbers):
+        if number in bad:
+            fail(bad[number])
+        if number not in images:
+            fail(
+                f"script/{issue}/script.md: {panel_locations[number]} "
+                "is missing its image"
+            )
+    return {number: images[number][2] for number in images}
+
+
+def collect_issues(root):
+    script_dir = root / "script"
+    if has_symlink_component(root, script_dir):
+        fail("script/: folder is a symlink; refusing to read outside the repo")
+    if not script_dir.exists():
+        fail("script/: folder is missing")
+    if not script_dir.is_dir():
+        fail("script/: not a folder")
+    if is_unreadable_dir(script_dir):
+        fail("script/: cannot read folder: permission denied")
+    try:
+        entries = sorted(
+            (
+                path
+                for path in script_dir.iterdir()
+                if path.name.startswith("issue-")
+            ),
+            key=lambda path: issue_sort_key(path.name),
+        )
+    except OSError as exc:
+        fail(f"cannot read script/: {exc.strerror or 'cannot read'}")
+
+    issues = []
+    for entry in entries:
+        issue = entry.name
+        if entry.is_symlink():
+            fail(f"script/{issue}: path is a symlink; refusing to read outside the repo")
+        if not entry.is_dir():
+            fail(f"script/{issue}: not a folder")
+        script_rel = Path("script") / issue / "script.md"
+        if not entry.joinpath("script.md").exists():
+            if is_empty_issue_dir(entry):
+                continue
+            fail(f"{script_rel.as_posix()} is not found")
+        text = read_page_file(root, script_rel)
+        title, pages = parse_issue_text(script_rel.as_posix(), text)
+        lettering = read_lettering(root, issue)
+        panel_locations = {}
+        panel_index = 0
+        for page in pages:
+            for panel in page["panels"]:
+                panel_index += 1
+                panel["index"] = panel_index
+                panel_locations[panel_index] = (
+                    f"page {page['number']} panel {panel['number']}"
+                )
+                panel["lettering"] = lettering.get(
+                    (page["number"], panel["number"])
+                )
+        image_map = find_panel_images(root, issue, panel_locations)
+        for page in pages:
+            for panel in page["panels"]:
+                panel["image"] = image_map[panel["index"]]
+        issues.append(
+            {
+                "title": title,
+                "pages": pages,
+            }
+        )
+    return issues
+
+
+CSS = """
+:root{color-scheme: light dark;font-size: 18px;--bg:#f7f3ea;--ink:#1c1b18;--muted:#5b554a;--card:#fffdf7;--line:#c9c0ae;--shadow:rgba(28,27,24,.14)}
+@media (prefers-color-scheme: light){:root{color-scheme: light;--bg:#f7f3ea;--ink:#1c1b18;--muted:#5b554a;--card:#fffdf7;--line:#c9c0ae;--shadow:rgba(28,27,24,.14)}}
+@media (prefers-color-scheme: dark){:root{color-scheme: dark;--bg:#151412;--ink:#f2ede2;--muted:#bcb3a3;--card:#201e1a;--line:#494338;--shadow:rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+main{width:100%;max-width:44rem;margin:0 auto;padding:0 1rem 3rem}
+section{width:100%}
+.cover,.end{min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:2rem 1rem;break-after:page}
+.cover-label,.issue-label{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}
+.cover h1{font-size:2rem;line-height:1.2;margin:0}
+.cover-note,.end p{color:var(--muted);margin:1rem 0 0}
+.issue{padding:1.5rem 0 0;break-before:page}
+.issue-title{font-size:1.35rem;line-height:1.3;margin:0 0 1.25rem;padding:0 0 .5rem;border-bottom:2px solid var(--line)}
+.page{background:var(--card);border:1px solid var(--line);border-radius:.75rem;box-shadow:0 .25rem 1rem var(--shadow);padding:1rem;margin:0 0 2rem;break-inside:avoid;page-break-inside:avoid}
+.page-title{font-size:1.1rem;margin:0 0 .75rem;color:var(--muted);font-weight:700}
+.panel{margin:0 0 1.25rem}
+.panel:last-child{margin-bottom:0}
+figure{margin:0 0 .5rem}
+img{display:block;width:100%;max-width:100%;height:auto;border-radius:.35rem;background:#ddd}
+.panel-text p,.lettering p{margin:.35rem 0;overflow-wrap:anywhere}
+.lettering{margin-top:.5rem;padding:.5rem .65rem;border-left:3px solid var(--line);color:var(--muted)}
+.lettering p{white-space:pre-wrap}
+.end{min-height:60vh;text-align:center;padding:3rem 1rem}
+.end h2{font-size:1.4rem;margin:0}
+@media print{body{background:#fff;color:#000}.page,.issue{break-inside:avoid}.cover,.end{min-height:0}}
+""".strip()
+
+
+def render_reader(issues):
+    esc = lambda value: html.escape(str(value), quote=True)
+    out = [
+        "<!doctype html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>The Book</title>",
+        "<style>",
+        CSS,
+        "</style>",
+        "</head>",
+        "<body>",
+        "<main>",
+        '<section class="cover" id="cover">',
+        '<p class="cover-label">Cover</p>',
+        "<h1>The Book</h1>",
+    ]
+    page_count = sum(len(issue["pages"]) for issue in issues)
+    if page_count == 0:
+        out.append('<p class="cover-note">No pages yet.</p>')
+    out.append("</section>")
+
+    image_count = 0
+    for issue in issues:
+        if not issue["pages"]:
+            continue
+        out.append('<section class="issue">')
+        if issue["title"]:
+            out.append(f'<h2 class="issue-title">{esc(issue["title"])}</h2>')
+        for page in issue["pages"]:
+            out.append(f'<section class="page" data-page="{page["number"]}">')
+            out.append(f'<h3 class="page-title">Page {page["number"]}</h3>')
+            for note in page["notes"]:
+                out.append(f"<p>{esc(note)}</p>")
+            for panel in page["panels"]:
+                out.append('<article class="panel">')
+                out.append("<figure>")
+                out.append(
+                    f'<img src="{panel["image"]}" '
+                    f'alt="Page {page["number"]} Panel {panel["number"]} art" '
+                    'loading="lazy" decoding="async">'
+                )
+                image_count += 1
+                out.append("</figure>")
+                if panel["lines"]:
+                    out.append('<div class="panel-text">')
+                    for line in panel["lines"]:
+                        out.append(f"<p>{esc(line)}</p>")
+                    out.append("</div>")
+                if panel.get("lettering"):
+                    out.append('<div class="lettering">')
+                    for line in panel["lettering"].splitlines():
+                        out.append(f"<p>{esc(line)}</p>")
+                    out.append("</div>")
+                out.append("</article>")
+            out.append("</section>")
+        out.append("</section>")
+
+    out.extend(
+        [
+            '<section class="end" id="end">',
+            "<h2>End</h2>",
+            "</section>",
+            "</main>",
+            "</body>",
+            "</html>",
+        ]
+    )
+    return "\n".join(out) + "\n", page_count, image_count
+
+
+def write_output(root, output_path, data):
+    if output_path.is_symlink() or has_symlink_component(root, output_path):
+        raise OSError("path is a symlink; refusing to write through it")
+    if not is_within(root, output_path):
+        raise OSError("path is outside the repo")
+    if output_path.exists():
+        if not output_path.is_file():
+            raise OSError("path is not a regular file")
+        info = output_path.stat()
+        if (info.st_mode & 0o222) == 0:
+            raise PermissionError("file is read-only")
+        mode = stat.S_IMODE(info.st_mode)
+    else:
+        mode = 0o644
+    parent = output_path.parent
+    if parent.is_symlink() or has_symlink_component(root, parent):
+        raise OSError("parent folder is a symlink")
+    if parent.exists():
+        if not parent.is_dir():
+            raise OSError("parent path is not a folder")
+        if (parent.stat().st_mode & 0o222) == 0:
+            raise PermissionError("folder is read-only")
+    else:
+        parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{output_path.name}.", suffix=".tmp", dir=str(parent)
+    )
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(tmp_name, mode)
+        os.replace(tmp_name, output_path)
+        tmp_name = None
+    finally:
+        if tmp_name is not None:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+
+
+def main():
+    argv = sys.argv[1:]
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            fail(problem)
+    if argv in (["-h"], ["--help"]):
+        print("Usage: python scripts/build_reader.py")
+        return 0
+    if argv:
+        print(f"Error: unexpected argument '{argv[0][:80]}'")
+        sys.exit(1)
+
+    root = Path(".")
+    issues = collect_issues(root)
+    rendered, page_count, image_count = render_reader(issues)
+    data = rendered.encode("utf-8")
+    if len(data) > MAX_OUTPUT_BYTES:
+        fail(
+            f"build/reader.html would pass 20 MB "
+            f"({len(data)} bytes)"
+        )
+    build_dir = root / "build"
+    if build_dir.is_symlink() or has_symlink_component(root, build_dir):
+        fail("cannot create build/ folder: build/ is a symlink")
+    if build_dir.exists() and not build_dir.is_dir():
+        fail("cannot create build/ folder: build is not a folder")
+    try:
+        write_output(root, OUTPUT_REL, data)
+    except OSError as exc:
+        reason = exc.strerror if isinstance(exc, OSError) and exc.strerror else str(exc)
+        fail(f"cannot write build/reader.html: {reason or 'cannot write'}")
+    pages_word = "page" if page_count == 1 else "pages"
+    images_word = "image" if image_count == 1 else "images"
+    print(
+        f"Built build/reader.html: {page_count} {pages_word}, "
+        f"{image_count} {images_word}, {len(data)} bytes"
+    )
+
+
+if __name__ == "__main__":
+    main()

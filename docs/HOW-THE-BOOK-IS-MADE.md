@@ -139,6 +139,24 @@ missing, unreadable, zero-byte, non-image or symlinked panel image shows
 usage. On every green run, `ci.yml` uploads the `build/` folder as the workflow
 artifact `preview-<run_id>-<run_attempt>` for download from the Actions run.
 
+Build the reader:
+
+`python scripts/build_reader.py`
+
+It writes one self-contained HTML file at `build/reader.html` (ignored by
+git) with a cover, every page in order, the page and issue section breaks the
+scripts define, and an end page. Panel images are embedded from `panels/` as
+data URLs, so the file needs no network. It uses inline styles, system fonts
+and no JavaScript or links out. Each page is its own screen-width section,
+text is 18 px, and the light and dark reading options follow the device
+setting. It prints one line with the page count, image count and output size.
+It refuses with one plain `Error:` line and exit 1 when a page is missing its
+image, a page file is empty, an image is not an allowed PNG or JPEG type, or
+the output would pass 20 MB. To open the reader from a run, open the run in
+Actions, download the `reader-<run_id>-<run_attempt>` artifact, unzip it and
+open `reader.html` in the phone browser. The existing preview artifact stays
+unchanged beside it.
+
 Build a layout sheet:
 
 `python scripts/layout_sheet.py 1` builds `build/layout-issue-01.html` from one
