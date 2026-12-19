@@ -111,3 +111,28 @@ the five readiness and canon checks did not apply them to every input.
 - Prevention rule: canon and story text are owned by Jermont, who alone sets
   LOCKED. Report canon faults as findings and do not edit canon or story files
   to make a check green.
+
+## Cause: check runner trusted rule output and inputs
+
+`scripts/check_all.py` passed through child tracebacks and garbage, had no
+per-rule timeout, and copied the repo without handling unreadable files.
+`scripts/ci_check.py`, `scripts/doc_truth_check.py`,
+`scripts/issue_script_check.py` and `scripts/roles_check.py` could crash or
+turn bad arguments, symlinked paths, oversized files, invalid UTF-8, bad JSON
+or broken rule scripts into tracebacks, usage dumps or silent passes.
+`scripts/doc_truth_check.py` ran documented commands without validating the
+script first and without stopping bytecode writes.
+
+- Prevention rule: a rule that crashes, times out, prints garbage or exits
+  nonzero without a finding must produce one plain `Error:` line naming the
+  rule, with no traceback, and the remaining rules must still run. Missing or
+  syntax-broken rule scripts must fail the same plain way before launch.
+- Prevention rule: validate every input path for traversal, symlinks, missing
+  or wrong-type entries, unreadable mode, size caps and strict UTF-8 before
+  reading it. Refuse bad arguments with one plain `Error:` line and exit 1,
+  with no usage dump. Keep checking other files and rules after a bad input.
+- Prevention rule: run checks on a temp copy with `PYTHONDONTWRITEBYTECODE=1`
+  and set `sys.dont_write_bytecode = True` before local imports. Tests must
+  snapshot the repo before and after and compare output under two
+  `PYTHONHASHSEED` values. A real fault must still fail by name; never weaken
+  a check or hide a broken input to make a case pass.

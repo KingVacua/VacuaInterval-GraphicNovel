@@ -18,9 +18,22 @@ Any member whose role has "*" may change every area.
 import argparse
 import json
 import os
+import stat
 import subprocess
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from panel_spec import (  # noqa: E402
+    has_symlink_component,
+    is_unreadable_dir,
+    safe_read_text,
+)
 
 LABEL = "roles.json"
 REQUIRED_ROLES = (
@@ -49,14 +62,40 @@ STAGE_ROLES = {
 ART_ROOTS = ("panels", "art")
 
 
+def no_duplicate_keys(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f"duplicate key {key!r}")
+        data[key] = value
+    return data
+
+
 def load_roles(path):
     """Return (data, errors) for roles.json. Never guess a default permission."""
     errors = []
-    if not path.is_file():
+    path = Path(path)
+    root = Path.cwd()
+    rel = path
+    if rel.is_absolute():
+        try:
+            rel = rel.relative_to(root)
+        except ValueError:
+            return None, [f"{LABEL}: path is outside the repository"]
+    if has_symlink_component(root, rel):
+        return None, [
+            f"{LABEL}: path is a symlink; refusing to read outside the repo"
+        ]
+    if not rel.exists():
         return None, [f"{LABEL}: missing"]
+    if not rel.is_file():
+        return None, [f"{LABEL}: not a regular file"]
+    text, error = safe_read_text(root, rel)
+    if error:
+        return None, [error]
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (ValueError, OSError) as exc:
+        data = json.loads(text, object_pairs_hook=no_duplicate_keys)
+    except (ValueError, TypeError) as exc:
         return None, [f"{LABEL}: invalid JSON: {exc}"]
     if not isinstance(data, dict):
         return None, [f"{LABEL}: invalid: top level must be an object"]
@@ -79,6 +118,11 @@ def load_roles(path):
         if not isinstance(info, dict) or not isinstance(info.get("perms"), list):
             errors.append(f"{LABEL}: role '{role}' is missing permission list 'perms'")
             continue
+        if any(not isinstance(perm, str) for perm in info["perms"]):
+            errors.append(
+                f"{LABEL}: role '{role}' has a non-text permission"
+            )
+            continue
         valid_roles[role] = info
 
     for person, info in members.items():
@@ -86,7 +130,7 @@ def load_roles(path):
             errors.append(f"{LABEL}: member '{person}' is not an object")
             continue
         role = info.get("role")
-        if role not in roles:
+        if not isinstance(role, str) or role not in roles:
             errors.append(f"{LABEL}: member '{person}' has missing role '{role}'")
 
     for area, perm in AREA_PERMS:
@@ -108,16 +152,24 @@ def single_path(raw, label):
         or "\\" in raw
         or ".." in raw
     ):
-        fail(
-            [
-                f"invalid path '{raw}' for {label}: "
-                "must be a single name inside the repository"
-            ]
+        fail_input(
+            f"invalid path '{raw}' for {label}: "
+            "must be a single name inside the repository"
         )
     cwd = Path.cwd().resolve()
-    resolved = (cwd / raw).resolve()
+    if has_symlink_component(cwd, Path(raw)):
+        fail_input(
+            f"invalid path '{raw}' for {label}: path is a symlink; "
+            "refusing to read outside the repository"
+        )
+    try:
+        resolved = (cwd / raw).resolve(strict=False)
+    except (OSError, RuntimeError):
+        fail_input(f"invalid path '{raw}' for {label}: cannot resolve path")
     if resolved != cwd and cwd not in resolved.parents:
-        fail([f"invalid path '{raw}' for {label}: must stay inside the repository"])
+        fail_input(
+            f"invalid path '{raw}' for {label}: must stay inside the repository"
+        )
     return Path(raw)
 
 
@@ -131,11 +183,9 @@ def checked_changed_file(raw):
         or ".." in path.split("/")
         or (len(path) > 1 and path[1] == ":")
     ):
-        fail(
-            [
-                f"invalid changed file '{raw}': "
-                "must be a relative path inside the repository"
-            ]
+        fail_input(
+            f"invalid changed file '{raw}': "
+            "must be a relative path inside the repository"
         )
     return path
 
@@ -305,6 +355,12 @@ def fail(errors):
     sys.exit(1)
 
 
+def fail_input(message):
+    cleaned = " ".join(str(message).splitlines())
+    print(f"Error: {cleaned}")
+    sys.exit(1)
+
+
 def git_changed_files(root):
     cwd = root if root.is_dir() else Path(".")
     base = os.environ.get("BASE_SHA", "").strip()
@@ -317,31 +373,72 @@ def git_changed_files(root):
             ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
         ]
     )
+    failures = []
+    no_head = []
     for command in commands:
         try:
             result = subprocess.run(
                 command,
                 cwd=cwd,
                 capture_output=True,
-                text=True,
                 check=False,
             )
-        except OSError:
+        except OSError as exc:
+            failures.append(exc.strerror or "cannot run git")
+            no_head.append(False)
             continue
         if result.returncode == 0:
-            return [line.strip() for line in result.stdout.splitlines() if line.strip()]
-    return []
+            try:
+                output = result.stdout.decode("utf-8")
+            except UnicodeDecodeError:
+                failures.append("git printed invalid UTF-8")
+                no_head.append(False)
+                continue
+            return [line.strip() for line in output.splitlines() if line.strip()]
+        detail = result.stderr.decode("utf-8", errors="replace").strip()
+        failure = detail.splitlines()[0] if detail else f"exit {result.returncode}"
+        failures.append(failure)
+        no_head.append(
+            "HEAD" in failure
+            and (
+                "unknown revision" in failure
+                or "ambiguous argument" in failure
+                or "bad default revision" in failure
+                or "does not have any commits yet" in failure
+            )
+        )
+    if failures and all(no_head):
+        return []
+    reason = failures[0] if failures else "no changed files available"
+    fail_input(f"cannot read changed files from git: {reason}")
+
+
+class PlainArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        fail_input(message)
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = PlainArgumentParser(description=__doc__)
     parser.add_argument("--actor", help="person making the change")
     parser.add_argument("--root", default=".", help="repository root")
     parser.add_argument("--files-from", help="file with one changed path per line")
     parser.add_argument("files", nargs="*", help="changed files")
+    argv = sys.argv[1:]
+    if any(arg in ("-h", "--help") for arg in argv) and argv not in (
+        ["-h"],
+        ["--help"],
+    ):
+        fail_input("unknown arguments: " + " ".join(argv))
     args = parser.parse_args()
 
     root = single_path(args.root, "--root")
+    if not root.exists():
+        fail_input(f"invalid path '{args.root}' for --root: not found")
+    if not root.is_dir():
+        fail_input(f"invalid path '{args.root}' for --root: not a folder")
+    if is_unreadable_dir(root):
+        fail_input(f"{args.root}: cannot read folder: permission denied")
     actor_raw = (
         args.actor
         if args.actor is not None
@@ -349,27 +446,27 @@ def main():
     )
     actor = actor_raw.strip()
     if not actor:
-        fail(["missing actor: pass --actor or set ACTOR or GITHUB_ACTOR"])
+        fail_input("missing actor: pass --actor or set ACTOR or GITHUB_ACTOR")
     if (
         actor.startswith("-")
         or "/" in actor
         or "\\" in actor
         or ".." in actor
     ):
-        fail([f"invalid actor '{actor_raw}': must be a plain member name"])
+        fail_input(f"invalid actor '{actor_raw}': must be a plain member name")
     data, errors = load_roles(root / "roles.json")
     if data is None:
-        fail(errors)
+        fail_input("; ".join(errors))
 
     roles = data["roles"]
     members = data["members"]
     changed = [checked_changed_file(path) for path in args.files]
     if args.files_from:
         listing = single_path(args.files_from, "--files-from")
-        try:
-            lines = listing.read_text(encoding="utf-8").splitlines()
-        except OSError as exc:
-            fail([f"cannot read changed files list: {exc}"])
+        text, error = safe_read_text(Path.cwd(), listing)
+        if error:
+            fail_input(error)
+        lines = text.splitlines()
         changed.extend(
             checked_changed_file(line) for line in lines if line.strip()
         )
