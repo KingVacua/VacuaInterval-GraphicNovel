@@ -1,10 +1,12 @@
-"""Guard the shape of .github/workflows/ci.yml.
+"""Guard the shape of .github/workflows/ci.yml and canon-drift permissions.
 
 Fails when:
 - a check script runs more than once in one job, or in two jobs in one push;
 - scripts/check_all.py runs beside named checks that it already covers;
 - a step that fetches the network runs in the offline checks job;
-- a check covered by scripts/check_all.py has no ci.yml step.
+- a check covered by scripts/check_all.py has no ci.yml step;
+- canon-drift.yml has a workflow-level write scope or drops issues: write or
+  contents: read from its job.
 
 This test reads local files only and makes no network calls.
 """
@@ -17,6 +19,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 CI = REPO / ".github" / "workflows" / "ci.yml"
+CANON_DRIFT = REPO / ".github" / "workflows" / "canon-drift.yml"
 SCRIPT_RE = re.compile(r"scripts/[A-Za-z0-9_./-]+\.py")
 
 
@@ -109,6 +112,104 @@ def parse_jobs(text):
             continue
         i += 1
     return jobs
+
+
+def _strip_yaml_comment(line):
+    return line.split("#", 1)[0].rstrip()
+
+
+def _permission_scopes(lines, header_index, header_indent):
+    """Read one permissions mapping from a workflow file."""
+    header = _strip_yaml_comment(lines[header_index]).strip()
+    rest = header.split(":", 1)[1].strip()
+    scopes = {}
+    if rest:
+        lower = rest.strip("\"'").lower()
+        if rest.startswith("{") and rest.endswith("}"):
+            for piece in rest[1:-1].split(","):
+                if ":" in piece:
+                    key, value = piece.split(":", 1)
+                    scopes[key.strip().strip("\"'")] = value.strip().strip("\"'").lower()
+        elif lower == "write-all":
+            scopes["*"] = "write"
+        elif lower not in ("read-all", "none", "null", "~"):
+            scopes["*"] = lower
+        return scopes
+    index = header_index + 1
+    while index < len(lines):
+        cleaned = _strip_yaml_comment(lines[index])
+        if not cleaned.strip():
+            index += 1
+            continue
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        if indent <= header_indent:
+            break
+        if ":" in cleaned.strip():
+            key, value = cleaned.strip().split(":", 1)
+            scopes[key.strip().strip("\"'")] = value.strip().strip("\"'").lower()
+        index += 1
+    return scopes
+
+
+def canon_drift_permission_errors(text):
+    """Return workflow-level write scopes and bad canon-drift job scopes."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    errors = []
+    jobs_index = None
+    for index, raw in enumerate(lines):
+        cleaned = _strip_yaml_comment(raw)
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        if indent == 0 and cleaned.strip() == "jobs:":
+            jobs_index = index
+            break
+    if jobs_index is None:
+        return ["canon-drift.yml has no jobs section"]
+
+    for index in range(jobs_index):
+        cleaned = _strip_yaml_comment(lines[index])
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        if indent != 0 or not cleaned.strip().startswith("permissions:"):
+            continue
+        for scope, value in _permission_scopes(lines, index, 0).items():
+            if value == "write":
+                label = "write-all" if scope == "*" else scope
+                errors.append(
+                    f"workflow-level permissions grant write scope '{label}'"
+                )
+
+    job_start = None
+    for index in range(jobs_index + 1, len(lines)):
+        cleaned = _strip_yaml_comment(lines[index])
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        if indent == 2 and cleaned.strip() == "canon-drift:":
+            job_start = index
+            break
+    if job_start is None:
+        return errors + ["canon-drift.yml has no canon-drift job"]
+
+    job_end = len(lines)
+    for index in range(job_start + 1, len(lines)):
+        cleaned = _strip_yaml_comment(lines[index])
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        if indent == 2 and cleaned.strip():
+            job_end = index
+            break
+
+    job_scopes = {}
+    seen_permissions = 0
+    for index in range(job_start + 1, job_end):
+        cleaned = _strip_yaml_comment(lines[index])
+        indent = len(cleaned) - len(cleaned.lstrip(" "))
+        if indent == 4 and cleaned.strip().startswith("permissions:"):
+            seen_permissions += 1
+            job_scopes = _permission_scopes(lines, index, 4)
+    if seen_permissions != 1:
+        errors.append("job 'canon-drift' must have one permissions block")
+    if job_scopes.get("issues") != "write":
+        errors.append("job 'canon-drift' must grant issues: write")
+    if job_scopes.get("contents") != "read":
+        errors.append("job 'canon-drift' must keep contents: read")
+    return errors
 
 
 def covered_scripts(repo=REPO):
@@ -383,6 +484,44 @@ class TestCiWorkflowShape(unittest.TestCase):
                     ),
                     errors,
                 )
+
+    def test_canon_drift_keeps_issues_write_on_job(self):
+        text = CANON_DRIFT.read_text(encoding="utf-8")
+        self.assertEqual(canon_drift_permission_errors(text), [])
+
+        back_at_top = text.replace(
+            "permissions:\n  contents: read\n",
+            "permissions:\n  contents: read\n  issues: write\n",
+            1,
+        )
+        self.assertNotEqual(back_at_top, text)
+        errors = canon_drift_permission_errors(back_at_top)
+        self.assertTrue(
+            any(
+                "workflow-level permissions grant write scope 'issues'" in error
+                for error in errors
+            ),
+            errors,
+        )
+
+        job_lost_it = text.replace(
+            "    permissions:\n      contents: read\n      issues: write\n",
+            "    permissions:\n      contents: read\n",
+            1,
+        )
+        self.assertNotEqual(job_lost_it, text)
+        errors = canon_drift_permission_errors(job_lost_it)
+        self.assertIn("job 'canon-drift' must grant issues: write", errors)
+
+        job_lost_block = text.replace(
+            "    permissions:\n      contents: read\n      issues: write\n",
+            "",
+            1,
+        )
+        self.assertNotEqual(job_lost_block, text)
+        errors = canon_drift_permission_errors(job_lost_block)
+        self.assertIn("job 'canon-drift' must grant issues: write", errors)
+        self.assertIn("job 'canon-drift' must keep contents: read", errors)
 
     def test_dropped_check_script_step_fails(self):
         text = self.text.replace(
