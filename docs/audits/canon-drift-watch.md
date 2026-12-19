@@ -38,8 +38,10 @@ writes no file.
 
 `.github/workflows/canon-drift.yml` runs every Monday at 09:41 UTC and on
 demand with `workflow_dispatch`. It uses the built-in `GITHUB_TOKEN` with
-`issues: write` and needs no new secret. The weekly minute is odd so it does
-not pile onto other jobs.
+`issues: write` on the `canon-drift` job; workflow-level permissions keep only
+`contents: read`, and the job also keeps `contents: read` for checkout. It
+needs no new secret. The weekly minute is odd so it does not pile onto other
+jobs.
 
 On drift it opens one issue titled `Canon sources changed upstream`, or edits
 that issue if it is already open, with the plain state lines. On a clean run
