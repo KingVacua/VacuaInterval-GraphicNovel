@@ -40,6 +40,16 @@ MAX_NUMBER_DIGITS = 6
 MAX_NUMBER_VALUE = 1_000_000
 MAX_SHORT_VALUE = 200
 MAX_LONG_VALUE = 1000
+MAX_PAGE_NUMBER = layout_sheet.MAX_PAGE_NUMBER
+MAX_PANEL_NUMBER = layout_sheet.MAX_PANEL_NUMBER
+MAX_PAGES = layout_sheet.MAX_PAGES
+MAX_PANELS_PER_PAGE = layout_sheet.MAX_PANELS_PER_PAGE
+MAX_PANELS_TOTAL = layout_sheet.MAX_PANELS_TOTAL
+MAX_LINE_CHARS = layout_sheet.MAX_LINE_CHARS
+MAX_SCRIPT_LINES = layout_sheet.MAX_SCRIPT_LINES
+MAX_TITLE_CHARS = layout_sheet.MAX_TITLE_CHARS
+MAX_ARG_CHARS = layout_sheet.MAX_ARG_CHARS
+MAX_IMAGE_SIDE = 10_000
 PANEL_FIELD_LABELS = {
     "shot / framing",
     "action",
@@ -170,14 +180,62 @@ def _has_non_ascii(value):
     return any(ord(char) > 126 for char in value)
 
 
-def validate_script_text(path, text):
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def argument_problem(raw):
+    if len(raw) > MAX_ARG_CHARS:
+        return "argument is too long"
+    if _has_control(raw):
+        return "argument contains control characters"
+    return None
+
+
+def _parse_id(digits, maximum):
+    if len(digits) > MAX_NUMBER_DIGITS:
+        return None, "value is too long"
+    try:
+        value = int(digits)
+    except ValueError:
+        return None, "must be a whole number of 1 or more"
+    if value < 1:
+        return None, "must be 1 or more"
+    if value > maximum:
+        return None, f"value is too large (max {maximum})"
+    return value, None
+
+
+def validate_script_text(path, text, check_page_count=False):
     """Return plain messages for malformed script headings and spec fields."""
     shown = path.as_posix()
     errors = []
     lines = text.splitlines()
-    if not any(re.match(r"^#\s+Issue\b", line) for line in lines):
+    if len(lines) > MAX_SCRIPT_LINES:
+        return [
+            f"{shown}: script has too many lines ({len(lines)}; "
+            f"max {MAX_SCRIPT_LINES})"
+        ]
+    title_line = next(
+        (line for line in lines if re.match(r"^#\s+Issue\b", line)),
+        None,
+    )
+    if title_line is None:
         errors.append(
             f"{shown}: line 1: Title field is missing: expected '# Issue NN: Title'"
+        )
+    elif (
+        len(title_line) <= MAX_LINE_CHARS
+        and len(title_line) > MAX_TITLE_CHARS
+    ):
+        errors.append(
+            f"{shown}: Title field is too long ({len(title_line)} "
+            f"characters; max {MAX_TITLE_CHARS})"
         )
 
     page = None
@@ -186,37 +244,60 @@ def validate_script_text(path, text):
     in_top = True
     seen_panels = set()
     seen_top = set()
+    seen_pages = set()
+    seen_page_heading = False
+    total_pages = 0
+    total_panels = 0
+    page_panel_count = 0
+    page_count_value = None
+    page_count_line = None
 
     for line_no, line in enumerate(lines, start=1):
+        if len(line) > MAX_LINE_CHARS:
+            errors.append(
+                f"{shown}: line {line_no}: line is too long "
+                f"({len(line)} characters; max {MAX_LINE_CHARS})"
+            )
+            continue
         if line.startswith("#"):
             if line.startswith("## ") or line.startswith("### "):
                 in_top = False
             if PAGE_LIKE_RE.match(line):
                 panel = None
                 in_panel = False
+                seen_page_heading = True
+                page = None
                 match = PAGE_RE.match(line)
                 if not match:
                     errors.append(
                         f"{shown}: line {line_no}: Page field is malformed; "
                         "expected '## Page N' with a whole number of 1 or more"
                     )
-                    page = None
                     continue
-                digits = match.group(1)
-                if len(digits) > MAX_NUMBER_DIGITS:
+                number, problem = _parse_id(
+                    match.group(1), MAX_PAGE_NUMBER
+                )
+                if problem:
                     errors.append(
-                        f"{shown}: line {line_no}: Page field value is too long"
+                        f"{shown}: line {line_no}: Page field {problem}"
                     )
-                    page = None
                     continue
-                number = int(digits)
-                if number < 1:
+                if number in seen_pages:
                     errors.append(
-                        f"{shown}: line {line_no}: Page field must be 1 or more"
+                        f"{shown}: line {line_no}: Page field is a duplicate "
+                        f"page id: Page {number}"
                     )
-                    page = None
-                    continue
+                else:
+                    seen_pages.add(number)
+                total_pages += 1
+                if total_pages > MAX_PAGES:
+                    errors.append(
+                        f"{shown}: line {line_no}: script has too many pages "
+                        f"(max {MAX_PAGES})"
+                    )
+                    break
                 page = number
+                page_panel_count = 0
                 continue
             if PANEL_LIKE_RE.match(line):
                 in_panel = False
@@ -228,24 +309,21 @@ def validate_script_text(path, text):
                     )
                     panel = None
                     continue
-                digits = match.group(1)
-                if len(digits) > MAX_NUMBER_DIGITS:
+                number, problem = _parse_id(
+                    match.group(1), MAX_PANEL_NUMBER
+                )
+                if problem:
                     errors.append(
-                        f"{shown}: line {line_no}: Panel field value is too long"
-                    )
-                    panel = None
-                    continue
-                number = int(digits)
-                if number < 1:
-                    errors.append(
-                        f"{shown}: line {line_no}: Panel field must be 1 or more"
+                        f"{shown}: line {line_no}: Panel field {problem}"
                     )
                     panel = None
                     continue
                 if page is None:
-                    errors.append(
-                        f"{shown}: line {line_no}: Panel field appears before any Page"
-                    )
+                    if not seen_page_heading:
+                        errors.append(
+                            f"{shown}: line {line_no}: Panel field appears "
+                            "before any Page"
+                        )
                     panel = None
                     continue
                 key = (page, number)
@@ -256,6 +334,22 @@ def validate_script_text(path, text):
                     )
                 else:
                     seen_panels.add(key)
+                page_panel_count += 1
+                total_panels += 1
+                if page_panel_count > MAX_PANELS_PER_PAGE:
+                    errors.append(
+                        f"{shown}: line {line_no}: Page {page} has too many "
+                        f"panels (max {MAX_PANELS_PER_PAGE})"
+                    )
+                    panel = None
+                    break
+                if total_panels > MAX_PANELS_TOTAL:
+                    errors.append(
+                        f"{shown}: line {line_no}: script has too many panels "
+                        f"(max {MAX_PANELS_TOTAL})"
+                    )
+                    panel = None
+                    break
                 panel = number
                 in_panel = True
                 continue
@@ -320,6 +414,16 @@ def validate_script_text(path, text):
                             f"{shown}: line {line_no}: Page count field must be "
                             "a whole number of 0 or more"
                         )
+                    else:
+                        count = int(value)
+                        if count > MAX_PAGES:
+                            errors.append(
+                                f"{shown}: line {line_no}: Page count field is "
+                                f"too large (max {MAX_PAGES})"
+                            )
+                        else:
+                            page_count_value = count
+                            page_count_line = line_no
                 elif raw_label.startswith("Canon references"):
                     if not value:
                         errors.append(
@@ -404,42 +508,129 @@ def validate_script_text(path, text):
                     f"({len(value)} characters; max {limit})"
                 )
 
+    if (
+        check_page_count
+        and page_count_value is not None
+        and page_count_value != total_pages
+    ):
+        errors.append(
+            f"{shown}: line {page_count_line}: Page count field says "
+            f"{page_count_value}, but script has {total_pages} page(s)"
+        )
     return errors
 
 
 def validate_spec_entry(entry):
     if not isinstance(entry, dict):
         return ["spec entry must be a map"]
+    limits = {
+        "index": (1, MAX_PANELS_TOTAL),
+        "page": (1, MAX_PAGE_NUMBER),
+        "panel": (1, MAX_PANEL_NUMBER),
+        "width": (MIN_WIDTH_PX, MAX_IMAGE_SIDE),
+        "height": (MIN_HEIGHT_PX, MAX_IMAGE_SIDE),
+    }
     errors = []
     for field in SPEC_FIELDS:
         if field not in entry:
             errors.append(f"{field} field is missing")
             continue
         value = entry[field]
+        minimum, maximum = limits[field]
         if isinstance(value, bool) or not isinstance(value, int):
             errors.append(f"{field} field must be a whole number")
-        elif value < 1:
-            errors.append(f"{field} field must be 1 or more")
-        elif value > MAX_NUMBER_VALUE:
-            errors.append(f"{field} field is too large")
+        elif value < minimum:
+            if minimum == 1:
+                errors.append(f"{field} field must be 1 or more")
+            else:
+                errors.append(
+                    f"{field} field must be {minimum} or more"
+                )
+        elif value > maximum:
+            errors.append(
+                f"{field} field is too large (max {maximum})"
+            )
     for field in sorted(set(entry) - set(SPEC_FIELDS), key=str):
         errors.append(f"{field} field is unknown")
     return errors
 
 
-def parse_script_text(text):
+def parse_script_text(text, strict=False):
     """Return pages with panel numbers in reading order."""
     pages = []
     page = None
+    seen_pages = set()
+    seen_panels = set()
+    total_panels = 0
     for line in text.splitlines():
+        if len(line) > MAX_LINE_CHARS:
+            if strict:
+                raise ValueError("line is too long")
+            continue
         page_match = PAGE_RE.match(line)
         if page_match:
-            page = {"number": int(page_match.group(1)), "panels": []}
+            number, problem = _parse_id(
+                page_match.group(1), MAX_PAGE_NUMBER
+            )
+            if problem:
+                if strict:
+                    raise ValueError(f"Page field {problem}")
+                continue
+            if number in seen_pages:
+                if strict:
+                    raise ValueError(
+                        f"duplicate page id: Page {number}"
+                    )
+                page = None
+                continue
+            if len(pages) >= MAX_PAGES:
+                if strict:
+                    raise ValueError(
+                        f"script has too many pages (max {MAX_PAGES})"
+                    )
+                break
+            seen_pages.add(number)
+            page = {"number": number, "panels": []}
             pages.append(page)
             continue
         panel_match = PANEL_RE.match(line)
-        if panel_match and page is not None:
-            page["panels"].append(int(panel_match.group(1)))
+        if panel_match:
+            number, problem = _parse_id(
+                panel_match.group(1), MAX_PANEL_NUMBER
+            )
+            if problem:
+                if strict:
+                    raise ValueError(f"Panel field {problem}")
+                continue
+            if page is None:
+                if strict:
+                    raise ValueError("Panel field appears before any Page")
+                page = {"number": 1, "panels": []}
+                pages.append(page)
+            key = (page["number"], number)
+            if key in seen_panels:
+                if strict:
+                    raise ValueError(
+                        f"duplicate panel id on Page {page['number']}: "
+                        f"Panel {number}"
+                    )
+            else:
+                seen_panels.add(key)
+            if len(page["panels"]) >= MAX_PANELS_PER_PAGE:
+                if strict:
+                    raise ValueError(
+                        f"Page {page['number']} has too many panels "
+                        f"(max {MAX_PANELS_PER_PAGE})"
+                    )
+                continue
+            if total_panels >= MAX_PANELS_TOTAL:
+                if strict:
+                    raise ValueError(
+                        f"script has too many panels (max {MAX_PANELS_TOTAL})"
+                    )
+                break
+            page["panels"].append(number)
+            total_panels += 1
     return pages
 
 
@@ -453,6 +644,11 @@ def panel_pixel_size(panel_count):
         raise ValueError(
             "panel_count field must be a whole number of 1 or more"
         )
+    if panel_count > MAX_PANELS_PER_PAGE:
+        raise ValueError(
+            f"panel_count field must be {MAX_PANELS_PER_PAGE} or less"
+        )
+    layout_sheet.validate_layout_rules()
     rem = layout_sheet.ROOT_FONT_PX
     page_width = layout_sheet.PAGE_MAX_REM * rem
     page_padding = layout_sheet.PAGE_PADDING_REM * rem
@@ -471,12 +667,21 @@ def panel_pixel_size(panel_count):
     height = int(
         round(width * layout_sheet.ART_RATIO[1] / layout_sheet.ART_RATIO[0])
     )
+    if (
+        width < MIN_WIDTH_PX
+        or height < MIN_HEIGHT_PX
+        or width > MAX_IMAGE_SIDE
+        or height > MAX_IMAGE_SIDE
+    ):
+        raise ValueError(
+            "layout rules produce an invalid panel image size"
+        )
     return width, height
 
 
 def issue_panels_text(text):
     """Return one spec entry for each scripted panel in reading order."""
-    pages = parse_script_text(text)
+    pages = parse_script_text(text, strict=True)
     entries = []
     index = 0
     for page in pages:
@@ -513,20 +718,36 @@ def issue_panels(path):
 
 
 def issue_from_arg(raw):
+    if len(raw) > MAX_ARG_CHARS:
+        fail("issue argument is too long")
+    if _has_control(raw):
+        fail("issue argument contains control characters")
     raw = raw.strip()
+    if not raw:
+        fail("issue argument is empty")
     candidate = Path(raw)
+    if candidate.is_absolute():
+        fail("absolute paths are not allowed; give a path inside the repository")
+    if ".." in raw.replace("\\", "/").split("/"):
+        fail(f"issue path '{short_arg(raw)}' is outside the repository")
     if candidate.suffix == ".md" or "/" in raw or "\\" in raw:
         if candidate.name == "script.md":
             label = candidate.parent.name
         else:
             label = candidate.stem
-        return label, candidate
+        return label or "script", candidate
     match = re.fullmatch(r"(?:issue-)?([0-9]+)", raw)
     if not match:
-        fail(f"issue number '{raw}' is not a whole number")
-    number = int(match.group(1))
+        fail(f"issue number '{short_arg(raw)}' is not a whole number")
+    digits = match.group(1)
+    if len(digits) > MAX_NUMBER_DIGITS:
+        fail(f"issue number '{short_arg(raw)}' is too long")
+    number = int(digits)
     if number < 1:
-        fail(f"issue number '{raw}' must be a whole number of 1 or more")
+        fail(
+            f"issue number '{short_arg(raw)}' must be a whole number "
+            "of 1 or more"
+        )
     label = f"issue-{number:02d}"
     return label, Path("script") / label / "script.md"
 
@@ -549,9 +770,14 @@ def spec_for(root, label, script_path):
     text, error = safe_read_text(root, script_path)
     if error:
         fail(error)
-    problems = validate_script_text(script_path, text)
+    problems = validate_script_text(
+        script_path, text, check_page_count=True
+    )
     if not problems:
-        entries = issue_panels_text(text)
+        try:
+            entries = issue_panels_text(text)
+        except ValueError as exc:
+            fail(f"{script_path.as_posix()}: {exc}")
         for entry in entries:
             for problem in validate_spec_entry(entry):
                 problems.append(f"{script_path.as_posix()}: {problem}")
@@ -566,6 +792,10 @@ def spec_for(root, label, script_path):
 
 def main():
     argv = sys.argv[1:]
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            fail(problem)
     parser = PlainArgumentParser(description=__doc__, add_help=False)
     parser.add_argument(
         "issue",
@@ -586,7 +816,7 @@ def main():
     if is_unreadable_dir(script_dir):
         fail("script/: cannot read folder: permission denied")
 
-    if args.issue:
+    if args.issue is not None:
         label, script_path = issue_from_arg(args.issue)
         entries = spec_for(root, label, script_path)
         print_spec(label, entries)

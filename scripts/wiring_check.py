@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check that workflows run every check and test file, and only existing files."""
+import ast
 import re
 import stat
 import sys
@@ -17,6 +18,31 @@ import panel_spec  # noqa: E402
 NON_CHECK_SCRIPTS = {"new_issue.py", "panel_spec.py"}
 PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
 MAX_SCRIPT_BYTES = panel_spec.MAX_TEXT_BYTES
+MAX_LINE_CHARS = panel_spec.MAX_LINE_CHARS
+
+
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def text_input_problem(rel, text):
+    if any(
+        (ord(char) < 32 and char not in "\n\r\t") or ord(char) == 127
+        for char in text
+    ):
+        return f"{rel}: contains control characters"
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if len(line) > MAX_LINE_CHARS:
+            return (
+                f"{rel}: line {line_no} is too long "
+                f"({len(line)} characters; max {MAX_LINE_CHARS})"
+            )
+    return None
 
 
 def is_plain_file(path):
@@ -45,6 +71,25 @@ def check_single_python_file(root, path, rel):
         return f"{rel}: file is too large ({info.st_size} bytes)"
     if (info.st_mode & 0o444) == 0:
         return f"{rel}: cannot read: permission denied"
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        return f"{rel}: cannot read: {exc.strerror or exc}"
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        return f"{rel}: not valid UTF-8"
+    problem = text_input_problem(rel, text)
+    if problem:
+        return problem
+    try:
+        ast.parse(text, filename=rel)
+    except SyntaxError as exc:
+        message = (exc.msg or "invalid syntax").splitlines()[0]
+        return (
+            f"{rel}: invalid Python syntax: {message} "
+            f"(line {exc.lineno})"
+        )
     return None
 
 
@@ -72,7 +117,10 @@ def walk_test_files(root, tests_dir, errors):
                 )
                 continue
             if path.is_dir():
-                walk(path, rel)
+                if path.suffix == ".py":
+                    errors.append(f"{rel}: not a regular file")
+                else:
+                    walk(path, rel)
                 continue
             if path.suffix != ".py":
                 continue
@@ -88,7 +136,7 @@ def main():
         print("Usage: python scripts/wiring_check.py")
         return 0
     if argv:
-        print(f"Error: unexpected argument '{argv[0]}'")
+        print(f"Error: unexpected argument '{short_arg(argv[0])}'")
         return 1
 
     root = Path(".")
@@ -132,7 +180,7 @@ def main():
             workflow_children = []
             workflow_read_errors = True
         for path in workflow_children:
-            if not path.name.endswith(".yml"):
+            if not path.name.endswith((".yml", ".yaml")):
                 continue
             rel = path.relative_to(root).as_posix()
             if path.is_symlink():
@@ -152,6 +200,11 @@ def main():
             text, error = panel_spec.safe_read_text(root, path)
             if error:
                 errors.append(error)
+                workflow_read_errors = True
+                continue
+            problem = text_input_problem(rel, text)
+            if problem:
+                errors.append(problem)
                 workflow_read_errors = True
                 continue
             texts[rel] = text
