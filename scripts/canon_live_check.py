@@ -22,8 +22,17 @@ import re
 import sys
 from pathlib import Path, PurePosixPath
 
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import panel_spec  # noqa: E402
+
 CANON_REPO = "KingVacua/VacuaInterval-Canon"
 ENTRY_DIRS = ("characters", "factions", "timeline", "style-guide")
+ID_PREFIXES = {"characters": "CHR", "factions": "FCT", "timeline": "EVT"}
 ENTRY_PATH_RE = re.compile(
     r"(?<![A-Za-z0-9_/-])(?:\./)?"
     r"((?:characters|factions|timeline|style-guide)/"
@@ -34,6 +43,8 @@ CANON_ID_RE = re.compile(r"\bCHR-\d{3}\b")
 ID_LINE_RE = re.compile(
     r"^\s*(?:[-*]\s*)?Canon ID:\s*(CHR-\d{3})\s*$", re.M
 )
+ID_FIELD_RE = re.compile(r"^\s*(?:[-*]\s*)?Canon ID\s*:(.*)$")
+VALID_ID_RE = re.compile(r"^[A-Z]{3}-[0-9]{3}$")
 REF_LINE_RE = re.compile(r"^Canon references[^:]*:\s*(.*)$")
 ENTRY_NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 TEMPLATE_ID = "CHR-000"
@@ -57,6 +68,18 @@ DEFAULT_CANON_PATHS = (
     Path("../canon"),
     Path("canon"),
 )
+MAX_LINE_LENGTH = 2000
+
+
+class LiveArgumentError(Exception):
+    """Bad command line arguments."""
+
+
+class PlainArgumentParser(argparse.ArgumentParser):
+    """Print one plain error line for bad arguments."""
+
+    def error(self, message):
+        raise LiveArgumentError(message)
 
 
 class Reference:
@@ -68,6 +91,16 @@ class Reference:
         self.value = value
         self.expected_id = expected_id
         self.line = line
+
+
+def one_line(text):
+    return (
+        str(text)
+        .replace("\r", " ")
+        .replace("\n", " ")
+        .replace("\x00", " ")
+        .strip()
+    )
 
 
 def span_distance(first, second):
@@ -83,120 +116,336 @@ def is_placeholder_path(rel):
     return path.name.startswith("_") or path.name.casefold() == "readme.md"
 
 
-def book_markdown_files(root):
+def normalize_read_error(root, rel, error):
+    path = root / rel
+    shown = path.as_posix()
+    if error.startswith(shown):
+        return rel + error[len(shown):]
+    return error
+
+
+def has_symlink_below(root, rel):
+    current = Path(root)
+    for part in PurePosixPath(rel).parts:
+        current = current / part
+        try:
+            if current.is_symlink():
+                return True
+        except OSError:
+            return True
+    return False
+
+
+def read_inside(root, rel):
+    text, error = panel_spec.safe_read_text(root, root / rel)
+    if error:
+        return None, normalize_read_error(root, rel, error)
+    return text, None
+
+
+def line_problems(rel, text):
+    errors = []
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if any(
+            (ord(char) < 32 and char != "\t") or ord(char) == 127
+            for char in line
+        ):
+            errors.append(
+                f"{rel}: line {line_no}: contains control characters"
+            )
+            break
+        if len(line) > MAX_LINE_LENGTH:
+            errors.append(
+                f"{rel}: line {line_no}: line is too long "
+                f"({len(line)} characters; max {MAX_LINE_LENGTH})"
+            )
+            break
+    return errors
+
+
+def walk_book_markdown(root, errors):
     files = []
-    for path in root.rglob("*.md"):
-        if not path.is_file():
-            continue
-        rel = path.relative_to(root)
-        if any(part in SCAN_SKIP_DIRS for part in rel.parts):
-            continue
-        files.append(path)
-    return sorted(files, key=lambda item: item.relative_to(root).as_posix())
 
-
-def read_references(root):
-    refs = []
-    for path in book_markdown_files(root):
-        book_rel = path.relative_to(root).as_posix()
-        first_part = PurePosixPath(book_rel).parts[0]
-        is_script = first_part in {"script", "issues"}
-        text = path.read_text(encoding="utf-8", errors="replace")
-        for line_no, line in enumerate(text.splitlines(), 1):
-            path_matches = list(ENTRY_PATH_RE.finditer(line))
-            id_matches = list(CANON_ID_RE.finditer(line))
-            ref_match = REF_LINE_RE.match(line)
-            path_infos = []
-            for match in path_matches:
-                canon_path = match.group(1)
-                if canon_path.startswith("./"):
-                    canon_path = canon_path[2:]
-                path_infos.append(
-                    {
-                        "path": canon_path,
-                        "span": match.span(),
-                        "entry": not is_placeholder_path(canon_path),
-                        "expected_id": None,
-                    }
+    def walk(rel_dir):
+        folder = root / rel_dir if rel_dir else root
+        shown = rel_dir or "."
+        if panel_spec.is_unreadable_dir(folder):
+            errors.append(f"{shown}: cannot read folder: permission denied")
+            return
+        try:
+            entries = sorted(folder.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            errors.append(
+                f"{shown}: cannot read folder: {exc.strerror or exc}"
+            )
+            return
+        for entry in entries:
+            rel = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
+            if entry.is_symlink():
+                errors.append(
+                    f"{rel}: path is a symlink; refusing to read outside the repo"
                 )
-
-            assigned_id_spans = set()
-            for id_match in id_matches:
-                id_value = id_match.group(0)
-                choices = []
-                for info in path_infos:
-                    if not info["entry"]:
-                        continue
-                    if (
-                        info["expected_id"] is not None
-                        and info["expected_id"] != id_value
-                    ):
-                        continue
-                    choices.append(
-                        (span_distance(id_match.span(), info["span"]), info)
-                    )
-                if not choices:
+                continue
+            if entry.is_dir():
+                if entry.name in SCAN_SKIP_DIRS:
                     continue
-                distance, info = min(choices, key=lambda item: item[0])
-                if distance <= 80:
-                    info["expected_id"] = id_value
-                    assigned_id_spans.add(id_match.span())
+                if entry.name.lower().endswith(".md"):
+                    errors.append(f"{rel}: not a regular file")
+                    continue
+                walk(rel)
+                continue
+            if entry.is_file():
+                if entry.name.lower().endswith(".md"):
+                    files.append(rel)
+                continue
+            if entry.name.lower().endswith(".md"):
+                errors.append(f"{rel}: not a regular file")
 
+    walk("")
+    return sorted(files)
+
+
+def book_markdown_files(root):
+    errors = []
+    root = Path(root)
+    return [root / rel for rel in walk_book_markdown(root, errors)]
+
+
+def parse_canon_id(rel, text, folder):
+    values = []
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        match = ID_FIELD_RE.match(line)
+        if match:
+            values.append((line_no, match.group(1).strip()))
+    if not values:
+        if folder == "characters":
+            return None, [f"{rel}: Canon ID field is missing"]
+        return None, []
+    if len(values) > 1:
+        return None, [f"{rel}: Canon ID field is duplicated"]
+    line_no, value = values[0]
+    if not value:
+        return None, [f"{rel}: line {line_no}: Canon ID field is empty"]
+    if any(
+        (ord(char) < 32 and char != "\t") or ord(char) == 127
+        for char in value
+    ):
+        return None, [
+            f"{rel}: line {line_no}: Canon ID field contains control characters"
+        ]
+    if any(ord(char) > 126 for char in value):
+        return None, [
+            f"{rel}: line {line_no}: Canon ID field contains unsupported characters"
+        ]
+    if len(value) > 50:
+        return None, [f"{rel}: line {line_no}: Canon ID field is too long"]
+    if not VALID_ID_RE.fullmatch(value):
+        return None, [
+            f"{rel}: line {line_no}: Canon ID field is invalid: {value!r}"
+        ]
+    prefix = ID_PREFIXES.get(folder)
+    if prefix and not value.startswith(prefix + "-"):
+        return None, [
+            f"{rel}: line {line_no}: Canon ID field must start with '{prefix}-'"
+        ]
+    if value in ("CHR-000", "FCT-000", "EVT-000"):
+        return None, [
+            f"{rel}: line {line_no}: Canon ID field must not be a template ID"
+        ]
+    if folder == "characters" and value != TEMPLATE_ID and not value.startswith(
+        "CHR-"
+    ):
+        return None, [
+            f"{rel}: line {line_no}: Canon ID field is not a character ID"
+        ]
+    return value, []
+
+
+def parse_book_references(rel, text, errors):
+    refs = []
+    seen_ref_lines = 0
+    is_script = PurePosixPath(rel).parts[0] in {"script", "issues"}
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        if line.startswith("Canon references"):
+            if not REF_LINE_RE.match(line):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field is "
+                    "malformed; add a colon after the heading"
+                )
+                continue
+        ref_match = REF_LINE_RE.match(line)
+        path_matches = list(ENTRY_PATH_RE.finditer(line))
+        id_matches = list(CANON_ID_RE.finditer(line))
+        if ref_match:
+            seen_ref_lines += 1
+            if seen_ref_lines > 1:
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field is duplicated"
+                )
+                continue
+            value = ref_match.group(1).strip()
+            if len(value) > 500:
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field is too long "
+                    f"({len(value)} characters; max 500)"
+                )
+                continue
+            if any(
+                (ord(char) < 32 and char != "\t") or ord(char) == 127
+                for char in value
+            ):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field contains "
+                    "control characters"
+                )
+                continue
+            if any(ord(char) > 126 for char in value):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field contains "
+                    "unsupported characters"
+                )
+                continue
+            if value.lower() in ("null", "true", "false") or value.startswith(
+                ("[", "{")
+            ):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field must be text"
+                )
+                continue
+
+        path_infos = []
+        for match in path_matches:
+            canon_path = match.group(1)
+            if canon_path.startswith("./"):
+                canon_path = canon_path[2:]
+            parts = PurePosixPath(canon_path).parts
+            safe = (
+                bool(parts)
+                and not canon_path.startswith("/")
+                and "\\" not in canon_path
+                and all(part not in ("", ".", "..") for part in parts)
+                and parts[0] in ENTRY_DIRS
+            )
+            if not safe:
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field has invalid "
+                    f"canon path '{canon_path}'"
+                )
+                continue
+            path_infos.append(
+                {
+                    "path": canon_path,
+                    "span": match.span(),
+                    "entry": not is_placeholder_path(canon_path),
+                    "expected_id": None,
+                }
+            )
+
+        assigned_id_spans = set()
+        for id_match in id_matches:
+            id_value = id_match.group(0)
+            choices = []
             for info in path_infos:
                 if not info["entry"]:
                     continue
+                if (
+                    info["expected_id"] is not None
+                    and info["expected_id"] != id_value
+                ):
+                    continue
+                choices.append(
+                    (span_distance(id_match.span(), info["span"]), info)
+                )
+            if not choices:
+                continue
+            distance, info = min(choices, key=lambda item: item[0])
+            if distance <= 80:
+                info["expected_id"] = id_value
+                assigned_id_spans.add(id_match.span())
+
+        for info in path_infos:
+            if not info["entry"]:
+                continue
+            refs.append(
+                Reference(
+                    rel,
+                    "path",
+                    info["path"],
+                    info["expected_id"],
+                    line_no,
+                )
+            )
+
+        for id_match in id_matches:
+            if id_match.span() in assigned_id_spans:
+                continue
+            if is_script or ref_match:
                 refs.append(
                     Reference(
-                        book_rel,
-                        "path",
-                        info["path"],
-                        info["expected_id"],
+                        rel,
+                        "id",
+                        id_match.group(0),
+                        None,
                         line_no,
                     )
                 )
 
-            for id_match in id_matches:
-                if id_match.span() in assigned_id_spans:
-                    continue
-                if is_script or ref_match:
-                    refs.append(
-                        Reference(
-                            book_rel,
-                            "id",
-                            id_match.group(0),
-                            None,
-                            line_no,
-                        )
-                    )
-
-            if not ref_match:
+        if not ref_match:
+            continue
+        value_start = ref_match.start(1)
+        value_chars = list(line[value_start:])
+        removed = [match.span() for match in path_matches]
+        removed.extend(assigned_id_spans)
+        for start, end in removed:
+            start -= value_start
+            end -= value_start
+            start = max(start, 0)
+            end = min(end, len(value_chars))
+            for index in range(start, end):
+                value_chars[index] = " "
+        cleaned = "".join(value_chars)
+        for raw in re.split(r"[\s,;]+", cleaned):
+            token = raw.strip("()[]{}<>\"'`.,:")
+            if not token:
                 continue
-            value_start = ref_match.start(1)
-            value_chars = list(line[value_start:])
-            removed = [match.span() for match in path_matches]
-            removed.extend(assigned_id_spans)
-            for start, end in removed:
-                start -= value_start
-                end -= value_start
-                start = max(start, 0)
-                end = min(end, len(value_chars))
-                for index in range(start, end):
-                    value_chars[index] = " "
-            cleaned = "".join(value_chars)
-            for raw in re.split(r"[\s,;]+", cleaned):
-                token = raw.strip("()[]{}<>\"'`.,:")
-                if not token:
-                    continue
-                if token.casefold() in {"none", "n/a", "na", "-", "--"}:
-                    continue
-                if CANON_ID_RE.fullmatch(token):
-                    continue
-                if "/" in token or token.endswith(".md"):
-                    continue
-                if not ENTRY_NAME_RE.fullmatch(token):
-                    continue
-                refs.append(Reference(book_rel, "stem", token, None, line_no))
+            if token.casefold() in {"none", "n/a", "na", "-", "--"}:
+                continue
+            if CANON_ID_RE.fullmatch(token):
+                continue
+            if token.startswith("CHR-") and not CANON_ID_RE.fullmatch(token):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field has invalid "
+                    f"Canon ID '{token}'"
+                )
+                continue
+            if "/" in token or token.endswith(".md"):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field has invalid "
+                    f"reference '{token}'"
+                )
+                continue
+            if not ENTRY_NAME_RE.fullmatch(token):
+                errors.append(
+                    f"{rel}: line {line_no}: Canon references field has invalid "
+                    f"reference '{token}'"
+                )
+                continue
+            refs.append(Reference(rel, "stem", token, None, line_no))
+    return refs
 
+
+def read_references(root, errors=None):
+    local_errors = errors if errors is not None else []
+    refs = []
+    root = Path(root)
+    markdown_files = walk_book_markdown(root, local_errors)
+    for rel in markdown_files:
+        text, error = read_inside(root, rel)
+        if error:
+            local_errors.append(error)
+            continue
+        local_errors.extend(line_problems(rel, text))
+        refs.extend(parse_book_references(rel, text, local_errors))
     unique = []
     seen = set()
     for ref in refs:
@@ -209,8 +458,11 @@ def read_references(root):
 
 
 def canon_available(path):
+    path = Path(path)
     if not path.exists():
         return False, "path does not exist"
+    if path.is_symlink():
+        return False, "path is a symlink"
     if not path.is_dir():
         return False, "path is not a directory"
     markers = ("CANON-CHANGELOG.md",) + ENTRY_DIRS + (".git",)
@@ -219,11 +471,85 @@ def canon_available(path):
     return True, ""
 
 
+def scan_canon_entries(canon, errors):
+    entries = {}
+    ids = {}
+
+    def walk(folder_rel):
+        folder_path = canon / folder_rel
+        parts = PurePosixPath(folder_rel).parts
+        name = parts[-1]
+        if has_symlink_below(canon, folder_rel):
+            errors.append(
+                f"{folder_rel}: path is a symlink; refusing to read outside the repo"
+            )
+            return
+        if not folder_path.exists():
+            return
+        if not folder_path.is_dir():
+            errors.append(f"{folder_rel}: not a folder")
+            return
+        if panel_spec.is_unreadable_dir(folder_path):
+            errors.append(f"{folder_rel}: cannot read folder: permission denied")
+            return
+        try:
+            children = sorted(folder_path.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            errors.append(
+                f"{folder_rel}: cannot read folder: {exc.strerror or exc}"
+            )
+            return
+        for entry in children:
+            rel = f"{folder_rel}/{entry.name}"
+            if entry.is_symlink():
+                errors.append(
+                    f"{rel}: path is a symlink; refusing to read outside the repo"
+                )
+                continue
+            if entry.is_dir():
+                if entry.name in {".git", "__pycache__"}:
+                    continue
+                if entry.name.lower().endswith(".md"):
+                    errors.append(f"{rel}: not a regular file")
+                    continue
+                walk(rel)
+                continue
+            if entry.name.lower().endswith(".md"):
+                if (
+                    entry.name.startswith("_")
+                    or entry.name.casefold() == "readme.md"
+                ):
+                    continue
+                if not entry.is_file():
+                    errors.append(f"{rel}: not a regular file")
+                    continue
+                text, error = read_inside(canon, rel)
+                if error:
+                    errors.append(error)
+                    continue
+                errors.extend(line_problems(rel, text))
+                folder = parts[0]
+                file_id, id_errors = parse_canon_id(rel, text, folder)
+                errors.extend(id_errors)
+                entries[rel] = {"text": text, "id": file_id}
+                if file_id:
+                    ids.setdefault(file_id, []).append(rel)
+
+    for folder in ENTRY_DIRS:
+        walk(folder)
+    for file_id, rels in sorted(ids.items()):
+        if len(rels) > 1:
+            errors.append(
+                f"Canon ID '{file_id}' is duplicated in: {', '.join(rels)}"
+            )
+    return entries, ids
+
+
 def canon_character_files(canon):
-    base = canon / "characters"
-    if not base.is_dir():
-        return []
     files = []
+    base = Path(canon) / "characters"
+    if not base.is_dir() or base.is_symlink():
+        return files
     for path in sorted(base.rglob("*.md")):
         if not path.is_file():
             continue
@@ -265,24 +591,90 @@ def changelog_has_line(changelog_text, candidates):
     return False
 
 
-def read_changelog(canon):
-    path = canon / "CANON-CHANGELOG.md"
-    if not path.is_file():
+def read_changelog(canon, errors=None):
+    canon = Path(canon)
+    rel = "CANON-CHANGELOG.md"
+    local_errors = errors if errors is not None else []
+    path = canon / rel
+    if has_symlink_below(canon, rel):
+        local_errors.append(
+            f"{rel}: path is a symlink; refusing to read outside the repo"
+        )
         return ""
-    return path.read_text(encoding="utf-8", errors="replace")
+    if not path.exists():
+        local_errors.append(f"{rel}: is not found")
+        return ""
+    if not path.is_file():
+        local_errors.append(f"{rel}: not a regular file")
+        return ""
+    text, error = read_inside(canon, rel)
+    if error:
+        local_errors.append(error)
+        return ""
+    local_errors.extend(line_problems(rel, text))
+    return text
 
 
-def verify_path(book_file, canon_path, expected_id, canon, changelog_text):
+def safe_canon_path(canon_path):
+    parts = PurePosixPath(canon_path).parts
+    return (
+        bool(parts)
+        and not canon_path.startswith("/")
+        and "\\" not in canon_path
+        and all(part not in ("", ".", "..") for part in parts)
+        and parts[0] in ENTRY_DIRS
+    )
+
+
+def verify_path(
+    book_file,
+    canon_path,
+    expected_id,
+    canon,
+    changelog_text,
+    entries=None,
+    folder=None,
+):
+    if not safe_canon_path(canon_path):
+        return [
+            f"{book_file}: canon path '{canon_path}' is not a safe canon path"
+        ]
+    canon = Path(canon)
     target = canon / canon_path
-    if not target.is_file():
+    if has_symlink_below(canon, canon_path):
+        return [
+            f"{book_file}: canon path '{canon_path}' is a symlink; "
+            "refusing to read outside the repo"
+        ]
+    if not target.exists():
         return [
             f"{book_file}: canon path '{canon_path}' is missing from the canon "
             "repo (does not exist)"
         ]
-    text = target.read_text(encoding="utf-8", errors="replace")
-    folder = PurePosixPath(canon_path).parts[0]
-    file_id = canon_id_of(text)
-    if folder == "characters" or expected_id:
+    if not target.is_file():
+        return [
+            f"{book_file}: canon path '{canon_path}' is not a regular file"
+        ]
+    info = entries.get(canon_path) if entries is not None else None
+    if info is None:
+        text, error = read_inside(canon, canon_path)
+        if error:
+            return [f"{book_file}: canon path '{canon_path}': {error}"]
+        file_id, id_errors = parse_canon_id(
+            canon_path,
+            text,
+            PurePosixPath(canon_path).parts[0],
+        )
+        if id_errors:
+            return [
+                f"{book_file}: canon path '{canon_path}': {problem}"
+                for problem in id_errors
+            ]
+    else:
+        text = info["text"]
+        file_id = info["id"]
+    part = PurePosixPath(canon_path).parts[0]
+    if part == "characters" or expected_id:
         if expected_id:
             if file_id is None:
                 return [
@@ -294,7 +686,7 @@ def verify_path(book_file, canon_path, expected_id, canon, changelog_text):
                     f"{book_file}: canon path '{canon_path}' is missing Canon ID "
                     f"'{expected_id}' (file has '{file_id}')"
                 ]
-        elif folder == "characters" and file_id is None:
+        elif part == "characters" and file_id is None:
             return [
                 f"{book_file}: canon path '{canon_path}' is missing Canon ID"
             ]
@@ -311,19 +703,25 @@ def verify_path(book_file, canon_path, expected_id, canon, changelog_text):
     return []
 
 
-def verify_id_ref(ref, canon, changelog_text):
-    matches = []
-    for path in canon_character_files(canon):
-        text = path.read_text(encoding="utf-8", errors="replace")
-        if ref.value in canon_ids_in_text(text):
-            matches.append(path.relative_to(canon).as_posix())
+def verify_id_ref(ref, canon, changelog_text, entries=None, char_ids=None):
+    if char_ids is not None:
+        matches = list(char_ids.get(ref.value, []))
+    else:
+        matches = []
+        for path in canon_character_files(canon):
+            rel = path.relative_to(canon).as_posix()
+            text, error = read_inside(canon, rel)
+            if error:
+                continue
+            if ref.value in canon_ids_in_text(text):
+                matches.append(rel)
     if not matches:
         return [
             f"{ref.book}: canon path 'characters/' is missing a file with "
             f"Canon ID '{ref.value}' (does not exist)"
         ]
     errors = []
-    for canon_path in matches:
+    for canon_path in sorted(matches):
         errors.extend(
             verify_path(
                 ref.book,
@@ -331,17 +729,25 @@ def verify_id_ref(ref, canon, changelog_text):
                 ref.value,
                 canon,
                 changelog_text,
+                entries=entries,
             )
         )
     return errors
 
 
-def verify_stem_ref(ref, canon, changelog_text):
+def verify_stem_ref(ref, canon, changelog_text, entries=None):
     filename = ref.value
     if not filename.casefold().endswith(".md"):
         filename += ".md"
     candidates = [f"{folder}/{filename}" for folder in ENTRY_DIRS]
-    existing = [path for path in candidates if (canon / path).is_file()]
+    existing = []
+    for path in candidates:
+        target = Path(canon) / path
+        if (
+            target.exists()
+            or target.is_symlink()
+        ):
+            existing.append(path)
     if not existing:
         tried = ", ".join(f"'{path}'" for path in candidates)
         return [
@@ -357,13 +763,14 @@ def verify_stem_ref(ref, canon, changelog_text):
                 None,
                 canon,
                 changelog_text,
+                entries=entries,
             )
         )
     return errors
 
 
 def resolve_canon_path(args):
-    if args.canon is not None and args.canon.strip():
+    if args.canon is not None:
         raw = args.canon.strip()
         return Path(raw), raw
     for key in ENV_KEYS:
@@ -371,14 +778,14 @@ def resolve_canon_path(args):
         if raw:
             return Path(raw), raw
     for candidate in DEFAULT_CANON_PATHS:
-        if candidate.is_dir():
+        if candidate.exists() or candidate.is_symlink():
             return candidate, candidate.as_posix()
     first = DEFAULT_CANON_PATHS[0]
     return first, first.as_posix()
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = PlainArgumentParser(description=__doc__, add_help=False)
     parser.add_argument(
         "--canon",
         "--canon-path",
@@ -398,23 +805,84 @@ def main():
         nargs="?",
         help="optional positional path to a local canon clone",
     )
-    args = parser.parse_args()
+    argv = sys.argv[1:]
+    if argv in (["-h"], ["--help"]):
+        parser.print_help()
+        return 0
+    try:
+        args = parser.parse_args(argv)
+    except LiveArgumentError as exc:
+        print(f"Error: {exc}")
+        return 1
+    if args.canon is not None and not args.canon.strip():
+        print("Error: --canon value must not be empty")
+        return 1
+    if not str(args.root).strip():
+        print("Error: --root value must not be empty")
+        return 1
+    if args.canon is not None and args.canon_pos is not None:
+        print("Error: give the canon path only once")
+        return 1
     if args.canon is None and args.canon_pos is not None:
         args.canon = args.canon_pos
 
     root = Path(args.root)
+    if root.is_symlink():
+        print(
+            f"Error: book root '{root.as_posix()}' is a symlink; "
+            "refusing to read outside the repo"
+        )
+        return 1
+    if not root.exists():
+        print(f"Error: book root '{root.as_posix()}' is not found")
+        return 1
+    if not root.is_dir():
+        print(f"Error: book root '{root.as_posix()}' is not a folder")
+        return 1
+    if panel_spec.is_unreadable_dir(root):
+        print(
+            f"Error: book root '{root.as_posix()}': cannot read folder: "
+            "permission denied"
+        )
+        return 1
+    root = root.resolve()
+
     canon, canon_display = resolve_canon_path(args)
-    available, reason = canon_available(canon)
-    if not available:
+    if canon.is_symlink():
+        print(
+            f"Error: canon path '{canon_display}' is a symlink; "
+            "refusing to read outside the repo"
+        )
+        return 1
+    if not canon.exists():
         print(
             "Canon live check skipped: canon repo not available at "
-            f"{canon_display} ({reason})"
+            f"{canon_display} (path does not exist)"
         )
         return 0
+    if not canon.is_dir():
+        print(f"Error: canon path '{canon_display}' is not a directory")
+        return 1
+    if panel_spec.is_unreadable_dir(canon):
+        print(
+            f"Error: canon path '{canon_display}': cannot read folder: "
+            "permission denied"
+        )
+        return 1
+    markers = ("CANON-CHANGELOG.md",) + ENTRY_DIRS + (".git",)
+    if not any((canon / marker).exists() for marker in markers):
+        print(
+            f"Error: canon path '{canon_display}': directory does not contain "
+            "a canon repo"
+        )
+        return 1
+    canon = canon.resolve()
 
-    refs = read_references(root)
-    changelog_text = read_changelog(canon)
     errors = []
+    refs = read_references(root, errors)
+    changelog_text = read_changelog(canon, errors)
+    entries, char_ids = scan_canon_entries(canon, errors)
+
     for ref in refs:
         if ref.kind == "path":
             errors.extend(
@@ -424,14 +892,31 @@ def main():
                     ref.expected_id,
                     canon,
                     changelog_text,
+                    entries=entries,
                 )
             )
         elif ref.kind == "id":
-            errors.extend(verify_id_ref(ref, canon, changelog_text))
+            errors.extend(
+                verify_id_ref(
+                    ref,
+                    canon,
+                    changelog_text,
+                    entries=entries,
+                    char_ids=char_ids,
+                )
+            )
         else:
-            errors.extend(verify_stem_ref(ref, canon, changelog_text))
+            errors.extend(
+                verify_stem_ref(
+                    ref,
+                    canon,
+                    changelog_text,
+                    entries=entries,
+                )
+            )
 
     if errors:
+        errors = sorted(errors)
         print(f"{len(errors)} problem(s):")
         for error in errors:
             print(" -", error)
