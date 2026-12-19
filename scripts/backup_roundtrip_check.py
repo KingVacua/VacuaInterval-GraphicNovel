@@ -6,10 +6,13 @@ Reports PASS or the first gap. It never writes into the real book folders.
 import argparse
 import os
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.dont_write_bytecode = True
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO = SCRIPT_DIR.parent
@@ -24,6 +27,19 @@ SKIP_NAMES = {
 }
 SKIP_SUFFIXES = {".pyc", ".pyo"}
 
+MAX_ARG_CHARS = 4096
+MAX_OUTPUT_BYTES = 1_000_000
+MAX_OUTPUT_LINE_CHARS = 2000
+MAX_OUTPUT_LINES = 200
+MAX_SCRIPT_BYTES = 8 * 1024 * 1024
+MAX_BACKUP_FILE_BYTES = 512 * 1024 * 1024
+MAX_BACKUP_TOTAL_BYTES = 2 * 1024 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 2 * 1024 * 1024 * 1024
+COMMAND_TIMEOUT = 60.0
+DEFAULT_TIMEOUT = COMMAND_TIMEOUT
+MAX_TIMEOUT = 3600.0
+CHILD_SCRIPTS = ("book_backup.py", "book_restore.py")
+
 FAKE_SCRIPT = """# Issue 99: TEST FIXTURE ONLY - NOT STORY TEXT
 
 Status: outline
@@ -37,18 +53,114 @@ FAKE_LETTERING = """# Lettering: issue-99
 FAKE_PANEL = b"\x89PNG\r\n\x1a\nTEST FIXTURE ONLY panel placeholder\n"
 
 
+class RoundtripError(Exception):
+    """A plain failure for the round trip check."""
+
+
+class PlainArgumentParser(argparse.ArgumentParser):
+    def error(self, message):
+        raise RoundtripError(message)
+
+
+def plain_line(value):
+    chars = []
+    for char in str(value):
+        code = ord(char)
+        if (
+            code < 32
+            or code == 127
+            or 0x80 <= code <= 0x9F
+            or 0xD800 <= code <= 0xDFFF
+        ):
+            chars.append(" ")
+        else:
+            chars.append(char)
+    return " ".join("".join(chars).split())
+
+
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def argument_problem(raw):
+    if len(raw) > MAX_ARG_CHARS:
+        return "argument is too long"
+    for char in raw:
+        code = ord(char)
+        if code < 32 or code == 127 or 0x80 <= code <= 0x9F:
+            return "argument contains control characters"
+        if 0xD800 <= code <= 0xDFFF:
+            return "argument contains invalid UTF-8"
+    return None
+
+
+def command_timeout():
+    raw = os.environ.get("BACKUP_ROUNDTRIP_TIMEOUT", "").strip()
+    if not raw:
+        return COMMAND_TIMEOUT
+    try:
+        value = float(raw)
+    except ValueError:
+        raise RoundtripError(
+            "BACKUP_ROUNDTRIP_TIMEOUT: must be a positive number of seconds"
+        ) from None
+    if not (0 < value <= MAX_TIMEOUT):
+        raise RoundtripError(
+            "BACKUP_ROUNDTRIP_TIMEOUT: must be a positive number of seconds"
+        )
+    return value
+
+
+def check_scripts():
+    for name in CHILD_SCRIPTS:
+        path = SCRIPT_DIR / name
+        if path.is_symlink():
+            raise RoundtripError(f"script {name} is a symlink")
+        if not path.exists():
+            raise RoundtripError(f"script {name} is missing")
+        try:
+            info = path.stat()
+        except OSError as exc:
+            reason = exc.strerror or "cannot read"
+            raise RoundtripError(
+                f"script {name} cannot be read: {reason}"
+            ) from None
+        if not stat.S_ISREG(info.st_mode):
+            raise RoundtripError(f"script {name} is not a regular file")
+        if info.st_size == 0:
+            raise RoundtripError(f"script {name} is empty")
+        if info.st_size > MAX_SCRIPT_BYTES:
+            raise RoundtripError(
+                f"script {name} is too large ({info.st_size} bytes; "
+                f"max {MAX_SCRIPT_BYTES})"
+            )
+        if (info.st_mode & 0o444) == 0:
+            raise RoundtripError(
+                f"script {name} cannot be read: permission denied"
+            )
+
+
 def list_book_files(root):
+    root = Path(root)
     files = {}
     for folder in CONTENT_FOLDERS:
         base = root / folder
-        if not base.is_dir():
+        if base.is_symlink() or not base.is_dir():
             continue
-        for dirpath, dirnames, filenames in os.walk(base, followlinks=False):
+        for dirpath, dirnames, filenames in os.walk(
+            base, followlinks=False
+        ):
             current = Path(dirpath)
             dirnames[:] = sorted(
                 name
                 for name in dirnames
-                if name not in SKIP_NAMES and not (current / name).is_symlink()
+                if name not in SKIP_NAMES
+                and not (current / name).is_symlink()
             )
             for name in sorted(filenames):
                 path = current / name
@@ -58,19 +170,59 @@ def list_book_files(root):
                     continue
                 files[path.relative_to(root).as_posix()] = path
     roles = root / "roles.json"
-    if roles.is_file():
+    if roles.is_file() and not roles.is_symlink():
         files["roles.json"] = roles
     return files
 
 
 def copy_book(src, dst):
+    src = Path(src)
+    dst = Path(dst)
     roles = src / "roles.json"
+    if roles.is_symlink():
+        raise RoundtripError("roles.json is a symlink; refusing to copy it")
+    if not roles.exists():
+        raise RoundtripError("roles.json is missing")
     if not roles.is_file():
-        raise RuntimeError("roles.json is missing")
-    for rel, source in list_book_files(src).items():
+        raise RoundtripError("roles.json is not a regular file")
+    files = list_book_files(src)
+    checked = []
+    total = 0
+    for rel in sorted(files):
+        source = files[rel]
+        if source.is_symlink():
+            raise RoundtripError(
+                f"{rel} is a symlink; refusing to copy it"
+            )
+        try:
+            info = source.stat()
+        except OSError as exc:
+            reason = exc.strerror or "cannot read"
+            raise RoundtripError(f"cannot read {rel}: {reason}") from None
+        if not stat.S_ISREG(info.st_mode):
+            raise RoundtripError(f"{rel} is not a regular file")
+        if info.st_size > MAX_BACKUP_FILE_BYTES:
+            raise RoundtripError(
+                f"{rel} is too large ({info.st_size} bytes; "
+                f"max {MAX_BACKUP_FILE_BYTES})"
+            )
+        total += info.st_size
+        if total > MAX_BACKUP_TOTAL_BYTES:
+            raise RoundtripError(
+                "backup content is too large (over "
+                f"{MAX_BACKUP_TOTAL_BYTES} bytes)"
+            )
+        if (info.st_mode & 0o444) == 0:
+            raise RoundtripError(f"cannot read {rel}: permission denied")
+        checked.append((rel, source))
+    for rel, source in checked:
         target = dst / rel
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        except OSError as exc:
+            reason = exc.strerror or "cannot copy"
+            raise RoundtripError(f"cannot copy {rel}: {reason}") from None
 
 
 def add_fake_issue(root):
@@ -99,16 +251,128 @@ def same_bytes(first, second):
                 return True
 
 
-def first_output(result):
-    text = (result.stdout + "\n" + result.stderr).strip()
-    lines = [line.strip() for line in text.splitlines() if line.strip()]
-    if lines:
-        return lines[0]
-    return f"exit {result.returncode}"
+def clean_child_output(stdout, stderr):
+    raw = stdout or b""
+    if raw and stderr:
+        raw += b"\n"
+    raw += stderr or b""
+    if len(raw) > MAX_OUTPUT_BYTES:
+        return None
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    for char in text:
+        code = ord(char)
+        if (
+            code < 32 and char not in "\n\r\t"
+        ) or code == 127 or 0x80 <= code <= 0x9F:
+            return None
+        if 0xD800 <= code <= 0xDFFF:
+            return None
+    lines = []
+    for raw_line in text.splitlines():
+        line = raw_line.rstrip()
+        if not line.strip():
+            continue
+        if len(line) > MAX_OUTPUT_LINE_CHARS:
+            return None
+        lines.append(line)
+        if len(lines) > MAX_OUTPUT_LINES:
+            return None
+    return text, lines
 
 
-def run_roundtrip():
-    with tempfile.TemporaryDirectory() as tmp:
+def hide_paths(text, hide):
+    cleaned = str(text)
+    for path in sorted(
+        {str(item) for item in hide if item},
+        key=len,
+        reverse=True,
+    ):
+        cleaned = cleaned.replace(path, ".")
+    cleaned = cleaned.replace(str(REPO.resolve()), ".")
+    cleaned = cleaned.replace(str(REPO), ".")
+    cleaned = cleaned.replace(str(SCRIPT_DIR), "scripts")
+    return plain_line(cleaned)
+
+
+def run_child(command, cwd, label, timeout, hide=()):
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env.pop("BACKUP_ROUNDTRIP_TIMEOUT", None)
+    try:
+        result = subprocess.run(
+            command,
+            cwd=cwd,
+            env=env,
+            capture_output=True,
+            check=False,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        raise RoundtripError(
+            f"{label} timed out after {timeout:g} seconds"
+        ) from None
+    except OSError as exc:
+        reason = exc.strerror or "cannot run"
+        raise RoundtripError(f"{label} could not run: {reason}") from None
+    cleaned = clean_child_output(result.stdout, result.stderr)
+    if cleaned is None:
+        raise RoundtripError(f"{label} printed garbage output")
+    text, lines = cleaned
+    if "Traceback (most recent call last)" in text or any(
+        line.strip().startswith("Traceback") for line in lines
+    ):
+        raise RoundtripError(f"{label} failed: script crashed")
+    if any(line.strip().startswith('File "') for line in lines) and any(
+        "Error" in line for line in lines
+    ):
+        raise RoundtripError(f"{label} failed: script crashed")
+    if result.returncode == 0:
+        return
+    if not lines:
+        raise RoundtripError(
+            f"{label} failed with exit {result.returncode} and no output"
+        )
+    first = hide_paths(lines[0], hide)
+    if len(first) > 300:
+        first = first[:300] + " ..."
+    if not first:
+        raise RoundtripError(
+            f"{label} failed with exit {result.returncode} and no output"
+        )
+    raise RoundtripError(
+        f"{label} failed with exit {result.returncode}: {first}"
+    )
+
+
+def verify_archive(archive, label):
+    if archive.is_symlink():
+        raise RoundtripError(f"{label} archive is a symlink")
+    if not archive.exists():
+        raise RoundtripError(f"{label} did not create an archive")
+    try:
+        info = archive.stat()
+    except OSError as exc:
+        reason = exc.strerror or "cannot read"
+        raise RoundtripError(
+            f"{label} archive cannot be read: {reason}"
+        ) from None
+    if not stat.S_ISREG(info.st_mode):
+        raise RoundtripError(f"{label} archive is not a regular file")
+    if info.st_size == 0:
+        raise RoundtripError(f"{label} archive is empty")
+    if info.st_size > MAX_ARCHIVE_BYTES:
+        raise RoundtripError(
+            f"{label} archive is too large ({info.st_size} bytes; "
+            f"max {MAX_ARCHIVE_BYTES})"
+        )
+
+
+def run_roundtrip(timeout):
+    check_scripts()
+    with tempfile.TemporaryDirectory(prefix="backup-roundtrip-") as tmp:
         base = Path(tmp)
         source = base / "book"
         source.mkdir()
@@ -121,21 +385,23 @@ def run_roundtrip():
             restored = base / f"restored-{suffix.replace('.', '-')}"
             if suffix == "tar.gz":
                 restored.mkdir()
-            backup = subprocess.run(
+            hide = (base, source, archive, restored)
+            backup_label = f"backup {suffix}"
+            run_child(
                 [
                     sys.executable,
                     str(SCRIPT_DIR / "book_backup.py"),
                     "--out",
                     str(archive),
                 ],
-                cwd=source,
-                capture_output=True,
-                text=True,
-                check=False,
+                source,
+                backup_label,
+                timeout,
+                hide,
             )
-            if backup.returncode != 0:
-                return f"backup {suffix} failed: {first_output(backup)}"
-            restore = subprocess.run(
+            verify_archive(archive, backup_label)
+            restore_label = f"restore {suffix}"
+            run_child(
                 [
                     sys.executable,
                     str(SCRIPT_DIR / "book_restore.py"),
@@ -144,34 +410,57 @@ def run_roundtrip():
                     "--into",
                     str(restored),
                 ],
-                cwd=base,
-                capture_output=True,
-                text=True,
-                check=False,
+                base,
+                restore_label,
+                timeout,
+                hide,
             )
-            if restore.returncode != 0:
-                return f"restore {suffix} failed: {first_output(restore)}"
 
             actual = list_book_files(restored)
             for rel in sorted(set(expected) | set(actual)):
                 if rel not in actual:
-                    return f"missing restored file: {rel}"
+                    raise RoundtripError(f"missing restored file: {rel}")
                 if rel not in expected:
-                    return f"extra restored file: {rel}"
+                    raise RoundtripError(f"extra restored file: {rel}")
                 if not same_bytes(expected[rel], actual[rel]):
-                    return f"changed file: {rel} ({suffix})"
-    return None
+                    raise RoundtripError(
+                        f"changed file: {rel} ({suffix})"
+                    )
+
+
+def parse_argv(argv):
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            print(f"Error: {problem}")
+            return "error"
+    parser = PlainArgumentParser(description=__doc__, add_help=False)
+    if argv in (["-h"], ["--help"]):
+        parser.print_help()
+        return "help"
+    if argv:
+        print(f"Error: unexpected argument '{short_arg(argv[0])}'")
+        return "error"
+    return "run"
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    parsed = parse_argv(sys.argv[1:])
+    if parsed == "help":
+        return 0
+    if parsed == "error":
+        return 1
     try:
-        gap = run_roundtrip()
+        timeout = command_timeout()
+        run_roundtrip(timeout)
+    except RoundtripError as exc:
+        print(f"FAIL: {plain_line(str(exc)) or 'round trip failed'}")
+        return 1
+    except OSError as exc:
+        print(f"FAIL: {plain_line(exc.strerror or 'filesystem error')}")
+        return 1
     except Exception as exc:
-        gap = str(exc) or exc.__class__.__name__
-    if gap:
-        print(f"FAIL: {gap}")
+        print(f"FAIL: unexpected {exc.__class__.__name__}")
         return 1
     print("PASS: backup round trip is identical")
     return 0
