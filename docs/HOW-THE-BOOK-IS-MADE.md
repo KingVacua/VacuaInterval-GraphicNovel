@@ -70,6 +70,19 @@ Run every check and all tests:
 It runs in a fixed order, prints one line per check, and exits 1 if any check
 fails.
 
+Watch pinned canon sources for changes:
+
+`python scripts/canon_drift_check.py` compares the pinned files from
+`scripts/canon_sources_check.py` with `docs/CANON-BASELINE.json` and prints
+one plain `Changed:`, `Added:`, `Removed:` or `Missing upstream:` line per
+state, or `No canon drift`. It reads only unless you pass `--update`.
+`python scripts/canon_drift_check.py --update` is the only way to rewrite the
+baseline; it writes atomically and refuses a missing upstream path or a
+symlinked baseline. The weekly workflow `.github/workflows/canon-drift.yml`
+runs every Monday at 09:41 UTC and on demand. It opens or updates the issue
+`Canon sources changed upstream` on drift and closes it on a clean run. See
+[docs/audits/canon-drift-watch.md](audits/canon-drift-watch.md).
+
 Print the panel image spec for an issue:
 
 `python scripts/panel_spec.py 1` prints the pixel size for each panel in

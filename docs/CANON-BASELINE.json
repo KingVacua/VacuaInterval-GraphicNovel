@@ -1,0 +1,27 @@
+{
+  "KingVacua/VacuaInterval-Canon/BOUNDARIES.md": "a84111f1b266334514bd87534911b6d6eeb2cffc154d07ca6e78e9c6a36f0506",
+  "KingVacua/VacuaInterval-Canon/CANON-CHANGELOG.md": "0cda02c4dee484dbdf71aabc93a27002411534cf8ac18949930fac391ec76c22",
+  "KingVacua/VacuaInterval-Canon/README.md": "1395c162a8b4735c69069b890bdc737ced5027aa50aca44cd91f24a9f12ff0a6",
+  "KingVacua/VacuaInterval-Canon/characters/_TEMPLATE.md": "3f32c9d44bbdce075ea32737c83d42df83530f4c0066eac1e69e7cb061877671",
+  "KingVacua/VacuaInterval-Canon/factions/README.md": "a08322589d369e052d562d214832b0a9fd505ed54e7ff6f1f3af8da9dfc0c559",
+  "KingVacua/VacuaInterval-Canon/roles.json": "98c6918107da374cd249d34edccfe3868c41888e87eae8932f4ea705d8a2b362",
+  "KingVacua/VacuaInterval/canon/BOOK-VACUA-TRUSTED-INJECTIONS.md": "598c0c44f8819cd51f742ac6f68e4ad6c49a351b3caba877dab860b2e9ae1bef",
+  "KingVacua/VacuaInterval/canon/BRAIN.md": "010ccd4f565872b7681cd06da6b9d7f7d9b5608cc01df28e24c9cc1cc3e4fba2",
+  "KingVacua/VacuaInterval/contexts/BOOK-VACUA/INDEX.md": "43f2a7ea3455acd736cf3fab0395a2648da5c0a80879d49276034beba2145535",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/BLACK-ARMY-AND-VHAEROK-ADDENDUM-20261121.md": "8814875a0f3a71070f2284d4689bc1ccaa82d85aaa1945b98bc97e1d0b8ca4e7",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/FITTER-AND-CHARACTER-ECOSYSTEM-ADDENDUM-20261118.md": "781b7027e5eb6cf5df92d727ab6b52c03f1400f6f2b1ce44f9b10ed51d1cc260",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/HELENA-ARC-RECOVERY-20261031.md": "aaa344cd87dbfc600d4e972a7aec7a6fb34eb13f65505b9cfb4c098bf54a4ce2",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/HILT-LORE-RECOVERY.md": "d16b75e6069833f6f59d28ad95690e854ce3f579b26d3f29bd199dfccf8b8282",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/LIVING-WORLD-AND-DIVINITY-ADDENDUM.md": "a838f3f12499043128d70a2173d355adec5f6b118c7b78ed11ddcff07192b196",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/NEPHRA-RECOVERY-20261031.md": "2a855a1e9e7914cefeddcdbdedd4466efb7349ecbc8db2f88f6e3958ba58e04e",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/RHORIC-DEVELOPMENT-AND-ESCAPE-20261031.md": "2cca1b30ab848b5e1bc9b1b5537482df767fcb793835c6657ef579351fa89c1d",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/THREE-PRESENCES-ADDENDUM.md": "272236053f2e227e74081e444241d67bda2e1c8c52ba389f75825e3766bab1ca",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/WORKING-BIBLE-HILT-CONFLICT.md": "3d6301f16f37bd7e2a8ef5ecf6cfbc0c9e2bcc0e04b6befa5266ae3138dcb2f5",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/WORKING-BIBLE.md": "be45d6aebf4b1807838f4ae27147f3ddd2b7124f8b1b89f6b07b81754aa8b5ee",
+  "KingVacua/VacuaInterval/projects/BOOK-VACUA/WORLD-INTEGRATION-20261031.md": "505f35191e847d71485788cfb8c24ff72592a5db6b835bbd4fcc7db57ff37e2d",
+  "generated_at": "2026-12-19",
+  "source_urls": {
+    "KingVacua/VacuaInterval": "https://github.com/KingVacua/VacuaInterval/archive/refs/heads/main.zip",
+    "KingVacua/VacuaInterval-Canon": "https://github.com/KingVacua/VacuaInterval-Canon/archive/refs/heads/main.zip"
+  }
+}

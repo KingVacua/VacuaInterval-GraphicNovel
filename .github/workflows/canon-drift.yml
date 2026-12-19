@@ -1,0 +1,72 @@
+# Purpose: Watch pinned canon sources for drift and track it in one issue.
+# State: live
+name: canon-drift
+
+on:
+  schedule:
+    - cron: "41 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: canon-drift
+  cancel-in-progress: false
+
+jobs:
+  canon-drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check canon drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python scripts/canon_drift_check.py > drift.txt 2>&1
+          code=$?
+          set -e
+          cat drift.txt
+          if [ "$code" -eq 0 ] && [ "$(cat drift.txt)" = "No canon drift" ]; then
+            numbers=$(gh issue list --state open --limit 100 \
+              --json number,title \
+              --jq '.[] | select(.title == "Canon sources changed upstream") | .number')
+            for number in $numbers; do
+              gh issue close "$number" \
+                --comment "Canon sources match docs/CANON-BASELINE.json again."
+            done
+            exit 0
+          fi
+          if grep -qE '^(Changed|Added|Removed|Missing upstream): ' drift.txt; then
+            numbers=$(gh issue list --state open --limit 100 \
+              --json number,title \
+              --jq '.[] | select(.title == "Canon sources changed upstream") | .number' \
+              | head -n 1)
+            {
+              printf '%s\n\n' \
+                'Canon drift check found these changes against docs/CANON-BASELINE.json:'
+              printf '```\n'
+              cat drift.txt
+              printf '```\n\n'
+              printf '%s\n' \
+                'Review the canon change. To accept it, run `python scripts/canon_drift_check.py --update` and commit the new baseline.'
+            } > drift-issue.md
+            if [ -n "$numbers" ]; then
+              gh issue edit "$numbers" --body-file drift-issue.md
+              echo "Updated issue #$numbers"
+            else
+              gh issue create \
+                --title "Canon sources changed upstream" \
+                --body-file drift-issue.md
+            fi
+            exit "$code"
+          fi
+          exit "$code"
