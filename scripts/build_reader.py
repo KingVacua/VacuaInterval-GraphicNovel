@@ -151,6 +151,12 @@ def parse_issue_text(shown, text):
     for page in pages:
         if not page["panels"] and not page["notes"]:
             fail(f"{shown}: page {page['number']} is empty")
+    for expected, page in enumerate(pages, start=1):
+        number = page["number"]
+        if number > expected:
+            fail(f"{shown}: page {expected} is missing")
+        if number < expected:
+            fail(f"{shown}: page {number} is repeated or out of order")
     return title, pages
 
 
@@ -263,7 +269,8 @@ def find_panel_images(root, issue, panel_locations):
         if suffix not in ALLOWED_IMAGE_SUFFIXES:
             bad.setdefault(
                 number,
-                f"{shown}: image is not an allowed type (PNG or JPEG only)",
+                f"{shown}: {panel_locations[number]}: "
+                "image is not an allowed type (PNG or JPEG only)",
             )
             continue
         try:
@@ -274,7 +281,8 @@ def find_panel_images(root, issue, panel_locations):
         if mime is None:
             bad.setdefault(
                 number,
-                f"{shown}: image is not an allowed type (PNG or JPEG only)",
+                f"{shown}: {panel_locations[number]}: "
+                "image is not an allowed type (PNG or JPEG only)",
             )
             continue
         stage = match.group(2)
@@ -356,6 +364,7 @@ def collect_issues(root):
                 panel["image"] = image_map[panel["index"]]
         issues.append(
             {
+                "name": issue,
                 "title": title,
                 "pages": pages,
             }

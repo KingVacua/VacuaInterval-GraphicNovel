@@ -1,0 +1,457 @@
+#!/usr/bin/env python3
+"""Build one self-contained EPUB of the book at build/unacceptable.epub.
+
+Usage:
+  python scripts/build_epub.py
+
+The EPUB reads the same issue, page and panel list as the reader, in the same
+order. It contains a cover, every scripted page, the page and issue breaks, the
+end page and the panel images inside the zip. The book title and language come
+from README.md. The zip is repeatable: fixed entry order, timestamps and
+permissions. It refuses bad input with one plain Error line and writes no file.
+"""
+import base64
+import hashlib
+import html
+import io
+import re
+import stat
+import sys
+import uuid
+import zipfile
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import build_reader  # noqa: E402
+from panel_spec import has_symlink_component  # noqa: E402
+
+OUTPUT_REL = Path("build") / "unacceptable.epub"
+MAX_OUTPUT_BYTES = 40_000_000
+MAX_README_BYTES = 1_000_000
+ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+MODIFIED_TIME = "1980-01-01T00:00:00Z"
+LANGUAGE_RE = re.compile(r"^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$")
+DATA_URL_RE = re.compile(
+    r"^data:(image/(?:png|jpeg));base64,([A-Za-z0-9+/=]+)$"
+)
+CAPTION_RE = re.compile(r"^\s*-\s*Caption\b", re.I)
+XHTML_NS = "http://www.w3.org/1999/xhtml"
+EPUB_NS = "http://www.idpf.org/2007/ops"
+OPF_NS = "http://www.idpf.org/2007/opf"
+DC_NS = "http://purl.org/dc/elements/1.1/"
+CONTAINER_NS = "urn:oasis:names:tc:opendocument:xmlns:container"
+
+CSS = """html, body { margin: 0; padding: 0; }
+body { font-family: serif; line-height: 1.5; color: #14130f; background: #fffdf7; }
+.cover, .end { padding: 2em 1em; text-align: center; }
+.issue-break { padding: 1.5em 1em; text-align: center; }
+.page { padding: 1em; }
+.page-mark { display: block; height: 0; }
+.panel { margin: 0 0 1.5em; }
+figure { margin: 0 0 0.5em; }
+img { max-width: 100%; height: auto; }
+.page-note, .caption, .lettering { color: #3c362c; }
+.lettering { border-left: 3px solid #8a8172; padding-left: 0.65em; }
+""".strip()
+
+
+def fail(message):
+    print(f"Error: {message}")
+    sys.exit(1)
+
+
+def argument_problem(raw):
+    if len(raw) > 4096:
+        return "argument is too long"
+    if any(ord(char) < 32 or ord(char) == 127 for char in raw):
+        return "argument contains control characters"
+    return None
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def read_book_source(root):
+    """Return the book title and language from the book's README.md."""
+    rel = Path("README.md")
+    if has_symlink_component(root, rel):
+        fail("README.md: path is a symlink; refusing to read outside the repo")
+    if not rel.exists():
+        fail("README.md is not found (book title is missing)")
+    if not rel.is_file():
+        fail("README.md: not a regular file")
+    try:
+        info = rel.stat()
+        if (info.st_mode & 0o444) == 0:
+            fail("README.md: cannot read: permission denied")
+        if info.st_size > MAX_README_BYTES:
+            fail("README.md: file is too large")
+        data = rel.read_bytes()
+    except OSError as exc:
+        fail(f"README.md: cannot read: {exc.strerror or 'cannot read'}")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        fail(f"README.md: not valid UTF-8: {exc}")
+    title = None
+    language = None
+    for line in text.splitlines():
+        if title is None:
+            match = re.match(r"^#\s+(.*\S)\s*$", line)
+            if match:
+                title = match.group(1).strip()
+        if language is None:
+            match = re.match(r"^Language:\s*(\S+)\s*$", line, re.I)
+            if match:
+                language = match.group(1)
+    if not title:
+        fail("README.md: book title is missing")
+    if not language:
+        fail("README.md: book language is missing")
+    if not LANGUAGE_RE.fullmatch(language):
+        fail("README.md: book language is not valid")
+    if any(ord(char) < 32 or ord(char) == 127 for char in title):
+        fail("README.md: book title contains control characters")
+    return title, language
+
+
+def decode_image(panel):
+    match = DATA_URL_RE.fullmatch(panel.get("image", ""))
+    if not match:
+        fail("panel image data is not a valid embedded image")
+    mime = match.group(1)
+    try:
+        data = base64.b64decode(match.group(2), validate=True)
+    except (ValueError, base64.binascii.Error):
+        fail("panel image data is not valid base64")
+    suffix = ".png" if mime == "image/png" else ".jpg"
+    return mime, suffix, data
+
+
+def xhtml_head(title, language):
+    return [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        "<!DOCTYPE html>",
+        (
+            f'<html xmlns="{XHTML_NS}" xmlns:epub="{EPUB_NS}" '
+            f'xml:lang="{language}" lang="{language}">'
+        ),
+        "<head>",
+        '<meta charset="utf-8" />',
+        f"<title>{esc(title)}</title>",
+        '<link rel="stylesheet" type="text/css" href="book.css" />',
+        "</head>",
+    ]
+
+
+def render_cover(book_title, language, page_count):
+    out = xhtml_head(book_title, language)
+    out.extend(
+        [
+            "<body>",
+            '<section class="cover" id="cover">',
+            '<p class="label">Cover</p>',
+            f"<h1>{esc(book_title)}</h1>",
+        ]
+    )
+    if page_count == 0:
+        out.append('<p class="note">No pages yet.</p>')
+    out.extend(["</section>", "</body>", "</html>", ""])
+    return "\n".join(out)
+
+
+def render_end(book_title, language):
+    out = xhtml_head(f"End - {book_title}", language)
+    out.extend(
+        [
+            "<body>",
+            '<section class="end" id="end">',
+            "<h1>End</h1>",
+            "</section>",
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+    return "\n".join(out)
+
+
+def render_page(issue, issue_number, page, first_in_issue, language, images):
+    number = page["reader_number"]
+    issue_title = issue.get("title") or f"Issue {issue_number}"
+    doc_title = f"Page {number} - {issue_title}" if issue.get("title") else f"Page {number}"
+    out = xhtml_head(doc_title, language)
+    out.extend(["<body>", '<div class="book">'])
+    if first_in_issue:
+        out.extend(
+            [
+                '<section class="issue-break" epub:type="part">',
+                f"<h1>{esc(issue_title)}</h1>",
+                "</section>",
+            ]
+        )
+    out.extend(
+        [
+            f'<section class="page" id="page-{number}">',
+            (
+                f'<span class="page-mark" id="page-mark-{number}" '
+                f'epub:type="pagebreak" role="doc-pagebreak" '
+                f'title="Page {number}"></span>'
+            ),
+            f"<h2>Page {number}</h2>",
+        ]
+    )
+    for note in page["notes"]:
+        out.append(f'<p class="page-note">{esc(note)}</p>')
+    for panel in page["panels"]:
+        mime, suffix, _data = decode_image(panel)
+        image_number = panel["epub_index"]
+        image_name = f"images/panel-{image_number:03d}{suffix}"
+        images[image_number] = (mime, image_name, _data)
+        out.append('<article class="panel">')
+        out.append("<figure>")
+        out.append(
+            f'<img src="{image_name}" '
+            f'alt="Page {number} Panel {panel["number"]} art" />'
+        )
+        out.append("</figure>")
+        if panel["lines"]:
+            out.append('<div class="panel-text">')
+            for line in panel["lines"]:
+                if CAPTION_RE.match(line):
+                    out.append(f'<p class="caption">{esc(line)}</p>')
+                else:
+                    out.append(f"<p>{esc(line)}</p>")
+            out.append("</div>")
+        if panel.get("lettering"):
+            out.append('<div class="lettering">')
+            for line in panel["lettering"].splitlines():
+                out.append(f"<p>{esc(line)}</p>")
+            out.append("</div>")
+        out.append("</article>")
+    out.extend(["</section>", "</div>", "</body>", "</html>", ""])
+    return "\n".join(out)
+
+
+def render_nav(book_title, language, issues):
+    out = xhtml_head(f"Contents - {book_title}", language)
+    out.extend(
+        [
+            "<body>",
+            '<nav epub:type="toc" id="toc">',
+            "<h1>Contents</h1>",
+            "<ol>",
+            '<li><a href="cover.xhtml">Cover</a></li>',
+        ]
+    )
+    for issue_number, issue in enumerate(issues, start=1):
+        if not issue["pages"]:
+            continue
+        issue_title = issue.get("title") or f"Issue {issue_number}"
+        out.append(f"<li><span>{esc(issue_title)}</span><ol>")
+        for page in issue["pages"]:
+            number = page["reader_number"]
+            label = f"Page {number}"
+            if issue.get("title"):
+                label += f" - {issue['title']}"
+            out.append(
+                f'<li><a href="page-{number:03d}.xhtml">{esc(label)}</a></li>'
+            )
+        out.append("</ol></li>")
+    out.extend(
+        [
+            '<li><a href="end.xhtml">End</a></li>',
+            "</ol>",
+            "</nav>",
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+    return "\n".join(out)
+
+
+def render_opf(book_title, language, book_id, page_count, images):
+    out = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        (
+            f'<package xmlns="{OPF_NS}" version="3.0" '
+            f'unique-identifier="book-id" xml:lang="{language}">'
+        ),
+        f'<metadata xmlns:dc="{DC_NS}">',
+        f'<dc:identifier id="book-id">{esc(book_id)}</dc:identifier>',
+        f"<dc:title>{esc(book_title)}</dc:title>",
+        f"<dc:language>{esc(language)}</dc:language>",
+        f'<meta property="dcterms:modified">{MODIFIED_TIME}</meta>',
+        "</metadata>",
+        "<manifest>",
+        '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav" />',
+        '<item id="css" href="book.css" media-type="text/css" />',
+        '<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml" />',
+        '<item id="end" href="end.xhtml" media-type="application/xhtml+xml" />',
+    ]
+    for number in range(1, page_count + 1):
+        out.append(
+            f'<item id="page-{number:03d}" href="page-{number:03d}.xhtml" '
+            'media-type="application/xhtml+xml" />'
+        )
+    for index in sorted(images):
+        mime, image_name, _data = images[index]
+        out.append(
+            f'<item id="image-{index:03d}" href="{image_name}" '
+            f'media-type="{mime}" />'
+        )
+    out.extend(["</manifest>", "<spine>"])
+    out.append('<itemref idref="cover" />')
+    for number in range(1, page_count + 1):
+        out.append(f'<itemref idref="page-{number:03d}" />')
+    out.append('<itemref idref="end" />')
+    out.extend(["</spine>", "</package>", ""])
+    return "\n".join(out)
+
+
+def render_container():
+    return "\n".join(
+        [
+            '<?xml version="1.0" encoding="utf-8"?>',
+            f'<container version="1.0" xmlns="{CONTAINER_NS}">',
+            "<rootfiles>",
+            (
+                '<rootfile full-path="OEBPS/content.opf" '
+                'media-type="application/oebps-package+xml" />'
+            ),
+            "</rootfiles>",
+            "</container>",
+            "",
+        ]
+    )
+
+
+def zip_epub(entries):
+    buffer = io.BytesIO()
+    order = ["mimetype"] + sorted(
+        name for name in entries if name != "mimetype"
+    )
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name in order:
+            info = zipfile.ZipInfo(name, date_time=ZIP_TIME)
+            info.compress_type = (
+                zipfile.ZIP_STORED
+                if name == "mimetype"
+                else zipfile.ZIP_DEFLATED
+            )
+            info.create_system = 3
+            info.external_attr = (stat.S_IFREG | 0o644) << 16
+            info.internal_attr = 0
+            info.flag_bits = 0
+            archive.writestr(
+                info,
+                entries[name],
+                compress_type=info.compress_type,
+                compresslevel=None if name == "mimetype" else 6,
+            )
+    return buffer.getvalue()
+
+
+def build_entries(root):
+    book_title, language = read_book_source(root)
+    issues = build_reader.collect_issues(root)
+    page_count = sum(len(issue["pages"]) for issue in issues)
+    images = {}
+    entries = {}
+    entries["OEBPS/book.css"] = CSS.encode("utf-8")
+    entries["OEBPS/cover.xhtml"] = render_cover(
+        book_title, language, page_count
+    ).encode("utf-8")
+    entries["OEBPS/end.xhtml"] = render_end(book_title, language).encode("utf-8")
+    image_counter = 0
+    for issue_number, issue in enumerate(issues, start=1):
+        for page_index, page in enumerate(issue["pages"]):
+            number = page["reader_number"]
+            first_in_issue = page_index == 0
+            for panel in page["panels"]:
+                image_counter += 1
+                panel["epub_index"] = image_counter
+            text = render_page(
+                issue,
+                issue_number,
+                page,
+                first_in_issue,
+                language,
+                images,
+            )
+            entries[f"OEBPS/page-{number:03d}.xhtml"] = text.encode("utf-8")
+    for index in sorted(images):
+        mime, image_name, data = images[index]
+        entries[f"OEBPS/{image_name}"] = data
+    entries["OEBPS/nav.xhtml"] = render_nav(
+        book_title, language, issues
+    ).encode("utf-8")
+    seed = hashlib.sha256()
+    seed.update(book_title.encode("utf-8"))
+    seed.update(b"\0")
+    seed.update(language.encode("utf-8"))
+    for name in sorted(entries):
+        seed.update(b"\0")
+        seed.update(name.encode("ascii"))
+        seed.update(b"\0")
+        seed.update(entries[name])
+    book_id = "urn:uuid:" + str(
+        uuid.uuid5(uuid.NAMESPACE_URL, seed.hexdigest())
+    )
+    entries["OEBPS/content.opf"] = render_opf(
+        book_title, language, book_id, page_count, images
+    ).encode("utf-8")
+    entries["META-INF/container.xml"] = render_container().encode("utf-8")
+    entries["mimetype"] = b"application/epub+zip"
+    return entries, page_count, len(images)
+
+
+def main():
+    argv = sys.argv[1:]
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            fail(problem)
+    if argv in (["-h"], ["--help"]):
+        print("Usage: python scripts/build_epub.py")
+        return 0
+    if argv:
+        print(f"Error: unexpected argument '{argv[0][:80]}'")
+        sys.exit(1)
+
+    root = Path(".")
+    entries, page_count, image_count = build_entries(root)
+    data = zip_epub(entries)
+    if len(data) > MAX_OUTPUT_BYTES:
+        fail(
+            f"build/unacceptable.epub would pass 40 MB "
+            f"({len(data)} bytes)"
+        )
+    build_dir = root / "build"
+    if build_dir.is_symlink() or has_symlink_component(root, build_dir):
+        fail("cannot create build/ folder: build/ is a symlink")
+    if build_dir.exists() and not build_dir.is_dir():
+        fail("cannot create build/ folder: build is not a folder")
+    try:
+        build_reader.write_output(root, OUTPUT_REL, data)
+    except OSError as exc:
+        reason = exc.strerror if isinstance(exc, OSError) and exc.strerror else str(exc)
+        fail(f"cannot write build/unacceptable.epub: {reason or 'cannot write'}")
+    pages_word = "page" if page_count == 1 else "pages"
+    images_word = "image" if image_count == 1 else "images"
+    print(
+        f"Built build/unacceptable.epub: {page_count} {pages_word}, "
+        f"{image_count} {images_word}, {len(data)} bytes"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

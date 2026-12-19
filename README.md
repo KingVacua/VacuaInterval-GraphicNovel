@@ -1,5 +1,7 @@
 # VacuaInterval Graphic Novel
 
+Language: en
+
 Production repo for the VacuaInterval graphic novel. Runs in parallel with the Unacceptable Online game. Shared lore lives in the VacuaInterval-Canon repo and is never redefined here.
 
 See [docs/STATUS.md](docs/STATUS.md) for the one-page status of the book and canon.

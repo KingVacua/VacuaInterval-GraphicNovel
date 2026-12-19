@@ -166,6 +166,29 @@ Actions, download the `reader-<run_id>-<run_attempt>` artifact, unzip it and
 open `reader.html` in the phone browser. The existing preview artifact stays
 unchanged beside it.
 
+Build the EPUB:
+
+`python scripts/build_epub.py`
+
+It writes one self-contained EPUB file at `build/unacceptable.epub` (ignored by
+git) beside the reader. It reads the same issues, pages and panels as the
+reader, in the same order. The EPUB has a cover, every page in order, the page
+and issue breaks, the end page, and every panel image inside the zip. It has a
+mimetype entry first and uncompressed, a container file, a package file, a
+navigation file with a readable title for each page, and one document per page.
+The book title and language come from `README.md` (the first `#` heading and
+the `Language:` line), not from a hardcoded builder string. The zip has sorted
+entries, fixed timestamps and fixed permissions, so two builds of the same
+pages are byte-for-byte identical. It contains no outside file, no script and
+no remote font. It prints one line with the page count, image count and output
+size. It refuses with one plain `Error:` line and exit 1, naming the page where
+it applies, when a page is missing, a page is empty, a panel image is missing
+or is not an allowed PNG or JPEG type, the book title or language is missing,
+or the output would pass 40 MB (40,000,000 bytes). To open the EPUB from a run,
+open the run in Actions, download the `epub-<run_id>-<run_attempt>` artifact
+and save `unacceptable.epub` to a device or reader app. The existing preview
+and reader artifacts stay unchanged beside it.
+
 Build a layout sheet:
 
 `python scripts/layout_sheet.py 1` builds `build/layout-issue-01.html` from one
