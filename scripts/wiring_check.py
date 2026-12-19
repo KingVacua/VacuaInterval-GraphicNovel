@@ -1,71 +1,265 @@
 #!/usr/bin/env python3
 """Check that workflows run every check and test file, and only existing files."""
 import re
+import stat
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import panel_spec  # noqa: E402
 
 # Helper tools, not checks. They are covered by tests.
 NON_CHECK_SCRIPTS = {"new_issue.py", "panel_spec.py"}
 PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
+MAX_SCRIPT_BYTES = panel_spec.MAX_TEXT_BYTES
+
+
+def is_plain_file(path):
+    try:
+        info = path.stat()
+    except OSError:
+        return False
+    return stat.S_ISREG(info.st_mode)
+
+
+def check_single_python_file(root, path, rel):
+    """Return one plain line when a Python file is not a regular readable file."""
+    if path.is_symlink():
+        return f"{rel}: path is a symlink; refusing to read outside the repo"
+    if not path.exists():
+        return f"{rel}: is not found"
+    if not path.is_file() or not is_plain_file(path):
+        return f"{rel}: not a regular file"
+    try:
+        info = path.stat()
+    except OSError as exc:
+        return f"{rel}: cannot read: {exc.strerror or exc}"
+    if info.st_size == 0:
+        return f"{rel}: file is empty"
+    if info.st_size > MAX_SCRIPT_BYTES:
+        return f"{rel}: file is too large ({info.st_size} bytes)"
+    if (info.st_mode & 0o444) == 0:
+        return f"{rel}: cannot read: permission denied"
+    return None
+
+
+def walk_test_files(root, tests_dir, errors):
+    files = []
+
+    def walk(folder, prefix):
+        if panel_spec.is_unreadable_dir(folder):
+            shown = prefix or "tests"
+            errors.append(f"{shown}: cannot read folder: permission denied")
+            return
+        try:
+            entries = sorted(folder.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            shown = prefix or "tests"
+            errors.append(
+                f"{shown}: cannot read folder: {exc.strerror or exc}"
+            )
+            return
+        for path in entries:
+            rel = f"{prefix}/{path.name}" if prefix else f"tests/{path.name}"
+            if path.is_symlink():
+                errors.append(
+                    f"{rel}: path is a symlink; refusing to read outside the repo"
+                )
+                continue
+            if path.is_dir():
+                walk(path, rel)
+                continue
+            if path.suffix != ".py":
+                continue
+            files.append((path, rel))
+
+    walk(tests_dir, "tests")
+    return files
 
 
 def main():
+    argv = sys.argv[1:]
+    if argv in (["-h"], ["--help"]):
+        print("Usage: python scripts/wiring_check.py")
+        return 0
+    if argv:
+        print(f"Error: unexpected argument '{argv[0]}'")
+        return 1
+
     root = Path(".")
     workflow_dir = root / ".github" / "workflows"
     ci_file = workflow_dir / "ci.yml"
-    if not ci_file.is_file():
-        print("Error: .github/workflows/ci.yml is missing")
-        sys.exit(1)
-    workflow_files = sorted(workflow_dir.glob("*.yml"))
-    texts = {}
-    for path in workflow_files:
-        rel = path.relative_to(root).as_posix()
-        texts[rel] = path.read_text(encoding="utf-8", errors="replace")
-    all_text = "\n".join(texts.values())
     errors = []
+    texts = {}
+    workflow_ok = True
+    workflow_read_errors = False
 
-    for rel, text in texts.items():
-        for ref in sorted(set(PATH_REF_RE.findall(text))):
-            if not (root / ref).is_file():
+    if panel_spec.has_symlink_component(root, workflow_dir):
+        errors.append(
+            ".github/workflows: folder is a symlink; refusing to read outside the repo"
+        )
+        workflow_ok = False
+    elif not workflow_dir.exists():
+        errors.append(".github/workflows/: folder is missing")
+        workflow_ok = False
+    elif not workflow_dir.is_dir():
+        errors.append(".github/workflows: not a folder")
+        workflow_ok = False
+    elif panel_spec.is_unreadable_dir(workflow_dir):
+        errors.append(
+            ".github/workflows/: cannot read folder: permission denied"
+        )
+        workflow_ok = False
+    elif not panel_spec.has_symlink_component(root, ci_file) and not ci_file.exists():
+        errors.append(".github/workflows/ci.yml is missing")
+        workflow_ok = False
+
+    if workflow_ok:
+        try:
+            workflow_children = sorted(
+                workflow_dir.iterdir(), key=lambda item: item.name
+            )
+        except OSError as exc:
+            errors.append(
+                ".github/workflows/: cannot read folder: "
+                f"{exc.strerror or exc}"
+            )
+            workflow_children = []
+            workflow_read_errors = True
+        for path in workflow_children:
+            if not path.name.endswith(".yml"):
+                continue
+            rel = path.relative_to(root).as_posix()
+            if path.is_symlink():
+                errors.append(
+                    f"{rel}: path is a symlink; refusing to read outside the repo"
+                )
+                workflow_read_errors = True
+                continue
+            if path.is_dir():
+                errors.append(f"{rel}: not a regular file")
+                workflow_read_errors = True
+                continue
+            if not path.exists():
+                errors.append(f"{rel}: is not found")
+                workflow_read_errors = True
+                continue
+            text, error = panel_spec.safe_read_text(root, path)
+            if error:
+                errors.append(error)
+                workflow_read_errors = True
+                continue
+            texts[rel] = text
+
+    all_text = "\n".join(texts[rel] for rel in sorted(texts))
+
+    for rel in sorted(texts):
+        for ref in sorted(set(PATH_REF_RE.findall(texts[rel]))):
+            parts = PurePosixPath(ref).parts
+            if (
+                ref.startswith("/")
+                or "\\" in ref
+                or ".." in parts
+                or not parts
+            ):
+                errors.append(
+                    f"{rel} runs '{ref}', but that file does not exist"
+                )
+                continue
+            target = root / ref
+            if panel_spec.has_symlink_component(root, target):
+                errors.append(
+                    f"{rel} runs '{ref}', but that path is a symlink; "
+                    "refusing to read outside the repo"
+                )
+                continue
+            if not target.is_file():
                 errors.append(
                     f"{rel} runs '{ref}', but that file does not exist"
                 )
 
     scripts_dir = root / "scripts"
-    if scripts_dir.is_dir():
-        for path in sorted(scripts_dir.glob("*.py")):
-            if path.name in NON_CHECK_SCRIPTS:
+    if panel_spec.has_symlink_component(root, scripts_dir):
+        errors.append(
+            "scripts: folder is a symlink; refusing to read outside the repo"
+        )
+    elif not scripts_dir.exists():
+        errors.append("scripts/: folder is missing")
+    elif not scripts_dir.is_dir():
+        errors.append("scripts/: not a folder")
+    elif panel_spec.is_unreadable_dir(scripts_dir):
+        errors.append("scripts/: cannot read folder: permission denied")
+    else:
+        try:
+            script_children = sorted(
+                scripts_dir.iterdir(), key=lambda item: item.name
+            )
+        except OSError as exc:
+            errors.append(
+                f"scripts/: cannot read folder: {exc.strerror or exc}"
+            )
+            script_children = []
+        for path in script_children:
+            if not path.name.endswith(".py"):
                 continue
             rel = f"scripts/{path.name}"
-            if rel not in all_text:
+            file_error = check_single_python_file(root, path, rel)
+            if file_error:
+                errors.append(file_error)
+                continue
+            if path.name in NON_CHECK_SCRIPTS:
+                continue
+            if workflow_ok and not workflow_read_errors and rel not in all_text:
                 errors.append(
                     f"{rel}: check file is not run by any workflow in "
                     ".github/workflows/"
                 )
 
     tests_dir = root / "tests"
-    test_files = sorted(tests_dir.rglob("*.py")) if tests_dir.is_dir() else []
+    test_files = []
+    if panel_spec.has_symlink_component(root, tests_dir):
+        errors.append(
+            "tests: folder is a symlink; refusing to read outside the repo"
+        )
+    elif not tests_dir.exists():
+        errors.append("tests/: folder is missing")
+    elif not tests_dir.is_dir():
+        errors.append("tests/: not a folder")
+    elif panel_spec.is_unreadable_dir(tests_dir):
+        errors.append("tests/: cannot read folder: permission denied")
+    else:
+        test_files = walk_test_files(root, tests_dir, errors)
+
     discover = any(
         "unittest" in line and "discover" in line and "tests" in line
         for line in all_text.splitlines()
     )
-    for path in test_files:
-        rel = path.relative_to(root).as_posix()
+    for path, rel in test_files:
+        file_error = check_single_python_file(root, path, rel)
+        if file_error:
+            errors.append(file_error)
+            continue
         if rel in all_text:
             continue
         if discover and path.name.startswith("test") and path.suffix == ".py":
             continue
-        errors.append(
-            f"{rel}: test file is not run by any workflow in .github/workflows/"
-        )
+        if workflow_ok and not workflow_read_errors:
+            errors.append(
+                f"{rel}: test file is not run by any workflow in .github/workflows/"
+            )
 
     if errors:
-        print(f"{len(errors)} problem(s):")
-        for error in errors:
-            print(" -", error)
-        sys.exit(1)
+        for error in sorted(errors):
+            print(f"Error: {error}")
+        return 1
     print("OK: all check and test files are wired in workflows")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
