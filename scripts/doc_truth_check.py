@@ -20,6 +20,7 @@ import importlib.util
 import os
 import re
 import shlex
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -30,9 +31,15 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from panel_spec import has_symlink_component, safe_read_text  # noqa: E402
+from panel_spec import (  # noqa: E402
+    MAX_ARG_CHARS,
+    has_symlink_component,
+    is_unreadable_dir,
+    safe_read_text,
+)
 
 TEST_COUNT_TOLERANCE = 2
+MAX_LINE_LENGTH = 2000
 COMMAND_TIMEOUT = 30
 MAX_COMMAND_OUTPUT = 1_000_000
 CHECKS_DOC_REL = "docs/CROSS-CHECK.md"
@@ -66,6 +73,92 @@ PLACEHOLDER_RE = re.compile(
 )
 
 
+def _has_control(value):
+    return any(
+        ord(char) < 32
+        or ord(char) == 127
+        or 0x80 <= ord(char) <= 0x9F
+        or 0xD800 <= ord(char) <= 0xDFFF
+        for char in value
+    )
+
+
+def argument_problem(raw):
+    if len(raw) > MAX_ARG_CHARS:
+        return "argument is too long"
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in raw):
+        return "argument contains invalid UTF-8"
+    if any(
+        ord(char) < 32 or ord(char) == 127 or 0x80 <= ord(char) <= 0x9F
+        for char in raw
+    ):
+        return "argument contains control characters"
+    return None
+
+
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def shown_arg(raw):
+    raw = str(raw)
+    text = short_arg(raw)
+    if text.startswith("-"):
+        if "=" in text:
+            flag, value = text.split("=", 1)
+            if "/" in value or "\\" in value:
+                return flag + "=<path>"
+        return text
+    if "/" in raw or "\\" in raw:
+        name = Path(text).name
+        return short_arg(name) if name else "<path>"
+    return text
+
+
+def shown_root(raw):
+    raw = str(raw)
+    text = short_arg(raw)
+    try:
+        path = Path(raw)
+        if path.is_absolute() or ".." in path.parts:
+            name = path.name
+            return short_arg(name) if name else "<path>"
+    except (ValueError, OSError):
+        return text
+    return text
+
+
+def text_input_problem(rel, text):
+    for line_no, raw_line in enumerate(text.split("\n"), start=1):
+        line = raw_line[:-1] if raw_line.endswith("\r") else raw_line
+        if any(
+            (ord(char) < 32 and char != "\t")
+            or ord(char) == 127
+            or 0x80 <= ord(char) <= 0x9F
+            or 0xD800 <= ord(char) <= 0xDFFF
+            for char in line
+        ):
+            return f"{rel}: line {line_no}: contains control characters"
+        if len(line) > MAX_LINE_LENGTH:
+            return (
+                f"{rel}: line {line_no}: line is too long "
+                f"({len(line)} characters; max {MAX_LINE_LENGTH})"
+            )
+    return None
+
+
+def token_leaves_repo(token):
+    normalized = token.replace("\\", "/")
+    if normalized.startswith("/"):
+        return True
+    return any(part == ".." for part in normalized.split("/"))
+
+
 def ignored(rel):
     for part in rel.parts:
         if part in ("__pycache__", "build"):
@@ -76,31 +169,81 @@ def ignored(rel):
 
 
 def doc_sources(root):
-    """Return (relative path, lines) pairs for Markdown docs and YAML comments."""
+    """Return Markdown docs, YAML comments, input errors and skip notes."""
     sources = []
     input_errors = []
+    notes = []
     markdown = []
     workflows = []
-    wiki_root = root / ".github" / "workflows"
-    if wiki_root.exists() and not wiki_root.is_dir():
-        if wiki_root.is_symlink():
-            input_errors.append(
-                ".github/workflows: path is a symlink; "
-                "refusing to read outside the repository"
-            )
-        else:
-            input_errors.append(".github/workflows: not a folder")
+    github_root = root / ".github"
+    wiki_root = github_root / "workflows"
+
+    def lexists(path):
+        try:
+            return os.path.lexists(path)
+        except OSError:
+            return False
+
+    if not lexists(github_root):
+        notes.append(
+            "Skipped: .github/workflows: folder is missing; "
+            "workflow comments skipped"
+        )
+    elif github_root.is_symlink() or has_symlink_component(
+        root, Path(".github")
+    ):
+        input_errors.append(
+            ".github: path is a symlink; "
+            "refusing to read outside the repository"
+        )
+    elif not github_root.is_dir():
+        input_errors.append(".github: not a folder")
+    elif is_unreadable_dir(github_root):
+        input_errors.append(".github: cannot read folder: permission denied")
+    elif not lexists(wiki_root):
+        notes.append(
+            "Skipped: .github/workflows: folder is missing; "
+            "workflow comments skipped"
+        )
+    elif wiki_root.is_symlink() or has_symlink_component(
+        root, Path(".github/workflows")
+    ):
+        input_errors.append(
+            ".github/workflows: path is a symlink; "
+            "refusing to read outside the repository"
+        )
+    elif not wiki_root.is_dir():
+        input_errors.append(".github/workflows: not a folder")
+    elif is_unreadable_dir(wiki_root):
+        input_errors.append(
+            ".github/workflows: cannot read folder: permission denied"
+        )
+
+    def walk_error(exc):
+        try:
+            rel = Path(exc.filename).relative_to(root).as_posix()
+        except (TypeError, ValueError, OSError):
+            rel = "."
+        input_errors.append(
+            f"{rel}: cannot read folder: "
+            f"{exc.strerror or 'permission denied'}"
+        )
+
     try:
         for dirpath, dirnames, filenames in os.walk(
-            root, topdown=True, followlinks=False
+            root,
+            topdown=True,
+            followlinks=False,
+            onerror=walk_error,
         ):
             current = Path(dirpath)
             rel_dir = current.relative_to(root)
             keep = []
             for name in sorted(dirnames):
                 child = current / name
-                rel = (rel_dir / name).as_posix()
-                if ignored(rel_dir / name):
+                rel_path = rel_dir / name
+                rel = rel_path.as_posix()
+                if ignored(rel_path):
                     continue
                 if child.is_symlink():
                     input_errors.append(
@@ -108,7 +251,17 @@ def doc_sources(root):
                         "refusing to read outside the repository"
                     )
                     continue
+                if is_unreadable_dir(child):
+                    input_errors.append(
+                        f"{rel}: cannot read folder: permission denied"
+                    )
+                    continue
                 if name.lower().endswith(".md"):
+                    input_errors.append(f"{rel}: not a regular file")
+                    continue
+                if rel_path.parts[:2] == (".github", "workflows") and name.lower().endswith(
+                    (".yml", ".yaml")
+                ):
                     input_errors.append(f"{rel}: not a regular file")
                     continue
                 keep.append(name)
@@ -139,6 +292,10 @@ def doc_sources(root):
                 if error:
                     input_errors.append(error)
                     continue
+                problem = text_input_problem(rel_posix, text)
+                if problem:
+                    input_errors.append(problem)
+                    continue
                 if is_md:
                     markdown.append((rel_posix, text))
                 else:
@@ -160,7 +317,7 @@ def doc_sources(root):
             else:
                 kept.append("")
         sources.append((rel_posix, "\n".join(kept)))
-    return sources, sorted(set(input_errors))
+    return sources, sorted(set(input_errors)), sorted(set(notes))
 
 
 def placeholder(token):
@@ -173,36 +330,99 @@ def placeholder(token):
 
 def actual_test_count(root, input_errors):
     tests_dir = root / "tests"
-    if not tests_dir.is_dir():
+    tests_rel = Path("tests")
+    if has_symlink_component(root, tests_rel):
+        input_errors.append(
+            "tests: path is a symlink; refusing to read outside the repository"
+        )
         return 0
-    count = 0
-    for path in sorted(tests_dir.rglob("test*.py")):
-        rel = path.relative_to(root)
-        shown = rel.as_posix()
-        if has_symlink_component(root, rel):
-            input_errors.append(
-                f"{shown}: path is a symlink; refusing to read outside the repo"
-            )
-            continue
-        if not path.is_file():
-            input_errors.append(f"{shown}: not a regular file")
-            continue
-        text, error = safe_read_text(root, rel)
-        if error:
-            input_errors.append(error)
-            continue
+    if not tests_dir.exists():
+        input_errors.append("tests/: folder is missing")
+        return 0
+    if not tests_dir.is_dir():
+        input_errors.append("tests/: not a folder")
+        return 0
+    if is_unreadable_dir(tests_dir):
+        input_errors.append("tests/: cannot read folder: permission denied")
+        return 0
+
+    def walk_error(exc):
         try:
-            tree = ast.parse(text, filename=shown)
-        except SyntaxError as exc:
-            message = (exc.msg or "invalid syntax").splitlines()[0]
-            input_errors.append(
-                f"{shown}: invalid Python syntax: {message} (line {exc.lineno})"
-            )
-            continue
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-                if node.name.startswith("test"):
-                    count += 1
+            rel = Path(exc.filename).relative_to(root).as_posix()
+        except (TypeError, ValueError, OSError):
+            rel = "tests"
+        input_errors.append(
+            f"{rel}: cannot read folder: "
+            f"{exc.strerror or 'permission denied'}"
+        )
+
+    count = 0
+    try:
+        for dirpath, dirnames, filenames in os.walk(
+            tests_dir,
+            topdown=True,
+            followlinks=False,
+            onerror=walk_error,
+        ):
+            current = Path(dirpath)
+            rel_dir = current.relative_to(root)
+            keep = []
+            for name in sorted(dirnames):
+                child = current / name
+                rel_path = rel_dir / name
+                rel = rel_path.as_posix()
+                if child.is_symlink():
+                    input_errors.append(
+                        f"{rel}: path is a symlink; "
+                        "refusing to read outside the repository"
+                    )
+                    continue
+                if is_unreadable_dir(child):
+                    input_errors.append(
+                        f"{rel}: cannot read folder: permission denied"
+                    )
+                    continue
+                if name.startswith("test") and name.endswith(".py"):
+                    input_errors.append(f"{rel}: not a regular file")
+                    continue
+                keep.append(name)
+            dirnames[:] = keep
+            for name in sorted(filenames):
+                if not (name.startswith("test") and name.endswith(".py")):
+                    continue
+                path = current / name
+                rel = path.relative_to(root)
+                shown = rel.as_posix()
+                if has_symlink_component(root, rel):
+                    input_errors.append(
+                        f"{shown}: path is a symlink; "
+                        "refusing to read outside the repository"
+                    )
+                    continue
+                if not path.is_file():
+                    input_errors.append(f"{shown}: not a regular file")
+                    continue
+                text, error = safe_read_text(root, rel)
+                if error:
+                    input_errors.append(error)
+                    continue
+                try:
+                    tree = ast.parse(text, filename=shown)
+                except SyntaxError as exc:
+                    message = (exc.msg or "invalid syntax").splitlines()[0]
+                    input_errors.append(
+                        f"{shown}: invalid Python syntax: {message} "
+                        f"(line {exc.lineno})"
+                    )
+                    continue
+                for node in ast.walk(tree):
+                    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        if node.name.startswith("test"):
+                            count += 1
+    except OSError as exc:
+        input_errors.append(
+            f"tests/: cannot read folder: {exc.strerror or 'cannot read'}"
+        )
     return count
 
 
@@ -210,7 +430,10 @@ def clean_text(text, root):
     if len(text) > MAX_COMMAND_OUTPUT:
         return None
     if any(
-        (ord(char) < 32 and char not in "\n\r\t") or ord(char) == 127
+        (ord(char) < 32 and char not in "\n\r\t")
+        or ord(char) == 127
+        or 0x80 <= ord(char) <= 0x9F
+        or 0xD800 <= ord(char) <= 0xDFFF
         for char in text
     ):
         return None
@@ -227,7 +450,7 @@ def check_all_problem(root):
         )
     path = root / rel
     if not path.exists():
-        return None
+        return f"{shown}: is missing"
     if not path.is_file():
         return f"{shown}: not a regular file"
     text, error = safe_read_text(root, rel)
@@ -263,7 +486,55 @@ def actual_check_names(root):
                 checks = module.build_checks()
             finally:
                 os.chdir(old)
-            return [name for name, _ in checks], None
+        else:
+            return None, (
+                "scripts/check_all.py: has no build_checks"
+            )
+        try:
+            items = list(checks)
+        except TypeError:
+            return None, (
+                "scripts/check_all.py: cannot load checks: "
+                "build_checks did not return a list"
+            )
+        names = []
+        seen = set()
+        for item in items:
+            if not (isinstance(item, tuple) and len(item) == 2):
+                return None, (
+                    "scripts/check_all.py: cannot load checks: "
+                    "each check must be a (name, command) pair"
+                )
+            name, command = item
+            if (
+                not isinstance(name, str)
+                or not name.strip()
+                or _has_control(name)
+            ):
+                return None, (
+                    "scripts/check_all.py: cannot load checks: "
+                    "check names must be plain text"
+                )
+            if not isinstance(command, (list, tuple)) or not all(
+                isinstance(part, str) for part in command
+            ):
+                return None, (
+                    "scripts/check_all.py: cannot load checks: "
+                    f"command for '{name}' must be a list of text parts"
+                )
+            if name in seen:
+                return None, (
+                    "scripts/check_all.py: cannot load checks: "
+                    f"duplicate check name '{name}'"
+                )
+            seen.add(name)
+            names.append(name)
+        if not names:
+            return None, (
+                "scripts/check_all.py: cannot load checks: "
+                "build_checks returned no checks"
+            )
+        return names, None
     except BaseException as exc:
         if isinstance(exc, KeyboardInterrupt):
             raise
@@ -280,28 +551,34 @@ def actual_check_count(root):
     names, _problem = actual_check_names(root)
     if names is not None:
         return len(names), "scripts/check_all.py"
-    ci_file = root / ".github" / "workflows" / "ci.yml"
-    if ci_file.is_file():
-        text = ci_file.read_text(encoding="utf-8", errors="replace")
-        found = set(
-            re.findall(r"scripts/[A-Za-z0-9_./-]+_check\.py", text)
-        )
-        return len(found), ".github/workflows/ci.yml"
-    return 0, "this repo"
+    ci_rel = Path(".github/workflows/ci.yml")
+    text, error = safe_read_text(root, ci_rel)
+    if error:
+        return 0, "this repo"
+    found = set(
+        re.findall(r"scripts/[A-Za-z0-9_./-]+_check\.py", text)
+    )
+    return len(found), ".github/workflows/ci.yml"
 
 
-def check_table_problems(root, expected, load_problem):
+def check_table_problems(root, expected, load_problem, table_text=None):
     if load_problem:
         return []
-    doc = root / CHECKS_DOC_REL
-    if not doc.is_file():
+    if table_text is None:
+        doc_rel = Path(CHECKS_DOC_REL)
+        if has_symlink_component(root, doc_rel):
+            return []
+        table_text, error = safe_read_text(root, doc_rel)
+        if error:
+            return []
+    if not table_text:
         return []
     if expected is None:
         return [
             f"{CHECKS_DOC_REL}: cannot check its table now: "
             "scripts/check_all.py is missing or has no build_checks"
         ]
-    text = doc.read_text(encoding="utf-8", errors="replace")
+    text = table_text
     rows = []
     header_line = None
     in_table = False
@@ -568,6 +845,12 @@ def check_command(root, command, rel, line_no, problems, cache):
 
 
 def check_file(root, token, rel, line_no, problems):
+    if token_leaves_repo(token):
+        problems.append(
+            f"{rel}:{line_no}: names path '{token}', which is outside "
+            "the repository now"
+        )
+        return
     if "/" in token:
         if token.startswith(".github/workflows/") or token.endswith(
             (".yml", ".yaml")
@@ -576,35 +859,82 @@ def check_file(root, token, rel, line_no, problems):
         first = token.split("/", 1)[0]
         if not (root / first).is_dir():
             return
-        if not (root / token).is_file():
+        if has_symlink_component(root, Path(token)):
+            problems.append(
+                f"{rel}:{line_no}: names file '{token}', which is a symlink; "
+                "refusing to read outside the repository now"
+            )
+            return
+        path = root / token
+        if not path.exists():
             problems.append(
                 f"{rel}:{line_no}: names file '{token}', which does not exist now"
+            )
+        elif not path.is_file():
+            problems.append(
+                f"{rel}:{line_no}: names file '{token}', which is not a "
+                "regular file now"
             )
         return
     lower = token.lower()
     if lower.endswith(".yml") or lower.endswith(".yaml"):
         return
     if lower.endswith(".py"):
-        matches = [
-            path
-            for path in root.rglob("*.py")
-            if ".git" not in path.relative_to(root).parts
-            and path.name == token
-        ]
-        if not matches:
+        matches = []
+        symlink_match = False
+        nonfile_match = False
+        for path in sorted(root.rglob("*.py")):
+            rel_path = path.relative_to(root)
+            if ".git" in rel_path.parts or path.name != token:
+                continue
+            if has_symlink_component(root, rel_path):
+                symlink_match = True
+                continue
+            if not path.is_file():
+                nonfile_match = True
+                continue
+            matches.append(path)
+        if symlink_match:
+            problems.append(
+                f"{rel}:{line_no}: names script '{token}', which is a symlink; "
+                "refusing to read outside the repository now"
+            )
+        elif not matches and nonfile_match:
+            problems.append(
+                f"{rel}:{line_no}: names script '{token}', which is not a "
+                "regular file now"
+            )
+        elif not matches:
             problems.append(
                 f"{rel}:{line_no}: names script '{token}', which does not exist now"
             )
         return
     if lower.endswith(".json") or lower.endswith(".sh"):
-        if not (root / token).is_file():
+        path = root / token
+        if has_symlink_component(root, Path(token)):
+            problems.append(
+                f"{rel}:{line_no}: names file '{token}', which is a symlink; "
+                "refusing to read outside the repository now"
+            )
+        elif not path.exists():
             problems.append(
                 f"{rel}:{line_no}: names file '{token}', which does not exist now"
+            )
+        elif not path.is_file():
+            problems.append(
+                f"{rel}:{line_no}: names file '{token}', which is not a "
+                "regular file now"
             )
         return
 
 
 def check_workflow(root, token, rel, line_no, problems):
+    if token_leaves_repo(token):
+        problems.append(
+            f"{rel}:{line_no}: names path '{token}', which is outside "
+            "the repository now"
+        )
+        return
     if token.startswith(".github/workflows/"):
         path = root / token
         shown = token
@@ -613,16 +943,27 @@ def check_workflow(root, token, rel, line_no, problems):
         shown = f".github/workflows/{token}"
     else:
         return
-    if not path.is_file():
+    if has_symlink_component(root, Path(shown)):
+        problems.append(
+            f"{rel}:{line_no}: names workflow '{token}', but {shown} "
+            "is a symlink; refusing to read outside the repository now"
+        )
+    elif not path.exists():
         problems.append(
             f"{rel}:{line_no}: names workflow '{token}', but {shown} "
             "does not exist now"
+        )
+    elif not path.is_file():
+        problems.append(
+            f"{rel}:{line_no}: names workflow '{token}', but {shown} "
+            "is not a regular file now"
         )
 
 
 def check_docs(root):
     input_errors = []
     problems = []
+    skipped = []
     cache = {}
     test_count = actual_test_count(root, input_errors)
     names, load_problem = actual_check_names(root)
@@ -632,9 +973,12 @@ def check_docs(root):
         check_count, check_source = len(names), "scripts/check_all.py"
     else:
         check_count, check_source = actual_check_count(root)
-    sources, source_errors = doc_sources(root)
+    sources, source_errors, source_notes = doc_sources(root)
     input_errors.extend(source_errors)
+    skipped.extend(source_notes)
+    source_map = {}
     for path_rel, text in sources:
+        source_map[path_rel] = text
         rel = path_rel
         in_fence = False
         for line_no, line in enumerate(text.splitlines(), start=1):
@@ -687,9 +1031,17 @@ def check_docs(root):
                         f"{rel}:{line_no}: says {stated} checks, but "
                         f"{check_source} runs {check_count} checks now"
                     )
-    problems.extend(check_table_problems(root, names, load_problem))
+    table_text = source_map.get(CHECKS_DOC_REL)
+    if table_text is not None:
+        problems.extend(
+            check_table_problems(root, names, load_problem, table_text)
+        )
+    elif not os.path.lexists(root / CHECKS_DOC_REL):
+        skipped.append(
+            "Skipped: docs/CROSS-CHECK.md is missing; check table skipped"
+        )
     input_errors = sorted(set(input_errors))
-    return input_errors, problems
+    return input_errors, problems, sorted(set(skipped))
 
 
 class DocError(Exception):
@@ -702,44 +1054,98 @@ class PlainArgumentParser(argparse.ArgumentParser):
 
 
 def main():
-    parser = PlainArgumentParser(description=__doc__)
-    parser.add_argument("--root", default=".", help="repository root")
     argv = sys.argv[1:]
-    if any(arg in ("-h", "--help") for arg in argv) and argv not in (
-        ["-h"],
-        ["--help"],
-    ):
-        print("Error: unknown arguments: " + " ".join(argv))
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            print(f"Error: {problem}")
+            return 1
+    if argv in (["-h"], ["--help"]):
+        print("Usage: python scripts/doc_truth_check.py [--root PATH]")
+        return 0
+    if any(arg in ("-h", "--help") for arg in argv):
+        print(
+            "Error: unknown arguments: "
+            + " ".join(shown_arg(arg) for arg in argv)
+        )
         return 1
-    try:
-        args = parser.parse_args()
-    except DocError as exc:
-        print(f"Error: {exc}")
-        return 1
-    raw = args.root
+    raw_root = "."
+    seen_root = False
+    index = 0
+    while index < len(argv):
+        arg = argv[index]
+        if arg == "--root":
+            if seen_root:
+                print("Error: --root is given more than once")
+                return 1
+            if index + 1 >= len(argv):
+                print("Error: --root requires a path")
+                return 1
+            raw_root = argv[index + 1]
+            seen_root = True
+            index += 2
+        elif arg.startswith("--root="):
+            if seen_root:
+                print("Error: --root is given more than once")
+                return 1
+            raw_root = arg[len("--root="):]
+            seen_root = True
+            index += 1
+        else:
+            print(f"Error: unexpected argument '{shown_arg(arg)}'")
+            return 1
+    raw = raw_root
     if not raw or not raw.strip():
         print("Error: repo root is empty")
         return 1
-    if ".." in Path(raw).parts:
-        print(f"Error: repo root {raw} is outside the repository")
+    if _has_control(raw):
+        print("Error: repo root contains control characters")
         return 1
-    root_path = Path(raw)
-    if root_path.is_symlink():
+    raw_path = Path(raw)
+    if ".." in raw_path.parts:
         print(
-            f"Error: repo root {raw}: path is a symlink; "
-            "refusing to read outside the repository"
+            f"Error: repo root {shown_root(raw)} is outside the repository"
         )
         return 1
-    if not root_path.exists():
-        print(f"Error: repo root {root_path} does not exist")
+    root_path = raw_path
+    try:
+        if has_symlink_component(Path.cwd(), root_path):
+            print(
+                f"Error: repo root {shown_root(raw)}: path is a symlink; "
+                "refusing to read outside the repository"
+            )
+            return 1
+    except (OSError, ValueError):
+        print(
+            f"Error: repo root {shown_root(raw)} cannot be read"
+        )
         return 1
-    if not root_path.is_dir():
-        print(f"Error: repo root {root_path} is not a folder")
+    try:
+        info = root_path.stat()
+    except FileNotFoundError:
+        print(f"Error: repo root {shown_root(raw)} does not exist")
+        return 1
+    except OSError as exc:
+        print(
+            f"Error: repo root {shown_root(raw)} cannot be read: "
+            f"{exc.strerror or 'cannot read'}"
+        )
+        return 1
+    if not stat.S_ISDIR(info.st_mode):
+        print(f"Error: repo root {shown_root(raw)} is not a folder")
+        return 1
+    if (info.st_mode & 0o444) == 0 or (info.st_mode & 0o111) == 0:
+        print(
+            f"Error: repo root {shown_root(raw)}: cannot read folder: "
+            "permission denied"
+        )
         return 1
     try:
         root = root_path.resolve()
     except (OSError, RuntimeError):
-        print(f"Error: repo root {root_path} cannot be resolved")
+        print(
+            f"Error: repo root {shown_root(raw)} cannot be resolved"
+        )
         return 1
     try:
         command_timeout()
@@ -747,9 +1153,16 @@ def main():
         print(f"Error: {exc}")
         return 1
     try:
-        input_errors, problems = check_docs(root)
+        input_errors, problems, skipped = check_docs(root)
     except OSError as exc:
         print(f"Error: cannot read repository: {exc.strerror or 'cannot read'}")
+        return 1
+    except Exception as exc:
+        reason = " ".join(str(exc).splitlines()).replace(str(root), ".")
+        print(
+            f"Error: cannot check docs: "
+            f"{reason[:300] or 'unexpected error'}"
+        )
         return 1
     if input_errors:
         for error in input_errors:
@@ -760,7 +1173,12 @@ def main():
         for problem in problems:
             print(" -", problem)
         return 1
-    print("OK: doc truth passed all checks")
+    if skipped:
+        print(
+            "OK: doc truth passed all checks; " + "; ".join(skipped)
+        )
+    else:
+        print("OK: doc truth passed all checks")
     return 0
 
 
