@@ -26,6 +26,10 @@ This page gathers the folders, roles, commands and canon rule from this repo.
 - `scripts/` and `tests/` — the checks, the preview builder, the issue starter,
   the status page writer and their tests. `.github/workflows/ci.yml` runs the
   checks and tests, and `.github/workflows/status.yml` runs the status page writer.
+  `ci.yml` has two jobs: `checks` runs the offline checks and tests, and `network`
+  runs the steps that fetch the canon archive (`Canon reference checks`, `Canon
+  source checks` and `Readiness report`). Both jobs run on every push and pull
+  request.
 
 ## Workflow
 

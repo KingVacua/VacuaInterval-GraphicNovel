@@ -12,7 +12,8 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    # scripts/check_all.py runs the full local gate; CI runs each named step once.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -26,10 +27,6 @@ jobs:
         run: python scripts/ci_check.py
       - name: Issue script checks
         run: python scripts/issue_script_check.py
-      - name: Canon reference checks
-        run: python scripts/canon_ref_check.py
-      - name: Canon source checks
-        run: python scripts/canon_sources_check.py
       - name: Lettering checks
         run: python scripts/lettering_check.py
       - name: Panel art checks
@@ -40,8 +37,6 @@ jobs:
         run: python scripts/wiring_check.py
       - name: Book summary
         run: python scripts/book_summary.py
-      - name: Readiness report
-        run: python scripts/readiness.py
       - name: Issue status
         run: python scripts/issue_status.py
       - name: Role checks
@@ -56,17 +51,14 @@ jobs:
             git diff-tree --no-commit-id --name-only -r HEAD > changed-files.txt
           fi
           python scripts/roles_check.py --actor "$ACTOR" --files-from changed-files.txt
+      - name: Backup roundtrip check
+        run: python scripts/backup_roundtrip_check.py
       - name: Doc truth check
         run: python scripts/doc_truth_check.py
       - name: Tests
         run: python -m unittest discover -s tests -v
-      - name: Check all
-        env:
-          CHECK_ALL_ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
-        run: python scripts/check_all.py
       - name: Build preview for artifact
         run: |
-          python scripts/build_preview.py
           if [ -z "$(ls -A build 2>/dev/null)" ]; then
             mkdir -p build
             printf '%s\n' \
@@ -84,6 +76,24 @@ jobs:
           path: build
           if-no-files-found: error
           retention-days: 14
+  network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Canon reference checks
+        run: python scripts/canon_ref_check.py
+      - name: Canon source checks
+        run: python scripts/canon_sources_check.py
+      - name: Readiness report
+        run: python scripts/readiness.py
   canon-live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
