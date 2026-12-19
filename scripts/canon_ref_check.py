@@ -11,6 +11,7 @@ matched. The current canon archive is fetched fresh on each run; only
 character and faction entry files are read. CANON_ARCHIVE_URL overrides the
 archive URL for tests.
 """
+import http.client
 import io
 import os
 import re
@@ -54,18 +55,91 @@ class SourceError(Exception):
         self.message = message
 
 
-def one_line(text):
-    return (
-        str(text)
-        .replace("\r", " ")
-        .replace("\n", " ")
-        .replace("\x00", " ")
-        .strip()
+def _has_control(value):
+    return any(
+        ord(char) < 32
+        or ord(char) == 127
+        or 0x80 <= ord(char) <= 0x9F
+        or 0xD800 <= ord(char) <= 0xDFFF
+        for char in value
     )
 
 
+def one_line(text):
+    chars = []
+    for char in str(text):
+        code = ord(char)
+        if (
+            code < 32
+            or code == 127
+            or 0x80 <= code <= 0x9F
+            or 0xD800 <= code <= 0xDFFF
+        ):
+            chars.append(" ")
+        else:
+            chars.append(char)
+    return "".join(chars).strip()
+
+
+def argument_problem(raw):
+    if len(raw) > panel_spec.MAX_ARG_CHARS:
+        return "argument is too long"
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in raw):
+        return "argument contains invalid UTF-8"
+    if any(
+        ord(char) < 32 or ord(char) == 127 or 0x80 <= ord(char) <= 0x9F
+        for char in raw
+    ):
+        return "argument contains control characters"
+    return None
+
+
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def shown_arg(raw):
+    raw = str(raw)
+    text = short_arg(raw)
+    if text.startswith("-"):
+        if "=" in text:
+            flag, value = text.split("=", 1)
+            if "/" in value or "\\" in value:
+                return flag + "=<path>"
+        return text
+    if "/" in raw or "\\" in raw:
+        name = Path(text).name
+        return short_arg(name) if name else "<path>"
+    return text
+
+
+def shown_url(url):
+    if _has_control(str(url)):
+        return "<url>"
+    text = str(url)
+    if len(text) > 500:
+        text = text[:500] + "..."
+    return one_line(text)
+
+
+def url_problem(url):
+    if len(url) > 4096:
+        return "URL is too long"
+    if _has_control(url):
+        return "URL contains control characters"
+    return None
+
+
 def local_file_path(url):
-    parsed = urllib.parse.urlparse(url)
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError:
+        return None
     if parsed.scheme != "file":
         return None
     raw = urllib.request.url2pathname(parsed.path)
@@ -86,6 +160,13 @@ def has_symlink_component(path):
 
 
 def read_archive_bytes(url):
+    problem = url_problem(url)
+    if problem:
+        raise SourceError("unreachable", problem)
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError:
+        raise SourceError("unreachable", "invalid URL") from None
     local = local_file_path(url)
     if local is not None:
         if has_symlink_component(local):
@@ -127,13 +208,15 @@ def read_archive_bytes(url):
             )
         return data
 
-    if urllib.parse.urlparse(url).scheme not in ("http", "https"):
+    if parsed.scheme not in ("http", "https"):
         raise SourceError("unreachable", "unsupported URL scheme")
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "VacuaInterval-GraphicNovel-canon-ref-check"},
-    )
     try:
+        request = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "VacuaInterval-GraphicNovel-canon-ref-check"
+            },
+        )
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             header = response.headers.get("Content-Length")
             if header:
@@ -153,9 +236,16 @@ def read_archive_bytes(url):
     except urllib.error.HTTPError as exc:
         raise SourceError("unreachable", f"HTTP {exc.code}")
     except urllib.error.URLError as exc:
-        raise SourceError("unreachable", one_line(getattr(exc, "reason", exc)))
-    except (OSError, TimeoutError, ValueError) as exc:
-        raise SourceError("unreachable", one_line(exc))
+        reason = one_line(getattr(exc, "reason", exc)) or "cannot reach source"
+        raise SourceError("unreachable", reason)
+    except http.client.IncompleteRead:
+        raise SourceError("unreachable", "incomplete HTTP response")
+    except http.client.HTTPException as exc:
+        reason = one_line(exc) or "HTTP error"
+        raise SourceError("unreachable", reason)
+    except (OSError, TimeoutError, ValueError, UnicodeError) as exc:
+        reason = one_line(exc) or "cannot reach source"
+        raise SourceError("unreachable", reason)
     if len(data) == 0:
         raise SourceError("archive", "archive is empty")
     if len(data) > MAX_ARCHIVE_BYTES:
@@ -167,7 +257,7 @@ def read_archive_bytes(url):
 
 
 def fail_unreachable(reason):
-    print(f"Error: canon source cannot be reached: {reason}")
+    print(f"Error: canon source cannot be reached: {one_line(reason)}")
     sys.exit(1)
 
 
@@ -175,11 +265,11 @@ def fetch_archive(url):
     try:
         return read_archive_bytes(url)
     except SourceError as exc:
-        fail_unreachable(f"{url}: {exc.message}")
+        fail_unreachable(f"{shown_url(url)}: {one_line(exc.message)}")
 
 
-def archive_entry(filename):
-    if any(ord(char) < 32 or ord(char) == 127 for char in filename):
+def archive_entry_rel(filename):
+    if _has_control(filename):
         raise SourceError("archive", "archive entry has control characters")
     if any(ord(char) > 126 for char in filename):
         raise SourceError(
@@ -187,14 +277,26 @@ def archive_entry(filename):
         )
     if "\\" in filename or filename.startswith("/"):
         raise SourceError("archive", "archive entry path is unsafe")
-    if filename.endswith("/") or "/" not in filename:
+    if "/" not in filename:
         return None
     prefix, rel = filename.split("/", 1)
-    if not prefix or not rel:
+    if not prefix or prefix in (".", ".."):
         raise SourceError("archive", "archive entry path is unsafe")
-    parts = rel.split("/")
-    if any(part in ("", ".", "..") for part in parts):
+    if not rel:
+        return None
+    trimmed = rel[:-1] if rel.endswith("/") else rel
+    parts = trimmed.split("/")
+    if not trimmed or any(part in ("", ".", "..") for part in parts):
         raise SourceError("archive", "archive entry path is unsafe")
+    if rel.endswith("/"):
+        return None
+    return trimmed
+
+
+def archive_entry(filename):
+    rel = archive_entry_rel(filename)
+    if rel is None:
+        return None
     entry = PurePosixPath(rel)
     if len(entry.parts) != 2:
         return None
@@ -283,20 +385,25 @@ def read_canon_entries(archive_bytes, need_ids, errors=None):
                 raise SourceError("archive", "invalid archive: archive has no entries")
             sorted_infos = sorted(infos, key=lambda info: info.filename)
             seen_paths = set()
+            seen_ids = {}
             total_size = 0
             for info in sorted_infos:
-                entry = archive_entry(info.filename)
-                if entry is None:
-                    continue
-                rel = entry.as_posix()
-                if info.is_dir():
-                    continue
+                rel = archive_entry_rel(info.filename)
                 mode = info.external_attr >> 16
                 if stat.S_ISLNK(mode):
+                    shown = (
+                        rel
+                        if rel is not None
+                        else one_line(info.filename)
+                    )
                     raise SourceError(
                         "archive",
-                        f"invalid archive: entry '{rel}' is a symlink",
+                        f"invalid archive: entry '{shown}' is a symlink",
                     )
+                if rel is None:
+                    continue
+                if info.is_dir():
+                    continue
                 if info.file_size < 0:
                     raise SourceError(
                         "archive",
@@ -320,6 +427,9 @@ def read_canon_entries(archive_bytes, need_ids, errors=None):
                         "invalid archive: archive contents are too large "
                         f"(over {MAX_ZIP_TOTAL_BYTES} bytes)",
                     )
+                entry = PurePosixPath(rel)
+                if len(entry.parts) != 2:
+                    continue
                 if (
                     entry.suffix != ".md"
                     or entry.name.startswith("_")
@@ -350,8 +460,16 @@ def read_canon_entries(archive_bytes, need_ids, errors=None):
                     for problem in id_errors:
                         record(problem)
                     known.add(entry.stem)
-                    if file_id and need_ids:
-                        known.add(file_id)
+                    if file_id:
+                        if file_id in seen_ids:
+                            record(
+                                f"{rel}: Canon ID {file_id} is duplicated by "
+                                f"{seen_ids[file_id]}"
+                            )
+                        else:
+                            seen_ids[file_id] = rel
+                        if need_ids:
+                            known.add(file_id)
                 else:
                     known.add(entry.stem)
     except SourceError as exc:
@@ -375,6 +493,12 @@ def collect_script_references(root, errors):
         return refs
     for issue_dir in script_children:
         if issue_dir.name == ".gitkeep" or issue_dir.name.startswith("."):
+            continue
+        if _has_control(issue_dir.name):
+            errors.append(
+                f"script/{issue_dir.name!r}: issue folder name contains "
+                "control characters"
+            )
             continue
         if issue_dir.is_symlink():
             errors.append(
@@ -499,11 +623,16 @@ def script_references(root, errors=None):
 
 def main():
     argv = sys.argv[1:]
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            print(f"Error: {problem}")
+            return 1
     if argv in (["-h"], ["--help"]):
         print("Usage: python scripts/canon_ref_check.py")
         return 0
     if argv:
-        print(f"Error: unexpected argument '{argv[0]}'")
+        print(f"Error: unexpected argument '{shown_arg(argv[0])}'")
         return 1
 
     root = Path(".")
@@ -538,7 +667,8 @@ def main():
             for error in sorted(local_errors):
                 print(" -", error)
         print(
-            f"Error: canon source cannot be reached: {url}: {exc.message}"
+            f"Error: canon source cannot be reached: {shown_url(url)}: "
+            f"{one_line(exc.message)}"
         )
         return 1
 
@@ -560,7 +690,8 @@ def main():
             for error in sorted(local_errors):
                 print(" -", error)
         print(
-            f"Error: canon source cannot be reached: {url}: {fatal[0]}"
+            f"Error: canon source cannot be reached: {shown_url(url)}: "
+            f"{one_line(fatal[0])}"
         )
         return 1
 

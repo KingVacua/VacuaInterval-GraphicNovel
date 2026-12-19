@@ -7,6 +7,7 @@ path fails with the exact path and the repo. An unreachable repo fails with
 one plain line. VACUAINTERVAL_ARCHIVE_URL and CANON_ARCHIVE_URL override the
 archive URLs for tests.
 """
+import http.client
 import io
 import os
 import stat
@@ -20,6 +21,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 TIMEOUT = 20
+MAX_ARG_CHARS = 4096
 MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 MAX_ZIP_ENTRIES = 5000
 MAX_ZIP_MEMBER_BYTES = 8 * 1024 * 1024
@@ -73,18 +75,91 @@ class ArchiveError(Exception):
         self.message = message
 
 
-def one_line(text):
-    return (
-        str(text)
-        .replace("\r", " ")
-        .replace("\n", " ")
-        .replace("\x00", " ")
-        .strip()
+def _has_control(value):
+    return any(
+        ord(char) < 32
+        or ord(char) == 127
+        or 0x80 <= ord(char) <= 0x9F
+        or 0xD800 <= ord(char) <= 0xDFFF
+        for char in value
     )
 
 
+def one_line(text):
+    chars = []
+    for char in str(text):
+        code = ord(char)
+        if (
+            code < 32
+            or code == 127
+            or 0x80 <= code <= 0x9F
+            or 0xD800 <= code <= 0xDFFF
+        ):
+            chars.append(" ")
+        else:
+            chars.append(char)
+    return "".join(chars).strip()
+
+
+def argument_problem(raw):
+    if len(raw) > MAX_ARG_CHARS:
+        return "argument is too long"
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in raw):
+        return "argument contains invalid UTF-8"
+    if any(
+        ord(char) < 32 or ord(char) == 127 or 0x80 <= ord(char) <= 0x9F
+        for char in raw
+    ):
+        return "argument contains control characters"
+    return None
+
+
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def shown_arg(raw):
+    raw = str(raw)
+    text = short_arg(raw)
+    if text.startswith("-"):
+        if "=" in text:
+            flag, value = text.split("=", 1)
+            if "/" in value or "\\" in value:
+                return flag + "=<path>"
+        return text
+    if "/" in raw or "\\" in raw:
+        name = Path(text).name
+        return short_arg(name) if name else "<path>"
+    return text
+
+
+def shown_url(url):
+    if _has_control(str(url)):
+        return "<url>"
+    text = str(url)
+    if len(text) > 500:
+        text = text[:500] + "..."
+    return one_line(text)
+
+
+def url_problem(url):
+    if len(url) > 4096:
+        return "URL is too long"
+    if _has_control(url):
+        return "URL contains control characters"
+    return None
+
+
 def local_file_path(url):
-    parsed = urllib.parse.urlparse(url)
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError:
+        return None
     if parsed.scheme != "file":
         return None
     raw = urllib.request.url2pathname(parsed.path)
@@ -105,6 +180,13 @@ def has_symlink_component(path):
 
 
 def read_archive_bytes(url):
+    problem = url_problem(url)
+    if problem:
+        raise ArchiveError("unreachable", problem)
+    try:
+        parsed = urllib.parse.urlparse(url)
+    except ValueError:
+        raise ArchiveError("unreachable", "invalid URL") from None
     local = local_file_path(url)
     if local is not None:
         if has_symlink_component(local):
@@ -146,15 +228,15 @@ def read_archive_bytes(url):
             )
         return data
 
-    if urllib.parse.urlparse(url).scheme not in ("http", "https"):
+    if parsed.scheme not in ("http", "https"):
         raise ArchiveError("unreachable", "unsupported URL scheme")
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "VacuaInterval-GraphicNovel-canon-sources-check"
-        },
-    )
     try:
+        request = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "VacuaInterval-GraphicNovel-canon-sources-check"
+            },
+        )
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             header = response.headers.get("Content-Length")
             if header:
@@ -174,10 +256,16 @@ def read_archive_bytes(url):
     except urllib.error.HTTPError as exc:
         raise ArchiveError("unreachable", f"HTTP {exc.code}")
     except urllib.error.URLError as exc:
-        reason = str(getattr(exc, "reason", exc))
-        raise ArchiveError("unreachable", one_line(reason))
-    except (OSError, TimeoutError, ValueError) as exc:
-        raise ArchiveError("unreachable", one_line(exc))
+        reason = one_line(getattr(exc, "reason", exc)) or "cannot reach source"
+        raise ArchiveError("unreachable", reason)
+    except http.client.IncompleteRead:
+        raise ArchiveError("unreachable", "incomplete HTTP response")
+    except http.client.HTTPException as exc:
+        reason = one_line(exc) or "HTTP error"
+        raise ArchiveError("unreachable", reason)
+    except (OSError, TimeoutError, ValueError, UnicodeError) as exc:
+        reason = one_line(exc) or "cannot reach source"
+        raise ArchiveError("unreachable", reason)
     if len(data) == 0:
         raise ArchiveError("archive", "archive is empty")
     if len(data) > MAX_ARCHIVE_BYTES:
@@ -192,16 +280,17 @@ def fetch_archive(repo, url):
     try:
         return read_archive_bytes(url)
     except ArchiveError as exc:
+        shown = shown_url(url)
         if exc.kind == "unreachable":
-            message = f"Error: repo cannot be reached: {repo}: {url}: {exc.message}"
+            message = f"Error: repo cannot be reached: {repo}: {shown}: {one_line(exc.message)}"
         else:
-            message = f"Error: repo archive is not usable: {repo}: {url}: {exc.message}"
+            message = f"Error: repo archive is not usable: {repo}: {shown}: {one_line(exc.message)}"
         print(message)
         sys.exit(1)
 
 
 def safe_entry_rel(filename):
-    if any(ord(char) < 32 or ord(char) == 127 for char in filename):
+    if _has_control(filename):
         raise ArchiveError("archive", "archive entry has control characters")
     if any(ord(char) > 126 for char in filename):
         raise ArchiveError(
@@ -212,13 +301,13 @@ def safe_entry_rel(filename):
     if "/" not in filename:
         return None
     prefix, rel = filename.split("/", 1)
-    if not prefix:
+    if not prefix or prefix in (".", ".."):
         raise ArchiveError("archive", "archive entry path is unsafe")
     if not rel:
         return None
     trimmed = rel[:-1] if rel.endswith("/") else rel
     parts = trimmed.split("/")
-    if any(part in ("", ".", "..") for part in parts):
+    if not trimmed or any(part in ("", ".", "..") for part in parts):
         raise ArchiveError("archive", "archive entry path is unsafe")
     if rel.endswith("/"):
         return None
@@ -242,14 +331,19 @@ def archive_paths(repo, url, archive_bytes):
             total_size = 0
             for info in sorted_infos:
                 rel = safe_entry_rel(info.filename)
-                if rel is None:
-                    continue
                 mode = info.external_attr >> 16
                 if stat.S_ISLNK(mode):
+                    shown = (
+                        rel
+                        if rel is not None
+                        else one_line(info.filename)
+                    )
                     raise ArchiveError(
                         "archive",
-                        f"archive entry {info.filename!r} is a symlink",
+                        f"archive entry {shown!r} is a symlink",
                     )
+                if rel is None:
+                    continue
                 if info.is_dir():
                     continue
                 size = info.file_size
@@ -284,11 +378,16 @@ def archive_paths(repo, url, archive_bytes):
 
 def main():
     argv = sys.argv[1:]
+    for raw in argv:
+        problem = argument_problem(raw)
+        if problem:
+            print(f"Error: {problem}")
+            return 1
     if argv in (["-h"], ["--help"]):
         print("Usage: python scripts/canon_sources_check.py")
         return 0
     if argv:
-        print(f"Error: unexpected argument '{argv[0]}'")
+        print(f"Error: unexpected argument '{shown_arg(argv[0])}'")
         return 1
 
     fatal_errors = []
@@ -302,15 +401,16 @@ def main():
             archive_bytes = read_archive_bytes(url)
             present = archive_paths(repo, url, archive_bytes)
         except ArchiveError as exc:
+            shown = shown_url(url)
             if exc.kind == "unreachable":
                 fatal_errors.append(
-                    f"Error: repo cannot be reached: {repo}: {url}: "
-                    f"{exc.message}"
+                    f"Error: repo cannot be reached: {repo}: {shown}: "
+                    f"{one_line(exc.message)}"
                 )
             else:
                 fatal_errors.append(
-                    f"Error: repo archive is not usable: {repo}: {url}: "
-                    f"{exc.message}"
+                    f"Error: repo archive is not usable: {repo}: {shown}: "
+                    f"{one_line(exc.message)}"
                 )
             continue
         for path in sorted(config["paths"]):
