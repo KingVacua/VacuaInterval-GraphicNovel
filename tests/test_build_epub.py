@@ -469,7 +469,7 @@ class TestBuildEpub(unittest.TestCase):
                 1
                 for name in archive.namelist()
                 if name.endswith(".xhtml")
-                and eub'epub:type="pagebreak"' in archive.read(name)
+                and b'epub:type="pagebreak"' in archive.read(name)
             ),
             3,
         )
