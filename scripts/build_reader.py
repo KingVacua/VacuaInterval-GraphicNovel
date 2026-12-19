@@ -6,8 +6,10 @@ Usage:
 
 The reader contains a cover, every scripted page in reading order, the page
 and issue breaks the scripts define, and an end page. Panel images are embedded
-from the repository as data URLs. The file uses no JavaScript, no outside
-fonts and no links out. Run it from the repository root.
+from the repository as data URLs. It shows one screen at a time on a phone with
+inline JavaScript for tap, swipe and page-number jump controls, uses inline
+styles, system fonts and no outside assets or links. Run it from the
+repository root.
 """
 import base64
 import html
@@ -319,6 +321,7 @@ def collect_issues(root):
         fail(f"cannot read script/: {exc.strerror or 'cannot read'}")
 
     issues = []
+    reader_page_number = 0
     for entry in entries:
         issue = entry.name
         if entry.is_symlink():
@@ -336,6 +339,8 @@ def collect_issues(root):
         panel_locations = {}
         panel_index = 0
         for page in pages:
+            reader_page_number += 1
+            page["reader_number"] = reader_page_number
             for panel in page["panels"]:
                 panel_index += 1
                 panel["index"] = panel_index
@@ -359,37 +364,176 @@ def collect_issues(root):
 
 
 CSS = """
-:root{color-scheme: light dark;font-size: 18px;--bg:#f7f3ea;--ink:#1c1b18;--muted:#5b554a;--card:#fffdf7;--line:#c9c0ae;--shadow:rgba(28,27,24,.14)}
-@media (prefers-color-scheme: light){:root{color-scheme: light;--bg:#f7f3ea;--ink:#1c1b18;--muted:#5b554a;--card:#fffdf7;--line:#c9c0ae;--shadow:rgba(28,27,24,.14)}}
-@media (prefers-color-scheme: dark){:root{color-scheme: dark;--bg:#151412;--ink:#f2ede2;--muted:#bcb3a3;--card:#201e1a;--line:#494338;--shadow:rgba(0,0,0,.5)}}
+:root{color-scheme: light dark;font-size:18px;--bg:#f7f3ea;--ink:#14130f;--muted:#494437;--caption:#3c362c;--card:#fffdf7;--line:#8a8172;--shadow:rgba(20,19,15,.16);--btn:#1f4d3a;--btn-ink:#ffffff;--focus:#0b57d0}
+@media (prefers-color-scheme: light){:root{color-scheme: light;--bg:#f7f3ea;--ink:#14130f;--muted:#494437;--caption:#3c362c;--card:#fffdf7;--line:#8a8172;--shadow:rgba(20,19,15,.16);--btn:#1f4d3a;--btn-ink:#ffffff;--focus:#0b57d0}}
+@media (prefers-color-scheme: dark){:root{color-scheme: dark;--bg:#12110f;--ink:#f5f0e6;--muted:#d3cabd;--caption:#e2dacb;--card:#201e1a;--line:#6a6255;--shadow:rgba(0,0,0,.6);--btn:#9ad5b5;--btn-ink:#10120f;--focus:#a8c7ff}}
 *{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
-main{width:100%;max-width:44rem;margin:0 auto;padding:0 1rem 3rem}
-section{width:100%}
-.cover,.end{min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:2rem 1rem;break-after:page}
+html{width:100%;max-width:100%;overflow-x:hidden;background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;padding:0;width:100%;max-width:100%;min-width:0;overflow-x:hidden;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55}
+main{display:block;width:100%;max-width:100%;min-width:0;margin:0 auto;padding:0 0 2rem}
+section{display:block;width:100%;max-width:100%;min-width:0}
+.reader-bar{position:sticky;top:0;z-index:2;width:100%;max-width:100%;min-width:0;background:var(--card);border-bottom:1px solid var(--line);padding:clamp(.4rem,2vw,.75rem);display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:space-between}
+.reader-bar p{margin:0;font-size:.95rem;overflow-wrap:anywhere}
+.reader-info{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;max-width:100%}
+#page-position{color:var(--muted)}
+.reader-nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;width:100%;max-width:100%;min-width:0}
+button,select{font:inherit;min-height:48px;min-width:44px;max-width:100%;border:2px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);padding:.45rem .7rem}
+button{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;max-width:100%;min-width:0}
+.jump label{font-size:.95rem;color:var(--caption)}
+.cover,.end{min-height:60vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:1.5rem 1rem;break-after:page}
 .cover-label,.issue-label{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}
-.cover h1{font-size:2rem;line-height:1.2;margin:0}
-.cover-note,.end p{color:var(--muted);margin:1rem 0 0}
-.issue{padding:1.5rem 0 0;break-before:page}
-.issue-title{font-size:1.35rem;line-height:1.3;margin:0 0 1.25rem;padding:0 0 .5rem;border-bottom:2px solid var(--line)}
-.page{background:var(--card);border:1px solid var(--line);border-radius:.75rem;box-shadow:0 .25rem 1rem var(--shadow);padding:1rem;margin:0 0 2rem;break-inside:avoid;page-break-inside:avoid}
-.page-title{font-size:1.1rem;margin:0 0 .75rem;color:var(--muted);font-weight:700}
-.panel{margin:0 0 1.25rem}
+.cover h1{font-size:2rem;line-height:1.2;margin:0;overflow-wrap:anywhere}
+.cover-note,.end p{color:var(--caption);margin:1rem 0 0;overflow-wrap:anywhere}
+.issue{width:100%;max-width:100%;min-width:0;padding:0}
+.issue-title{font-size:1.35rem;line-height:1.3;margin:.75rem 0;padding:0 .75rem .5rem;border-bottom:2px solid var(--line);overflow-wrap:anywhere}
+.page{width:100%;max-width:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:.75rem;box-shadow:0 .25rem 1rem var(--shadow);padding:clamp(.5rem,2vw,1rem);margin:0 0 1.5rem;break-inside:avoid;page-break-inside:avoid}
+.page-title{font-size:1.1rem;margin:0 0 .75rem;color:var(--caption);font-weight:700;overflow-wrap:anywhere}
+.panel{width:100%;max-width:100%;min-width:0;margin:0 0 1.25rem}
 .panel:last-child{margin-bottom:0}
-figure{margin:0 0 .5rem}
+figure{width:100%;max-width:100%;min-width:0;margin:0 0 .5rem}
 img{display:block;width:100%;max-width:100%;height:auto;border-radius:.35rem;background:#ddd}
-.panel-text p,.lettering p{margin:.35rem 0;overflow-wrap:anywhere}
-.lettering{margin-top:.5rem;padding:.5rem .65rem;border-left:3px solid var(--line);color:var(--muted)}
-.lettering p{white-space:pre-wrap}
-.end{min-height:60vh;text-align:center;padding:3rem 1rem}
+.panel-text p,.page-note{margin:.35rem 0;overflow-wrap:anywhere}
+.caption{color:var(--caption)}
+.lettering{width:100%;max-width:100%;min-width:0;margin-top:.5rem;padding:.5rem .65rem;border-left:3px solid var(--line);color:var(--caption);overflow-wrap:anywhere}
+.lettering p{margin:.35rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.end{min-height:50vh;text-align:center;padding:2rem 1rem}
 .end h2{font-size:1.4rem;margin:0}
-@media print{body{background:#fff;color:#000}.page,.issue{break-inside:avoid}.cover,.end{min-height:0}}
+.paged .issue{display:none}
+.paged .issue.has-active{display:block}
+.paged .cover,.paged .page,.paged .end{display:none}
+.paged .cover.is-active,.paged .page.is-active,.paged .end.is-active{display:block}
+@media print{body{background:#fff;color:#000}.page,.issue{break-inside:avoid}.cover,.end{min-height:0}.reader-bar{display:none}}
+""".strip()
+
+
+JAVASCRIPT = """
+(function(){
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page"));
+  var screens = Array.prototype.slice.call(document.querySelectorAll("[data-screen], .page"));
+  var current = 0;
+  var prev = document.getElementById("prev-page");
+  var next = document.getElementById("next-page");
+  var jump = document.getElementById("page-jump");
+  var position = document.getElementById("page-position");
+  var suppressClickUntil = 0;
+  var touchX = null;
+  var touchY = null;
+  if (!screens.length) { return; }
+  document.documentElement.classList.add("paged");
+  function issueFor(screen) {
+    var node = screen.parentNode;
+    while (node && node !== document.body) {
+      if (node.classList && node.classList.contains("issue")) { return node; }
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function show(index) {
+    if (index < 0) { index = 0; }
+    if (index >= screens.length) { index = screens.length - 1; }
+    current = index;
+    var screen = screens[index];
+    var issues = document.querySelectorAll(".issue");
+    var i;
+    for (i = 0; i < screens.length; i += 1) {
+      if (i === index) { screens[i].classList.add("is-active"); }
+      else { screens[i].classList.remove("is-active"); }
+    }
+    for (i = 0; i < issues.length; i += 1) {
+      issues[i].classList.remove("has-active");
+    }
+    var issue = issueFor(screen);
+    if (issue) { issue.classList.add("has-active"); }
+    if (prev) { prev.disabled = index === 0; }
+    if (next) { next.disabled = index === screens.length - 1; }
+    if (position) {
+      if (screen.classList.contains("page")) {
+        position.textContent = "Page " + screen.getAttribute("data-page") + " of " + pages.length;
+      }
+      else {
+        position.textContent = screen.getAttribute("data-screen") === "end" ? "End" : "Cover";
+      }
+    }
+    if (jump) {
+      if (screen.classList.contains("page")) {
+        jump.value = screen.getAttribute("data-page");
+      }
+      else {
+        jump.selectedIndex = -1;
+      }
+    }
+  }
+  function interactiveTarget(target) {
+    var node = target;
+    while (node && node !== document.body) {
+      if (node.tagName) {
+        var tag = node.tagName.toLowerCase();
+        if (tag === "button" || tag === "select" || tag === "option" || tag === "label" || tag === "input" || tag === "a") { return true; }
+      }
+      node = node.parentNode;
+    }
+    return false;
+  }
+  document.addEventListener("click", function(event){
+    if (prev && (event.target === prev || prev.contains(event.target))) {
+      show(current - 1);
+      return;
+    }
+    if (next && (event.target === next || next.contains(event.target))) {
+      show(current + 1);
+      return;
+    }
+    if (Date.now() < suppressClickUntil) { return; }
+    var screen = screens[current];
+    if (!screen || !screen.classList.contains("page")) { return; }
+    if (interactiveTarget(event.target)) { return; }
+    var rect = screen.getBoundingClientRect();
+    if (!rect || rect.width <= 0) { return; }
+    var x = event.clientX;
+    if (typeof x !== "number" || x <= 0) { x = event.pageX; }
+    if (x - rect.left < rect.width / 2) { show(current - 1); }
+    else { show(current + 1); }
+  });
+  if (jump) {
+    jump.addEventListener("change", function(){
+      var value = parseInt(jump.value, 10);
+      if (!isNaN(value) && value >= 1 && value <= pages.length) { show(value); }
+    });
+  }
+  document.addEventListener("touchstart", function(event){
+    if (!event.touches || event.touches.length !== 1) { return; }
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener("touchend", function(event){
+    if (touchX === null || !event.changedTouches || event.changedTouches.length !== 1) { return; }
+    var dx = event.changedTouches[0].clientX - touchX;
+    var dy = event.changedTouches[0].clientY - touchY;
+    touchX = null;
+    touchY = null;
+    var screen = screens[current];
+    if (!screen || !screen.classList.contains("page")) { return; }
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) { return; }
+    suppressClickUntil = Date.now() + 500;
+    if (dx < 0) { show(current + 1); }
+    else { show(current - 1); }
+  }, {passive:true});
+  document.addEventListener("keydown", function(event){
+    if (event.key === "ArrowRight") { show(current + 1); }
+    if (event.key === "ArrowLeft") { show(current - 1); }
+  });
+  show(0);
+})();
 """.strip()
 
 
 def render_reader(issues):
     esc = lambda value: html.escape(str(value), quote=True)
+    page_count = sum(len(issue["pages"]) for issue in issues)
+    pages_word = "page" if page_count == 1 else "pages"
     out = [
         "<!doctype html>",
         '<html lang="en">',
@@ -402,12 +546,38 @@ def render_reader(issues):
         "</style>",
         "</head>",
         "<body>",
-        "<main>",
-        '<section class="cover" id="cover">',
-        '<p class="cover-label">Cover</p>',
-        "<h1>The Book</h1>",
+        '<header class="reader-bar">',
+        '<div class="reader-info">',
+        f'<span id="page-count">{page_count} {pages_word}</span>',
+        '<span id="page-position">Cover</span>',
+        "</div>",
+        '<nav class="reader-nav" aria-label="Reader controls">',
+        '<button type="button" id="prev-page" aria-label="Previous page" disabled>Previous</button>',
+        f'<button type="button" id="next-page" aria-label="Next page"'
+        f'{"" if page_count else " disabled"}>Next</button>',
+        '<div class="jump">',
+        '<label for="page-jump">Jump to page</label>',
     ]
-    page_count = sum(len(issue["pages"]) for issue in issues)
+    if page_count == 0:
+        out.append(
+            '<select id="page-jump" disabled><option value="">No pages</option></select>'
+        )
+    else:
+        out.append('<select id="page-jump" aria-label="Jump to page">')
+        for number in range(1, page_count + 1):
+            out.append(f'<option value="{number}">Page {number}</option>')
+        out.append("</select>")
+    out.extend(
+        [
+            "</div>",
+            "</nav>",
+            "</header>",
+            "<main>",
+            '<section class="cover" id="cover" data-screen="cover">',
+            '<p class="cover-label">Cover</p>',
+            "<h1>The Book</h1>",
+        ]
+    )
     if page_count == 0:
         out.append('<p class="cover-note">No pages yet.</p>')
     out.append("</section>")
@@ -420,16 +590,17 @@ def render_reader(issues):
         if issue["title"]:
             out.append(f'<h2 class="issue-title">{esc(issue["title"])}</h2>')
         for page in issue["pages"]:
-            out.append(f'<section class="page" data-page="{page["number"]}">')
-            out.append(f'<h3 class="page-title">Page {page["number"]}</h3>')
+            number = page["reader_number"]
+            out.append(f'<section class="page" data-page="{number}">')
+            out.append(f'<h3 class="page-title">Page {number}</h3>')
             for note in page["notes"]:
-                out.append(f"<p>{esc(note)}</p>")
+                out.append(f'<p class="page-note">{esc(note)}</p>')
             for panel in page["panels"]:
                 out.append('<article class="panel">')
                 out.append("<figure>")
                 out.append(
                     f'<img src="{panel["image"]}" '
-                    f'alt="Page {page["number"]} Panel {panel["number"]} art" '
+                    f'alt="Page {number} Panel {panel["number"]} art" '
                     'loading="lazy" decoding="async">'
                 )
                 image_count += 1
@@ -437,7 +608,10 @@ def render_reader(issues):
                 if panel["lines"]:
                     out.append('<div class="panel-text">')
                     for line in panel["lines"]:
-                        out.append(f"<p>{esc(line)}</p>")
+                        if re.match(r"^\s*-\s*Caption\b", line, re.I):
+                            out.append(f'<p class="caption">{esc(line)}</p>')
+                        else:
+                            out.append(f"<p>{esc(line)}</p>")
                     out.append("</div>")
                 if panel.get("lettering"):
                     out.append('<div class="lettering">')
@@ -450,10 +624,13 @@ def render_reader(issues):
 
     out.extend(
         [
-            '<section class="end" id="end">',
+            '<section class="end" id="end" data-screen="end">',
             "<h2>End</h2>",
             "</section>",
             "</main>",
+            "<script>",
+            JAVASCRIPT,
+            "</script>",
             "</body>",
             "</html>",
         ]
