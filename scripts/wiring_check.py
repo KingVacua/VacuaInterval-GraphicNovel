@@ -14,8 +14,9 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import panel_spec  # noqa: E402
 
-# Helper tools, not checks. They are covered by tests.
-NON_CHECK_SCRIPTS = {"new_issue.py", "panel_spec.py"}
+# Helper tools and scripts run inside another check, not as a separate
+# workflow check. They are covered by tests.
+NON_CHECK_SCRIPTS = {"new_issue.py", "panel_spec.py", "print_check.py"}
 PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
 MAX_SCRIPT_BYTES = panel_spec.MAX_TEXT_BYTES
 MAX_LINE_CHARS = panel_spec.MAX_LINE_CHARS
@@ -105,9 +106,7 @@ def walk_test_files(root, tests_dir, errors):
             entries = sorted(folder.iterdir(), key=lambda item: item.name)
         except OSError as exc:
             shown = prefix or "tests"
-            errors.append(
-                f"{shown}: cannot read folder: {exc.strerror or exc}"
-            )
+            errors.append(f"{shown}: cannot read folder: {exc.strerror or exc}")
             return
         for path in entries:
             rel = f"{prefix}/{path.name}" if prefix else f"tests/{path.name}"
