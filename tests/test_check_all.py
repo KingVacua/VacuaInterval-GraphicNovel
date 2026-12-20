@@ -25,6 +25,7 @@ SCRIPT_NAMES = (
     "backup_roundtrip_check.py",
     "doc_truth_check.py",
     "print_check.py",
+    "book_rehearsal.py",
 )
 
 

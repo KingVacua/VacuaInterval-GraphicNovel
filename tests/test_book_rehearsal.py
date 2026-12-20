@@ -1,0 +1,254 @@
+"""Tests for scripts/book_rehearsal.py, the end-to-end book rehearsal."""
+
+import concurrent.futures
+import importlib.util
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+REHEARSAL = REPO / "scripts" / "book_rehearsal.py"
+REHEARSAL_NAME = "book_rehearsal_under_test"
+
+STEPS = (
+    "script check",
+    "panel spec",
+    "dialogue budget",
+    "print check",
+    "lettering check",
+    "canon reference check",
+    "issue ready",
+)
+
+GUARD_SOURCE = '''\
+import socket
+
+
+def _blocked(*args, **kwargs):
+    raise OSError("network use is blocked")
+
+
+socket.getaddrinfo = _blocked
+socket.create_connection = _blocked
+_original_socket = socket.socket
+
+
+class _BlockedSocket(_original_socket):
+    def connect(self, *args, **kwargs):
+        raise OSError("network use is blocked")
+
+    def connect_ex(self, *args, **kwargs):
+        raise OSError("network use is blocked")
+
+
+socket.socket = _BlockedSocket
+'''
+
+
+def load_rehearsal_module():
+    spec = importlib.util.spec_from_file_location(REHEARSAL_NAME, REHEARSAL)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class TestBookRehearsal(unittest.TestCase):
+    def setUp(self):
+        if (
+            os.environ.get("CHECK_AUDIT_CHILD") == "1"
+            or os.environ.get("FIRST_ISSUE_E2E_CHILD") == "1"
+        ):
+            self.skipTest("nested end-to-end run")
+        temp = tempfile.TemporaryDirectory(prefix="b56-test-")
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.repo = self.base / "repo"
+        shutil.copytree(
+            REPO / "scripts",
+            self.repo / "scripts",
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        )
+        shutil.copytree(REPO / "spec", self.repo / "spec")
+        shutil.copy2(REPO / "roles.json", self.repo / "roles.json")
+        (self.repo / "script").mkdir()
+        shutil.copy2(
+            REPO / "script" / "_ISSUE_TEMPLATE.md",
+            self.repo / "script" / "_ISSUE_TEMPLATE.md",
+        )
+        self.guard = self.base / "guard"
+        self.guard.mkdir()
+        (self.guard / "sitecustomize.py").write_text(
+            GUARD_SOURCE, encoding="utf-8"
+        )
+        self.tmpdir = self.base / "tmp"
+        self.tmpdir.mkdir()
+        self.module = load_rehearsal_module()
+
+    def env(self):
+        env = os.environ.copy()
+        env["TMPDIR"] = str(self.tmpdir)
+        env["TEMP"] = str(self.tmpdir)
+        env["TMP"] = str(self.tmpdir)
+        existing = env.get("PYTHONPATH", "")
+        env["PYTHONPATH"] = (
+            str(self.guard) + (os.pathsep + existing if existing else "")
+        )
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        # Any real canon fetch would go to a bogus address, and sockets are
+        # blocked by the guard. The rehearsal must use its local fixture.
+        env["CANON_ARCHIVE_URL"] = "https://example.invalid/canon.zip"
+        for key in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
+            env[key] = "http://127.0.0.1:9"
+        env.pop("NO_PROXY", None)
+        env.pop("no_proxy", None)
+        return env
+
+    def run_rehearsal(self, *args, env=None):
+        return subprocess.run(
+            [sys.executable, str(self.repo / "scripts" / "book_rehearsal.py"), *args],
+            cwd=self.repo,
+            env=env or self.env(),
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+
+    def assert_tmp_removed(self):
+        self.assertEqual(list(self.tmpdir.iterdir()), [])
+
+    def test_clean_issue_passes_every_step_and_removes_temp_folder(self):
+        result = self.run_rehearsal()
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        lines = [line for line in result.stdout.splitlines() if line.strip()]
+        self.assertEqual(len(lines), len(STEPS) + 1, result.stdout)
+        for line, step in zip(lines, STEPS):
+            self.assertEqual(line, f"PASS {step}")
+        self.assertRegex(
+            lines[-1],
+            r"^OK: book rehearsal passed all 7 steps in [0-9]+\.[0-9] seconds$",
+        )
+        self.assertNotIn("FAIL", result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assertNotIn("network use is blocked", text)
+        self.assertNotIn("example.invalid", result.stdout)
+        self.assert_tmp_removed()
+
+    def test_each_break_is_caught_by_its_own_step(self):
+        self.assertTrue(self.module.BREAKS)
+        names = list(self.module.BREAKS)
+
+        def run_one(name):
+            return name, self.run_rehearsal("--break", name)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(names)) as pool:
+            results = dict(pool.map(run_one, names))
+        for name, info in self.module.BREAKS.items():
+            with self.subTest(case=name):
+                result = results[name]
+                text = result.stdout + result.stderr
+                self.assertEqual(result.returncode, 0, text)
+                self.assertEqual(result.stderr, "", text)
+                self.assertIn(f"FAIL {info['step']}", result.stdout)
+                self.assertIn(
+                    f"CAUGHT: break '{name}' refused by {info['step']}",
+                    result.stdout,
+                )
+                self.assertIn(info["needle"], result.stdout)
+                self.assertNotIn("Traceback", text)
+                self.assertNotIn("network use is blocked", text)
+                self.assert_tmp_removed()
+
+    def test_break_not_caught_exits_nonzero(self):
+        (self.repo / "scripts" / "lettering_check.py").write_text(
+            "print('OK: lettering passed all checks')\nraise SystemExit(0)\n",
+            encoding="utf-8",
+        )
+        result = self.run_rehearsal("--break", "lettering")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertNotIn("CAUGHT:", result.stdout)
+        self.assertIn(
+            "Error: break 'lettering' was not caught by lettering check",
+            result.stdout,
+        )
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
+
+    def test_clean_run_fails_nonzero_when_a_step_fails(self):
+        (self.repo / "spec" / "panel_rules.json").unlink()
+        result = self.run_rehearsal()
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL panel spec", result.stdout)
+        self.assertIn(
+            "FAILED: first failure caught by panel spec", result.stdout
+        )
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
+
+    def test_break_alias_matches_step_name(self):
+        self.assertEqual(self.module.canonical_break("lettering check"), "lettering")
+        self.assertEqual(self.module.canonical_break("panel spec"), "panel-spec")
+        self.assertIsNone(self.module.canonical_break("not-a-step"))
+
+    def test_help_and_bad_arguments_are_plain(self):
+        help_result = self.run_rehearsal("--help")
+        self.assertEqual(help_result.returncode, 0, help_result.stdout)
+        self.assertEqual(help_result.stderr, "")
+        self.assertIn("Usage: python scripts/book_rehearsal.py", help_result.stdout)
+        for name in self.module.BREAKS:
+            self.assertIn(name, help_result.stdout)
+        bad_cases = (
+            ("--bogus",),
+            ("--break",),
+            ("--break", ""),
+            ("--break", "not-a-step"),
+            ("extra",),
+            ("--break", "lettering", "--break", "canon"),
+        )
+        for args in bad_cases:
+            with self.subTest(args=args):
+                result = self.run_rehearsal(*args)
+                text = result.stdout + result.stderr
+                self.assertEqual(result.returncode, 1, text)
+                self.assertEqual(result.stderr, "", text)
+                lines = [line for line in result.stdout.splitlines() if line.strip()]
+                self.assertEqual(len(lines), 1, result.stdout)
+                self.assertTrue(lines[0].startswith("Error: "), result.stdout)
+                self.assertNotIn("Traceback", text)
+                self.assertNotIn("PASS ", result.stdout)
+                self.assertNotIn("FAIL ", result.stdout)
+
+    def test_network_guard_blocks_a_real_socket_attempt(self):
+        code = (
+            "import socket\n"
+            "try:\n"
+            "    socket.getaddrinfo('example.invalid', 80)\n"
+            "except OSError as exc:\n"
+            "    print(exc)\n"
+            "    raise SystemExit(7)\n"
+            "raise SystemExit(0)\n"
+        )
+        result = subprocess.run(
+            [sys.executable, "-c", code],
+            cwd=self.repo,
+            env=self.env(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+        self.assertIn("network use is blocked", result.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()
