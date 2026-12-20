@@ -320,7 +320,7 @@ def run_rule(root, name, command, timeout, announce=True):
         finding_lines = [f"Error: {name}: rule exited {result.returncode}"] + lines
     else:
         finding_lines = lines
-    print_failure(name, result.returncode, lines)
+    print_failure(name, result.returncode, finding_lines)
     return False
 
 
