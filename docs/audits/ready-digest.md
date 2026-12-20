@@ -82,11 +82,9 @@ other token or secret.
 
 `scripts/wiring_check.py` lists `ready_digest.py` as a helper script, so it is
 not a separate gate check and `scripts/check_all.py` stays at 15 checks. The
-existing test step runs `tests/test_ready_digest.py`. The tests cover the
-ready, not-ready and unknown tables, the summary counts and closest issue,
-both page and script unsupported-file refusals, the missing `pages/` refusal,
-the empty issue list refusal, `--write`, bad arguments, and the workflow
-shape.
+existing test step runs the ready digest tests. They cover the ready,
+not-ready and unknown tables, the summary counts and closest issue, both page
+and script unsupported-file refusals, the missing `pages/` refusal, the empty
+issue list refusal, `--write`, bad arguments, and the workflow shape.
 
-The existing test step runs `tests/test_ready_digest.py`. Run the full gate
-with `python scripts/check_all.py`.
+Run the full gate with `python scripts/check_all.py`.
