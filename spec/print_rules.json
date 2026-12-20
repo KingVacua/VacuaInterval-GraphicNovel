@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "page_size": {
+    "width": {
+      "in": 6.875,
+      "mm": 174.625
+    },
+    "height": {
+      "in": 10.437,
+      "mm": 265.0998
+    }
+  },
+  "bleed": {
+    "in": 0.125,
+    "mm": 3.175
+  },
+  "trim": {
+    "width": {
+      "in": 6.625,
+      "mm": 168.275
+    },
+    "height": {
+      "in": 10.187,
+      "mm": 258.7498
+    }
+  },
+  "shape_tolerance": 0.02,
+  "required_ppi": 300,
+  "size_cap": {
+    "width_px": 4130,
+    "height_px": 6265,
+    "file_mb": 64
+  },
+  "colour_space": {
+    "required": "RGB",
+    "note": "Art pages must be RGB, such as sRGB. Convert to CMYK only when the printer asks; owner decides."
+  }
+}
