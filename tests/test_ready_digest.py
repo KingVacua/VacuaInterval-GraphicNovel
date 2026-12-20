@@ -1,0 +1,373 @@
+"""Tests for scripts/ready_digest.py and its workflow."""
+
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+WORKFLOW = REPO / ".github" / "workflows" / "ready-digest.yml"
+
+CLEAN_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
+
+Status: script
+Page count: 1
+Canon references (character and faction IDs): none
+Game tie-in (class, ability, level), if any:
+
+## Summary
+TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
+
+## Page 1
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action one.
+- Caption: TEST FIXTURE ONLY fake caption.
+- Dialogue (CHARACTER): TEST FIXTURE ONLY fake line one.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+### Panel 2
+- Shape: half width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action two.
+- Caption:
+- Dialogue (CHARACTER): TEST FIXTURE ONLY fake line two.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Continuity checks
+- [ ] Characters match Canon files
+- [ ] Timeline matches Canon timeline
+- [ ] New canon facts logged in CANON-CHANGELOG.md
+"""
+
+CLEAN_LETTERING = """# Lettering: {folder}
+
+## Page 1
+### Panel 1
+- Captions: TEST FIXTURE ONLY fake caption.
+- Balloons: TEST FIXTURE ONLY fake line one.
+
+### Panel 2
+- Balloons: TEST FIXTURE ONLY fake line two.
+"""
+
+CANON_FILES = {
+    "README.md": "# VacuaInterval Canon\n",
+    "characters/_TEMPLATE.md": "# Character Name\n\nCanon ID: CHR-000\n",
+    "characters/vacua.md": "# Vacua\n\nCanon ID: CHR-001\n",
+    "factions/README.md": "# Factions\n",
+    "factions/ashen.md": "# Ashen\n",
+}
+
+
+def make_jpeg(width, height, components=3):
+    payload = struct.pack(">BHHB", 8, height, width, components)
+    payload += b"".join(
+        struct.pack(">BBB", index + 1, 0x11, 0) for index in range(components)
+    )
+    sof = b"\xff\xc0" + struct.pack(">H", len(payload) + 2) + payload
+    return b"\xff\xd8" + sof + b"\xff\xd9"
+
+
+PASS_PAGE = make_jpeg(2063, 3132)
+
+
+class TestReadyDigest(unittest.TestCase):
+    def make_temp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        return Path(temp.name)
+
+    def make_repo(self):
+        base = self.make_temp()
+        root = base / "repo"
+        root.mkdir()
+        shutil.copytree(
+            REPO / "scripts",
+            root / "scripts",
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        )
+        shutil.copytree(REPO / "spec", root / "spec")
+        shutil.copy2(REPO / "roles.json", root / "roles.json")
+        (root / "script").mkdir()
+        (root / "lettering").mkdir()
+        (root / "panels").mkdir()
+        (root / "story-bible").mkdir()
+        (root / "pages").mkdir()
+        self.add_issue(root, "issue-01")
+        archive = base / "canon.zip"
+        with zipfile.ZipFile(archive, "w") as zip_file:
+            for rel, content in sorted(CANON_FILES.items()):
+                zip_file.writestr(
+                    f"VacuaInterval-Canon-main/{rel}", content
+                )
+        return root, archive
+
+    def add_issue(
+        self,
+        root,
+        folder,
+        lettering=True,
+        page=True,
+        canon_refs="none",
+    ):
+        script = CLEAN_SCRIPT.replace("Issue 01", f"Issue {folder}")
+        script = script.replace(
+            "Canon references (character and faction IDs): none",
+            f"Canon references (character and faction IDs): {canon_refs}",
+        )
+        issue = root / "script" / folder
+        issue.mkdir(parents=True, exist_ok=True)
+        (issue / "script.md").write_text(script, encoding="utf-8")
+        if lettering:
+            (root / "lettering" / f"{folder}.md").write_text(
+                CLEAN_LETTERING.format(folder=folder), encoding="utf-8"
+            )
+        if page:
+            pages = root / "pages" / folder
+            pages.mkdir(parents=True, exist_ok=True)
+            (pages / "page-01.jpg").write_bytes(PASS_PAGE)
+
+    @staticmethod
+    def run_digest(root, *args, archive=None, env_extra=None, timeout=120):
+        env = os.environ.copy()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        if archive is not None:
+            env["CANON_ARCHIVE_URL"] = archive.as_uri()
+        if env_extra:
+            env.update(env_extra)
+        return subprocess.run(
+            [sys.executable, str(root / "scripts" / "ready_digest.py"), *args],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout,
+        )
+
+    @staticmethod
+    def lines(result):
+        return [line for line in result.stdout.splitlines() if line.strip()]
+
+    def assert_refused(self, result, needle):
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertNotIn("Traceback", text)
+        lines = self.lines(result)
+        self.assertEqual(len(lines), 1, result.stdout)
+        self.assertTrue(lines[0].startswith("Error: "), result.stdout)
+        self.assertIn(needle, lines[0])
+        self.assertNotIn("| Issue |", result.stdout)
+
+    def test_table_for_ready_and_not_ready_issue_with_summary(self):
+        root, archive = self.make_repo()
+        self.add_issue(root, "issue-02", lettering=False)
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        lines = self.lines(result)
+        self.assertEqual(lines[0], "| Issue | Ready | First missing | Page images |")
+        self.assertEqual(lines[1], "| --- | --- | --- | --- |")
+        self.assertEqual(lines[2], "| issue-01 | yes | none | page-01.jpg |")
+        self.assertTrue(
+            lines[3].startswith(
+                "| issue-02 | no | lettering: lettering/issue-02.md: "
+                "issue-02 page 1 panel 1: missing lettering entry"
+            ),
+            result.stdout,
+        )
+        self.assertTrue(lines[3].endswith(" | page-01.jpg |"), result.stdout)
+        self.assertEqual(
+            lines[-1],
+            "Summary: 1 of 2 issues ready; closest to ready: "
+            "issue-01 (ready)",
+        )
+        self.assertEqual(len(lines), 5, result.stdout)
+
+    def test_table_for_unknown_issue_with_summary(self):
+        root, _archive = self.make_repo()
+        missing = root.parent / "missing-canon.zip"
+        result = self.run_digest(
+            root,
+            env_extra={"CANON_ARCHIVE_URL": missing.as_uri()},
+        )
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        lines = self.lines(result)
+        self.assertTrue(
+            lines[2].startswith(
+                "| issue-01 | unknown | canon references: canon source "
+                "cannot be reached: "
+            ),
+            result.stdout,
+        )
+        self.assertTrue(lines[2].endswith(" | page-01.jpg |"), result.stdout)
+        self.assertTrue(
+            lines[-1].startswith(
+                "Summary: 0 of 1 issues ready; closest to ready: issue-01 "
+                "(first unknown is canon references: "
+            ),
+            result.stdout,
+        )
+
+    def test_summary_names_closest_not_ready_issue(self):
+        root, archive = self.make_repo()
+        self.add_issue(root, "issue-02", page=False)
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        lines = self.lines(result)
+        self.assertEqual(lines[2], "| issue-01 | yes | none | page-01.jpg |")
+        self.assertTrue(
+            lines[3].startswith("| issue-02 | no | page images: "), result.stdout
+        )
+        self.assertEqual(
+            lines[-1],
+            "Summary: 1 of 2 issues ready; closest to ready: "
+            "issue-01 (ready)",
+        )
+
+    def test_summary_picks_later_missing_item_as_closest(self):
+        root, archive = self.make_repo()
+        self.add_issue(root, "issue-02", lettering=False)
+        first = root / "lettering" / "issue-01.md"
+        self.assertTrue(first.is_file())
+        first.unlink()
+        (root / "pages" / "issue-01" / "page-01.jpg").write_bytes(PASS_PAGE)
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        lines = self.lines(result)
+        self.assertIn("| issue-01 | no | lettering: ", lines[2])
+        self.assertIn("| issue-02 | no | lettering: ", lines[3])
+        self.assertTrue(
+            lines[-1].startswith(
+                "Summary: 0 of 2 issues ready; closest to ready: issue-01 "
+                "(first missing is lettering: "
+            ),
+            result.stdout,
+        )
+        # Make the second issue fail earlier so the first issue stays closest.
+        shutil.rmtree(root / "pages" / "issue-02")
+        self.add_issue(root, "issue-02", lettering=True, page=False)
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        lines = self.lines(result)
+        self.assertIn("| issue-01 | no | lettering: ", lines[2])
+        self.assertIn("| issue-02 | no | page images: ", lines[3])
+        self.assertTrue(
+            lines[-1].startswith(
+                "Summary: 0 of 2 issues ready; closest to ready: issue-01 "
+                "(first missing is lettering: "
+            ),
+            result.stdout,
+        )
+
+    def test_write_flag_matches_stdout_and_stays_inside_repo(self):
+        root, archive = self.make_repo()
+        result = self.run_digest(
+            root, "--write", "build/ready-digest.md", archive=archive
+        )
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        saved = root / "build" / "ready-digest.md"
+        self.assertTrue(saved.is_file())
+        self.assertEqual(saved.read_text(encoding="utf-8"), result.stdout)
+        outside = root.parent / "outside.md"
+        result = self.run_digest(
+            root, "--write", "../outside.md", archive=archive
+        )
+        self.assert_refused(result, "path is outside the repository")
+        self.assertFalse(outside.exists())
+
+    def test_refuses_missing_pages_folder(self):
+        root, archive = self.make_repo()
+        shutil.rmtree(root / "pages")
+        result = self.run_digest(root, archive=archive)
+        self.assert_refused(result, "pages/: folder is missing")
+
+    def test_refuses_unsupported_file_in_issue_folder(self):
+        root, archive = self.make_repo()
+        (root / "pages" / "issue-01" / "notes.txt").write_text(
+            "not a page image\n", encoding="utf-8"
+        )
+        result = self.run_digest(root, archive=archive)
+        self.assert_refused(result, "pages/issue-01/notes.txt")
+        self.assertIn("unsupported file", result.stdout)
+
+        root, archive = self.make_repo()
+        (root / "script" / "issue-01" / "notes.txt").write_text(
+            "not a script file\n", encoding="utf-8"
+        )
+        result = self.run_digest(root, archive=archive)
+        self.assert_refused(result, "script/issue-01/notes.txt")
+        self.assertIn("unsupported file", result.stdout)
+
+    def test_refuses_empty_issue_list(self):
+        root, archive = self.make_repo()
+        shutil.rmtree(root / "script" / "issue-01")
+        result = self.run_digest(root, archive=archive)
+        self.assert_refused(result, "issue list is empty")
+
+    def test_help_and_bad_arguments(self):
+        root, archive = self.make_repo()
+        result = self.run_digest(root, "--help", archive=archive)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("Usage", result.stdout)
+        self.assertEqual(result.stderr, "")
+        for args in (
+            ("--bogus",),
+            ("--write",),
+            ("--write", ""),
+            ("extra",),
+            ("--help", "--bogus"),
+        ):
+            with self.subTest(args=args):
+                result = self.run_digest(root, *args, archive=archive)
+                self.assert_refused(result, "Error:"[7:])
+
+    def test_workflow_shape(self):
+        text = WORKFLOW.read_text(encoding="utf-8")
+        self.assertEqual(text.count("Book readiness"), 1)
+        self.assertIn("ISSUE_TITLE: Book readiness", text)
+        self.assertIn("workflow_dispatch:", text)
+        crons = re.findall(
+            r"(?m)^\s*-\s*cron:\s*[\"']?([^\"'\n]+)[\"']?\s*$", text
+        )
+        self.assertEqual(crons, ["52 9 * * 1"])
+        before_jobs = text.split("\njobs:\n", 1)[0]
+        after_jobs = text.split("\njobs:\n", 1)[1]
+        self.assertEqual(before_jobs.count("schedule:"), 1)
+        self.assertIsNone(re.search(r":\s*write\b", before_jobs))
+        self.assertNotIn("issues: write", before_jobs)
+        self.assertIn("issues: write", after_jobs)
+        self.assertEqual(after_jobs.count("issues: write"), 1)
+        self.assertIn("contents: read", after_jobs)
+        self.assertIn("GH_TOKEN: ${{ github.token }}", text)
+        self.assertNotIn("secrets.", text)
+        self.assertEqual(text.count("gh issue create"), 1)
+        self.assertEqual(text.count("issue create"), 1)
+        self.assertLess(text.index("gh issue list"), text.index("gh issue create"))
+        self.assertIn("--state all", text)
+        self.assertIn("gh issue edit", text)
+        self.assertIn("gh issue close", text)
+        self.assertIn("gh issue reopen", text)
+        self.assertNotIn("gh api", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -98,6 +98,27 @@ break and exits 0 only when that is the matching step. The `panel art` gate
 entry runs the rehearsal with `--break lettering` once, so the gate stays at 15
 checks and stays fast. See [docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
 
+## Weekly readiness digest
+
+Run `python scripts/ready_digest.py` to print one Markdown table for every
+issue. It calls `scripts/issue_ready.py --all` and does not copy its rules. The
+table has columns for the issue id, ready yes/no/unknown, the first missing
+thing, and the page image names under `pages/<issue>/`. A summary line gives
+the ready count and names the issue closest to ready. The tool makes no
+network calls and prints no token, secret or personal name. It exits 0 when it
+prints the digest and 1 with one plain line when `pages/` is missing, when an
+issue folder holds an unsupported file, when the issue list is empty, or when
+the request is refused.
+
+Run `python scripts/ready_digest.py --write build/ready-digest.md` to print the
+same table and also save it inside the repository. The weekly
+`.github/workflows/ready-digest.yml` workflow runs every Monday at 09:52 UTC
+and on demand. It uses the built-in token only, opens or updates one issue
+titled `Book readiness` with the label `report`, and closes that issue when
+every issue is ready. It searches by title first and updates the same issue
+in place, including a closed one, so it never opens a second issue. See
+[docs/audits/ready-digest.md](docs/audits/ready-digest.md).
+
 ## What the check does, and does not do
 
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
