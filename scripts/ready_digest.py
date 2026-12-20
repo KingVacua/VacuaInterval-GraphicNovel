@@ -1,0 +1,607 @@
+#!/usr/bin/env python3
+"""Print one weekly readiness table for every issue.
+
+Usage:
+  python scripts/ready_digest.py
+  python scripts/ready_digest.py --write build/ready-digest.md
+
+This tool calls scripts/issue_ready.py --all and formats its result as one
+Markdown table. It does not copy the readiness rules. The table has columns
+for the issue id, ready yes/no/unknown, the first missing thing, and the page
+image names under pages/<issue>/. A summary line gives the ready count and
+names the issue closest to ready.
+
+It makes no network calls and prints no token, secret or personal name.
+It exits 0 when it prints the digest, even when an issue is not ready. It
+prints one plain Error line and exits 1 when pages/ is missing, when an issue
+folder holds an unsupported file, when the issue list is empty, or when the
+request is refused.
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from panel_spec import (  # noqa: E402
+    has_symlink_component,
+    is_unreadable_dir,
+    is_within,
+)
+
+MAX_ARG_CHARS = 4096
+ISSUE_TIMEOUT = 900.0
+PAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
+ITEMS = (
+    "script",
+    "panel spec",
+    "dialogue budget",
+    "page images",
+    "print rules",
+    "lettering",
+    "canon references",
+    "backup",
+)
+ITEM_RANK = {name: index for index, name in enumerate(ITEMS)}
+READY_RANK = len(ITEMS)
+TABLE_HEADER = (
+    "| Issue | Ready | First missing | Page images |",
+    "| --- | --- | --- | --- |",
+)
+LINE_RE = re.compile(
+    r"^(?P<id>\S[^:]*): (?P<state>ready|not ready|unknown)"
+    r"(?:: (?P<rest>.*))?$"
+)
+
+
+class DigestError(Exception):
+    """One plain refusal line, with no partial table."""
+
+
+def plain_text(value):
+    chars = []
+    for char in str(value):
+        code = ord(char)
+        if (
+            code < 32
+            or code == 127
+            or 0x80 <= code <= 0x9F
+            or 0xD800 <= code <= 0xDFFF
+        ):
+            chars.append(" ")
+        else:
+            chars.append(char)
+    return " ".join("".join(chars).split())
+
+
+def short_arg(raw):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > 80:
+        text = text[:80] + "..."
+    return text
+
+
+def argument_problem(raw):
+    if len(raw) > MAX_ARG_CHARS:
+        return "argument is too long"
+    if any(0xD800 <= ord(char) <= 0xDFFF for char in raw):
+        return "argument contains invalid UTF-8"
+    if any(
+        ord(char) < 32 or ord(char) == 127 or 0x80 <= ord(char) <= 0x9F
+        for char in raw
+    ):
+        return "argument contains control characters"
+    return None
+
+
+def cell_text(value):
+    text = plain_text(value)
+    if not text:
+        return "none"
+    return text.replace("\\", "\\\\").replace("|", "\\|")
+
+
+def parse_args(argv):
+    if argv in (["-h"], ["--help"]):
+        return {"help": True}
+    write = None
+    index = 0
+    while index < len(argv):
+        arg = argv[index]
+        problem = argument_problem(arg)
+        if problem:
+            raise DigestError(problem)
+        if arg == "--write":
+            if index + 1 >= len(argv):
+                raise DigestError("--write needs a path")
+            index += 1
+            write = argv[index]
+            problem = argument_problem(write)
+            if problem:
+                raise DigestError(problem)
+        elif arg.startswith("--write="):
+            write = arg.split("=", 1)[1]
+            problem = argument_problem(write)
+            if problem:
+                raise DigestError(problem)
+        elif arg.startswith("-"):
+            raise DigestError(f"unknown option '{short_arg(arg)}'")
+        else:
+            raise DigestError(f"unexpected argument '{short_arg(arg)}'")
+        index += 1
+    if write is not None and not write.strip():
+        raise DigestError("--write needs a path")
+    return {"write": write}
+
+
+def print_usage():
+    print(
+        "Usage: python scripts/ready_digest.py [--write <path>]\n"
+        "\n"
+        "Print one Markdown table for every issue with these columns:\n"
+        "issue id, ready yes/no/unknown, first missing thing and page\n"
+        "image names under pages/<issue>/. A summary line gives the ready\n"
+        "count and names the issue closest to ready.\n"
+        "  --write <path>  also write the digest to a file inside the repo\n"
+        "\n"
+        "The tool calls scripts/issue_ready.py --all and makes no network\n"
+        "calls. Exit 0 when the digest prints; exit 1 on a refusal.\n"
+    )
+
+
+def check_pages(root):
+    rel = Path("pages")
+    if has_symlink_component(root, rel):
+        raise DigestError(
+            "pages/: path is a symlink; refusing to read outside the repo"
+        )
+    if not is_within(root, root / rel):
+        raise DigestError("pages/: path is outside the repository")
+    path = root / rel
+    if not path.exists():
+        raise DigestError("pages/: folder is missing")
+    if not path.is_dir():
+        raise DigestError("pages/: not a folder")
+    if is_unreadable_dir(path):
+        raise DigestError("pages/: cannot read folder: permission denied")
+
+
+def issue_ready_script(root):
+    rel = Path("scripts") / "issue_ready.py"
+    if has_symlink_component(root, rel):
+        raise DigestError(
+            "scripts/issue_ready.py: path is a symlink; "
+            "refusing to read outside the repo"
+        )
+    if not is_within(root, root / rel):
+        raise DigestError("scripts/issue_ready.py: path is outside the repo")
+    path = root / rel
+    if not path.exists():
+        raise DigestError("scripts/issue_ready.py is missing")
+    if not path.is_file():
+        raise DigestError("scripts/issue_ready.py is not a regular file")
+    return path
+
+
+def decode_output(data, label):
+    try:
+        return (data or b"").decode("utf-8")
+    except UnicodeDecodeError:
+        raise DigestError(f"scripts/issue_ready.py printed invalid UTF-8") from None
+
+
+def parse_missing(rest, prefix):
+    value = rest
+    item = None
+    if rest.startswith(prefix):
+        value = rest[len(prefix):].strip()
+    if ": " in value:
+        head, tail = value.split(": ", 1)
+        if head in ITEM_RANK:
+            item = head
+            value = f"{head}: {tail}"
+    return item, value
+
+
+def read_issue_rows(root):
+    script = issue_ready_script(root)
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script), "--all"],
+            cwd=str(root),
+            env=env,
+            capture_output=True,
+            check=False,
+            timeout=ISSUE_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        raise DigestError(
+            "scripts/issue_ready.py timed out after "
+            f"{ISSUE_TIMEOUT:g} seconds"
+        ) from None
+    except OSError as exc:
+        raise DigestError(
+            "scripts/issue_ready.py could not run: "
+            f"{exc.strerror or 'cannot run'}"
+        ) from None
+    stdout = decode_output(result.stdout, "stdout")
+    stderr = decode_output(result.stderr, "stderr")
+    combined = stdout + "\n" + stderr
+    if "Traceback (most recent call last)" in combined:
+        raise DigestError("scripts/issue_ready.py crashed")
+    if result.returncode not in (0, 1):
+        raise DigestError(
+            f"scripts/issue_ready.py exited {result.returncode}"
+        )
+    lines = [plain_text(line) for line in stdout.splitlines() if line.strip()]
+    error_lines = [line for line in lines if line.startswith("Error: ")]
+    if not error_lines:
+        error_lines = [
+            plain_text(line)
+            for line in stderr.splitlines()
+            if line.strip().startswith("Error: ")
+        ]
+    if error_lines:
+        raise DigestError(error_lines[0][len("Error: "):])
+    if lines == ["No issues found."] or not lines:
+        raise DigestError("issue list is empty: no issue folders under script/")
+    rows = []
+    for line in lines:
+        match = LINE_RE.fullmatch(line)
+        if match is None:
+            raise DigestError(
+                "cannot read scripts/issue_ready.py --all output"
+            )
+        issue_id = match.group("id").strip()
+        state = match.group("state")
+        rest = (match.group("rest") or "").strip()
+        if state == "ready":
+            item = None
+            first = "none"
+            status = "yes"
+        elif state == "not ready":
+            item, first = parse_missing(rest, "first missing is ")
+            status = "no"
+        else:
+            item, first = parse_missing(rest, "first unknown is ")
+            status = "unknown"
+        if not first:
+            first = "none"
+        rows.append(
+            {
+                "id": issue_id,
+                "status": status,
+                "state": state,
+                "item": item,
+                "first": first,
+            }
+        )
+    if not rows:
+        raise DigestError("issue list is empty: no issue folders under script/")
+    return rows
+
+
+def check_issue_folders(root):
+    script_dir = root / "script"
+    if (
+        script_dir.exists()
+        and not script_dir.is_symlink()
+        and script_dir.is_dir()
+        and not is_unreadable_dir(script_dir)
+    ):
+        try:
+            script_entries = sorted(
+                script_dir.iterdir(), key=lambda path: path.name
+            )
+        except OSError as exc:
+            raise DigestError(
+                "script/: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for entry in script_entries:
+            if entry.name.startswith(".") or not entry.is_dir():
+                continue
+            if entry.is_symlink() or is_unreadable_dir(entry):
+                continue
+            rel_dir = Path("script") / entry.name
+            try:
+                children = sorted(
+                    entry.iterdir(), key=lambda path: path.name
+                )
+            except OSError as exc:
+                raise DigestError(
+                    f"{rel_dir.as_posix()}: cannot read folder: "
+                    f"{exc.strerror or 'cannot read'}"
+                ) from None
+            for child in children:
+                if child.name == ".gitkeep":
+                    continue
+                if (
+                    child.name == "script.md"
+                    and child.is_file()
+                    and not child.is_symlink()
+                ):
+                    continue
+                rel = rel_dir / child.name
+                if child.is_symlink():
+                    raise DigestError(
+                        f"{rel.as_posix()}: path is a symlink; "
+                        "refusing to read outside the repo"
+                    )
+                raise DigestError(
+                    f"{rel.as_posix()}: unsupported file in issue folder"
+                )
+    pages = root / "pages"
+    try:
+        page_entries = sorted(pages.iterdir(), key=lambda path: path.name)
+    except OSError as exc:
+        raise DigestError(
+            "pages/: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+    for entry in page_entries:
+        if entry.name == ".gitkeep":
+            continue
+        rel = Path("pages") / entry.name
+        if entry.is_symlink():
+            raise DigestError(
+                f"{rel.as_posix()}: path is a symlink; "
+                "refusing to read outside the repo"
+            )
+        if not entry.is_dir():
+            raise DigestError(
+                f"{rel.as_posix()}: unsupported file in issue folder"
+            )
+        try:
+            children = sorted(
+                entry.iterdir(), key=lambda path: path.name
+            )
+        except OSError as exc:
+            raise DigestError(
+                f"{rel.as_posix()}: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for child in children:
+            if child.name == ".gitkeep":
+                continue
+            child_rel = rel / child.name
+            if child.is_symlink():
+                raise DigestError(
+                    f"{child_rel.as_posix()}: path is a symlink; "
+                    "refusing to read outside the repo"
+                )
+            if (
+                not child.is_file()
+                or child.suffix.lower() not in PAGE_EXTENSIONS
+            ):
+                raise DigestError(
+                    f"{child_rel.as_posix()}: unsupported file in issue "
+                    "folder"
+                )
+
+
+def page_image_names(root, issue_id):
+    rel = Path("pages") / issue_id
+    if has_symlink_component(root, rel):
+        raise DigestError(
+            f"{rel.as_posix()}: path is a symlink; "
+            "refusing to read outside the repo"
+        )
+    path = root / rel
+    if not path.exists():
+        return []
+    if not path.is_dir():
+        raise DigestError(f"{rel.as_posix()}: not a folder")
+    if is_unreadable_dir(path):
+        raise DigestError(
+            f"{rel.as_posix()}: cannot read folder: permission denied"
+        )
+    try:
+        entries = sorted(path.iterdir(), key=lambda item: item.name)
+    except OSError as exc:
+        raise DigestError(
+            f"{rel.as_posix()}: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+    names = []
+    for entry in entries:
+        if entry.name == ".gitkeep":
+            continue
+        child_rel = rel / entry.name
+        if entry.is_symlink():
+            raise DigestError(
+                f"{child_rel.as_posix()}: path is a symlink; "
+                "refusing to read outside the repo"
+            )
+        if (
+            not entry.is_file()
+            or entry.suffix.lower() not in PAGE_EXTENSIONS
+        ):
+            raise DigestError(
+                f"{child_rel.as_posix()}: unsupported file in issue folder"
+            )
+        names.append(entry.name)
+    return names
+
+
+def closest_row(rows):
+    best = None
+    best_key = None
+    for index, row in enumerate(rows):
+        if row["status"] == "yes":
+            rank = READY_RANK
+        else:
+            rank = ITEM_RANK.get(row["item"], -1)
+        key = (rank, -index)
+        if best_key is None or key > best_key:
+            best = row
+            best_key = key
+    return best
+
+
+def build_digest(root):
+    check_pages(root)
+    rows = read_issue_rows(root)
+    check_issue_folders(root)
+    for row in rows:
+        names = page_image_names(root, row["id"])
+        row["pages"] = "none" if not names else ", ".join(names)
+    lines = list(TABLE_HEADER)
+    for row in rows:
+        lines.append(
+            f"| {cell_text(row['id'])} | {row['status']} | "
+            f"{cell_text(row['first'])} | {cell_text(row['pages'])} |"
+        )
+    ready_count = sum(1 for row in rows if row["status"] == "yes")
+    closest = closest_row(rows)
+    if closest["status"] == "yes":
+        detail = f"{closest['id']} (ready)"
+    elif closest["status"] == "unknown":
+        detail = (
+            f"{closest['id']} (first unknown is {cell_text(closest['first'])})"
+        )
+    else:
+        detail = (
+            f"{closest['id']} (first missing is {cell_text(closest['first'])})"
+        )
+    summary = (
+        f"Summary: {ready_count} of {len(rows)} issues ready; "
+        f"closest to ready: {detail}"
+    )
+    lines.append("")
+    lines.append(summary)
+    return "\n".join(lines) + "\n"
+
+
+def validate_write_path(root, raw):
+    raw = str(raw)
+    if not raw.strip():
+        raise DigestError("--write needs a path")
+    rel = Path(raw)
+    if rel.is_absolute():
+        try:
+            rel = Path(os.path.abspath(raw)).relative_to(root)
+        except ValueError:
+            raise DigestError(
+                f"{short_arg(raw)}: path is outside the repository"
+            ) from None
+    else:
+        rel = Path(os.path.normpath(raw))
+    if not rel.parts or rel == Path("."):
+        raise DigestError("--write needs a path")
+    if has_symlink_component(root, rel):
+        raise DigestError(
+            f"{rel.as_posix()}: path is a symlink; refusing to write outside "
+            "the repo"
+        )
+    if not is_within(root, root / rel):
+        raise DigestError(f"{short_arg(raw)}: path is outside the repository")
+    path = root / rel
+    if path.exists():
+        if not path.is_file():
+            raise DigestError(
+                f"cannot write {rel.as_posix()}: path is not a regular file"
+            )
+        try:
+            info = path.stat()
+        except OSError as exc:
+            raise DigestError(
+                f"cannot write {rel.as_posix()}: "
+                f"{exc.strerror or 'cannot write'}"
+            ) from None
+        if (info.st_mode & 0o222) == 0:
+            raise DigestError(
+                f"cannot write {rel.as_posix()}: permission denied"
+            )
+    parent = path.parent
+    if parent.exists():
+        if not parent.is_dir():
+            raise DigestError(
+                f"cannot write {rel.as_posix()}: parent path is not a folder"
+            )
+        if (parent.stat().st_mode & 0o222) == 0:
+            raise DigestError(
+                f"cannot write {rel.as_posix()}: folder is read-only"
+            )
+    return rel
+
+
+def write_digest(root, rel, text):
+    path = root / rel
+    parent = path.parent
+    temp_name = None
+    try:
+        if not parent.exists():
+            parent.mkdir(parents=True, exist_ok=True)
+        fd, temp_name = tempfile.mkstemp(
+            prefix=f".{path.name}.", suffix=".tmp", dir=str(parent)
+        )
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temp_name, 0o644)
+        os.replace(temp_name, path)
+        temp_name = None
+    except OSError as exc:
+        raise DigestError(
+            f"cannot write {rel.as_posix()}: {exc.strerror or 'cannot write'}"
+        ) from None
+    finally:
+        if temp_name is not None:
+            try:
+                os.unlink(temp_name)
+            except OSError:
+                pass
+
+
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    try:
+        args = parse_args(argv)
+        if args.get("help"):
+            print_usage()
+            return 0
+        root = Path.cwd()
+        write_rel = None
+        if args.get("write") is not None:
+            write_rel = validate_write_path(root, args["write"])
+        text = build_digest(root)
+        if write_rel is not None:
+            write_digest(root, write_rel, text)
+        try:
+            sys.stdout.write(text)
+            sys.stdout.flush()
+        except OSError as exc:
+            reason = getattr(exc, "strerror", None) or str(exc) or "cannot write"
+            print(f"Error: cannot write digest: {plain_text(reason)}")
+            return 1
+        return 0
+    except DigestError as exc:
+        print(f"Error: {plain_text(str(exc))}")
+        return 1
+    except OSError as exc:
+        print(
+            "Error: cannot finish digest: "
+            f"{plain_text(exc.strerror or 'filesystem error')}"
+        )
+        return 1
+    except Exception as exc:  # never show a traceback
+        print(f"Error: unexpected {exc.__class__.__name__}")
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
