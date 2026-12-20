@@ -10,6 +10,7 @@ One paragraph.
 
 ## Page 1
 ### Panel 1
+- Shape:
 - Shot / framing:
 - Action:
 - Caption:
@@ -18,6 +19,7 @@ One paragraph.
 - Art notes:
 
 ### Panel 2
+- Shape:
 - Shot / framing:
 - Action:
 - Caption:
