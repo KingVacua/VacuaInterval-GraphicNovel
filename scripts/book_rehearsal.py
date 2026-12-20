@@ -4,18 +4,22 @@
 Usage:
   python scripts/book_rehearsal.py
   python scripts/book_rehearsal.py --break <step>
+  python scripts/book_rehearsal.py --help
 
-The rehearsal copies the repo tools, spec and template into a temp folder,
-makes one fake issue there (script, layout sheet, lettering, page images),
-and runs the real chain in order: script check, panel spec, dialogue budget,
-print check, lettering check, canon reference check and issue_ready.py.
-It prints one PASS/FAIL line per step and removes the temp folder on exit.
+The rehearsal copies the repo's own scripts, rule files and issue template into
+a temp folder. It creates one fake issue there with fake text only, a layout
+sheet, lettering that fits, two page images at the print rules size and ppi, and
+a local canon archive. It then runs the real chain in order: script check, panel
+spec, dialogue budget, print check, lettering check, canon reference check and
+issue_ready.py. It prints one PASS or FAIL line per step and removes the temp
+folder. It makes no network calls.
 
-Break mode changes one thing in the fake issue before the chain runs, then
-requires the matching step to refuse it. Exit code is 0 only when the
-normal run passes all steps, or when a break is refused by its own step.
+Without --break it exits 0 only when every step passes, and 1 when any step
+fails. With --break it breaks one realistic thing and expects the matching step
+to refuse it with the existing wording. It prints the step that caught the
+break and exits 0 only when that is the matching step. It exits 1 when the
+break is not caught by the matching step or when the arguments are bad.
 """
-
 import json
 import math
 import os
@@ -27,327 +31,804 @@ import sys
 import tempfile
 import time
 import zipfile
+import zlib
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-ISSUE = "issue-01"
+sys.dont_write_bytecode = True
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO = SCRIPT_DIR.parent
+ISSUE = "issue-01"
+CANON_REF = "CHR-901"
+BAD_CANON_REF = "CHR-999"
+CANON_ENTRY_NAME = "fixture"
+STEP_TIMEOUT = 180.0
+FIXTURE_TITLE = "TEST FIXTURE ONLY - NOT STORY TEXT"
+FIXTURE_SUMMARY = (
+    "TEST FIXTURE ONLY. This is fake test text, not story text and not canon."
+)
+FIXTURE_CAPTION = "TEST FIXTURE ONLY fake caption."
+FIXTURE_LINE_TWO = "TEST FIXTURE ONLY fake line two."
+FIXTURE_LINE_THREE = "TEST FIXTURE ONLY fake line three."
+MAX_LINE_CHARS = 300
+
+STEP_SCRIPT = "script check"
+STEP_PANEL = "panel spec"
+STEP_BUDGET = "dialogue budget"
+STEP_PRINT = "print check"
+STEP_LETTERING = "lettering check"
+STEP_CANON = "canon reference check"
+STEP_READY = "issue ready"
 STEPS = (
-    ("script check", ["scripts/issue_script_check.py"]),
-    ("panel spec", ["scripts/art_check.py"]),
-    ("dialogue budget", ["scripts/panel_spec.py"]),
-    ("print check", ["scripts/print_check.py", "--rules-only"]),
-    ("lettering check", ["scripts/lettering_check.py"]),
-    ("canon reference check", ["scripts/canon_ref_check.py"]),
-    ("issue ready", ["scripts/issue_ready.py"]),
+    STEP_SCRIPT,
+    STEP_PANEL,
+    STEP_BUDGET,
+    STEP_PRINT,
+    STEP_LETTERING,
+    STEP_CANON,
+    STEP_READY,
 )
 
-# Break names in the order the steps run. Each break has one catching step.
+# Break name -> {step that must catch it, wording substring, short description}.
 BREAKS = {
-    "script": "script check",
-    "panel-spec": "panel spec",
-    "dialogue-budget": "dialogue budget",
-    "print-check": "print check",
-    "bleed": "print check",
-    "lettering": "lettering check",
-    "panel-id": "lettering check",
-    "margin": "lettering check",
-    "canon": "canon reference check",
-    "issue-ready": "issue ready",
+    "script": {
+        "step": STEP_SCRIPT,
+        "needle": "issue-01 page 1 panel 2: panel is empty",
+        "text": "Page 1 Panel 2 has no filled panel field",
+    },
+    "panel-spec": {
+        "step": STEP_PANEL,
+        "needle": (
+            "Page 1 Panel 2: shape 'quarter width' is not in "
+            "spec/panel_rules.json"
+        ),
+        "text": "Page 1 Panel 2 has a shape that is not in the rules",
+    },
+    "dialogue-budget": {
+        "step": STEP_BUDGET,
+        "needle": "dialogue has 31 words, 1 over the 30-word budget",
+        "text": "Page 1 Panel 2 dialogue is over the word budget",
+    },
+    "print-check": {
+        "step": STEP_PRINT,
+        "needle": "pixel size does not reach the required 300 pixels per inch",
+        "text": "a page image is under the ppi floor",
+    },
+    "bleed": {
+        "step": STEP_PRINT,
+        "needle": "no bleed area",
+        "text": "a page image has no bleed area",
+    },
+    "lettering": {
+        "step": STEP_LETTERING,
+        "needle": (
+            "issue-01 page 1 panel 2: Balloons text needs 9 lines; "
+            "the box holds 8 lines at 22 characters per line"
+        ),
+        "text": "a balloon needs one line more than the box holds",
+    },
+    "panel-id": {
+        "step": STEP_LETTERING,
+        "needle": (
+            "issue-01 page 2 panel 9: extra lettering entry; "
+            "panel does not exist in script"
+        ),
+        "text": "a lettering entry names a panel id not in the script",
+    },
+    "margin": {
+        "step": STEP_LETTERING,
+        "needle": "panel box lands inside the 2 rem safe margin",
+        "text": "a panel box lands inside the safe margin",
+    },
+    "canon": {
+        "step": STEP_CANON,
+        "needle": (
+            "canon reference 'CHR-999' does not exist in "
+            "KingVacua/VacuaInterval-Canon"
+        ),
+        "text": "a canon name that no canon source holds",
+    },
+    "issue-ready": {
+        "step": STEP_READY,
+        "needle": (
+            "page images: not ready: page count differs: "
+            "1 page image(s); sheet issue-01 says 2 page(s)"
+        ),
+        "text": "a page image is missing so the ready report disagrees",
+    },
 }
 
 BREAK_ALIASES = {
-    "script check": "script",
-    "panel spec": "panel-spec",
-    "dialogue budget": "dialogue-budget",
-    "print check": "print-check",
+    "script-check": "script",
+    "issue-script": "script",
+    "panel": "panel-spec",
+    "spec": "panel-spec",
+    "panel-spec-check": "panel-spec",
+    "budget": "dialogue-budget",
+    "dialogue": "dialogue-budget",
+    "print": "print-check",
     "ppi": "print-check",
     "no-bleed": "bleed",
-    "lettering check": "lettering",
-    "panel id": "panel-id",
+    "print-check-bleed": "bleed",
+    "lettering-check": "lettering",
+    "extra-panel": "panel-id",
+    "panel-not-in-script": "panel-id",
     "safe-margin": "margin",
-    "canon reference check": "canon",
-    "issue ready": "issue-ready",
+    "canon-references": "canon",
+    "canon-reference-check": "canon",
+    "canon-ref": "canon",
     "ready": "issue-ready",
+    "issue-ready-check": "issue-ready",
 }
 
-USAGE = "  python scripts/book_rehearsal.py [--break <step>]"
-STEP_LIST = ", ".join(BREAKS)
+PAGE_ONE_TWO = """## Page 1
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action one.
+- Caption: {caption}
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+### Panel 2
+- Shape: half width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action two.
+- Caption:
+- Dialogue (CHARACTER): {line_two}
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 2
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action three.
+- Caption:
+- Dialogue (CHARACTER): {line_three}
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+"""
+
+EMPTY_PANEL_TWO = """### Panel 2
+- Shape:
+- Shot / framing:
+- Action:
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes:
+
+"""
+
+LETTERING_TEXT = """# Lettering: issue-01
+
+## Page 1
+### Panel 1
+- Captions: {caption}
+
+### Panel 2
+- Balloons: {line_two}
+
+## Page 2
+### Panel 1
+- Balloons: {line_three}
+"""
 
 
-def canonical_break(name):
-    key = name.strip().lower().replace("_", "-")
-    if key in BREAKS:
-        return key
-    return BREAK_ALIASES.get(key)
+class RehearsalError(Exception):
+    """One plain error line for bad input or a broken fixture."""
 
 
-def read_text(path):
-    return path.read_text(encoding="utf-8", errors="replace")
+def short_arg(raw, limit=80):
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in str(raw)
+    )
+    if len(text) > limit:
+        text = text[:limit] + "..."
+    return text
 
 
-def write_text(path, text):
-    path.write_text(text, encoding="utf-8")
+def plain_text(value):
+    chars = []
+    for char in str(value):
+        code = ord(char)
+        if (
+            code < 32
+            or code == 127
+            or 0x80 <= code <= 0x9F
+            or 0xD800 <= code <= 0xDFFF
+        ):
+            chars.append(" ")
+        else:
+            chars.append(char)
+    return " ".join("".join(chars).split())
 
 
-def fail(message):
-    print("Error: " + message)
-    raise SystemExit(1)
+def canonical_break(raw):
+    text = plain_text(raw).lower().replace("_", "-")
+    text = re.sub(r"[\s-]+", "-", text).strip("-")
+    if text in BREAKS:
+        return text
+    if text in BREAK_ALIASES:
+        return BREAK_ALIASES[text]
+    return None
+
+
+def break_list_text():
+    return ", ".join(BREAKS)
+
+
+def print_usage():
+    print(
+        "Usage: python scripts/book_rehearsal.py [--break <step>]\n"
+        "\n"
+        "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
+        "folder and run the real chain: script check, panel spec, dialogue\n"
+        "budget, print check, lettering check, canon reference check and\n"
+        "issue_ready.py. Print one PASS or FAIL line per step and remove the\n"
+        "temp folder. It uses a local canon fixture and makes no network calls.\n"
+        "\n"
+        "  --break <step>  break one thing and expect the matching step to\n"
+        "                  refuse it. Exits 0 only when that step catches it.\n"
+        "\n"
+        "Break names:\n"
+        f"  {break_list_text()}\n"
+        "\n"
+        "Normal run: exit 0 when every step passes, 1 when any step fails.\n"
+    )
 
 
 def parse_args(argv):
-    if "--help" in argv or "-h" in argv:
-        if len(argv) != 1:
-            fail("arguments after --help are not allowed")
-        print("Usage:")
-        print(USAGE)
-        print("Break steps: " + STEP_LIST)
-        return None
-    if not argv:
-        return None
-    if argv[0] != "--break":
-        fail("unexpected argument " + argv[0])
-    if len(argv) != 2 or not argv[1].startswith("--") is False:
-        pass
-    if len(argv) != 2:
-        fail("--break needs one step name")
-    name = canonical_break(argv[1])
-    if name is None:
-        fail(
-            "unknown break '" + argv[1] + "'; use one of: " + STEP_LIST
-        )
-    return name
+    if argv in (["-h"], ["--help"]):
+        return {"help": True, "break": None}
+    break_name = None
+    index = 0
+    while index < len(argv):
+        arg = argv[index]
+        if arg == "--break":
+            if index + 1 >= len(argv):
+                raise RehearsalError("--break needs a step name")
+            index += 1
+            value = argv[index]
+        elif arg.startswith("--break="):
+            value = arg.split("=", 1)[1]
+        elif arg.startswith("-"):
+            raise RehearsalError(f"unknown option '{short_arg(arg)}'")
+        else:
+            raise RehearsalError(f"unexpected argument '{short_arg(arg)}'")
+        if break_name is not None:
+            raise RehearsalError("give --break only once")
+        if not str(value).strip():
+            raise RehearsalError("--break needs a step name")
+        name = canonical_break(value)
+        if name is None:
+            raise RehearsalError(
+                f"unknown break '{short_arg(value)}'; expected one of: "
+                f"{break_list_text()}"
+            )
+        break_name = name
+        index += 1
+    return {"help": False, "break": break_name}
 
 
-def png_bytes(width, height):
-    def chunk(tag, data):
+def png_bytes(width, height, value=128):
+    def chunk(kind, data):
+        crc = zlib.crc32(kind + data) & 0xFFFFFFFF
         return (
             struct.pack(">I", len(data))
-            + tag
+            + kind
             + data
-            + struct.pack(">I", zlib_crc(tag + data))
+            + struct.pack(">I", crc)
         )
 
-    def zlib_crc(data):
-        crc = 0xFFFFFFFF
-        for byte in data:
-            crc ^= byte
-            for _ in range(8):
-                crc = (crc >> 1) ^ (0xEDB88320 if crc & 1 else 0)
-        return crc ^ 0xFFFFFFFF
-
-    def zlib_compress(data):
-        out = bytearray()
-        pos = 0
-        while pos < len(data):
-            block = data[pos:pos + 65535]
-            pos += len(block)
-            out.append(1 if pos >= len(data) else 0)
-            length = len(block)
-            out.extend(struct.pack("<HH", length, length ^ 0xFFFF))
-            out.extend(block)
-        block = data
-        adler = 1
-        s1 = 1
-        s2 = 0
-        for byte in data:
-            s1 = (s1 + byte) % 65521
-            s2 = (s2 + s1) % 65521
-        adler = (s2 << 16) | s1
-        return b"\x78\x01" + bytes(out) + struct.pack(">I", adler)
-
-    row = b"\x00" + bytes((128, 128, 128)) * width
-    pixels = row * height
-    header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    row = b"\x00" + bytes([value]) * (width * 3)
+    raw = row * height
     return (
         b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", header)
-        + chunk(b"IDAT", zlib_compress(pixels))
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(raw, 1))
         + chunk(b"IEND", b"")
     )
 
 
-def read_rules():
-    print_rules = json.loads(read_text(ROOT / "spec" / "print_rules.json"))
-    panel_rules = json.loads(read_text(ROOT / "spec" / "panel_rules.json"))
-    page = print_rules["page"]
-    return print_rules, panel_rules, page
+def read_json_file(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        raise RehearsalError(
+            f"{path.name}: cannot read JSON rules: {plain_text(exc)}"
+        ) from None
 
 
-def copy_tools(dest):
-    shutil.copytree(ROOT / "scripts", dest / "scripts")
-    shutil.copytree(ROOT / "spec", dest / "spec")
-    shutil.copy2(ROOT / "roles.json", dest / "roles.json")
-    template = ROOT / "script" / "_ISSUE_TEMPLATE.md"
-    (dest / "script").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(template, dest / "script" / "_ISSUE_TEMPLATE.md")
+def required_pixels(inches, ppi):
+    return int(math.ceil(float(inches) * float(ppi) - 1e-9))
 
 
-def make_canon_archive(dest):
-    archive = dest / ".rehearsal-canon.zip"
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr(
-            "characters/fixture.md",
-            "# Fixture character\n\nCanon ID: CHR-901\n\n"
-            "Throwaway rehearsal entry. Not canon.\n",
+def page_size_pixels(print_rules):
+    ppi = float(print_rules["required_ppi"])
+    width_in = float(print_rules["page_size"]["width"]["in"])
+    height_in = float(print_rules["page_size"]["height"]["in"])
+    return required_pixels(width_in, ppi), required_pixels(height_in, ppi)
+
+
+def trim_size_pixels(print_rules):
+    ppi = float(print_rules["required_ppi"])
+    width_in = float(print_rules["trim"]["width"]["in"])
+    height_in = float(print_rules["trim"]["height"]["in"])
+    return required_pixels(width_in, ppi), required_pixels(height_in, ppi)
+
+
+def base_env(root, canon_archive):
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    env["CANON_ARCHIVE_URL"] = canon_archive.resolve().as_uri()
+    env.pop("CHECK_ALL_RULE_TIMEOUT", None)
+    env.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
+    return env
+
+
+def copy_repo_parts(root):
+    scripts_src = REPO / "scripts"
+    spec_src = REPO / "spec"
+    template_src = REPO / "script" / "_ISSUE_TEMPLATE.md"
+    roles_src = REPO / "roles.json"
+    if not scripts_src.is_dir():
+        raise RehearsalError("scripts/: folder is missing")
+    if not spec_src.is_dir():
+        raise RehearsalError("spec/: folder is missing")
+    if not template_src.is_file():
+        raise RehearsalError("script/_ISSUE_TEMPLATE.md is missing")
+    if not roles_src.is_file():
+        raise RehearsalError("roles.json is missing")
+    shutil.copytree(
+        scripts_src,
+        root / "scripts",
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+    )
+    shutil.copytree(spec_src, root / "spec")
+    shutil.copy2(roles_src, root / "roles.json")
+    (root / "script").mkdir()
+    shutil.copy2(template_src, root / "script" / "_ISSUE_TEMPLATE.md")
+    (root / "panels").mkdir()
+    (root / "lettering").mkdir()
+    (root / "story-bible").mkdir()
+
+
+def write_canon_archive(root):
+    archive = root / ".rehearsal-canon.zip"
+    entry = (
+        "# Fixture\n\n"
+        f"Canon ID: {CANON_REF}\n"
+    )
+    with zipfile.ZipFile(archive, "w") as zip_file:
+        zip_file.writestr(
+            "VacuaInterval-Canon-main/README.md", "# Fixture canon\n"
+        )
+        zip_file.writestr(
+            f"VacuaInterval-Canon-main/characters/{CANON_ENTRY_NAME}.md", entry
         )
     return archive
 
 
-def run_tool(cwd, argv, env):
-    return subprocess.run(
-        [sys.executable, *argv],
-        cwd=cwd,
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-        timeout=120,
+def fill_fixture_script(generated):
+    text = generated
+    replacements = (
+        (r"^# Issue .*$", f"# Issue 01: {FIXTURE_TITLE}"),
+        (r"^Status:.*$", "Status: script"),
+        (r"^Page count:.*$", "Page count: 2"),
+        (
+            r"^Canon references.*$",
+            f"Canon references (character and faction IDs): {CANON_REF}",
+        ),
+        (
+            r"^Game tie-in.*$",
+            "Game tie-in (class, ability, level), if any:",
+        ),
     )
-
-
-def fill_fixture_script(path):
-    text = read_text(path)
-    replacements = [
-        (r"(?m)^Status:.*$", "Status: script"),
-        (r"(?m)^Page count:.*$", "Page count: 2"),
-        (
-            r"(?m)^Canon references \(character and faction IDs\):.*$",
-            "Canon references (character and faction IDs): CHR-901",
-        ),
-        (
-            r"(?m)^Game tie-in \(class, ability, level\), if any:.*$",
-            "Game tie-in (class, ability, level), if any: none",
-        ),
-        (
-            r"(?ms)^## Summary\n.*?(?=^## Page 1)",
-            "## Summary\nTEST FIXTURE ONLY. Throwaway issue for the book "
-            "rehearsal. Not story, not canon.\n\n",
-        ),
-        (
-            r"(?ms)^## Page 1\n.*?(?=^## Continuity checks)",
-            "## Page 1\n"
-            "### Panel 1\n"
-            "- Shot / framing: Wide shot\n"
-            "- Action: TEST FIXTURE ONLY. Plain stage for rehearsal.\n"
-            "- Caption: TEST FIXTURE ONLY.\n"
-            "- Dialogue (CHARACTER): TEST FIXTURE ONLY.\n"
-            "- SFX:\n"
-            "- Art notes: TEST FIXTURE ONLY.\n\n"
-            "### Panel 2\n"
-            "- Shot / framing: Medium shot\n"
-            "- Action: TEST FIXTURE ONLY. Second panel for rehearsal.\n"
-            "- Caption:\n"
-            "- Dialogue (CHARACTER): TEST FIXTURE ONLY.\n"
-            "- SFX:\n"
-            "- Art notes: TEST FIXTURE ONLY.\n\n"
-            "## Page 2\n"
-            "### Panel 1\n"
-            "- Shot / framing: Wide shot\n"
-            "- Action: TEST FIXTURE ONLY. Last page for rehearsal.\n"
-            "- Caption: TEST FIXTURE ONLY.\n"
-            "- Dialogue (CHARACTER): TEST FIXTURE ONLY.\n"
-            "- SFX:\n"
-            "- Art notes: TEST FIXTURE ONLY.\n\n",
-        ),
-    ]
-    for pattern, replacement in replacements:
-        text, count = re.subn(pattern, replacement, text)
+    for pattern, value in replacements:
+        text, count = re.subn(pattern, value, text, count=1, flags=re.M)
         if count != 1:
-            fail(
-                "script/_ISSUE_TEMPLATE.md: could not fill field '"
-                + pattern
-                + "'"
+            raise RehearsalError(
+                "script/_ISSUE_TEMPLATE.md: expected top field is missing"
             )
-    write_text(path, text)
+    if "## Summary" not in text:
+        raise RehearsalError(
+            "script/_ISSUE_TEMPLATE.md: '## Summary' section is missing"
+        )
+    text = text.replace(
+        "## Summary\n", f"## Summary\n{FIXTURE_SUMMARY}\n", 1
+    )
+    if "## Continuity checks" not in text:
+        raise RehearsalError(
+            "script/_ISSUE_TEMPLATE.md: '## Continuity checks' section is "
+            "missing"
+        )
+    pages = PAGE_ONE_TWO.format(
+        caption=FIXTURE_CAPTION,
+        line_two=FIXTURE_LINE_TWO,
+        line_three=FIXTURE_LINE_THREE,
+    )
+    text = text.replace("## Continuity checks", pages + "## Continuity checks", 1)
+    return text
 
 
-def make_layout_sheet(dest, panel_rules, page, ppi):
-    width = page["width_inches"]
-    height = page["height_inches"]
-    sheet = {
-        "issue": ISSUE,
-        "safe_margin_rem": 2,
-        "page_inches": {"width": width, "height": height},
-        "sizes_rem": panel_rules["sizes_rem"],
-        "panels": [
-            {
-                "id": "p01",
-                "page": 1,
-                "panel": 1,
-                "x_rem": 0,
-                "y_rem": 0,
-                "w_rem": 42,
-                "h_rem": 12,
-            },
-            {
-                "id": "p02",
-                "page": 1,
-                "panel": 2,
-                "x_rem": 0,
-                "y_rem": 14,
-                "w_rem": 20,
-                "h_rem": 12,
-            },
-            {
-                "id": "p03",
-                "page": 2,
-                "panel": 1,
-                "x_rem": 0,
-                "y_rem": 0,
-                "w_rem": 42,
-                "h_rem": 12,
-            },
-        ],
-    }
-    layout = dest / "layout" / ISSUE
-    layout.mkdir(parents=True, exist_ok=True)
-    write_text(layout / "sheet.json", json.dumps(sheet, indent=2) + "\n")
-    return layout
+def run_child(root, env, args, timeout=STEP_TIMEOUT):
+    try:
+        result = subprocess.run(
+            [sys.executable, *args],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            check=False,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return 124, f"Error: {' '.join(args)} timed out after {timeout:g} seconds"
+    except OSError as exc:
+        reason = plain_text(exc.strerror or "cannot run")
+        return 1, f"Error: {' '.join(args)} could not run: {reason}"
+    raw = (result.stdout or b"") + (b"\n" + result.stderr if result.stderr else b"")
+    text = raw.decode("utf-8", errors="replace")
+    return result.returncode, text
 
 
-def lettering_text():
-    return (
-        "# Lettering — " + ISSUE + "\n\n"
-        "TEST FIXTURE ONLY.\n\n"
-        "## Page 1\n\n"
-        "### Panel 1\n"
-        "- Caption: TEST FIXTURE ONLY.\n"
-        "- Dialogue: TEST FIXTURE ONLY.\n\n"
-        "### Panel 2\n"
-        "- Caption:\n"
-        "- Dialogue: TEST FIXTURE ONLY.\n\n"
-        "## Page 2\n\n"
-        "### Panel 1\n"
-        "- Caption: TEST FIXTURE ONLY.\n"
-        "- Dialogue: TEST FIXTURE ONLY.\n"
+def clean_lines(text, root):
+    cleaned = text.replace(str(root), ".")
+    lines = []
+    for raw in cleaned.splitlines():
+        line = plain_text(raw)
+        if not line:
+            continue
+        if len(line) > MAX_LINE_CHARS:
+            line = line[:MAX_LINE_CHARS] + " ..."
+        lines.append(line)
+    return lines
+
+
+def finding_lines(text, root):
+    lines = clean_lines(text, root)
+    bullets = [line for line in lines if line.startswith("- ")]
+    if bullets:
+        return bullets[:3]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return errors[:3]
+    return lines[-1:]
+
+
+def build_fixture(root, env):
+    copy_repo_parts(root)
+    canon_archive = write_canon_archive(root)
+    print_rules_path = root / "spec" / "print_rules.json"
+    if not print_rules_path.is_file():
+        raise RehearsalError("spec/print_rules.json is missing")
+    print_rules = read_json_file(print_rules_path)
+
+    code, output = run_child(
+        root, env, ["scripts/new_issue.py", "1"], timeout=60
+    )
+    if code != 0:
+        raise RehearsalError(
+            "cannot create the fixture issue from the template: "
+            + (finding_lines(output, root) or ["new_issue.py failed"])[0]
+        )
+    script_path = root / "script" / ISSUE / "script.md"
+    if not script_path.is_file():
+        raise RehearsalError(
+            "script/issue-01/script.md was not created from the template"
+        )
+    generated = script_path.read_text(encoding="utf-8")
+    script_path.write_text(fill_fixture_script(generated), encoding="utf-8")
+
+    lettering_path = root / "lettering" / f"{ISSUE}.md"
+    lettering_path.write_text(
+        LETTERING_TEXT.format(
+            caption=FIXTURE_CAPTION,
+            line_two=FIXTURE_LINE_TWO,
+            line_three=FIXTURE_LINE_THREE,
+        ),
+        encoding="utf-8",
+    )
+
+    width, height = page_size_pixels(print_rules)
+    page_bytes = png_bytes(width, height)
+    pages_dir = root / "pages" / ISSUE
+    pages_dir.mkdir(parents=True)
+    (pages_dir / "page-01.png").write_bytes(page_bytes)
+    (pages_dir / "page-02.png").write_bytes(page_bytes)
+    return canon_archive
+
+
+def break_script(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    start = text.index("### Panel 2")
+    end = text.index("## Page 2")
+    path.write_text(
+        text[:start] + EMPTY_PANEL_TWO + text[end:], encoding="utf-8"
     )
 
 
-def write_lettering(dest):
-    folder = dest / "lettering"
-    folder.mkdir(parents=True, exist_ok=True)
-    write_text(folder / (ISSUE + ".md"), lettering_text())
+def break_panel_spec(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(
+        text.replace("- Shape: half width", "- Shape: quarter width", 1),
+        encoding="utf-8",
+    )
 
 
-def write_pages(dest, page, ppi, width, height):
-    folder = dest / "pages" / ISSUE
-    folder.mkdir(parents=True, exist_ok=True)
-    data = png_bytes(width, height)
-    for name in ("page-01.png", "page-02.png"):
-        path = folder / name
-        path.write_bytes(data)
-    return folder
+def break_dialogue_budget(root, _env, _canon_archive):
+    words = " ".join(["a"] * 31)
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(
+        text.replace(
+            f"- Dialogue (CHARACTER): {FIXTURE_LINE_TWO}",
+            f"- Dialogue (CHARACTER): {words}",
+            1,
+        ),
+        encoding="utf-8",
+    )
 
 
-def break_script(dest, page, ppi, width, height):
-    write_lettering(dest)
-    return None, None, None
+def _replace_first_page_image(root, width, height):
+    path = root / "pages" / ISSUE / "page-01.png"
+    path.write_bytes(png_bytes(width, height))
 
 
-def main(argv):
-    return 0
+def break_ppi(root, _env, _canon_archive):
+    print_rules = read_json_file(root / "spec" / "print_rules.json")
+    ppi = float(print_rules["required_ppi"])
+    trim_w = float(print_rules["trim"]["width"]["in"])
+    trim_h = float(print_rules["trim"]["height"]["in"])
+    full_w = required_pixels(trim_w, ppi)
+    width = max(1, full_w - 1)
+    height = max(1, int(round(width * trim_h / trim_w)))
+    _replace_first_page_image(root, width, height)
+
+
+def break_bleed(root, _env, _canon_archive):
+    print_rules = read_json_file(root / "spec" / "print_rules.json")
+    width, height = trim_size_pixels(print_rules)
+    _replace_first_page_image(root, width, height)
+
+
+def break_lettering(root, _env, _canon_archive):
+    path = root / "lettering" / f"{ISSUE}.md"
+    text = path.read_text(encoding="utf-8")
+    words = " ".join(["aaaaaaaaaa"] * 17)
+    path.write_text(
+        text.replace(FIXTURE_LINE_TWO, words, 1), encoding="utf-8"
+    )
+
+
+def break_panel_id(root, _env, _canon_archive):
+    path = root / "lettering" / f"{ISSUE}.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(
+        text
+        + "\n### Panel 9\n- Balloons: TEST FIXTURE ONLY fake extra.\n",
+        encoding="utf-8",
+    )
+
+
+def break_margin(root, _env, _canon_archive):
+    path = root / "spec" / "panel_rules.json"
+    data = read_json_file(path)
+    data["safe_margin"]["value"] = 2
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def break_canon(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(text.replace(CANON_REF, BAD_CANON_REF, 1), encoding="utf-8")
+
+
+def break_issue_ready(root, _env, _canon_archive):
+    (root / "pages" / ISSUE / "page-02.png").unlink()
+
+
+BREAK_ACTIONS = {
+    "script": break_script,
+    "panel-spec": break_panel_spec,
+    "dialogue-budget": break_dialogue_budget,
+    "print-check": break_ppi,
+    "bleed": break_bleed,
+    "lettering": break_lettering,
+    "panel-id": break_panel_id,
+    "margin": break_margin,
+    "canon": break_canon,
+    "issue-ready": break_issue_ready,
+}
+
+
+def run_step_script(root, env):
+    code, text = run_child(root, env, ["scripts/issue_script_check.py"])
+    ok = code == 0 and "OK: issue scripts passed all checks" in text
+    return ok, [] if ok else finding_lines(text, root)
+
+
+def run_step_panel(root, env):
+    code, text = run_child(
+        root, env, ["scripts/panel_spec.py", "--sheet", ISSUE]
+    )
+    expected = (
+        f"Wrote build/spec/{ISSUE}.md and build/spec/{ISSUE}.json"
+    )
+    ok = code == 0 and expected in text
+    return ok, [] if ok else finding_lines(text, root)
+
+
+def run_step_budget(root, env):
+    sheet_path = root / "build" / "spec" / f"{ISSUE}.json"
+    if not sheet_path.is_file():
+        return False, [
+            f"build/spec/{ISSUE}.json is missing: the panel spec step did not "
+            "write the layout sheet"
+        ]
+    try:
+        data = json.loads(sheet_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        return False, [f"build/spec/{ISSUE}.json: cannot read: {plain_text(exc)}"]
+    warnings = data.get("warnings") if isinstance(data, dict) else None
+    details = []
+    if isinstance(warnings, list):
+        for warning in warnings:
+            if not isinstance(warning, dict) or not warning.get("message"):
+                continue
+            details.append(
+                f"Warning: Page {warning.get('page')} Panel "
+                f"{warning.get('panel')} (panel {warning.get('id')}): "
+                "dialogue may be too long for this panel: "
+                f"{warning.get('message')}."
+            )
+    return not details, details[:3]
+
+
+def run_step_print(root, env):
+    code, text = run_child(
+        root,
+        env,
+        ["scripts/print_check.py", "--sheet", ISSUE, f"pages/{ISSUE}"],
+    )
+    ok = code == 0 and "OK: print check passed" in text
+    return ok, [] if ok else finding_lines(text, root)
+
+
+def run_step_lettering(root, env):
+    code, text = run_child(root, env, ["scripts/lettering_check.py"])
+    ok = code == 0 and "OK: lettering passed all checks" in text
+    return ok, [] if ok else finding_lines(text, root)
+
+
+def run_step_canon(root, env):
+    code, text = run_child(root, env, ["scripts/canon_ref_check.py"])
+    ok = code == 0 and "OK: canon references passed all checks" in text
+    return ok, [] if ok else finding_lines(text, root)
+
+
+def run_step_ready(root, env):
+    code, text = run_child(
+        root, env, ["scripts/issue_ready.py", "--issue", ISSUE]
+    )
+    ok = code == 0 and "Result: ready" in text
+    if ok:
+        return True, []
+    lines = clean_lines(text, root)
+    bad = [
+        line
+        for line in lines
+        if ": not ready:" in line or ": unknown:" in line
+    ]
+    details = bad[:2]
+    if not details:
+        details = [
+            line
+            for line in lines
+            if line.startswith("Result:") or line.startswith("Error:")
+        ][:2]
+    return False, details or lines[-1:]
+
+
+STEP_RUNNERS = {
+    STEP_SCRIPT: run_step_script,
+    STEP_PANEL: run_step_panel,
+    STEP_BUDGET: run_step_budget,
+    STEP_PRINT: run_step_print,
+    STEP_LETTERING: run_step_lettering,
+    STEP_CANON: run_step_canon,
+    STEP_READY: run_step_ready,
+}
+
+
+def run_chain(root, env):
+    results = []
+    for step in STEPS:
+        ok, details = STEP_RUNNERS[step](root, env)
+        print(f"{'PASS' if ok else 'FAIL'} {step}")
+        if not ok:
+            for line in details:
+                print(f"  {line}")
+        sys.stdout.flush()
+        results.append((step, ok))
+    return results
+
+
+def first_failure(results):
+    for step, ok in results:
+        if not ok:
+            return step
+    return None
+
+
+def run_rehearsal(break_name):
+    started = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
+        root = Path(tmp)
+        env = base_env(root, root / ".rehearsal-canon.zip")
+        canon_archive = build_fixture(root, env)
+        env = base_env(root, canon_archive)
+        if break_name is not None:
+            BREAK_ACTIONS[break_name](root, env, canon_archive)
+        results = run_chain(root, env)
+    elapsed = time.perf_counter() - started
+    caught = first_failure(results)
+
+    if break_name is None:
+        if caught is None:
+            print(
+                "OK: book rehearsal passed all 7 steps in "
+                f"{elapsed:.1f} seconds"
+            )
+            return 0
+        print(f"FAILED: first failure caught by {caught}")
+        return 1
+
+    expected = BREAKS[break_name]["step"]
+    if caught == expected:
+        print(
+            f"CAUGHT: break '{break_name}' refused by {expected}"
+        )
+        return 0
+    if caught is None:
+        print(
+            f"Error: break '{break_name}' was not caught by {expected}"
+        )
+        return 1
+    print(
+        f"Error: break '{break_name}' was caught by {caught}, not by "
+        f"{expected}"
+    )
+    return 1
+
+
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    try:
+        args = parse_args(argv)
+        if args["help"]:
+            print_usage()
+            return 0
+        return run_rehearsal(args["break"])
+    except RehearsalError as exc:
+        print(f"Error: {plain_text(exc)}")
+        return 1
+    except OSError as exc:
+        print(f"Error: {plain_text(exc.strerror or 'filesystem error')}")
+        return 1
+    except Exception as exc:  # never show a traceback
+        print(f"Error: unexpected {exc.__class__.__name__}")
+        return 1
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    sys.exit(main())
