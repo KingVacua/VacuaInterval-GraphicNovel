@@ -24,10 +24,18 @@ MAX_OUTPUT_LINES = 2000
 MAX_OUTPUT_LINE_CHARS = 2000
 MAX_CRASH_REASON = 300
 
-# Rules-only checks that share an existing gate entry so the gate stays at 15
-# checks. They need no page images in the repository.
+# Rules-only checks and helper rehearsals that share an existing gate entry
+# so the gate stays at 15 checks. They need no page images in the repository.
 EXTRA_RULES = {
-    "panel art": [sys.executable, "scripts/print_check.py", "--rules-only"],
+    "panel art": [
+        [sys.executable, "scripts/print_check.py", "--rules-only"],
+        [
+            sys.executable,
+            "scripts/book_rehearsal.py",
+            "--break",
+            "lettering",
+        ],
+    ],
 }
 
 
@@ -312,7 +320,7 @@ def run_rule(root, name, command, timeout, announce=True):
         finding_lines = [f"Error: {name}: rule exited {result.returncode}"] + lines
     else:
         finding_lines = lines
-    print_failure(name, result.returncode, finding_lines)
+    print_failure(name, result.returncode, lines)
     return False
 
 
@@ -380,13 +388,16 @@ def main():
         for name, command in checks:
             passed = run_rule(copy_root, name, command, timeout)
             if passed and name in EXTRA_RULES:
-                passed = run_rule(
-                    copy_root,
-                    name,
-                    EXTRA_RULES[name],
-                    timeout,
-                    announce=False,
-                )
+                for extra in EXTRA_RULES[name]:
+                    passed = run_rule(
+                        copy_root,
+                        name,
+                        extra,
+                        timeout,
+                        announce=False,
+                    )
+                    if not passed:
+                        break
             if not passed:
                 failures.append(name)
         if failures:
