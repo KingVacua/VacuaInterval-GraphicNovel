@@ -32,6 +32,22 @@ See [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md) for the panel image sizes, 
 Start a new issue with `python scripts/new_issue.py <number>` (for example `python scripts/new_issue.py 1`).
 It creates `script/issue-01/script.md` from `_ISSUE_TEMPLATE.md` with empty fields and no pages yet.
 
+## Layout sheet for writing
+
+Run `python scripts/panel_spec.py --sheet 1` to write `build/spec/issue-01.md`
+and `build/spec/issue-01.json` from one issue folder under `script/`. The sheet
+shows each page, the panels in reading order, each panel id and shape, the safe
+margin, the lettering box in characters per line and lines, and a plain note
+when a panel is likely to hold too much dialogue. Add `- Shape: full width`
+(or another allowed shape) to a panel; if it is omitted the sheet uses the
+default shape for the number of panels on the page.
+
+The rules are data in `spec/panel_rules.json`: allowed shapes, safe margin,
+words-per-panel budget and line limits. Change that file to change the rules.
+The sheet is for planning page breaks, panel shapes and lettering space. It
+does not decide art direction, staging, line weights or dialogue wording:
+owner decides.
+
 ## What the check does, and does not do
 
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
