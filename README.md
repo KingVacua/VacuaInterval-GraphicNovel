@@ -64,6 +64,20 @@ Jermont changes only that JSON. `python scripts/print_check.py --rules-only`
 checks the rule files with no page images and runs inside the existing gate,
 so the gate stays at 15 checks.
 
+## Ready check for one issue
+
+Run `python scripts/issue_ready.py --issue issue-01` to print one short report
+for one issue before it goes to the printer. It prints one line for each item:
+script, panel spec, dialogue budget, page images, print rules, lettering, canon
+references and backup. Each line says ready, not ready or unknown with the
+reason in plain words. It calls the existing checkers and reads page images
+from `pages/<issue>/`. It exits 0 when every item is ready and 1 when any item
+is not ready or unknown. Bad input and a report it cannot write print one
+plain `Error:` line and exit 1. Use `python scripts/issue_ready.py --all` for
+one summary line per issue, and add `--report <path>` to save the report. The
+tool is a helper script and is not an extra gate check, so the gate stays at
+15 checks.
+
 ## What the check does, and does not do
 
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
