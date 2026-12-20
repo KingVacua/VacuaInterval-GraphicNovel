@@ -13,8 +13,16 @@ File shape: one file per issue, lettering/issue-NN.md, with one entry per panel:
 
 An entry is a "### Panel N" heading under a "## Page N" heading. The checker
 checks presence, duplicate ids, empty lines and line length (max 200 characters
-per lettering field); it does not judge the words.
+per lettering field). It also measures each caption, balloon, dialogue and SFX
+line against the panel lettering box from spec/panel_rules.json, the same box
+the layout sheet uses: the panel shape sets the characters per line and the
+line count, and the panel box must stay inside the safe margin. A word longer
+than the line width and text that needs more lines than the box holds are
+refused. Entries that are not in layout sheet reading order give one warning
+line, not a refusal. The checker prints one summary line with the counts and
+the fullest box. It does not judge the words.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -25,6 +33,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import layout_sheet  # noqa: E402
 import panel_spec  # noqa: E402
 
 PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
@@ -35,6 +44,7 @@ HEADING_RE = re.compile(r"^#{1,6}\s")
 FIELD_RE = re.compile(r"^-\s*([^:]+):(.*)$")
 LETTERING_TITLE_RE = re.compile(r"^#\s+Lettering:\s*issue-[0-9]+\s*$")
 MAX_LETTERING_VALUE = 200
+RULES_REL = Path("spec/panel_rules.json")
 LETTERING_LABELS = {
     "balloons",
     "balloon",
@@ -44,6 +54,9 @@ LETTERING_LABELS = {
     "dialogue",
     "fonts",
 }
+BALLOON_LABELS = {"balloons", "balloon", "dialogue"}
+CAPTION_LABELS = {"captions", "caption"}
+FIT_LABELS = BALLOON_LABELS | CAPTION_LABELS | {"sfx"}
 
 
 def script_requirements_text(text):
@@ -120,6 +133,279 @@ def lettering_entries(path):
 
 def page_text(page):
     return "unknown" if page is None else str(page)
+
+
+def rules_base(root):
+    """Return (base, path) for spec/panel_rules.json for this run."""
+    root_path = Path(root)
+    if (root_path / RULES_REL).exists() or panel_spec.has_symlink_component(
+        root_path, RULES_REL
+    ):
+        return root_path, RULES_REL
+    script_root = Path(__file__).resolve().parent.parent
+    if script_root != root_path.resolve():
+        return script_root, script_root / RULES_REL
+    return root_path, RULES_REL
+
+
+def load_panel_rules(root, errors):
+    """Return the parsed panel rules, or None after one plain error line."""
+    base, path = rules_base(root)
+    if panel_spec.has_symlink_component(base, path):
+        errors.append(
+            "spec/panel_rules.json: path is a symlink; refusing to read "
+            "outside the repo"
+        )
+        return None
+    text, error = panel_spec.safe_read_text(base, path)
+    if error:
+        shown = RULES_REL.as_posix()
+        raw = path.as_posix()
+        if raw != shown and error.startswith(raw):
+            error = shown + error[len(raw):]
+        errors.append(error)
+        return None
+    try:
+        data = json.loads(text, object_pairs_hook=panel_spec._json_no_duplicates)
+    except ValueError as exc:
+        errors.append(f"spec/panel_rules.json: invalid JSON: {exc}")
+        return None
+    problems = panel_spec.validate_panel_rules(data)
+    if problems:
+        errors.append("spec/panel_rules.json: " + "; ".join(problems))
+        return None
+    return data
+
+
+def default_shape_for(rules, panel_count):
+    mapping = rules["default_shape_by_panel_count"]
+    value = mapping.get(str(panel_count), mapping.get("many"))
+    if value is None:
+        return None
+    return panel_spec._lookup_shape(rules, value)
+
+
+def layout_boxes(script_file, text, rules, errors):
+    """Return (boxes, order) for the layout sheet panels in reading order."""
+    shown = script_file.as_posix()
+    pages = panel_spec.parse_sheet_pages(text, rules, script_file)
+    boxes = {}
+    order = []
+    for page in pages:
+        page_number = page["number"]
+        panels = page["panels"]
+        if page_number is None:
+            continue
+        default_shape = default_shape_for(rules, len(panels))
+        for position, panel in enumerate(panels):
+            panel_number = panel["number"]
+            if panel_number is None:
+                continue
+            raw_shape = panel["shape"]
+            if raw_shape:
+                shape = panel_spec._lookup_shape(rules, raw_shape)
+                if shape is None:
+                    errors.append(
+                        f"{shown}: Page {page_number} Panel {panel_number}: "
+                        f"shape '{panel_spec.short_arg(raw_shape)}' is not in "
+                        "spec/panel_rules.json"
+                    )
+                    continue
+            else:
+                if default_shape is None:
+                    errors.append(
+                        f"{shown}: Page {page_number} Panel {panel_number}: "
+                        "default_shape_by_panel_count has no shape for "
+                        f"{len(panels)} panels"
+                    )
+                    continue
+                shape = default_shape
+            characters_per_line, lines = panel_spec.shape_lettering_box(
+                rules, shape
+            )
+            key = (page_number, panel_number)
+            if key in boxes:
+                continue
+            boxes[key] = {
+                "page": page_number,
+                "panel": panel_number,
+                "position": position,
+                "panel_count": len(panels),
+                "shape": shape,
+                "characters_per_line": characters_per_line,
+                "lines": lines,
+            }
+            order.append(key)
+    return boxes, order
+
+
+def margin_in_rem(rules):
+    margin = rules.get("safe_margin", {})
+    value = margin.get("value")
+    unit = margin.get("unit")
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    unit_key = str(unit).strip().lower()
+    if unit_key == "rem":
+        return float(value), value, unit
+    if unit_key == "px":
+        return (
+            float(value) / float(layout_sheet.ROOT_FONT_PX),
+            value,
+            unit,
+        )
+    return None
+
+
+def margin_bad_positions(panel_count, rules):
+    margin = margin_in_rem(rules)
+    if margin is None:
+        return set()
+    margin_rem = margin[0]
+    page_width = float(layout_sheet.PAGE_MAX_REM)
+    padding = float(layout_sheet.PAGE_PADDING_REM)
+    gap = float(layout_sheet.PANEL_GAP_REM)
+    min_col = float(layout_sheet.PANEL_MIN_REM)
+    content = page_width - 2.0 * padding
+    if content <= 0 or min_col <= 0 or gap < 0:
+        return set()
+    capacity = max(1, int((content + gap) // (min_col + gap)))
+    columns = max(1, min(panel_count, capacity))
+    cell_width = (content - (columns - 1) * gap) / columns
+    bad = set()
+    for index in range(panel_count):
+        column = index % columns
+        x = padding + column * (cell_width + gap)
+        if (
+            x < margin_rem - 1e-9
+            or x + cell_width > page_width - margin_rem + 1e-9
+        ):
+            bad.add(index)
+    return bad
+
+
+def wrapped_line_count(words, width):
+    lines = 1
+    current = 0
+    for word in words:
+        length = len(word)
+        if current == 0:
+            current = length
+        elif current + 1 + length <= width:
+            current += 1 + length
+        else:
+            lines += 1
+            current = length
+    return lines
+
+
+def measure_blocks(blocks, boxes, lettering_file, issue, errors, stats):
+    shown = lettering_file.as_posix()
+    for block in blocks:
+        key = (block["page"], block["panel"])
+        box = boxes.get(key)
+        context = (
+            f"{shown}: {issue} page {page_text(block['page'])} "
+            f"panel {block['panel']}"
+        )
+        for raw_label, value, _line_no in block["fields"]:
+            lowered = raw_label.lower()
+            if lowered not in FIT_LABELS:
+                continue
+            if lowered in BALLOON_LABELS:
+                stats["balloons"] += 1
+            elif lowered in CAPTION_LABELS:
+                stats["captions"] += 1
+            if box is None:
+                continue
+            if (
+                not value
+                or panel_spec._has_control(value)
+                or len(value) > MAX_LETTERING_VALUE
+            ):
+                continue
+            width = box["characters_per_line"]
+            words = value.split()
+            long_word = next(
+                (word for word in words if len(word) > width), None
+            )
+            if long_word is not None:
+                errors.append(
+                    f"{context}: {raw_label} word is too long "
+                    f"({len(long_word)} characters; max {width} per line)"
+                )
+                continue
+            lines = wrapped_line_count(words, width)
+            limit = box["lines"]
+            if lines > limit:
+                errors.append(
+                    f"{context}: {raw_label} text needs {lines} lines; "
+                    f"the box holds {limit} lines at {width} characters "
+                    "per line"
+                )
+                continue
+            fraction = lines / limit
+            position = (issue, key[0], key[1])
+            fullest = stats["fullest"]
+            if (
+                fullest is None
+                or fraction > fullest["fraction"] + 1e-12
+                or (
+                    abs(fraction - fullest["fraction"]) <= 1e-12
+                    and position < fullest["position"]
+                )
+            ):
+                stats["fullest"] = {
+                    "fraction": fraction,
+                    "lines": lines,
+                    "limit": limit,
+                    "page": key[0],
+                    "panel": key[1],
+                    "issue": issue,
+                    "position": position,
+                }
+
+
+def reading_order_problem(blocks, boxes, order, lettering_file, issue):
+    positions = {key: index for index, key in enumerate(order)}
+    seen = set()
+    highest = None
+    for block in blocks:
+        key = (block["page"], block["panel"])
+        if key in seen:
+            continue
+        seen.add(key)
+        if key not in boxes:
+            continue
+        position = positions[key]
+        if highest is not None and position < highest[0]:
+            first = highest[1]
+            return (
+                f"{lettering_file.as_posix()}: {issue}: reading order "
+                "differs from the layout sheet: "
+                f"page {key[0]} panel {key[1]} is listed after "
+                f"page {first[0]} panel {first[1]}"
+            )
+        if highest is None or position > highest[0]:
+            highest = (position, key)
+    return None
+
+
+def summary_line(stats):
+    text = (
+        f"Summary: panels checked: {stats['panels']}; "
+        f"balloons: {stats['balloons']}; "
+        f"captions: {stats['captions']}; "
+    )
+    fullest = stats["fullest"]
+    if fullest is None:
+        return text + "fullest box: none"
+    return (
+        text
+        + f"fullest box: {fullest['issue']} page {fullest['page']} "
+        f"panel {fullest['panel']}, {fullest['lines']}/{fullest['limit']} "
+        f"lines ({fullest['fraction']:.3f} of its limit)"
+    )
 
 
 def parse_lettering_text(text, shown, issue):
@@ -248,6 +534,9 @@ def main():
     script_dir = root / "script"
     lettering_dir = root / "lettering"
     errors = []
+    warnings = []
+    stats = {"panels": 0, "balloons": 0, "captions": 0, "fullest": None}
+    rules = load_panel_rules(root, errors)
 
     script_states = {}
     if panel_spec.has_symlink_component(root, script_dir):
@@ -388,7 +677,8 @@ def main():
                     errors.append(
                         f"{lettering_file.as_posix()}: {issue} page "
                         f"{page_text(block['page'])} panel {block['panel']}: "
-                        "extra lettering entry; panel does not exist in script"
+                        "extra lettering entry; panel does not exist in "
+                        "script"
                     )
             continue
 
@@ -397,6 +687,7 @@ def main():
         panels, needs = script_requirements_text(text)
         required = {key for key, labels in needs.items() if labels}
         entries = []
+        blocks = []
         if lettering_enabled:
             if lettering_file.is_symlink():
                 entries = []
@@ -415,6 +706,34 @@ def main():
                         (block["page"], block["panel"]) for block in blocks
                     ]
         entry_keys = set(entries)
+
+        boxes = {}
+        order = []
+        if rules is not None:
+            boxes, order = layout_boxes(script_file, text, rules, errors)
+            stats["panels"] += len(boxes)
+            bad_by_count = {}
+            margin = margin_in_rem(rules)
+            for key in order:
+                box = boxes[key]
+                count = box["panel_count"]
+                if count not in bad_by_count:
+                    bad_by_count[count] = margin_bad_positions(count, rules)
+                if box["position"] in bad_by_count[count] and margin is not None:
+                    value = panel_spec._format_rule_number(margin[1])
+                    errors.append(
+                        f"{lettering_file.as_posix()}: {issue} page "
+                        f"{key[0]} panel {key[1]}: panel box lands inside "
+                        f"the {value} {margin[2]} safe margin"
+                    )
+            measure_blocks(
+                blocks, boxes, lettering_file, issue, errors, stats
+            )
+            problem = reading_order_problem(
+                blocks, boxes, order, lettering_file, issue
+            )
+            if problem:
+                warnings.append(problem)
 
         for page, panel in sorted(required):
             if (page, panel) not in entry_keys:
@@ -451,7 +770,10 @@ def main():
         for error in errors:
             print(" -", error)
         sys.exit(1)
+    for warning in warnings:
+        print(f"Warning: {warning}")
     print("OK: lettering passed all checks")
+    print(summary_line(stats))
 
 
 if __name__ == "__main__":
