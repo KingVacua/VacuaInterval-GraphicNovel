@@ -79,6 +79,25 @@ lettering item calls the existing lettering check, so it reports when a
 caption or balloon does not fit its panel box. The tool is a helper script and
 is not an extra gate check, so the gate stays at 15 checks.
 
+## Book rehearsal
+
+Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
+folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: script check,
+panel spec, dialogue budget, print check, lettering check, canon reference
+check and `issue_ready.py`. It creates a script, a layout sheet, lettering that
+fits, page images at the print rules size and ppi, and a local canon fixture in
+the temp folder. It prints one `PASS` or `FAIL` line per step, removes the temp
+folder and makes no network calls. It exits 0 when every step passes and 1 when
+any step fails.
+
+Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
+thing and prove the matching step still refuses it. Other break names are
+`script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`, `panel-id`,
+`margin`, `canon` and `issue-ready`. The rehearsal prints which step caught the
+break and exits 0 only when that is the matching step. The `panel art` gate
+entry runs the rehearsal with `--break lettering` once, so the gate stays at 15
+checks and stays fast. See [docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
+
 ## What the check does, and does not do
 
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
