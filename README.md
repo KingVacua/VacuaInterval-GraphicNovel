@@ -75,8 +75,9 @@ from `pages/<issue>/`. It exits 0 when every item is ready and 1 when any item
 is not ready or unknown. Bad input and a report it cannot write print one
 plain `Error:` line and exit 1. Use `python scripts/issue_ready.py --all` for
 one summary line per issue, and add `--report <path>` to save the report. The
-tool is a helper script and is not an extra gate check, so the gate stays at
-15 checks.
+lettering item calls the existing lettering check, so it reports when a
+caption or balloon does not fit its panel box. The tool is a helper script and
+is not an extra gate check, so the gate stays at 15 checks.
 
 ## What the check does, and does not do
 
@@ -96,7 +97,15 @@ or repeats, and every panel filled. Empty folders and `_ISSUE_TEMPLATE.md` pass.
 the script asks to letter, and fails when an entry is missing, extra or
 duplicated, when a field line is empty, or when a lettering line is over 200
 characters. The file shape is `lettering/issue-NN.md` with one `## Page N` /
-`### Panel N` entry per panel.
+`### Panel N` entry per panel. It also measures each caption, balloon,
+dialogue and SFX line against the panel lettering box from
+`spec/panel_rules.json` and the layout sheet: the panel shape sets the
+characters per line and the line count, and the panel box must stay inside the
+safe margin. It refuses a word longer than the line width and text that needs
+more lines than the box holds. Entries out of layout sheet reading order give
+one warning line and still pass. The last line is a summary with the panels
+checked, the balloons and captions, and the fullest box as a fraction of its
+limit.
 
 `scripts/art_check.py` checks that every scripted panel has an image in
 `panels/issue-NN/` and every image belongs to a scripted panel. Names follow the
