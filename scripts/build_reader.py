@@ -18,6 +18,7 @@ import re
 import stat
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -38,8 +39,15 @@ STAGE_PREF = {"colors": 0, "inks": 1, "pencils": 2, "flats": 3}
 ALLOWED_IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 MAX_PAGE_FILE_BYTES = 8 * 1024 * 1024
+MAX_LETTERING_FILE_BYTES = 1_000_000
+MAX_IMAGE_BYTES = 64 * 1024 * 1024
+MAX_LINE_CHARS = 4000
 MAX_OUTPUT_BYTES = 20_000_000
 OUTPUT_REL = Path("build") / "reader.html"
+VOID_HTML_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr",
+}
 
 
 def fail(message):
@@ -49,6 +57,33 @@ def fail(message):
 
 def has_control(value):
     return any(ord(char) < 32 or ord(char) == 127 for char in value)
+
+
+def first_text_problem(text, check_lines=True):
+    """Return (line number, plain reason) for unsafe text, or (None, None)."""
+    lines = text.split("\n")
+    for line_no, raw_line in enumerate(lines, start=1):
+        line = raw_line[:-1] if raw_line.endswith("\r") else raw_line
+        if line_no == 1 and line.startswith("\ufeff"):
+            return line_no, "starts with a byte order mark"
+        if check_lines and len(line) > MAX_LINE_CHARS:
+            return (
+                line_no,
+                f"line is too long ({len(line)} characters; max {MAX_LINE_CHARS})",
+            )
+        for char in line:
+            code = ord(char)
+            if char == "\ufeff":
+                return line_no, "contains a byte order mark"
+            if code == 0:
+                return line_no, "contains control characters (NUL)"
+            if (code < 32 and char != "\t") or 127 <= code <= 159:
+                return line_no, "contains control characters"
+            if 0xD800 <= code <= 0xDFFF:
+                return line_no, "contains a lone surrogate"
+            if code in (0xFFFE, 0xFFFF):
+                return line_no, "contains invalid XML characters"
+    return None, None
 
 
 def argument_problem(raw):
@@ -81,8 +116,9 @@ def read_page_file(root, rel):
         fail(f"{shown}: path is a symlink; refusing to read outside the repo")
     if not is_within(root, rel):
         fail(f"{shown}: path is outside the repository")
+    path = root / rel
     try:
-        info = rel.stat()
+        info = path.stat()
     except FileNotFoundError:
         fail(f"{shown} is not found")
     except OSError as exc:
@@ -96,13 +132,16 @@ def read_page_file(root, rel):
     if (info.st_mode & 0o444) == 0:
         fail(f"{shown}: cannot read: permission denied")
     try:
-        data = rel.read_bytes()
+        data = path.read_bytes()
     except OSError as exc:
         fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
     try:
         text = data.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        fail(f"{shown}: not valid UTF-8: {exc}")
+    except UnicodeDecodeError:
+        fail(f"{shown}: not valid UTF-8")
+    line_no, reason = first_text_problem(text)
+    if reason:
+        fail(f"{shown}: line {line_no}: {reason}")
     if not text.strip():
         fail(f"{shown}: page file is empty")
     return text
@@ -120,8 +159,11 @@ def parse_issue_text(shown, text):
             continue
         page_match = PAGE_RE.match(line)
         if page_match:
+            number = int(page_match.group(1))
+            if number < 1:
+                fail(f"{shown}: page number must be 1 or more")
             page = {
-                "number": int(page_match.group(1)),
+                "number": number,
                 "panels": [],
                 "notes": [],
             }
@@ -132,7 +174,15 @@ def parse_issue_text(shown, text):
         if panel_match:
             if page is None:
                 fail(f"{shown}: panel appears before any page heading")
-            panel = {"number": int(panel_match.group(1)), "lines": []}
+            number = int(panel_match.group(1))
+            if number < 1:
+                fail(f"{shown}: panel number must be 1 or more")
+            if any(old["number"] == number for old in page["panels"]):
+                fail(
+                    f"{shown}: duplicate panel id on page {page['number']}: "
+                    f"Panel {number}"
+                )
+            panel = {"number": number, "lines": []}
             page["panels"].append(panel)
             continue
         if line.startswith("## "):
@@ -195,18 +245,41 @@ def parse_lettering(shown, text):
 
 def read_lettering(root, issue):
     rel = Path("lettering") / f"{issue}.md"
+    shown = rel.as_posix()
     if has_symlink_component(root, rel):
-        return {}
-    if not is_within(root, rel) or not rel.is_file():
+        fail(f"{shown}: path is a symlink; refusing to read outside the repo")
+    if not is_within(root, rel):
+        fail(f"{shown}: path is outside the repository")
+    path = root / rel
+    lettering_root = root / "lettering"
+    if lettering_root.exists() and not lettering_root.is_dir():
+        fail("lettering: not a folder")
+    if not path.exists():
         return {}
     try:
-        info = rel.stat()
-        if (info.st_mode & 0o444) == 0 or info.st_size == 0:
-            return {}
-        text = rel.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
-        return {}
-    return parse_lettering(rel.as_posix(), text)
+        info = path.stat()
+    except OSError as exc:
+        fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
+    if not stat.S_ISREG(info.st_mode):
+        fail(f"{shown}: not a regular file")
+    if info.st_size == 0:
+        fail(f"{shown}: lettering file is empty")
+    if info.st_size > MAX_LETTERING_FILE_BYTES:
+        fail(f"{shown}: lettering file is too large ({info.st_size} bytes)")
+    if (info.st_mode & 0o444) == 0:
+        fail(f"{shown}: cannot read: permission denied")
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        fail(f"{shown}: not valid UTF-8")
+    line_no, reason = first_text_problem(text)
+    if reason:
+        fail(f"{shown}: line {line_no}: {reason}")
+    return parse_lettering(shown, text)
 
 
 def image_type(data):
@@ -227,6 +300,11 @@ def find_panel_images(root, issue, panel_locations):
     panels_dir = root / "panels" / issue
     images = {}
     bad = {}
+    panels_root = root / "panels"
+    if has_symlink_component(root, panels_root):
+        fail("panels: folder is a symlink; refusing to read outside the repo")
+    if panels_root.exists() and not panels_root.is_dir():
+        fail("panels: not a folder")
     if panels_dir.is_symlink():
         fail(
             f"panels/{issue}: path is a symlink; refusing to read outside the repo"
@@ -264,7 +342,17 @@ def find_panel_images(root, issue, panel_locations):
         if not is_within(root, path):
             fail(f"{shown}: path is outside the repository")
         if not path.is_file():
-            continue
+            fail(f"{shown}: not a regular file")
+        try:
+            info = path.stat()
+        except OSError as exc:
+            fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
+        if info.st_size == 0:
+            fail(f"{shown}: image file is empty")
+        if info.st_size > MAX_IMAGE_BYTES:
+            fail(f"{shown}: image file is too large ({info.st_size} bytes)")
+        if (info.st_mode & 0o444) == 0:
+            fail(f"{shown}: cannot read: permission denied")
         suffix = path.suffix.lower()
         if suffix not in ALLOWED_IMAGE_SUFFIXES:
             bad.setdefault(
@@ -647,6 +735,47 @@ def render_reader(issues):
     return "\n".join(out) + "\n", page_count, image_count
 
 
+class _TagBalanceParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.stack = []
+        self.problem = None
+
+    def handle_starttag(self, tag, attrs):
+        if self.problem or tag in VOID_HTML_TAGS:
+            return
+        self.stack.append(tag)
+
+    def handle_startendtag(self, tag, attrs):
+        return
+
+    def handle_endtag(self, tag):
+        if self.problem or tag in VOID_HTML_TAGS:
+            return
+        if not self.stack or self.stack[-1] != tag:
+            self.problem = f"unexpected closing tag </{tag}>"
+            return
+        self.stack.pop()
+
+
+def validate_html_document(text):
+    """Return a plain fragment problem for generated HTML, or None."""
+    _line_no, reason = first_text_problem(text, check_lines=False)
+    if reason:
+        return reason
+    parser = _TagBalanceParser()
+    try:
+        parser.feed(text)
+        parser.close()
+    except Exception:
+        return "HTML parser failed"
+    if parser.problem:
+        return parser.problem
+    if parser.stack:
+        return f"unclosed tag <{parser.stack[-1]}>"
+    return None
+
+
 def write_output(root, output_path, data):
     if output_path.is_symlink() or has_symlink_component(root, output_path):
         raise OSError("path is a symlink; refusing to write through it")
@@ -712,6 +841,9 @@ def main():
             f"build/reader.html would pass 20 MB "
             f"({len(data)} bytes)"
         )
+    problem = validate_html_document(rendered)
+    if problem:
+        fail(f"build/reader.html is not valid HTML: {problem}")
     build_dir = root / "build"
     if build_dir.is_symlink() or has_symlink_component(root, build_dir):
         fail("cannot create build/ folder: build/ is a symlink")

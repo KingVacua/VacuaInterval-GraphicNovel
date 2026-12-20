@@ -18,6 +18,7 @@ import re
 import stat
 import sys
 import uuid
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -28,7 +29,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import build_reader  # noqa: E402
-from panel_spec import has_symlink_component  # noqa: E402
+from panel_spec import has_symlink_component, is_within  # noqa: E402
 
 OUTPUT_REL = Path("build") / "unacceptable.epub"
 MAX_OUTPUT_BYTES = 40_000_000
@@ -80,25 +81,34 @@ def esc(value):
 def read_book_source(root):
     """Return the book title and language from the book's README.md."""
     rel = Path("README.md")
+    shown = rel.as_posix()
     if has_symlink_component(root, rel):
-        fail("README.md: path is a symlink; refusing to read outside the repo")
-    if not rel.exists():
-        fail("README.md is not found (book title is missing)")
-    if not rel.is_file():
-        fail("README.md: not a regular file")
+        fail(f"{shown}: path is a symlink; refusing to read outside the repo")
+    if not is_within(root, rel):
+        fail(f"{shown}: path is outside the repository")
+    path = root / rel
+    if not path.exists():
+        fail(f"{shown} is not found (book title is missing)")
+    if not path.is_file():
+        fail(f"{shown}: not a regular file")
     try:
-        info = rel.stat()
+        info = path.stat()
         if (info.st_mode & 0o444) == 0:
-            fail("README.md: cannot read: permission denied")
+            fail(f"{shown}: cannot read: permission denied")
+        if info.st_size == 0:
+            fail(f"{shown}: file is empty")
         if info.st_size > MAX_README_BYTES:
-            fail("README.md: file is too large")
-        data = rel.read_bytes()
+            fail(f"{shown}: file is too large ({info.st_size} bytes)")
+        data = path.read_bytes()
     except OSError as exc:
-        fail(f"README.md: cannot read: {exc.strerror or 'cannot read'}")
+        fail(f"{shown}: cannot read: {exc.strerror or 'cannot read'}")
     try:
         text = data.decode("utf-8")
-    except UnicodeDecodeError as exc:
-        fail(f"README.md: not valid UTF-8: {exc}")
+    except UnicodeDecodeError:
+        fail(f"{shown}: not valid UTF-8")
+    line_no, reason = build_reader.first_text_problem(text)
+    if reason:
+        fail(f"{shown}: line {line_no}: {reason}")
     title = None
     language = None
     for line in text.splitlines():
@@ -359,6 +369,25 @@ def zip_epub(entries):
     return buffer.getvalue()
 
 
+def validate_epub_entries(entries):
+    """Return a plain problem for any broken generated XHTML or XML, or None."""
+    for name in sorted(entries):
+        if not name.endswith((".xhtml", ".opf", ".xml")):
+            continue
+        try:
+            text = entries[name].decode("utf-8")
+        except UnicodeDecodeError:
+            return f"{name}: not valid UTF-8"
+        line_no, reason = build_reader.first_text_problem(text, check_lines=False)
+        if reason:
+            return f"{name}: line {line_no}: {reason}"
+        try:
+            ET.fromstring(text)
+        except ET.ParseError as exc:
+            return f"{name}: not valid XML: {exc.msg}"
+    return None
+
+
 def build_entries(root):
     book_title, language = read_book_source(root)
     issues = build_reader.collect_issues(root)
@@ -428,6 +457,9 @@ def main():
 
     root = Path(".")
     entries, page_count, image_count = build_entries(root)
+    problem = validate_epub_entries(entries)
+    if problem:
+        fail(f"build/unacceptable.epub is not valid XHTML or XML: {problem}")
     data = zip_epub(entries)
     if len(data) > MAX_OUTPUT_BYTES:
         fail(
