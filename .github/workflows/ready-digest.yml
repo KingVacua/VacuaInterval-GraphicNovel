@@ -1,0 +1,80 @@
+# Purpose: Post the weekly issue digest as one managed issue.
+# State: live
+name: ready-digest
+
+on:
+  schedule:
+    - cron: "52 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ready-digest
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: Book readiness
+
+jobs:
+  ready-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Build readiness digest
+        run: python scripts/ready_digest.py --write build/ready-digest.md
+      - name: Post or update the digest issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          body=build/ready-digest.md
+          total=$(awk -F'|' '/^\| issue-/{count++} END{print count+0}' "$body")
+          ready=$(awk -F'|' '/^\| issue-/{cell=$3; gsub(/ /, "", cell); if (cell == "yes") count++} END{print count+0}' "$body")
+          if [ "$total" -lt 1 ]; then
+            echo "Error: digest table has no issue rows"
+            exit 1
+          fi
+          if ! gh label list --limit 100 --json name --jq '.[].name' | grep -Fxq "report"; then
+            gh label create "report" --description "Weekly readiness report" --color "0E8A16"
+          fi
+          found=$(gh issue list --state all --limit 100 --search "$ISSUE_TITLE in:title" --json number,title,state --jq ".[] | select(.title == \"$ISSUE_TITLE\") | \"\(.number) \(.state)\"" | head -n 1)
+          number=""
+          state=""
+          if [ -n "$found" ]; then
+            number=${found%% *}
+            state=${found#* }
+          fi
+          if [ "$ready" -eq "$total" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file "$body" --add-label "report" >/dev/null
+              if [ "$state" = "OPEN" ]; then
+                gh issue close "$number" --comment "All $total issues are ready."
+              fi
+              echo "Readiness digest: all $total issues are ready; issue #$number is closed."
+            else
+              echo "Readiness digest: all $total issues are ready; no issue is open."
+            fi
+            exit 0
+          fi
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$body" --add-label "report" >/dev/null
+            if [ "$state" = "CLOSED" ]; then
+              gh issue reopen "$number" --comment "The weekly readiness digest has an update."
+            fi
+            echo "Readiness digest: updated issue #$number ($ready of $total issues ready)."
+          else
+            gh issue create --title "$ISSUE_TITLE" --label "report" --body-file "$body" >/dev/null
+            echo "Readiness digest: opened the digest issue ($ready of $total issues ready)."
+          fi
