@@ -24,6 +24,7 @@ SCRIPT_NAMES = (
     "issue_status.py",
     "backup_roundtrip_check.py",
     "doc_truth_check.py",
+    "print_check.py",
 )
 
 

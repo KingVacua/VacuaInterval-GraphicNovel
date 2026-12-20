@@ -106,7 +106,9 @@ def walk_test_files(root, tests_dir, errors):
             entries = sorted(folder.iterdir(), key=lambda item: item.name)
         except OSError as exc:
             shown = prefix or "tests"
-            errors.append(f"{shown}: cannot read folder: {exc.strerror or exc}")
+            errors.append(
+                f"{shown}: cannot read folder: {exc.strerror or exc}"
+            )
             return
         for path in entries:
             rel = f"{prefix}/{path.name}" if prefix else f"tests/{path.name}"
