@@ -29,6 +29,7 @@ TOP_FIELD_RE = re.compile(r"^([A-Za-z][^:]*):(.*)$")
 FIELD_RE = re.compile(r"^-\s*([^:]+):(.*)$")
 PANEL_FIELD_LABELS = {
     "shot / framing",
+    "shape",
     "action",
     "caption",
     "sfx",
@@ -424,6 +425,7 @@ def validate_layout_text(path, text):
                     lowered == "caption"
                     or lowered.startswith("dialogue")
                     or lowered == "sfx"
+                    or lowered == "shape"
                 ) and len(value) > 200:
                     errors.append(
                         f"{shown}: line {line_no}: {raw_label} field is "
