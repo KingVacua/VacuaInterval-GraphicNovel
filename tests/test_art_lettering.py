@@ -109,6 +109,7 @@ class BaseArtLettering(unittest.TestCase):
             root / "scripts",
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
+        shutil.copytree(REPO / "spec", root / "spec")
         for name in ("script", "panels", "lettering", "story-bible"):
             (root / name).mkdir()
         if script is not None:
