@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "safe_margin": {
+    "value": 1,
+    "unit": "rem"
+  },
+  "words_per_panel_budget": 30,
+  "line_limits": {
+    "characters_per_line": 44,
+    "lines": 8
+  },
+  "allowed_shapes": {
+    "full width": {
+      "width_ratio": 1.0,
+      "height_ratio": 1.0
+    },
+    "half width": {
+      "width_ratio": 0.5,
+      "height_ratio": 1.0
+    },
+    "third width": {
+      "width_ratio": 0.3333,
+      "height_ratio": 1.0
+    },
+    "tall": {
+      "width_ratio": 0.3333,
+      "height_ratio": 1.5
+    },
+    "wide": {
+      "width_ratio": 1.0,
+      "height_ratio": 0.625
+    }
+  },
+  "default_shape_by_panel_count": {
+    "1": "full width",
+    "2": "half width",
+    "3": "third width",
+    "many": "third width"
+  }
+}

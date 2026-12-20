@@ -1,20 +1,31 @@
 #!/usr/bin/env python3
-"""Print the pixel size each panel image needs for the page layout.
+"""Print panel pixel sizes, or build a Markdown and JSON layout sheet.
 
 Usage:
   python scripts/panel_spec.py
   python scripts/panel_spec.py 1
   python scripts/panel_spec.py script/issue-01/script.md
+  python scripts/panel_spec.py --sheet 1
+  python scripts/panel_spec.py --sheet script/issue-01/script.md
 
-The sizes come from the page layout rules in scripts/layout_sheet.py. Each
-panel image is a PNG or JPEG at the exact size printed for its panel, and at
-least 1000 x 750 pixels. The output has panel locations and sizes only; it
-never prints story text.
+Without --sheet, the sizes come from the page layout rules in
+scripts/layout_sheet.py. Each panel image is a PNG or JPEG at the exact size
+printed for its panel, and at least 1000 x 750 pixels. The output has panel
+locations and sizes only; it never prints story text.
+
+With --sheet, one issue folder under script/ is read and two files are written:
+build/spec/<issue>.md and build/spec/<issue>.json. Shapes, the safe margin,
+the words-per-panel budget and line limits come from spec/panel_rules.json.
+The sheet never includes story text; taste calls say "owner decides".
 """
 import argparse
+import json
+import math
+import os
 import re
 import stat
 import sys
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -52,12 +63,18 @@ MAX_ARG_CHARS = layout_sheet.MAX_ARG_CHARS
 MAX_IMAGE_SIDE = 10_000
 PANEL_FIELD_LABELS = {
     "shot / framing",
+    "shape",
     "action",
     "caption",
     "sfx",
     "art notes",
 }
 SPEC_FIELDS = ("index", "page", "panel", "width", "height")
+RULES_PATH = Path("spec/panel_rules.json")
+SHEET_DIR = Path("build/spec")
+MAX_RULE_NUMBER = 10_000
+MAX_SHAPE_RATIO = 10
+MAX_SAFE_MARGIN = 1000
 
 
 def fail(message):
@@ -500,6 +517,7 @@ def validate_script_text(path, text, check_page_count=False):
                 if lowered == "caption"
                 or lowered.startswith("dialogue")
                 or lowered == "sfx"
+                or lowered == "shape"
                 else MAX_LONG_VALUE
             )
             if len(value) > limit:
@@ -790,6 +808,590 @@ def spec_for(root, label, script_path):
     return entries
 
 
+def _is_number(value):
+    return (
+        not isinstance(value, bool)
+        and isinstance(value, (int, float))
+        and math.isfinite(value)
+    )
+
+
+def _json_no_duplicates(pairs):
+    data = {}
+    for key, value in pairs:
+        if key in data:
+            raise ValueError(f"duplicate key {key!r}")
+        data[key] = value
+    return data
+
+
+def validate_panel_rules(data):
+    if not isinstance(data, dict):
+        return ["rules must be a JSON object"]
+    errors = []
+    shapes = data.get("allowed_shapes")
+    if not isinstance(shapes, dict) or not shapes:
+        errors.append("allowed_shapes must be a non-empty object")
+        shapes = None
+    else:
+        seen = set()
+        for name, spec in shapes.items():
+            if not isinstance(name, str) or not name.strip():
+                errors.append("allowed_shapes names must be non-empty text")
+                continue
+            if _has_control(name) or _has_non_ascii(name):
+                errors.append(
+                    f"shape name {short_arg(name)!r} contains unsupported characters"
+                )
+                continue
+            lowered = name.lower()
+            if lowered in seen:
+                errors.append(f"shape name {name!r} is duplicated")
+            seen.add(lowered)
+            if not isinstance(spec, dict):
+                errors.append(f"shape {name!r} must be an object")
+                continue
+            for field in ("width_ratio", "height_ratio"):
+                value = spec.get(field)
+                if not _is_number(value):
+                    errors.append(f"shape {name!r} {field} must be a number")
+                elif value <= 0 or value > MAX_SHAPE_RATIO:
+                    errors.append(
+                        f"shape {name!r} {field} is out of range "
+                        f"(min greater than 0, max {MAX_SHAPE_RATIO})"
+                    )
+    limits = data.get("line_limits")
+    if not isinstance(limits, dict):
+        errors.append("line_limits must be an object")
+    else:
+        for field in ("characters_per_line", "lines"):
+            value = limits.get(field)
+            if isinstance(value, bool) or not isinstance(value, int):
+                errors.append(f"line_limits {field} must be a whole number")
+            elif value < 1 or value > MAX_RULE_NUMBER:
+                errors.append(
+                    f"line_limits {field} is out of range "
+                    f"(min 1, max {MAX_RULE_NUMBER})"
+                )
+    budget = data.get("words_per_panel_budget")
+    if isinstance(budget, bool) or not isinstance(budget, int):
+        errors.append("words_per_panel_budget must be a whole number")
+    elif budget < 0 or budget > MAX_RULE_NUMBER:
+        errors.append(
+            "words_per_panel_budget is out of range "
+            f"(min 0, max {MAX_RULE_NUMBER})"
+        )
+    margin = data.get("safe_margin")
+    if not isinstance(margin, dict):
+        errors.append("safe_margin must be an object")
+    else:
+        value = margin.get("value")
+        if not _is_number(value):
+            errors.append("safe_margin value must be a number")
+        elif value < 0 or value > MAX_SAFE_MARGIN:
+            errors.append(
+                "safe_margin value is out of range "
+                f"(min 0, max {MAX_SAFE_MARGIN})"
+            )
+        unit = margin.get("unit")
+        if not isinstance(unit, str) or not unit.strip():
+            errors.append("safe_margin unit must be non-empty text")
+        elif _has_control(unit) or _has_non_ascii(unit):
+            errors.append("safe_margin unit contains unsupported characters")
+    defaults = data.get("default_shape_by_panel_count")
+    if not isinstance(defaults, dict) or not defaults:
+        errors.append(
+            "default_shape_by_panel_count must be a non-empty object"
+        )
+    else:
+        for key, value in defaults.items():
+            if not isinstance(key, str) or not key.strip():
+                errors.append(
+                    "default_shape_by_panel_count keys must be non-empty text"
+                )
+                continue
+            if not isinstance(value, str) or not value.strip():
+                errors.append(
+                    "default_shape_by_panel_count values must be shape names"
+                )
+            elif shapes is not None and value.lower() not in {
+                name.lower() for name in shapes
+            }:
+                errors.append(
+                    f"default shape {value!r} is not in allowed_shapes"
+                )
+    return errors
+
+
+def load_panel_rules(root):
+    rules_path = root / RULES_PATH
+    if has_symlink_component(root, rules_path):
+        fail(
+            "spec/panel_rules.json: path is a symlink; "
+            "refusing to read outside the repo"
+        )
+    text, error = safe_read_text(root, rules_path)
+    if error:
+        fail(error)
+    try:
+        data = json.loads(text, object_pairs_hook=_json_no_duplicates)
+    except ValueError as exc:
+        fail(f"spec/panel_rules.json: invalid JSON: {exc}")
+    problems = validate_panel_rules(data)
+    if problems:
+        fail("spec/panel_rules.json: " + "; ".join(problems))
+    return data
+
+
+def _lookup_shape(rules, raw):
+    wanted = " ".join(str(raw).strip().split()).lower()
+    for name in rules["allowed_shapes"]:
+        if name.lower() == wanted:
+            return name
+    return None
+
+
+def _default_shape(rules, panel_count):
+    mapping = rules["default_shape_by_panel_count"]
+    value = mapping.get(str(panel_count), mapping.get("many"))
+    if value is None:
+        fail(
+            "spec/panel_rules.json: default_shape_by_panel_count has no "
+            f"shape for {panel_count} panels"
+        )
+    shape = _lookup_shape(rules, value)
+    if shape is None:
+        fail(
+            f"spec/panel_rules.json: default shape {short_arg(value)!r} "
+            "is not in allowed_shapes"
+        )
+    return shape
+
+
+def shape_lettering_box(rules, shape):
+    shape_spec = rules["allowed_shapes"][shape]
+    limits = rules["line_limits"]
+    characters = max(
+        1,
+        int(round(limits["characters_per_line"] * shape_spec["width_ratio"])),
+    )
+    lines = max(
+        1,
+        int(round(limits["lines"] * shape_spec["height_ratio"])),
+    )
+    return characters, lines
+
+
+def _format_rule_number(value):
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    return str(value)
+
+
+def safe_margin_text(rules):
+    margin = rules["safe_margin"]
+    value = margin["value"]
+    unit = margin["unit"]
+    text = f"{_format_rule_number(value)} {unit} on each side"
+    if unit == "rem":
+        px = round(value * layout_sheet.ROOT_FONT_PX, 2)
+        text += f" ({_format_rule_number(px)} px)"
+    return text
+
+
+def sheet_target_from_arg(root, raw):
+    if len(raw) > MAX_ARG_CHARS:
+        fail("issue argument is too long")
+    if _has_control(raw):
+        fail("issue argument contains control characters")
+    raw = raw.strip()
+    if not raw:
+        fail("issue argument is empty")
+    candidate = Path(raw)
+    if candidate.is_absolute():
+        fail("absolute paths are not allowed; give a path inside the repository")
+    if ".." in raw.replace("\\", "/").split("/"):
+        fail(f"issue path '{short_arg(raw)}' is outside the repository")
+    if candidate.suffix == ".md" or "/" in raw or "\\" in raw:
+        if candidate.name == "script.md":
+            folder = candidate.parent
+        elif candidate.suffix == ".md":
+            fail(
+                f"issue path '{short_arg(raw)}' must be a folder under "
+                "script/ or end in script.md"
+            )
+        else:
+            folder = candidate
+        if folder.parent.as_posix() != "script" or not folder.name:
+            fail(
+                f"issue path '{short_arg(raw)}' is not an issue folder "
+                "under script/"
+            )
+        label = folder.name
+    else:
+        match = re.fullmatch(r"(?:issue-)?([0-9]+)", raw)
+        if not match:
+            fail(f"issue number '{short_arg(raw)}' is not a whole number")
+        digits = match.group(1)
+        if len(digits) > MAX_NUMBER_DIGITS:
+            fail(f"issue number '{short_arg(raw)}' is too long")
+        number = int(digits)
+        if number < 1:
+            fail(
+                f"issue number '{short_arg(raw)}' must be a whole number "
+                "of 1 or more"
+            )
+        label = f"issue-{number:02d}"
+        folder = Path("script") / label
+    if _has_control(label) or _has_non_ascii(label):
+        fail("issue folder name contains unsupported characters")
+    if not is_within(root, root / folder):
+        fail(f"issue path '{short_arg(raw)}' is outside the repository")
+    return label, folder, folder / "script.md"
+
+
+def sheet_structure_problem(script_path, text):
+    shown = script_path.as_posix()
+    pages = []
+    current = None
+    for line in text.splitlines():
+        if len(line) > MAX_LINE_CHARS:
+            continue
+        if PAGE_LIKE_RE.match(line):
+            current = None
+            match = PAGE_RE.match(line)
+            if match:
+                number, problem = _parse_id(
+                    match.group(1), MAX_PAGE_NUMBER
+                )
+                if not problem:
+                    current = {"number": number, "panels": 0}
+                    pages.append(current)
+            continue
+        if PANEL_LIKE_RE.match(line):
+            if re.match(r"^###\s+Panel\s*:?\s*$", line):
+                if current is None:
+                    return f"{shown}: a panel has no id"
+                return (
+                    f"{shown}: Page {current['number']} has a panel with no id"
+                )
+            match = PANEL_RE.match(line)
+            if match and current is not None:
+                _, problem = _parse_id(
+                    match.group(1), MAX_PANEL_NUMBER
+                )
+                if not problem:
+                    current["panels"] += 1
+    if not pages:
+        return f"{shown}: script has no pages or panels"
+    for page in pages:
+        if page["panels"] == 0:
+            return f"{shown}: Page {page['number']} has no panels"
+    return None
+
+
+def parse_sheet_pages(text, rules, script_path):
+    pages = []
+    current_page = None
+    current_panel = None
+    index = 0
+    for line in text.splitlines():
+        if len(line) > MAX_LINE_CHARS:
+            continue
+        page_match = PAGE_RE.match(line)
+        if page_match:
+            number, _ = _parse_id(page_match.group(1), MAX_PAGE_NUMBER)
+            current_page = {"number": number, "panels": []}
+            pages.append(current_page)
+            current_panel = None
+            continue
+        panel_match = PANEL_RE.match(line)
+        if panel_match:
+            number, _ = _parse_id(panel_match.group(1), MAX_PANEL_NUMBER)
+            index += 1
+            current_panel = {
+                "number": number,
+                "index": index,
+                "shape": None,
+                "dialogue": [],
+            }
+            if current_page is not None:
+                current_page["panels"].append(current_panel)
+            continue
+        if line.startswith("#"):
+            current_panel = None
+            if line.startswith("## "):
+                current_page = None
+            continue
+        if current_panel is None:
+            continue
+        field_match = FIELD_RE.match(line)
+        if not field_match:
+            continue
+        lowered = field_match.group(1).strip().lower()
+        value = field_match.group(2).strip()
+        if lowered == "shape":
+            if value:
+                current_panel["shape"] = value
+        elif lowered.startswith("dialogue") and value:
+            current_panel["dialogue"].append(value)
+    return pages
+
+
+def build_sheet_data(label, script_path, rules, pages):
+    budget = rules["words_per_panel_budget"]
+    limits = rules["line_limits"]
+    sheet_pages = []
+    warnings = []
+    for page in pages:
+        default_shape = _default_shape(rules, len(page["panels"]))
+        sheet_panels = []
+        for panel in page["panels"]:
+            raw_shape = panel["shape"]
+            if raw_shape:
+                shape = _lookup_shape(rules, raw_shape)
+                if shape is None:
+                    fail(
+                        f"{script_path.as_posix()}: Page {page['number']} "
+                        f"Panel {panel['number']}: shape "
+                        f"'{short_arg(raw_shape)}' is not in "
+                        "spec/panel_rules.json"
+                    )
+            else:
+                shape = default_shape
+            characters_per_line, lines = shape_lettering_box(rules, shape)
+            panel_id = f"p{panel['index']:02d}"
+            dialogue = " ".join(panel["dialogue"])
+            words = len(dialogue.split()) if dialogue else 0
+            characters = len(dialogue)
+            capacity = characters_per_line * lines
+            word_over = max(0, words - budget)
+            character_over = max(0, characters - capacity)
+            reasons = []
+            if word_over:
+                reasons.append(
+                    f"dialogue has {words} words, {word_over} over the "
+                    f"{budget}-word budget"
+                )
+            if character_over:
+                reasons.append(
+                    f"dialogue has {characters} characters, {character_over} "
+                    f"over the {characters_per_line} x {lines} lettering box"
+                )
+            message = "; ".join(reasons) if reasons else None
+            sheet_panel = {
+                "panel": panel["number"],
+                "id": panel_id,
+                "shape": shape,
+                "characters_per_line": characters_per_line,
+                "lines": lines,
+                "dialogue_words": words,
+                "word_budget": budget,
+                "dialogue_over_budget": word_over,
+                "dialogue_characters": characters,
+                "lettering_box_characters": capacity,
+                "dialogue_over_box": character_over,
+                "warning": message,
+            }
+            sheet_panels.append(sheet_panel)
+            if message:
+                warning = {
+                    "page": page["number"],
+                    "panel": panel["number"],
+                    "id": panel_id,
+                    "shape": shape,
+                    "message": message,
+                    "dialogue_words": words,
+                    "word_budget": budget,
+                    "word_overage": word_over,
+                    "dialogue_characters": characters,
+                    "box_capacity_characters": capacity,
+                    "character_overage": character_over,
+                }
+                warnings.append(warning)
+        sheet_pages.append({"page": page["number"], "panels": sheet_panels})
+    shapes = {}
+    for name in rules["allowed_shapes"]:
+        chars, lines = shape_lettering_box(rules, name)
+        shapes[name] = {"characters_per_line": chars, "lines": lines}
+    return {
+        "issue": label,
+        "source": script_path.as_posix(),
+        "rules": RULES_PATH.as_posix(),
+        "safe_margin": {
+            "value": rules["safe_margin"]["value"],
+            "unit": rules["safe_margin"]["unit"],
+            "text": safe_margin_text(rules),
+        },
+        "words_per_panel_budget": budget,
+        "line_limits": {
+            "characters_per_line": limits["characters_per_line"],
+            "lines": limits["lines"],
+        },
+        "shapes": shapes,
+        "owner_decides": [
+            "art direction",
+            "staging",
+            "line weights",
+            "dialogue wording",
+        ],
+        "pages": sheet_pages,
+        "warnings": warnings,
+    }
+
+
+def render_sheet_markdown(data):
+    lines = [
+        f"# Layout sheet: {data['issue']}",
+        "",
+        f"Source: `{data['source']}`",
+        f"Rules: `{data['rules']}`",
+        f"Safe margin: {data['safe_margin']['text']}",
+        f"Words per panel budget: {data['words_per_panel_budget']} words",
+        "Line limits: "
+        f"{data['line_limits']['characters_per_line']} characters per line, "
+        f"{data['line_limits']['lines']} lines (full-width base; shape "
+        "ratios apply)",
+        f"Warnings: {len(data['warnings'])}",
+        "Art direction, staging, line weights, and dialogue wording: "
+        "owner decides.",
+        "",
+    ]
+    for page in data["pages"]:
+        lines.extend(
+            [
+                f"## Page {page['page']}",
+                "",
+                f"Safe margin: {data['safe_margin']['text']}.",
+                "",
+                "Panels in reading order:",
+                "",
+            ]
+        )
+        for panel in page["panels"]:
+            lines.extend(
+                [
+                    f"### Panel {panel['panel']} (panel {panel['id']}) — "
+                    f"shape: {panel['shape']}",
+                    "",
+                    "- Lettering box: "
+                    f"{panel['characters_per_line']} characters per line, "
+                    f"{panel['lines']} lines",
+                ]
+            )
+            dialogue_line = f"- Dialogue: {panel['dialogue_words']} words"
+            if panel["dialogue_over_budget"]:
+                dialogue_line += (
+                    f" ({panel['dialogue_over_budget']} over the "
+                    f"{panel['word_budget']}-word budget)"
+                )
+            else:
+                dialogue_line += (
+                    f" (within the {panel['word_budget']}-word budget)"
+                )
+            lines.append(dialogue_line)
+            if panel["warning"]:
+                lines.append(
+                    f"- Note: Page {page['page']} Panel {panel['panel']} "
+                    f"(panel {panel['id']}): dialogue may be too long for "
+                    f"this panel: {panel['warning']}."
+                )
+            lines.append("")
+    if not data["pages"]:
+        lines.extend(["No pages.", ""])
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def write_sheet_outputs(root, outputs):
+    for path, _ in outputs:
+        if has_symlink_component(root, path):
+            fail(
+                f"{path.as_posix()}: path is a symlink; refusing to write "
+                "outside the repo"
+            )
+        if not is_within(root, root / path):
+            fail(f"{path.as_posix()}: path is outside the repository")
+    temps = []
+    try:
+        for path, text in outputs:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            fd, temp_name = tempfile.mkstemp(
+                prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+            )
+            temp_path = Path(temp_name)
+            temps.append((temp_path, path))
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(text)
+                handle.flush()
+                os.fsync(handle.fileno())
+        for temp_path, path in temps:
+            os.replace(temp_path, path)
+    except OSError as exc:
+        for temp_path, _ in temps:
+            try:
+                temp_path.unlink()
+            except OSError:
+                pass
+        fail(
+            "build/spec: cannot write layout sheet: "
+            f"{exc.strerror or 'write failed'}"
+        )
+
+
+def sheet_for(root, label, folder, script_path):
+    if has_symlink_component(root, folder):
+        fail(
+            f"{folder.as_posix()}: path is a symlink; "
+            "refusing to read outside the repo"
+        )
+    if not folder.exists():
+        fail(f"{folder.as_posix()}: issue folder is not found")
+    if not folder.is_dir():
+        fail(f"{folder.as_posix()}: issue folder is not a directory")
+    if is_unreadable_dir(folder):
+        fail(f"{folder.as_posix()}: cannot read folder: permission denied")
+    try:
+        entries = [
+            path for path in folder.iterdir() if path.name != ".gitkeep"
+        ]
+    except OSError as exc:
+        fail(
+            f"{folder.as_posix()}: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
+        )
+    if not entries:
+        fail(f"{folder.as_posix()}: issue folder is empty")
+    text, error = safe_read_text(root, script_path)
+    if error:
+        fail(error)
+    structure_problem = sheet_structure_problem(script_path, text)
+    if structure_problem:
+        fail(structure_problem)
+    problems = validate_script_text(
+        script_path, text, check_page_count=True
+    )
+    if problems:
+        fail(problems[0])
+    rules = load_panel_rules(root)
+    pages = parse_sheet_pages(text, rules, script_path)
+    data = build_sheet_data(label, script_path, rules, pages)
+    markdown = render_sheet_markdown(data)
+    json_text = json.dumps(data, indent=2, ensure_ascii=True) + "\n"
+    md_path = SHEET_DIR / f"{label}.md"
+    json_path = SHEET_DIR / f"{label}.json"
+    write_sheet_outputs(
+        root,
+        [(md_path, markdown), (json_path, json_text)],
+    )
+    for warning in data["warnings"]:
+        print(
+            f"Warning: Page {warning['page']} Panel {warning['panel']} "
+            f"(panel {warning['id']}): dialogue may be too long for this "
+            f"panel: {warning['message']}."
+        )
+    print(f"Wrote {md_path.as_posix()} and {json_path.as_posix()}")
+
+
 def main():
     argv = sys.argv[1:]
     for raw in argv:
@@ -797,6 +1399,11 @@ def main():
         if problem:
             fail(problem)
     parser = PlainArgumentParser(description=__doc__, add_help=False)
+    parser.add_argument(
+        "--sheet",
+        action="store_true",
+        help="write build/spec/<issue>.md and .json layout sheets",
+    )
     parser.add_argument(
         "issue",
         nargs="?",
@@ -808,6 +1415,12 @@ def main():
     args = parser.parse_args(argv)
 
     root = Path(".")
+    if args.sheet:
+        if args.issue is None:
+            fail("--sheet needs an issue number or folder under script/")
+        label, folder, script_path = sheet_target_from_arg(root, args.issue)
+        sheet_for(root, label, folder, script_path)
+        return
     script_dir = root / "script"
     if has_symlink_component(root, script_dir):
         fail("script: folder is a symlink; refusing to read outside the repo")
