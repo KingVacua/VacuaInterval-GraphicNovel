@@ -24,6 +24,12 @@ MAX_OUTPUT_LINES = 2000
 MAX_OUTPUT_LINE_CHARS = 2000
 MAX_CRASH_REASON = 300
 
+# Rules-only checks that share an existing gate entry so the gate stays at 15
+# checks. They need no page images in the repository.
+EXTRA_RULES = {
+    "panel art": [sys.executable, "scripts/print_check.py", "--rules-only"],
+}
+
 
 class InputError(Exception):
     """A broken input for the runner."""
@@ -228,7 +234,7 @@ def print_failure(name, exit_code, finding_lines):
             print(f"  {part}")
 
 
-def run_rule(root, name, command, timeout):
+def run_rule(root, name, command, timeout, announce=True):
     problem = script_problem(root, command)
     if problem is not None:
         print_failure(name, 1, [f"Error: {name}: {problem}"])
@@ -292,7 +298,8 @@ def run_rule(root, name, command, timeout):
         )
         return False
     if result.returncode == 0:
-        print(f"PASS {name}")
+        if announce:
+            print(f"PASS {name}")
         return True
     if not lines:
         finding = (
@@ -371,7 +378,16 @@ def main():
         checks = build_checks()
         failures = []
         for name, command in checks:
-            if not run_rule(copy_root, name, command, timeout):
+            passed = run_rule(copy_root, name, command, timeout)
+            if passed and name in EXTRA_RULES:
+                passed = run_rule(
+                    copy_root,
+                    name,
+                    EXTRA_RULES[name],
+                    timeout,
+                    announce=False,
+                )
+            if not passed:
                 failures.append(name)
         if failures:
             print(f"FAILED: {len(failures)} check(s) failed: {', '.join(failures)}")

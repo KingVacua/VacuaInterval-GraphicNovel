@@ -48,6 +48,22 @@ The sheet is for planning page breaks, panel shapes and lettering space. It
 does not decide art direction, staging, line weights or dialogue wording:
 owner decides.
 
+## Print check for pages
+
+Run `python scripts/print_check.py <page-image-or-folder>` (or add
+`--sheet 1`) before a page file goes to the printer. The check reads
+`spec/print_rules.json` and `spec/panel_rules.json`. It refuses a page whose
+pixel size does not reach the required 300 pixels per inch, a page with no
+bleed area, a page whose art does not reach the trim, a page whose sides do
+not match the page shape, and a file that is not a readable PNG or JPEG or is
+a symlink. It warns, and still finishes, for a page above the size cap, a page
+in the wrong colour space, a page whose layout-sheet panel boxes land inside
+the safe margin, and a page count that differs from the layout sheet. All
+print numbers and the colour space note are data in `spec/print_rules.json`;
+Jermont changes only that JSON. `python scripts/print_check.py --rules-only`
+checks the rule files with no page images and runs inside the existing gate,
+so the gate stays at 15 checks.
+
 ## What the check does, and does not do
 
 `scripts/ci_check.py` checks integrity, merge markers and secret shapes on every
