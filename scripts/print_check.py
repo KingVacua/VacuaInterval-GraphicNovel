@@ -1059,6 +1059,94 @@ def spread_check_lines(root):
     return False, ["Error: spread check failed"]
 
 
+def build_pdf_lines(root):
+    """Run the PDF build and return (ok, output_lines)."""
+    script = SCRIPT_DIR / "build_pdf.py"
+    if not script.is_file():
+        return False, ["Error: scripts/build_pdf.py is missing"]
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script)],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return False, ["Error: PDF build timed out"]
+    except OSError as exc:
+        return False, [
+            "Error: PDF build could not run: "
+            f"{exc.strerror or 'cannot run'}"
+        ]
+    lines = [
+        line.strip()
+        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
+        if line.strip()
+    ]
+    if result.returncode == 0:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("pages written)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: PDF build failed: {lines[-1]}"]
+    return False, ["Error: PDF build failed"]
+
+
+def pdf_check_lines(root):
+    """Run the PDF check and return (ok, output_lines)."""
+    script = SCRIPT_DIR / "pdf_check.py"
+    if not script.is_file():
+        return False, ["Error: scripts/pdf_check.py is missing"]
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script)],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return False, ["Error: PDF check timed out"]
+    except OSError as exc:
+        return False, [
+            "Error: PDF check could not run: "
+            f"{exc.strerror or 'cannot run'}"
+        ]
+    lines = [
+        line.strip()
+        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
+        if line.strip()
+    ]
+    if result.returncode == 0:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("0 problems)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: PDF check failed: {lines[-1]}"]
+    return False, ["Error: PDF check failed"]
+
+
 def print_usage():
     print(
         "Usage: python scripts/print_check.py <page-image-or-folder>\n"
@@ -1106,6 +1194,20 @@ def main(argv=None):
                     print(line)
                 return 1
             for line in spread_lines:
+                print(line)
+            build_ok, build_lines = build_pdf_lines(root)
+            if not build_ok:
+                for line in build_lines:
+                    print(line)
+                return 1
+            for line in build_lines:
+                print(line)
+            pdf_ok, pdf_lines = pdf_check_lines(root)
+            if not pdf_ok:
+                for line in pdf_lines:
+                    print(line)
+                return 1
+            for line in pdf_lines:
                 print(line)
             print("OK: print rules passed (no page images checked)")
             return 0
