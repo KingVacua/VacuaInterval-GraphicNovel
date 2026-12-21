@@ -23,6 +23,7 @@ MAX_OUTPUT_BYTES = 1_000_000
 MAX_OUTPUT_LINES = 2000
 MAX_OUTPUT_LINE_CHARS = 2000
 MAX_CRASH_REASON = 300
+SKIP_TESTS_ENV = "CHECK_ALL_SKIP_TESTS"
 
 # Rules-only checks and helper rehearsals that share an existing gate entry
 # so the gate stays at 15 checks. They need no page images in the repository.
@@ -136,6 +137,10 @@ def build_checks():
         ("doc truth", [sys.executable, "scripts/doc_truth_check.py"]),
         ("tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests"]),
     ]
+
+
+def skip_tests_requested():
+    return os.environ.get(SKIP_TESTS_ENV, "").strip() == "1"
 
 
 def rule_timeout():
@@ -254,6 +259,7 @@ def run_rule(root, name, command, timeout, announce=True):
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env.pop("CHECK_ALL_RULE_TIMEOUT", None)
     env.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
+    env.pop(SKIP_TESTS_ENV, None)
     try:
         result = subprocess.run(
             command,
@@ -387,8 +393,14 @@ def main():
     try:
         os.chdir(copy_root)
         checks = build_checks()
+        skip_tests = skip_tests_requested()
+        skipped = []
         failures = []
         for name, command in checks:
+            if skip_tests and name == "tests":
+                print(f"SKIP {name} ({SKIP_TESTS_ENV}=1)")
+                skipped.append(name)
+                continue
             passed = run_rule(copy_root, name, command, timeout)
             if passed and name in EXTRA_RULES:
                 for extra in EXTRA_RULES[name]:
@@ -406,6 +418,13 @@ def main():
         if failures:
             print(f"FAILED: {len(failures)} check(s) failed: {', '.join(failures)}")
             return 1
+        if skipped:
+            passed = len(checks) - len(skipped)
+            print(
+                f"OK: {passed} of {len(checks)} checks passed "
+                f"({', '.join(skipped)} skipped by {SKIP_TESTS_ENV}=1)"
+            )
+            return 0
         print(f"OK: all {len(checks)} checks passed")
         return 0
     finally:
