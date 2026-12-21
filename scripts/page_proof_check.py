@@ -19,6 +19,7 @@ refuses prints one plain Error line and exits 1.
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -32,12 +33,26 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import page_proof  # noqa: E402
 
-FRAME_RE = re.compile(r'class="panel-frame"')
+FRAME_RE = re.compile(r'<rect class="panel-frame"')
 PROOF_TIMEOUT = 120
 
 
 def plain_text(value):
     return page_proof.plain_text(value)
+
+
+def copy_proof_inputs(root, work):
+    """Copy only the validated proof inputs into the throwaway child root."""
+    root = Path(root)
+    spec_dst = work / "spec"
+    spec_dst.mkdir(parents=True)
+    for name in ("print_rules.json", "panel_rules.json"):
+        shutil.copyfile(root / "spec" / name, spec_dst / name)
+    script_src = root / "script" / page_proof.DEFAULT_ISSUE / "script.md"
+    if script_src.is_file() and not script_src.is_symlink():
+        script_folder = work / "script" / page_proof.DEFAULT_ISSUE
+        script_folder.mkdir(parents=True)
+        shutil.copyfile(script_src, script_folder / "script.md")
 
 
 def run_proof_child(root, issue, output_dir):
@@ -46,6 +61,14 @@ def run_proof_child(root, issue, output_dir):
         return 1, "Error: scripts/page_proof.py is missing"
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    root_path = Path(root)
+    output_path = Path(output_dir)
+    try:
+        shown_output = output_path.resolve().relative_to(
+            root_path.resolve()
+        ).as_posix()
+    except (OSError, ValueError):
+        shown_output = output_path.as_posix()
     try:
         result = subprocess.run(
             [
@@ -54,7 +77,7 @@ def run_proof_child(root, issue, output_dir):
                 "--issue",
                 issue,
                 "--output",
-                str(output_dir),
+                shown_output,
             ],
             cwd=root,
             env=env,
@@ -97,9 +120,19 @@ def check_proofs(root):
     total_panels = sum(len(page["panels"]) for page in proof_pages)
     errors = []
     with tempfile.TemporaryDirectory(prefix="page-proof-check-") as tmp:
-        output_dir = Path(tmp)
+        work = Path(tmp) / "repo"
+        work.mkdir()
+        try:
+            copy_proof_inputs(root, work)
+        except OSError as exc:
+            return total_pages, total_panels, 1, [
+                "Error: page proof check cannot copy inputs: "
+                f"{plain_text(exc.strerror or 'copy failed')}"
+            ]
+        output_dir = work / "proofs" / page_proof.DEFAULT_ISSUE
+        output_dir.mkdir(parents=True)
         code, message = run_proof_child(
-            root, page_proof.DEFAULT_ISSUE, output_dir
+            work, page_proof.DEFAULT_ISSUE, output_dir
         )
         if code != 0:
             return total_pages, total_panels, 1, [message]
