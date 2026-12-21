@@ -15,6 +15,7 @@ REHEARSAL = REPO / "scripts" / "book_rehearsal.py"
 REHEARSAL_NAME = "book_rehearsal_under_test"
 
 STEPS = (
+    "continuity check",
     "page plan",
     "script check",
     "panel spec",
@@ -148,7 +149,7 @@ class TestBookRehearsal(unittest.TestCase):
         )
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 11 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 12 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
@@ -185,6 +186,32 @@ class TestBookRehearsal(unittest.TestCase):
                 self.assertNotIn("Traceback", text)
                 self.assertNotIn("network use is blocked", text)
                 self.assert_tmp_removed()
+
+    def test_continuity_break_names_duplicate_and_role_gap(self):
+        info = self.module.BREAKS["continuity"]
+        self.assertEqual(info["step"], "continuity check")
+        self.assertEqual(
+            info["needle"],
+            "Error: TestAlpha also appears as Test-Alpha in "
+            "script/issue-02/script.md:9. Pick one spelling.",
+        )
+        result = self.run_rehearsal("--break", "continuity")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL continuity check", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'continuity' refused by continuity check",
+            result.stdout,
+        )
+        self.assertIn(info["needle"], result.stdout)
+        self.assertIn(
+            "Warning: TestPilot has no role in script/issue-02/script.md. "
+            "Other issues give it pilot.",
+            result.stdout,
+        )
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
 
     def test_spec_drift_break_is_caught_by_spec_drift_step(self):
         spec_drift = self.module.BREAKS["spec-drift"]

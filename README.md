@@ -76,6 +76,29 @@ A clean repo prints `ok (0 files checked, 0 pointers found, 0 types not covered)
 and exits 0. The check runs inside the existing print check and book rehearsal,
 so the gate stays at 15 checks. See [docs/audits/lfs-check.md](docs/audits/lfs-check.md).
 
+## Continuity check for names
+
+Run `python scripts/continuity_check.py` to read every
+`script/issue-NN/script.md` and build one table of named people, places and
+things. A name spelled two ways across issues -- differing only by case,
+spacing, hyphen or a small spelling edit -- refuses with one plain line and
+exit 1:
+`Error: <name> also appears as <other name> in <file>:<line>. Pick one spelling.`
+A name that has a role in one issue and appears with no role in another issue
+prints one plain warning and exits 0:
+`Warning: <name> has no role in <file>. Other issues give it <role>.`
+A clean repo prints `ok (N names checked, 0 duplicates, 0 role gaps)` and exits
+0. The check reports only, never edits a script and never decides which
+spelling is right. Canon reference names are left to the canon reference
+check. It runs inside the panel art gate entry, so the gate stays at 15 checks.
+See [docs/audits/continuity.md](docs/audits/continuity.md).
+
+Run `python scripts/book_rehearsal.py --break continuity` to add a second fake
+issue with a hyphen spelling of one name and a repeated name with no role. The
+continuity check step runs first and refuses it with both the `Error:` and
+`Warning:` lines above. The `panel art` gate entry runs this check beside the
+other book checks, so the gate stays at 15 checks.
+
 Run `python scripts/spec_drift_check.py` to check that `spec/panel_rules.json` and `spec/print_rules.json` agree; it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/spec-drift.md](docs/audits/spec-drift.md).
 
 Run `python scripts/page_plan_check.py` to refuse repeated or skipped page and panel numbers, a panel with no script id, two panels with one script id, and a panel size that does not fit its page under `spec/print_rules.json`; a missing or empty `script/` folder prints `ok (0 pages, 0 panels checked)`, and it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/page-plan.md](docs/audits/page-plan.md).
@@ -100,10 +123,10 @@ is not an extra gate check, so the gate stays at 15 checks.
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
-folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: page plan,
-script check, panel spec, dialogue budget, LFS check, print check, lettering
-check, spec drift, canon reference check, `issue_ready.py` and the EPUB access
-check. It creates a
+folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: continuity
+check, page plan, script check, panel spec, dialogue budget, LFS check, print
+check, lettering check, spec drift, canon reference check, `issue_ready.py`
+and the EPUB access check. It creates a
 script, a layout sheet, lettering that fits, page images at the print rules
 size and ppi, fake panel images, a fake EPUB and a local canon fixture in the
 temp folder. It prints one `PASS` or `FAIL` line per step and the EPUB access
@@ -114,7 +137,8 @@ Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
-`unknown-canon-name`, `epub-access`, `page-art`, `lfs` and `empty-repo`.
+`unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity` and
+`empty-repo`.
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See
