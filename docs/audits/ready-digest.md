@@ -63,15 +63,36 @@ references, canon and backup. An issue whose first missing item comes later in
 that list is closer to ready. A ready issue is closest. Ties go to the lower
 issue number.
 
-## Refusals and exit codes
+## Empty state and exit codes
 
-The digest exits 0 when it prints the table, even when an issue is not ready.
-It exits 1 with one plain `Error:` line and no table for these cases:
+The digest exits 0 when it prints the digest, even when an issue is not ready
+or when `pages/`, `script/` or an issue folder is missing or empty. In that
+state it prints a plain line for each thing missing, then the counts. The real
+repository today has no `pages/` folder and no issue folders under `script/`,
+so it prints exactly:
 
-- Missing `pages/` folder: `Error: pages/: folder is missing`
+```text
+No pages yet.
+No script yet.
+
+Pages with art: 0
+Pages without art: 0
+Panels without a script id: 0
+```
+
+When issue scripts exist but `pages/` is missing, the digest prints
+`No pages yet.` with the issue table and counts. When `script/` is missing or
+has no issue scripts, it prints `No script yet.` with the zero counts. No table
+or summary is printed when there are no issue scripts.
+
+It exits 1 with one plain `Error:` line and no table for a real fault:
+
+- Broken page plan:
+  `Error: script/issue-01/script.md: page 1 is repeated.`
+- Unreadable script file:
+  `Error: script/issue-01/script.md: cannot read: permission denied`
 - Unsupported file in an issue folder:
   `Error: pages/issue-01/notes.txt: unsupported file in issue folder`
-- Empty issue list: `Error: issue list is empty: no issue folders under script/`
 - A bad option, a path outside the repository, or a digest file it cannot
   write.
 
@@ -103,7 +124,8 @@ not a separate gate check and `scripts/check_all.py` stays at 15 checks. The
 existing test step runs the ready digest tests. They cover the ready,
 not-ready and unknown tables, page counts as found/expected and canon names
 carried into the table, the summary counts and closest issue, both page and
-script unsupported-file refusals, the missing `pages/` refusal, the empty
-issue list refusal, `--write`, bad arguments, and the workflow shape.
+script unsupported-file refusals, the empty and missing pages and script
+states with exit 0, the broken page plan and unreadable script file refusals,
+`--write`, bad arguments, and the workflow shape.
 
 Run the full gate with `python scripts/check_all.py`.

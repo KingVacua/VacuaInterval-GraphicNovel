@@ -261,6 +261,36 @@ class TestPagePlanCheck(unittest.TestCase):
             sum("page_plan_check.py" in command for command in flat), 1
         )
 
+    def test_empty_or_missing_script_passes_with_zero_counts(self):
+        shutil.rmtree(self.root / "script" / "issue-01")
+        result = self.run_check()
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertEqual(result.stdout.strip(), "ok (0 pages, 0 panels checked)")
+        self.assertNotIn("Error:", result.stdout)
+        shutil.rmtree(self.root / "script")
+        result = self.run_check()
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertEqual(result.stdout.strip(), "ok (0 pages, 0 panels checked)")
+        self.assertNotIn("Error:", result.stdout)
+
+    def test_unreadable_script_file_refuses_with_plain_line(self):
+        self.write_plan(CLEAN_PLAN)
+        script = self.root / "script" / "issue-01" / "script.md"
+        script.chmod(0)
+        result = self.run_check()
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertNotIn("Traceback", text)
+        lines = [line for line in result.stdout.splitlines() if line.strip()]
+        self.assertEqual(len(lines), 1, result.stdout)
+        self.assertTrue(lines[0].startswith("Error: "), result.stdout)
+        self.assertIn("cannot read: permission denied", lines[0])
+
     def test_bad_arguments_and_missing_rules_fail_plainly(self):
         help_result = self.run_check(REPO, "--help")
         self.assertEqual(help_result.returncode, 0, help_result.stdout)

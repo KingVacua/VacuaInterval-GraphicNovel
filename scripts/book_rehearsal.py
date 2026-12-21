@@ -18,9 +18,12 @@ the temp folder. It makes no network calls.
 
 Without --break it exits 0 only when every step passes, and 1 when any step
 fails. With --break it breaks one realistic thing and expects the matching step
-to refuse it with the existing wording. It prints the step that caught the
-break and exits 0 only when that is the matching step. It exits 1 when the
-break is not caught by the matching step or when the arguments are bad.
+to refuse it with the existing wording. The empty-repo break empties the fake
+book's pages and script folders and proves the digest and the page plan check
+both report the plain empty state instead of an error. It prints the step that
+caught the break and exits 0 only when that is the matching step. It exits 1
+when the break is not caught by the matching step or when the arguments are
+bad.
 """
 import hashlib
 import json
@@ -186,6 +189,11 @@ BREAKS = {
         "needle": "page 1 has no art in the EPUB.",
         "text": "one page in the fake EPUB has its art removed",
     },
+    "empty-repo": {
+        "step": "empty state",
+        "needle": "No pages yet.",
+        "text": "the fake book has no pages and no script",
+    },
 }
 
 BREAK_ALIASES = {
@@ -332,7 +340,9 @@ def print_usage():
         "fixture and makes no network calls.\n"
         "\n"
         "  --break <step>  break one thing and expect the matching step to\n"
-        "                  refuse it. Exits 0 only when that step catches it.\n"
+        "                  refuse it, or use empty-repo for the plain empty\n"
+        "                  state check. Exits 0 only when that step catches it\n"
+        "                  or the empty state is reported.\n"
         "\n"
         "Break names:\n"
         f"  {break_list_text()}\n"
@@ -805,6 +815,22 @@ def break_epub_access(root, _env, _canon_archive):
     temp.replace(path)
 
 
+def break_empty_repo(root, _env, _canon_archive):
+    pages = root / "pages"
+    if pages.exists():
+        if pages.is_dir() and not pages.is_symlink():
+            shutil.rmtree(pages)
+        else:
+            pages.unlink()
+    script = root / "script"
+    if script.is_dir():
+        for child in script.iterdir():
+            if child.is_dir() and not child.is_symlink():
+                shutil.rmtree(child)
+            else:
+                child.unlink()
+
+
 def break_page_art(root, _env, _canon_archive):
     path = root / "build" / "unacceptable.epub"
     if not path.is_file():
@@ -1028,6 +1054,59 @@ def first_failure(results):
     return None
 
 
+def run_empty_repo_break(root, env):
+    break_empty_repo(root, env, root / ".rehearsal-canon.zip")
+    plan_code, plan_text = run_child(
+        root, env, ["scripts/page_plan_check.py"]
+    )
+    digest_code, digest_text = run_child(
+        root, env, ["scripts/ready_digest.py"]
+    )
+    plan_lines = clean_lines(plan_text, root)
+    digest_lines = clean_lines(digest_text, root)
+    plan_line = next(
+        (line for line in plan_lines if line.startswith("ok (")), ""
+    )
+    plan_ok = (
+        plan_code == 0
+        and plan_line == "ok (0 pages, 0 panels checked)"
+        and not any(line.startswith("Error:") for line in plan_lines)
+    )
+    digest_ok = (
+        digest_code == 0
+        and "No pages yet." in digest_lines
+        and "No script yet." in digest_lines
+        and "Pages with art: 0" in digest_lines
+        and "Pages without art: 0" in digest_lines
+        and "Panels without a script id: 0" in digest_lines
+        and not any(line.startswith("Error:") for line in digest_lines)
+    )
+    print(f"{'PASS' if plan_ok else 'FAIL'} empty state page plan")
+    if plan_ok:
+        print(plan_line)
+    else:
+        for line in plan_lines[:3]:
+            print(f"  {line}")
+    print(f"{'PASS' if digest_ok else 'FAIL'} empty state digest")
+    if digest_ok:
+        for line in digest_lines:
+            print(line)
+    else:
+        for line in digest_lines[:3]:
+            print(f"  {line}")
+    if plan_ok and digest_ok:
+        print(
+            "OK: break 'empty-repo' reported the empty state in digest "
+            "and page plan"
+        )
+        return 0
+    print(
+        "Error: break 'empty-repo' did not report the empty state in "
+        "digest and page plan"
+    )
+    return 1
+
+
 def run_rehearsal(break_name):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
@@ -1035,6 +1114,8 @@ def run_rehearsal(break_name):
         env = base_env(root, root / ".rehearsal-canon.zip")
         canon_archive = build_fixture(root, env)
         env = base_env(root, canon_archive)
+        if break_name == "empty-repo":
+            return run_empty_repo_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env)

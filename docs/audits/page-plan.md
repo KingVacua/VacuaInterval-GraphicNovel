@@ -16,11 +16,16 @@ Run the check from the repository root with:
 
 `python scripts/page_plan_check.py`
 
-It exits 0 only when the plan passes and prints one line in the form
+It exits 0 when the plan passes and prints one line in the form
 `ok (N pages, N panels checked)`. The real repository has no issue folders
 under `script/` today, so the real page plan prints:
 
 `ok (0 pages, 0 panels checked)`
+
+A missing or empty `script/` folder, or issue folders with no script text, is
+an empty plan and prints the same `ok (0 pages, 0 panels checked)` line with
+exit 0. A real page plan mistake in a script that exists still refuses with
+its `FAIL:` line and exit 1.
 
 | Risk | Result | What was found or fixed |
 | --- | --- | --- |
@@ -29,7 +34,7 @@ under `script/` today, so the real page plan prints:
 | A panel has no script id | fixed | A panel heading with no number, such as `### Panel`, prints `FAIL: script/issue-01/script.md: page 1 has a panel with no script id.` |
 | Two panels share one script id | fixed | Each panel gets its script id in reading order, such as `p01`. A repeated panel keeps the same id and prints `FAIL: script/issue-01/script.md: page 1 panel 1 shares script id p01 with another panel.` |
 | A panel size does not fit its page under the print rules | fixed | Each panel size comes from `scripts/panel_spec.py` and is checked with the existing `print_check.image_warnings` size cap code from `spec/print_rules.json`. A size over the page cap prints a plain `FAIL:` line naming the page, panel, id, size and cap. |
-| Bad input is refused plainly | fixed | A missing, symlinked, unreadable or invalid rule file or script, a bad option and a missing `script.md` print one plain `Error:` line and exit 1. No traceback is shown. |
+| Bad input is refused plainly | fixed | A missing, symlinked, unreadable or invalid rule file or script, a bad option and a missing `script.md` in a non-empty issue folder print one plain `Error:` line and exit 1. A missing or empty `script/` folder is the plain empty state instead. No traceback is shown. |
 
 ## Ready digest counts
 
@@ -43,8 +48,10 @@ Panels without a script id: 0
 ```
 
 A planned page counts as having art when `pages/<issue>/page-NN.png` or
-`page-NN.jpg` exists for its page number. The digest still refuses a missing
-`pages/` folder and an empty issue list.
+`page-NN.jpg` exists for its page number. When `pages/` or `script/` is
+missing or empty, the digest prints `No pages yet.` and `No script yet.` as
+plain lines with the zero counts and exits 0. A broken page plan or an
+unreadable file still refuses.
 
 ## Gate and wiring
 
@@ -61,11 +68,14 @@ The book rehearsal runs the page plan check as its first step and adds
 `--break page-plan`. That break duplicates the `## Page 1` heading in the fake
 script, so the page plan check prints
 `FAIL: script/issue-01/script.md: page 1 is repeated.` and the rehearsal prints
-`CAUGHT: break 'page-plan' refused by page plan`. Every existing break still
-works and the clean run passes all 10 steps.
+`CAUGHT: break 'page-plan' refused by page plan`. The rehearsal also adds
+`--break empty-repo`, which empties the fake book's pages and script folders
+and proves the digest and the page plan check both report the plain empty
+state. Every existing break still works and the clean run passes all 10 steps.
 
 The tests under `tests/` cover the real page plan line, the clean plan counts,
-each refusal line, a print rule change that makes a panel size too large, no
-network with a socket guard, bad input, and the 15 check gate.
+the empty and missing script state, each refusal line, an unreadable script
+file, a print rule change that makes a panel size too large, no network with a
+socket guard, bad input, and the 15 check gate.
 
 Run the full gate with `python scripts/check_all.py`.

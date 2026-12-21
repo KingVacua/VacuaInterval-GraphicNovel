@@ -385,11 +385,81 @@ class TestReadyDigest(unittest.TestCase):
         self.assertIn("Pages without art: 1", lines)
         self.assertIn("Panels without a script id: 1", lines)
 
-    def test_refuses_missing_pages_folder(self):
+    def test_missing_pages_folder_reports_empty_state(self):
         root, archive = self.make_repo()
         shutil.rmtree(root / "pages")
         result = self.run_digest(root, archive=archive)
-        self.assert_refused(result, "pages/: folder is missing")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        lines = self.lines(result)
+        self.assertIn("No pages yet.", lines)
+        self.assertIn("Pages with art: 0", lines)
+        self.assertIn("Pages without art: 1", lines)
+        self.assertIn("Panels without a script id: 0", lines)
+        self.assertNotIn("Error:", result.stdout)
+        self.assertNotIn("Traceback", text)
+
+    def test_empty_repo_prints_plain_lines_and_exits_zero(self):
+        root, archive = self.make_repo()
+        shutil.rmtree(root / "pages")
+        shutil.rmtree(root / "script" / "issue-01")
+        expected = (
+            "No pages yet.\n"
+            "No script yet.\n"
+            "\n"
+            "Pages with art: 0\n"
+            "Pages without art: 0\n"
+            "Panels without a script id: 0\n"
+        )
+        for label, remove_script in (("empty script", False), ("missing script", True)):
+            with self.subTest(state=label):
+                if remove_script:
+                    shutil.rmtree(root / "script")
+                result = self.run_digest(root, archive=archive)
+                text = result.stdout + result.stderr
+                self.assertEqual(result.returncode, 0, text)
+                self.assertEqual(result.stderr, "", text)
+                self.assertEqual(result.stdout, expected)
+                self.assertNotIn("Error:", result.stdout)
+                self.assertNotIn("Traceback", text)
+                self.assertNotIn("| Issue |", result.stdout)
+                if remove_script:
+                    (root / "script").mkdir()
+
+    def test_broken_page_plan_refuses_with_plain_line(self):
+        root, archive = self.make_repo()
+        script = root / "script" / "issue-01" / "script.md"
+        text = script.read_text(encoding="utf-8")
+        script.write_text(
+            text.replace("## Page 1\n", "## Page 1\n\n## Page 1\n", 1),
+            encoding="utf-8",
+        )
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertNotIn("Traceback", text)
+        lines = self.lines(result)
+        self.assertEqual(len(lines), 1, result.stdout)
+        self.assertTrue(lines[0].startswith("Error: "), result.stdout)
+        self.assertIn("script/issue-01/script.md: page 1 is repeated.", lines[0])
+        self.assertNotIn("| Issue |", result.stdout)
+
+    def test_unreadable_script_file_refuses_with_plain_line(self):
+        root, archive = self.make_repo()
+        script = root / "script" / "issue-01" / "script.md"
+        script.chmod(0)
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertNotIn("Traceback", text)
+        lines = self.lines(result)
+        self.assertEqual(len(lines), 1, result.stdout)
+        self.assertTrue(lines[0].startswith("Error: "), result.stdout)
+        self.assertIn("cannot read: permission denied", lines[0])
+        self.assertNotIn("| Issue |", result.stdout)
 
     def test_refuses_unsupported_file_in_issue_folder(self):
         root, archive = self.make_repo()
@@ -408,11 +478,21 @@ class TestReadyDigest(unittest.TestCase):
         self.assert_refused(result, "script/issue-01/notes.txt")
         self.assertIn("unsupported file", result.stdout)
 
-    def test_refuses_empty_issue_list(self):
+    def test_empty_issue_list_reports_empty_state(self):
         root, archive = self.make_repo()
         shutil.rmtree(root / "script" / "issue-01")
         result = self.run_digest(root, archive=archive)
-        self.assert_refused(result, "issue list is empty")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        lines = self.lines(result)
+        self.assertIn("No script yet.", lines)
+        self.assertIn("Pages with art: 0", lines)
+        self.assertIn("Pages without art: 0", lines)
+        self.assertIn("Panels without a script id: 0", lines)
+        self.assertNotIn("Error:", result.stdout)
+        self.assertNotIn("| Issue |", result.stdout)
+        self.assertNotIn("Traceback", text)
 
     def test_help_and_bad_arguments(self):
         root, archive = self.make_repo()

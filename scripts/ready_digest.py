@@ -13,10 +13,11 @@ the page image names under pages/<issue>/. A summary line gives the ready
 count and names the issue closest to ready.
 
 It makes no network calls and prints no token, secret or personal name.
-It exits 0 when it prints the digest, even when an issue is not ready. It
-prints one plain Error line and exits 1 when pages/ is missing, when an issue
-folder holds an unsupported file, when the issue list is empty, or when the
-request is refused.
+It exits 0 when it prints the digest, even when an issue is not ready or when
+pages/ or script/ is missing or empty. In that empty state it prints plain
+lines such as 'No pages yet.' and 'No script yet.' plus the counts. It prints
+one plain Error line and exits 1 for a real fault, such as an unreadable file,
+a broken page plan, an unsupported file or a refused request.
 """
 import os
 import re
@@ -162,7 +163,8 @@ def print_usage():
         "  --write <path>  also write the digest to a file inside the repo\n"
         "\n"
         "The tool calls scripts/issue_ready.py --all and makes no network\n"
-        "calls. Exit 0 when the digest prints; exit 1 on a refusal.\n"
+        "calls. Exit 0 when the digest prints, including when pages/ or\n"
+        "script/ is missing or empty; exit 1 on a refusal.\n"
     )
 
 
@@ -176,11 +178,83 @@ def check_pages(root):
         raise DigestError("pages/: path is outside the repository")
     path = root / rel
     if not path.exists():
-        raise DigestError("pages/: folder is missing")
+        return False
     if not path.is_dir():
         raise DigestError("pages/: not a folder")
     if is_unreadable_dir(path):
         raise DigestError("pages/: cannot read folder: permission denied")
+    return True
+
+
+def scan_script_state(root):
+    """Return the issue folders and which ones hold a script.md file."""
+    rel = Path("script")
+    if has_symlink_component(root, rel):
+        raise DigestError(
+            "script/: path is a symlink; refusing to read outside the repo"
+        )
+    if not is_within(root, root / rel):
+        raise DigestError("script/: path is outside the repository")
+    path = root / rel
+    if not path.exists():
+        return {
+            "missing": True,
+            "issue_folders": [],
+            "scripted": [],
+            "missing_scripts": [],
+        }
+    if not path.is_dir():
+        raise DigestError("script/: not a folder")
+    if is_unreadable_dir(path):
+        raise DigestError("script/: cannot read folder: permission denied")
+    try:
+        entries = sorted(path.iterdir(), key=lambda item: item.name)
+    except OSError as exc:
+        raise DigestError(
+            f"script/: cannot read folder: {exc.strerror or 'cannot read'}"
+        ) from None
+    issue_folders = []
+    scripted = []
+    missing_scripts = []
+    for entry in entries:
+        if entry.name.startswith(".") or not entry.is_dir():
+            continue
+        issue_folders.append(entry.name)
+        script_path = path / entry.name / "script.md"
+        if script_path.is_file():
+            scripted.append(entry.name)
+        else:
+            missing_scripts.append(entry.name)
+    return {
+        "missing": False,
+        "issue_folders": issue_folders,
+        "scripted": scripted,
+        "missing_scripts": missing_scripts,
+    }
+
+
+def count_page_images(root, pages_present):
+    if not pages_present:
+        return 0
+    pages = root / "pages"
+    total = 0
+    try:
+        for entry in sorted(pages.iterdir(), key=lambda item: item.name):
+            if entry.name == ".gitkeep" or not entry.is_dir():
+                continue
+            for child in sorted(entry.iterdir(), key=lambda item: item.name):
+                if child.name == ".gitkeep":
+                    continue
+                if (
+                    child.is_file()
+                    and child.suffix.lower() in PAGE_EXTENSIONS
+                ):
+                    total += 1
+    except OSError as exc:
+        raise DigestError(
+            f"pages/: cannot read folder: {exc.strerror or 'cannot read'}"
+        ) from None
+    return total
 
 
 def issue_ready_script(root):
@@ -381,7 +455,7 @@ def read_issue_details(root, issue_id):
     return {"pages": pages, "canon": canon}
 
 
-def check_issue_folders(root):
+def check_issue_folders(root, pages_present=True):
     script_dir = root / "script"
     if (
         script_dir.exists()
@@ -431,6 +505,8 @@ def check_issue_folders(root):
                 raise DigestError(
                     f"{rel.as_posix()}: unsupported file in issue folder"
                 )
+    if not pages_present:
+        return
     pages = root / "pages"
     try:
         page_entries = sorted(pages.iterdir(), key=lambda path: path.name)
@@ -540,14 +616,33 @@ def closest_row(rows):
 
 
 def build_digest(root):
-    check_pages(root)
-    rows = read_issue_rows(root)
-    check_issue_folders(root)
-    try:
-        plans = load_issue_plans(root)
-    except PlanError as exc:
-        raise DigestError(str(exc)) from None
+    pages_present = check_pages(root)
+    script_state = scan_script_state(root)
+    check_issue_folders(root, pages_present)
+    plans = []
+    if not script_state["missing"]:
+        try:
+            plans = load_issue_plans(root)
+        except PlanError as exc:
+            raise DigestError(str(exc)) from None
+        for plan in plans:
+            for failure in plan.get("failures", []):
+                message = failure
+                if message.startswith("FAIL: "):
+                    message = message[len("FAIL: "):]
+                if message.endswith("has a panel with no script id."):
+                    continue
+                raise DigestError(message)
     plans_by_issue = {plan["issue"]: plan for plan in plans}
+    rows = read_issue_rows(root) if script_state["scripted"] else []
+    state_lines = []
+    if count_page_images(root, pages_present) == 0:
+        state_lines.append("No pages yet.")
+    if not script_state["scripted"]:
+        state_lines.append("No script yet.")
+    else:
+        for folder in script_state["missing_scripts"]:
+            state_lines.append(f"No script yet for {folder}.")
     pages_with_art = 0
     pages_without_art = 0
     panels_without_id = 0
@@ -575,35 +670,41 @@ def build_digest(root):
             for panel in page.get("panels", []):
                 if not panel.get("script_id"):
                     panels_without_id += 1
-    lines = list(TABLE_HEADER)
-    for row in rows:
-        lines.append(
-            f"| {cell_text(row['id'])} | {row['status']} | "
-            f"{cell_text(row['page_count'])} | {cell_text(row['canon'])} | "
-            f"{cell_text(row['first'])} | {cell_text(row['pages'])} |"
-        )
-    ready_count = sum(1 for row in rows if row["status"] == "yes")
-    closest = closest_row(rows)
-    if closest["status"] == "yes":
-        detail = f"{closest['id']} (ready)"
-    elif closest["status"] == "unknown":
-        detail = (
-            f"{closest['id']} (first unknown is {cell_text(closest['first'])})"
-        )
-    else:
-        detail = (
-            f"{closest['id']} (first missing is {cell_text(closest['first'])})"
-        )
-    summary = (
-        f"Summary: {ready_count} of {len(rows)} issues ready; "
-        f"closest to ready: {detail}"
-    )
-    lines.append("")
+    lines = list(state_lines)
+    if rows:
+        lines.extend(TABLE_HEADER)
+        for row in rows:
+            lines.append(
+                f"| {cell_text(row['id'])} | {row['status']} | "
+                f"{cell_text(row['page_count'])} | {cell_text(row['canon'])} | "
+                f"{cell_text(row['first'])} | {cell_text(row['pages'])} |"
+            )
+    if rows or state_lines:
+        lines.append("")
     lines.append(f"Pages with art: {pages_with_art}")
     lines.append(f"Pages without art: {pages_without_art}")
     lines.append(f"Panels without a script id: {panels_without_id}")
-    lines.append("")
-    lines.append(summary)
+    if rows:
+        ready_count = sum(1 for row in rows if row["status"] == "yes")
+        closest = closest_row(rows)
+        if closest["status"] == "yes":
+            detail = f"{closest['id']} (ready)"
+        elif closest["status"] == "unknown":
+            detail = (
+                f"{closest['id']} (first unknown is "
+                f"{cell_text(closest['first'])})"
+            )
+        else:
+            detail = (
+                f"{closest['id']} (first missing is "
+                f"{cell_text(closest['first'])})"
+            )
+        summary = (
+            f"Summary: {ready_count} of {len(rows)} issues ready; "
+            f"closest to ready: {detail}"
+        )
+        lines.append("")
+        lines.append(summary)
     return "\n".join(lines) + "\n"
 
 
