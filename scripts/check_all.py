@@ -34,7 +34,7 @@ EXTRA_RULES = {
             sys.executable,
             "scripts/book_rehearsal.py",
             "--break",
-            "epub-access",
+            "lettering",
         ],
     ],
 }
