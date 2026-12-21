@@ -138,6 +138,24 @@ for the real repository and compare the page SVG files and frame counts with
 the page plan. It prints one line: `ok (N pages, M panels, 0 gaps)`. It runs
 inside the existing print check, so the gate stays at 15 checks.
 
+## Proof sheet for an issue
+
+Run `python scripts/proof_sheet.py --issue 01` to build one contact sheet at
+`build/proof/issue-01/sheet.svg`. The default issue is 01. The sheet shows
+every page in reading order, several to a row, each page at a small readable
+size with a plain label above it such as `Page 3 — 4 panels — print ok`. Each
+page picture comes from `scripts/page_proof.py`, so the sheet uses the same
+print and panel numbers. A summary block at the top shows the issue, page
+count, total panels and one result line such as
+`ok (12 pages, 47 panels, 0 pages not ready)`.
+
+While there is no `script/issue-01/script.md`, the sheet still writes and
+prints the empty state: `ok (0 pages, 0 panels, 0 pages not ready)`. An unknown
+issue, missing script, page with no size, page count over the sheet limit, or
+build folder it cannot write prints one plain `Error:` line and exits 1. The
+print check calls the sheet, so a normal gate run covers it and the gate stays
+at 15 checks. See [docs/audits/proof-sheet.md](docs/audits/proof-sheet.md).
+
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
@@ -156,10 +174,13 @@ thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
 `unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity`,
-`page-proof` and `empty-repo`. Run `python scripts/book_rehearsal.py --break
-page-proof` to drop Page 1 Panel 2's size and expect the proof to refuse with
+`page-proof`, `proof-sheet` and `empty-repo`. Run
+`python scripts/book_rehearsal.py --break page-proof` to drop Page 1 Panel 2's
+size and expect the proof to refuse with
 `Error: script/issue-01/script.md: Page 1 Panel 2 has no size: shape 'no size'
-is not in spec/panel_rules.json.`
+is not in spec/panel_rules.json.` Run
+`python scripts/book_rehearsal.py --break proof-sheet` to drop the same size
+and expect the sheet to refuse with that same line.
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See
