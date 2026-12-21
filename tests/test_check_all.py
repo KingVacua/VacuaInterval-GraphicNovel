@@ -27,6 +27,7 @@ SCRIPT_NAMES = (
     "print_check.py",
     "spec_drift_check.py",
     "page_plan_check.py",
+    "continuity_check.py",
     "book_rehearsal.py",
     "lfs_check.py",
 )

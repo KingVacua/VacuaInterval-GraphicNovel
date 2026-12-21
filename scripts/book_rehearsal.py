@@ -11,9 +11,9 @@ README, and baseline into a temp folder. It creates one fake issue there with
 fake text only, a layout sheet, lettering that fits, two page images at the
 print rules size and ppi, fake panel images, a local canon archive and a
 matching local baseline entry. It builds a fake EPUB from that issue and then
-runs the real chain in order: page plan, script check, panel spec, dialogue
-budget, LFS check, print check, lettering check, spec drift, canon reference
-check, issue_ready.py and the EPUB access check. It prints one PASS or FAIL line per step and removes
+runs the real chain in order: continuity check, page plan, script check,
+panel spec, dialogue budget, LFS check, print check, lettering check, spec
+drift, canon reference check, issue_ready.py and the EPUB access check. It prints one PASS or FAIL line per step and removes
 the temp folder. It makes no network calls.
 
 Without --break it exits 0 only when every step passes, and 1 when any step
@@ -60,6 +60,7 @@ FIXTURE_LINE_TWO = "TEST FIXTURE ONLY fake line two."
 FIXTURE_LINE_THREE = "TEST FIXTURE ONLY fake line three."
 MAX_LINE_CHARS = 300
 
+STEP_CONTINUITY = "continuity check"
 STEP_PAGE_PLAN = "page plan"
 STEP_SCRIPT = "script check"
 STEP_PANEL = "panel spec"
@@ -72,6 +73,7 @@ STEP_CANON = "canon reference check"
 STEP_READY = "issue ready"
 STEP_EPUB_ACCESS = "epub access"
 STEPS = (
+    STEP_CONTINUITY,
     STEP_PAGE_PLAN,
     STEP_SCRIPT,
     STEP_PANEL,
@@ -117,6 +119,14 @@ BREAKS = {
             "Run git lfs pull."
         ),
         "text": "a page image is an unresolved Git LFS pointer",
+    },
+    "continuity": {
+        "step": STEP_CONTINUITY,
+        "needle": (
+            "Error: TestAlpha also appears as Test-Alpha in "
+            "script/issue-02/script.md:9. Pick one spelling."
+        ),
+        "text": "one name has two spellings and another has no role in issue 2",
     },
     "print-check": {
         "step": STEP_PRINT,
@@ -280,6 +290,22 @@ EMPTY_PANEL_TWO = """### Panel 2
 
 """
 
+CONTINUITY_SECOND_ISSUE = """# Issue 02: TEST FIXTURE ONLY - NOT STORY TEXT
+
+Status: script
+Page count: 0
+Canon references (character and faction IDs): none
+Game tie-in (class, ability, level), if any:
+
+## Summary
+TEST FIXTURE ONLY. Test-Alpha waits with TestPilot.
+
+## Continuity checks
+- [ ] Characters match Canon files
+- [ ] Timeline matches Canon timeline
+- [ ] New canon facts logged in CANON-CHANGELOG.md
+"""
+
 LETTERING_TEXT = """# Lettering: issue-01
 
 ## Page 1
@@ -343,9 +369,10 @@ def print_usage():
         "Usage: python scripts/book_rehearsal.py [--break <step>]\n"
         "\n"
         "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
-        "folder and run the real chain: page plan, script check, panel spec,\n"
-        "dialogue budget, LFS check, print check, lettering check, spec drift,\n"
-        "canon reference check, issue_ready.py and the EPUB access check. Print one PASS or\n"
+        "folder and run the real chain: continuity check, page plan, script\n"
+        "check, panel spec, dialogue budget, LFS check, print check,\n"
+        "lettering check, spec drift, canon reference check, issue_ready.py\n"
+        "and the EPUB access check. Print one PASS or\n"
         "FAIL line per step and remove the temp folder. It uses a local canon\n"
         "fixture and makes no network calls.\n"
         "\n"
@@ -754,6 +781,26 @@ def break_lfs(root, _env, _canon_archive):
     )
 
 
+def break_continuity(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    if FIXTURE_SUMMARY not in text:
+        raise RehearsalError(
+            "cannot break the fixture continuity: summary is missing"
+        )
+    patched = FIXTURE_SUMMARY + " TestAlpha waits. TestPilot (pilot) waits."
+    path.write_text(text.replace(FIXTURE_SUMMARY, patched, 1), encoding="utf-8")
+    second = root / "script" / "issue-02"
+    if second.exists():
+        raise RehearsalError(
+            "cannot break the fixture continuity: script/issue-02 exists"
+        )
+    second.mkdir()
+    (second / "script.md").write_text(
+        CONTINUITY_SECOND_ISSUE, encoding="utf-8"
+    )
+
+
 def break_lettering(root, _env, _canon_archive):
     path = root / "lettering" / f"{ISSUE}.md"
     text = path.read_text(encoding="utf-8")
@@ -894,6 +941,7 @@ BREAK_ACTIONS = {
     "panel-spec": break_panel_spec,
     "dialogue-budget": break_dialogue_budget,
     "lfs": break_lfs,
+    "continuity": break_continuity,
     "print-check": break_ppi,
     "bleed": break_bleed,
     "lettering": break_lettering,
@@ -907,6 +955,27 @@ BREAK_ACTIONS = {
     "epub-access": break_epub_access,
     "page-art": break_page_art,
 }
+
+
+def run_step_continuity(root, env):
+    code, text = run_child(root, env, ["scripts/continuity_check.py"])
+    lines = clean_lines(text, root)
+    ok = code == 0 and any(
+        line.startswith("ok (")
+        and "names checked" in line
+        and line.endswith("role gaps)")
+        for line in lines
+    )
+    if ok:
+        return True, []
+    details = [
+        line
+        for line in lines
+        if line.startswith("Error:") or line.startswith("Warning:")
+    ]
+    if details:
+        return False, details[:4]
+    return False, finding_lines(text, root)
 
 
 def run_step_page_plan(root, env):
@@ -1056,6 +1125,7 @@ def run_step_epub_access(root, env):
 
 
 STEP_RUNNERS = {
+    STEP_CONTINUITY: run_step_continuity,
     STEP_PAGE_PLAN: run_step_page_plan,
     STEP_SCRIPT: run_step_script,
     STEP_PANEL: run_step_panel,
