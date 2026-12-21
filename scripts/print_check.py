@@ -17,6 +17,7 @@ import os
 import re
 import stat
 import struct
+import subprocess
 import sys
 import zlib
 from pathlib import Path
@@ -929,6 +930,46 @@ def parse_args(argv):
     return {"path": paths[0], "sheet": sheet_arg}
 
 
+def page_proof_check_lines(root):
+    """Run the page proof check and return (ok, output_lines)."""
+    script = SCRIPT_DIR / "page_proof_check.py"
+    if not script.is_file():
+        return False, ["Error: scripts/page_proof_check.py is missing"]
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script)],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return False, ["Error: page proof check timed out"]
+    except OSError as exc:
+        return False, [
+            "Error: page proof check could not run: "
+            f"{exc.strerror or 'cannot run'}"
+        ]
+    lines = [
+        line.strip()
+        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
+        if line.strip()
+    ]
+    if result.returncode == 0:
+        ok_lines = [line for line in lines if line.startswith("ok (")]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: page proof check failed: {lines[-1]}"]
+    return False, ["Error: page proof check failed"]
+
+
 def print_usage():
     print(
         "Usage: python scripts/print_check.py <page-image-or-folder>\n"
@@ -956,6 +997,13 @@ def main(argv=None):
         panel_rules = load_panel_rules(root)
         print_rules = load_print_rules(root)
         if args.get("rules_only"):
+            proof_ok, proof_lines = page_proof_check_lines(root)
+            if not proof_ok:
+                for line in proof_lines:
+                    print(line)
+                return 1
+            for line in proof_lines:
+                print(line)
             print("OK: print rules passed (no page images checked)")
             return 0
 
@@ -1018,6 +1066,13 @@ def main(argv=None):
                     f"page count differs: {image_count} page image(s); "
                     f"sheet {sheet_label} says {sheet_count} page(s)"
                 )
+        proof_ok, proof_lines = page_proof_check_lines(root)
+        if not proof_ok:
+            for line in proof_lines:
+                print(line)
+            return 1
+        for line in proof_lines:
+            print(line)
         print(f"OK: print check passed for {len(page_paths)} page image(s)")
         return 0
     except PrintError as exc:
