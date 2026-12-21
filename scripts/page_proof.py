@@ -374,9 +374,7 @@ def build_model(root, issue=DEFAULT_ISSUE):
     text, shown = read_issue_script(root, issue)
     if text is None:
         return shown, [], [], print_rules, panel_rules
-    problems = panel_spec.validate_script_text(
-        Path(shown), text, check_page_count=True
-    )
+    problems = panel_spec.validate_script_text(Path(shown), text)
     if problems:
         raise ProofError(problems[0])
     plan_pages, failures = page_plan_check.parse_plan_text(shown, text)
