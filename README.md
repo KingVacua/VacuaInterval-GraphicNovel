@@ -130,8 +130,11 @@ frame holding the panel caption or first dialogue line, cut to fit. No picture
 and no text art is drawn. The `proofs/` folder is generated and is ignored by
 git, like `build/`. A clean run prints `ok (N pages, M panels, 0 gaps)`. A
 missing page, missing panel or panel with no size prints one plain `Error:`
-line naming the page and panel and exits 1. See
-[docs/audits/page-proof.md](docs/audits/page-proof.md).
+line naming the page and panel and exits 1. `--output` must stay inside the
+repository and must not use a symlink. A bad path, a read-only output folder
+or a script that changes during the run prints one plain `Error:` line and
+exits 1. See [docs/audits/page-proof.md](docs/audits/page-proof.md) and
+[docs/audits/proof-hardening.md](docs/audits/proof-hardening.md).
 
 Run `python scripts/page_proof_check.py` to run the proof into a temp folder
 for the real repository and compare the page SVG files and frame counts with
@@ -151,10 +154,12 @@ count, total panels and one result line such as
 
 While there is no `script/issue-01/script.md`, the sheet still writes and
 prints the empty state: `ok (0 pages, 0 panels, 0 pages not ready)`. An unknown
-issue, missing script, page with no size, page count over the sheet limit, or
-build folder it cannot write prints one plain `Error:` line and exits 1. The
+issue, missing script, page with no size, page count over the sheet limit,
+symlinked or read-only build path, or script that changes during the run
+prints one plain `Error:` line and exits 1. The
 print check calls the sheet, so a normal gate run covers it and the gate stays
-at 15 checks. See [docs/audits/proof-sheet.md](docs/audits/proof-sheet.md).
+at 15 checks. See [docs/audits/proof-sheet.md](docs/audits/proof-sheet.md) and
+[docs/audits/proof-hardening.md](docs/audits/proof-hardening.md).
 
 ## Book rehearsal
 
