@@ -24,15 +24,12 @@ plain line naming the file and what is wrong, and the exit code is 1.
 
 ## Gate wiring
 
-`scripts/check_all.py` keeps 15 checks. The existing `panel art` gate entry
-runs `scripts/book_rehearsal.py --break epub-access` beside the print rules
-check and the spec drift check, so a normal gate run covers the new check
-through the fake book. The existing `EPUB build` step in
+`scripts/check_all.py` keeps 15 checks. The existing `EPUB build` step in
 `.github/workflows/ci.yml` runs `python scripts/build_epub.py` and then
 `python scripts/epub_access_check.py build/unacceptable.epub`, so the built
 book is checked on every push and pull request. No other workflow changed.
 The EPUB access tests under `tests/` prove the gate still has 15 checks and
-both entry points stay wired.
+the workflow step stays wired.
 
 ## Tests and network
 
