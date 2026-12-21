@@ -6,13 +6,14 @@ Usage:
   python scripts/book_rehearsal.py --break <step>
   python scripts/book_rehearsal.py --help
 
-The rehearsal copies the repo's own scripts, rule files, issue template and
-baseline into a temp folder. It creates one fake issue there with fake text
-only, a layout sheet, lettering that fits, two page images at the print rules
-size and ppi, a local canon archive and a matching local baseline entry. It
-then runs the real chain in order: script check, panel
-spec, dialogue budget, print check, lettering check, spec drift, canon reference
-check and issue_ready.py. It prints one PASS or FAIL line per step and removes
+The rehearsal copies the repo's own scripts, rule files, issue template,
+README, and baseline into a temp folder. It creates one fake issue there with
+fake text only, a layout sheet, lettering that fits, two page images at the
+print rules size and ppi, fake panel images, a local canon archive and a
+matching local baseline entry. It builds a fake EPUB from that issue and then
+runs the real chain in order: script check, panel spec, dialogue budget, print
+check, lettering check, spec drift, canon reference check, issue_ready.py and
+the EPUB access check. It prints one PASS or FAIL line per step and removes
 the temp folder. It makes no network calls.
 
 Without --break it exits 0 only when every step passes, and 1 when any step
@@ -64,6 +65,7 @@ STEP_LETTERING = "lettering check"
 STEP_DRIFT = "spec drift"
 STEP_CANON = "canon reference check"
 STEP_READY = "issue ready"
+STEP_EPUB_ACCESS = "epub access"
 STEPS = (
     STEP_SCRIPT,
     STEP_PANEL,
@@ -73,6 +75,7 @@ STEPS = (
     STEP_DRIFT,
     STEP_CANON,
     STEP_READY,
+    STEP_EPUB_ACCESS,
 )
 
 # Break name -> {step that must catch it, wording substring, short description}.
@@ -165,6 +168,11 @@ BREAKS = {
             "docs/CANON-BASELINE.json"
         ),
         "text": "a canon name has no entry in the baseline",
+    },
+    "epub-access": {
+        "step": STEP_EPUB_ACCESS,
+        "needle": "OEBPS/images/panel-001.png has no alt text.",
+        "text": "one image in the fake EPUB has its alt text removed",
     },
 }
 
@@ -305,9 +313,9 @@ def print_usage():
         "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
         "folder and run the real chain: script check, panel spec, dialogue\n"
         "budget, print check, lettering check, spec drift, canon reference\n"
-        "check and issue_ready.py. Print one PASS or FAIL line per step and\n"
-        "remove the\n"
-        "temp folder. It uses a local canon fixture and makes no network calls.\n"
+        "check, issue_ready.py and the EPUB access check. Print one PASS or\n"
+        "FAIL line per step and remove the temp folder. It uses a local canon\n"
+        "fixture and makes no network calls.\n"
         "\n"
         "  --break <step>  break one thing and expect the matching step to\n"
         "                  refuse it. Exits 0 only when that step catches it.\n"
@@ -417,6 +425,7 @@ def copy_repo_parts(root):
     template_src = REPO / "script" / "_ISSUE_TEMPLATE.md"
     roles_src = REPO / "roles.json"
     baseline_src = REPO / BASELINE_REL
+    readme_src = REPO / "README.md"
     if not scripts_src.is_dir():
         raise RehearsalError("scripts/: folder is missing")
     if not spec_src.is_dir():
@@ -427,6 +436,8 @@ def copy_repo_parts(root):
         raise RehearsalError("roles.json is missing")
     if not baseline_src.is_file():
         raise RehearsalError("docs/CANON-BASELINE.json is missing")
+    if not readme_src.is_file():
+        raise RehearsalError("README.md is missing")
     shutil.copytree(
         scripts_src,
         root / "scripts",
@@ -436,6 +447,7 @@ def copy_repo_parts(root):
     shutil.copy2(roles_src, root / "roles.json")
     (root / "docs").mkdir()
     shutil.copy2(baseline_src, root / BASELINE_REL)
+    shutil.copy2(readme_src, root / "README.md")
     (root / "script").mkdir()
     shutil.copy2(template_src, root / "script" / "_ISSUE_TEMPLATE.md")
     (root / "panels").mkdir()
@@ -605,6 +617,19 @@ def build_fixture(root, env):
     pages_dir.mkdir(parents=True)
     (pages_dir / "page-01.png").write_bytes(page_bytes)
     (pages_dir / "page-02.png").write_bytes(page_bytes)
+    panels_dir = root / "panels" / ISSUE
+    panels_dir.mkdir(parents=True)
+    panel_bytes = png_bytes(64, 64)
+    for index in (1, 2, 3):
+        (panels_dir / f"{ISSUE}_p{index:02d}_inks.png").write_bytes(panel_bytes)
+    code, output = run_child(
+        root, env, ["scripts/build_epub.py"], timeout=60
+    )
+    if code != 0:
+        raise RehearsalError(
+            "cannot build the fixture EPUB: "
+            + (finding_lines(output, root) or ["build_epub.py failed"])[0]
+        )
     return canon_archive
 
 
@@ -707,7 +732,8 @@ def break_issue_ready(root, _env, _canon_archive):
 
 
 def break_missing_page(root, _env, _canon_archive):
-    (root / "pages" / ISSUE / "page-01.png").unlink()
+    path = root / "pages" / ISSUE / "page-01.png"
+    path.unlink()
 
 
 def break_unknown_canon_name(root, _env, _canon_archive):
@@ -718,6 +744,37 @@ def break_unknown_canon_name(root, _env, _canon_archive):
     path.write_text(
         json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
+
+
+def break_epub_access(root, _env, _canon_archive):
+    path = root / "build" / "unacceptable.epub"
+    if not path.is_file():
+        raise RehearsalError("cannot break the fixture EPUB: file is missing")
+    with zipfile.ZipFile(path, "r") as archive:
+        items = [(info, archive.read(info)) for info in archive.infolist()]
+    changed = False
+    patched = []
+    for info, data in items:
+        if (
+            not changed
+            and info.filename.startswith("OEBPS/page-")
+            and info.filename.endswith(".xhtml")
+        ):
+            text = data.decode("utf-8")
+            new_text, count = re.subn(
+                r'(<img\b[^>]*?)\s+alt="[^"]*"', r'\1', text, count=1
+            )
+            if count:
+                data = new_text.encode("utf-8")
+                changed = True
+        patched.append((info, data))
+    if not changed:
+        raise RehearsalError("cannot remove alt text from the fixture EPUB")
+    temp = path.with_name("unacceptable.tmp")
+    with zipfile.ZipFile(temp, "w") as archive:
+        for info, data in patched:
+            archive.writestr(info, data)
+    temp.replace(path)
 
 
 BREAK_ACTIONS = {
@@ -734,6 +791,7 @@ BREAK_ACTIONS = {
     "issue-ready": break_issue_ready,
     "missing-page": break_missing_page,
     "unknown-canon-name": break_unknown_canon_name,
+    "epub-access": break_epub_access,
 }
 
 
@@ -838,6 +896,25 @@ def run_step_ready(root, env):
     return False, details or lines[-1:]
 
 
+def run_step_epub_access(root, env):
+    code, text = run_child(
+        root, env, ["scripts/epub_access_check.py", "build/unacceptable.epub"]
+    )
+    lines = clean_lines(text, root)
+    ok_lines = [
+        line
+        for line in lines
+        if line.startswith("ok (") and line.endswith("chapters checked)")
+    ]
+    if code == 0 and ok_lines:
+        return True, ok_lines[:1]
+    fails = [line for line in lines if line.startswith("FAIL:")]
+    if fails:
+        return False, fails[:3]
+    errors = [line for line in lines if line.startswith("Error:")]
+    return False, (errors or lines[-1:])[:3]
+
+
 STEP_RUNNERS = {
     STEP_SCRIPT: run_step_script,
     STEP_PANEL: run_step_panel,
@@ -847,6 +924,7 @@ STEP_RUNNERS = {
     STEP_DRIFT: run_step_spec_drift,
     STEP_CANON: run_step_canon,
     STEP_READY: run_step_ready,
+    STEP_EPUB_ACCESS: run_step_epub_access,
 }
 
 
@@ -855,7 +933,10 @@ def run_chain(root, env):
     for step in STEPS:
         ok, details = STEP_RUNNERS[step](root, env)
         print(f"{'PASS' if ok else 'FAIL'} {step}")
-        if not ok:
+        if ok:
+            for line in details:
+                print(line)
+        else:
             for line in details:
                 print(f"  {line}")
         sys.stdout.flush()
@@ -886,7 +967,7 @@ def run_rehearsal(break_name):
     if break_name is None:
         if caught is None:
             print(
-                "OK: book rehearsal passed all 8 steps in "
+                "OK: book rehearsal passed all 9 steps in "
                 f"{elapsed:.1f} seconds"
             )
             return 0

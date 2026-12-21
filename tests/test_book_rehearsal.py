@@ -23,6 +23,7 @@ STEPS = (
     "spec drift",
     "canon reference check",
     "issue ready",
+    "epub access",
 )
 
 GUARD_SOURCE = '''\
@@ -75,6 +76,7 @@ class TestBookRehearsal(unittest.TestCase):
         )
         shutil.copytree(REPO / "spec", self.repo / "spec")
         shutil.copy2(REPO / "roles.json", self.repo / "roles.json")
+        shutil.copy2(REPO / "README.md", self.repo / "README.md")
         (self.repo / "docs").mkdir()
         shutil.copy2(
             REPO / "docs" / "CANON-BASELINE.json",
@@ -133,12 +135,15 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         lines = [line for line in result.stdout.splitlines() if line.strip()]
-        self.assertEqual(len(lines), len(STEPS) + 1, result.stdout)
+        self.assertEqual(len(lines), len(STEPS) + 2, result.stdout)
         for line, step in zip(lines, STEPS):
             self.assertEqual(line, f"PASS {step}")
+        self.assertEqual(
+            lines[len(STEPS)], "ok (3 images, 4 chapters checked)", result.stdout
+        )
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 8 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 9 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
@@ -206,6 +211,25 @@ class TestBookRehearsal(unittest.TestCase):
             "docs/CANON-BASELINE.json",
             unknown_canon["needle"],
         )
+
+    def test_epub_access_break_names_the_image_without_alt(self):
+        info = self.module.BREAKS["epub-access"]
+        self.assertEqual(info["step"], "epub access")
+        self.assertEqual(
+            info["needle"], "OEBPS/images/panel-001.png has no alt text."
+        )
+        result = self.run_rehearsal("--break", "epub-access")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL epub access", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'epub-access' refused by epub access",
+            result.stdout,
+        )
+        self.assertIn(info["needle"], result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
 
     def test_break_not_caught_exits_nonzero(self):
         (self.repo / "scripts" / "lettering_check.py").write_text(

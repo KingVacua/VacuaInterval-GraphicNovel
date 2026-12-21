@@ -36,7 +36,9 @@ jobs:
       - name: Reader build
         run: python scripts/build_reader.py
       - name: EPUB build
-        run: python scripts/build_epub.py
+        run: |
+          python scripts/build_epub.py
+          python scripts/epub_access_check.py build/unacceptable.epub
       - name: Wiring check
         run: python scripts/wiring_check.py
       - name: Book summary
