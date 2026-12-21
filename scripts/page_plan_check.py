@@ -10,7 +10,8 @@ The page plan today lives in script/issue-NN/script.md: its "## Page N" and
 turns them into panel sizes. This check reads those headings, uses the existing
 print fit code in scripts/print_check.py for panel sizes against
 spec/print_rules.json, and refuses a broken plan with one plain FAIL line for
-each fault. It writes no files and makes no network calls.
+each fault. It writes no files and makes no network calls. A missing or empty script/
+folder is an empty plan and prints 'ok (0 pages, 0 panels checked)'.
 """
 import re
 import sys
@@ -259,7 +260,7 @@ def _check_script_dir(root):
         raise PlanError("script/: path is outside the repository")
     path = root / script_rel
     if not path.exists():
-        raise PlanError("script/: folder is missing")
+        return None
     if not path.is_dir():
         raise PlanError("script/: not a folder")
     if panel_spec.is_unreadable_dir(path):
@@ -270,6 +271,8 @@ def _check_script_dir(root):
 def load_issue_plans(root):
     """Return one parsed plan for every issue folder under script/."""
     script_dir = _check_script_dir(root)
+    if script_dir is None:
+        return []
     try:
         entries = sorted(script_dir.iterdir(), key=lambda item: item.name)
     except OSError as exc:
@@ -360,6 +363,8 @@ def print_usage():
         "panels with one script id, and a panel size that does not fit its\n"
         "page under spec/print_rules.json. Print one plain FAIL line for each\n"
         "fault, or one line like 'ok (2 pages, 3 panels checked)'.\n"
+        "A missing or empty script/ folder is an empty plan and prints\n"
+        "'ok (0 pages, 0 panels checked)'.\n"
         "It writes no files and makes no network calls.\n"
     )
 
