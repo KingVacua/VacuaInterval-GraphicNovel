@@ -174,6 +174,11 @@ BREAKS = {
         "needle": "OEBPS/images/panel-001.png has no alt text.",
         "text": "one image in the fake EPUB has its alt text removed",
     },
+    "page-art": {
+        "step": STEP_EPUB_ACCESS,
+        "needle": "page 1 has no art in the EPUB.",
+        "text": "one page in the fake EPUB has its art removed",
+    },
 }
 
 BREAK_ALIASES = {
@@ -777,6 +782,35 @@ def break_epub_access(root, _env, _canon_archive):
     temp.replace(path)
 
 
+def break_page_art(root, _env, _canon_archive):
+    path = root / "build" / "unacceptable.epub"
+    if not path.is_file():
+        raise RehearsalError("cannot break the fixture EPUB: file is missing")
+    with zipfile.ZipFile(path, "r") as archive:
+        items = [(info, archive.read(info)) for info in archive.infolist()]
+    changed = False
+    patched = []
+    for info, data in items:
+        if (
+            not changed
+            and info.filename.startswith("OEBPS/page-")
+            and info.filename.endswith(".xhtml")
+        ):
+            text = data.decode("utf-8")
+            new_text, count = re.subn(r"<img\b[^>]*>", "", text)
+            if count:
+                data = new_text.encode("utf-8")
+                changed = True
+        patched.append((info, data))
+    if not changed:
+        raise RehearsalError("cannot remove page art from the fixture EPUB")
+    temp = path.with_name("unacceptable.tmp")
+    with zipfile.ZipFile(temp, "w") as archive:
+        for info, data in patched:
+            archive.writestr(info, data)
+    temp.replace(path)
+
+
 BREAK_ACTIONS = {
     "script": break_script,
     "panel-spec": break_panel_spec,
@@ -792,6 +826,7 @@ BREAK_ACTIONS = {
     "missing-page": break_missing_page,
     "unknown-canon-name": break_unknown_canon_name,
     "epub-access": break_epub_access,
+    "page-art": break_page_art,
 }
 
 
