@@ -127,7 +127,16 @@ class TestLfsCheck(unittest.TestCase):
         return [line for line in result.stdout.splitlines() if line.strip()]
 
     def test_real_repo_clean_summary_and_no_network_calls(self):
-        result = self.run_check(REPO)
+        clean = self.base / "clean-repo"
+        (clean / "spec").mkdir(parents=True)
+        shutil.copy2(
+            REPO / "spec" / "print_rules.json",
+            clean / "spec" / "print_rules.json",
+        )
+        (clean / ".gitattributes").write_text(ALL_RULES, encoding="utf-8")
+        for name in ("panels", "pages", "lettering"):
+            (clean / name).mkdir()
+        result = self.run_check(clean)
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
@@ -140,6 +149,19 @@ class TestLfsCheck(unittest.TestCase):
         self.assertNotIn("Error:", result.stdout)
         self.assertNotIn("Traceback", text)
         self.assertNotIn("network use is blocked", text)
+        repo_result = self.run_check(REPO)
+        repo_text = repo_result.stdout + repo_result.stderr
+        self.assertEqual(repo_result.returncode, 0, repo_text)
+        self.assertEqual(repo_result.stderr, "", repo_text)
+        self.assertRegex(
+            repo_result.stdout.strip(),
+            r"^ok \(\d+ files checked, 0 pointers found, 0 types not covered\)$",
+            repo_text,
+        )
+        self.assertNotIn("Warning:", repo_result.stdout)
+        self.assertNotIn("Error:", repo_result.stdout)
+        self.assertNotIn("Traceback", repo_text)
+        self.assertNotIn("network use is blocked", repo_text)
 
     def test_pointer_is_refused_with_exact_line(self):
         self.write_file(
