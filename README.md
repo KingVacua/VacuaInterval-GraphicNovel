@@ -64,6 +64,18 @@ Jermont changes only that JSON. `python scripts/print_check.py --rules-only`
 checks the rule files with no page images and runs inside the existing gate,
 so the gate stays at 15 checks.
 
+## LFS check for art
+
+Run `python scripts/lfs_check.py` to catch a Git LFS page or panel file that
+was never really fetched. It reads only the first 200 bytes of each file in
+`panels/`, `pages/` and `lettering/`, checks `.gitattributes` covers the
+picture types the repo uses, and warns on an uncovered picture over the print
+size cap. A pointer refuses with one plain line and exit 1:
+`Error: <path> is an LFS pointer, not a picture. Run git lfs pull.`
+A clean repo prints `ok (0 files checked, 0 pointers found, 0 types not covered)`
+and exits 0. The check runs inside the existing print check and book rehearsal,
+so the gate stays at 15 checks. See [docs/audits/lfs-check.md](docs/audits/lfs-check.md).
+
 Run `python scripts/spec_drift_check.py` to check that `spec/panel_rules.json` and `spec/print_rules.json` agree; it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/spec-drift.md](docs/audits/spec-drift.md).
 
 Run `python scripts/page_plan_check.py` to refuse repeated or skipped page and panel numbers, a panel with no script id, two panels with one script id, and a panel size that does not fit its page under `spec/print_rules.json`; a missing or empty `script/` folder prints `ok (0 pages, 0 panels checked)`, and it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/page-plan.md](docs/audits/page-plan.md).
@@ -88,9 +100,10 @@ is not an extra gate check, so the gate stays at 15 checks.
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
-folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: script check,
-panel spec, dialogue budget, print check, lettering check, spec drift, canon
-reference check, `issue_ready.py` and the EPUB access check. It creates a
+folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: page plan,
+script check, panel spec, dialogue budget, LFS check, print check, lettering
+check, spec drift, canon reference check, `issue_ready.py` and the EPUB access
+check. It creates a
 script, a layout sheet, lettering that fits, page images at the print rules
 size and ppi, fake panel images, a fake EPUB and a local canon fixture in the
 temp folder. It prints one `PASS` or `FAIL` line per step and the EPUB access
@@ -101,7 +114,7 @@ Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
-`unknown-canon-name`, `epub-access`, `page-art` and `empty-repo`.
+`unknown-canon-name`, `epub-access`, `page-art`, `lfs` and `empty-repo`.
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See

@@ -28,6 +28,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import layout_sheet  # noqa: E402
+import lfs_check  # noqa: E402
 import panel_spec  # noqa: E402
 
 PRINT_RULES_PATH = Path("spec/print_rules.json")
@@ -553,6 +554,14 @@ def read_image(root, rel):
         raise ImageError("not a readable image: file is too large to check")
     if (info.st_mode & 0o444) == 0:
         raise ImageError("not a readable image: cannot read: permission denied")
+    try:
+        prefix = lfs_check.first_bytes(rel)
+    except OSError as exc:
+        raise ImageError(
+            f"not a readable image: cannot read: {exc.strerror or 'cannot read'}"
+        ) from None
+    if lfs_check.is_pointer(prefix):
+        raise lfs_check.LfsPointerError(lfs_check.pointer_message(pretty))
     suffix = rel.suffix.lower()
     if suffix not in IMAGE_EXTENSIONS:
         raise ImageError("not a readable image: needs a PNG or JPEG file")
@@ -966,6 +975,9 @@ def main(argv=None):
             pretty = shown(path)
             try:
                 image = read_image(root, path)
+            except lfs_check.LfsPointerError as exc:
+                refusals.append(str(exc))
+                continue
             except ImageError as exc:
                 refusals.append(f"{pretty}: {exc}")
                 continue
