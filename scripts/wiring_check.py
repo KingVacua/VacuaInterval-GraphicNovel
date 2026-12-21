@@ -21,6 +21,7 @@ NON_CHECK_SCRIPTS = {
     "panel_spec.py",
     "print_check.py",
     "spec_drift_check.py",
+    "page_plan_check.py",
     "issue_ready.py",
     "book_rehearsal.py",
     "ready_digest.py",
