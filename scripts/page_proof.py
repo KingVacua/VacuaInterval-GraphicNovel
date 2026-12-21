@@ -15,13 +15,16 @@ dialogue, cut to fit. No picture and no text art is drawn.
 
 The proof reads the same page plan and panel rules as the existing checks. If
 a page is missing, a panel is missing or a panel has no size, it stops with
-one plain Error line naming the page and panel and exits 1. It writes no story
+one plain Error line naming the page and panel and exits 1. The output folder
+must stay inside the repository and must not use a symlink. It writes no story
 text, changes no script, canon or art, and makes no network calls.
 """
+import hashlib
 import json
 import math
 import os
 import re
+import stat
 import sys
 import tempfile
 from pathlib import Path
@@ -184,39 +187,42 @@ def read_issue_script(root, issue):
     """Return (text, shown) for the issue script, or (None, shown) if empty."""
     script_rel = Path("script") / issue / "script.md"
     shown = script_rel.as_posix()
-    script_dir = root / "script"
-    folder = script_dir / issue
-    if panel_spec.has_symlink_component(root, script_rel):
-        raise ProofError(
-            f"{shown}: path is a symlink; refusing to read outside the repo"
-        )
-    if not script_dir.exists():
-        return None, shown
-    if panel_spec.has_symlink_component(root, Path("script")):
+    script_dir_rel = Path("script")
+    folder_rel = script_dir_rel / issue
+    script_dir = root / script_dir_rel
+    folder = root / folder_rel
+    if panel_spec.has_symlink_component(root, script_dir_rel):
         raise ProofError(
             "script/: path is a symlink; refusing to read outside the repo"
         )
+    if not script_dir.exists():
+        return None, shown
     if not script_dir.is_dir():
         raise ProofError("script/: not a folder")
     if panel_spec.is_unreadable_dir(script_dir):
         raise ProofError("script/: cannot read folder: permission denied")
+    if panel_spec.has_symlink_component(root, folder_rel):
+        raise ProofError(
+            f"{folder_rel.as_posix()}: path is a symlink; refusing to read "
+            "outside the repo"
+        )
     if not folder.exists():
         return None, shown
-    if folder.is_symlink():
-        raise ProofError(
-            f"script/{issue}: path is a symlink; refusing to read outside the repo"
-        )
     if not folder.is_dir():
-        raise ProofError(f"script/{issue}: not a folder")
+        raise ProofError(f"{folder_rel.as_posix()}: not a folder")
     if panel_spec.is_unreadable_dir(folder):
         raise ProofError(
-            f"script/{issue}: cannot read folder: permission denied"
+            f"{folder_rel.as_posix()}: cannot read folder: permission denied"
+        )
+    if panel_spec.has_symlink_component(root, script_rel):
+        raise ProofError(
+            f"{shown}: path is a symlink; refusing to read outside the repo"
         )
     try:
         children = [child for child in folder.iterdir() if child.name != ".gitkeep"]
     except OSError as exc:
         raise ProofError(
-            f"script/{issue}: cannot read folder: "
+            f"{folder_rel.as_posix()}: cannot read folder: "
             f"{exc.strerror or 'cannot read'}"
         ) from None
     if not children:
@@ -227,6 +233,33 @@ def read_issue_script(root, issue):
     if error:
         raise ProofError(error)
     return text, shown
+
+
+def source_state(root, issue):
+    """Return a bounded fingerprint of the issue script for change checks."""
+    rel = Path("script") / issue / "script.md"
+    path = root / rel
+    if panel_spec.has_symlink_component(root, rel):
+        return ("symlink",)
+    try:
+        info = path.stat()
+    except FileNotFoundError:
+        return ("missing",)
+    except OSError:
+        return ("unreadable",)
+    if not stat.S_ISREG(info.st_mode):
+        return ("not regular",)
+    if info.st_size == 0:
+        return ("empty",)
+    if info.st_size > panel_spec.MAX_TEXT_BYTES:
+        return ("too large", info.st_size)
+    if (info.st_mode & 0o444) == 0:
+        return ("unreadable",)
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return ("unreadable",)
+    return ("file", hashlib.sha256(data).hexdigest())
 
 
 def parse_panel_fields(text):
@@ -341,9 +374,17 @@ def build_model(root, issue=DEFAULT_ISSUE):
     text, shown = read_issue_script(root, issue)
     if text is None:
         return shown, [], [], print_rules, panel_rules
+    problems = panel_spec.validate_script_text(
+        Path(shown), text, check_page_count=True
+    )
+    if problems:
+        raise ProofError(problems[0])
     plan_pages, failures = page_plan_check.parse_plan_text(shown, text)
     if failures:
         raise ProofError(plan_failure_text(failures[0]))
+    failures, _total = page_plan_check.validate_plan_pages(
+        shown, plan_pages, print_rules
+    )
     failures, _total = page_plan_check.validate_plan_pages(
         shown, plan_pages, print_rules
     )
@@ -525,7 +566,7 @@ def render_page_svg(page, print_rules, panel_rules):
         '<?xml version="1.0" encoding="UTF-8"?>',
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" '
-            f'class="page-proof" data-page="{page["number"]}" '
+            f'class="page-proof" data-page="{page['number']}" '
             f'width="{num(page_w_in)}in" height="{num(page_h_in)}in" '
             f'viewBox="0 0 {num(page_w)} {num(page_h)}">'
         ),
@@ -575,71 +616,182 @@ def render_page_svg(page, print_rules, panel_rules):
     return "\n".join(parts) + "\n"
 
 
-def write_svgs(output_dir, svgs):
+def resolve_output_dir(root, output_dir):
+    """Return a repo-relative output folder, or refuse an escape or symlink."""
+    raw = Path(output_dir)
+    if raw.is_absolute():
+        root_abs = Path(os.path.abspath(str(root)))
+        abs_path = Path(os.path.abspath(str(raw)))
+        try:
+            rel = abs_path.relative_to(root_abs)
+        except ValueError:
+            raise ProofError(
+                "output path is outside the repository"
+            ) from None
+    else:
+        rel = raw
+    rel = Path(os.path.normpath(str(rel)))
+    pretty = rel.as_posix() or "."
+    if panel_spec.has_symlink_component(root, rel):
+        raise ProofError(
+            f"{pretty}: path is a symlink; refusing to write through it"
+        )
+    if not panel_spec.is_within(root, Path(root) / rel):
+        raise ProofError("output path is outside the repository")
+    return rel
+
+
+def write_svgs(root, rel, svgs):
+    """Write every proof SVG atomically inside the repo, or refuse plainly."""
     if not svgs:
         return
-    output_dir = Path(output_dir)
-    if output_dir.exists():
-        if output_dir.is_symlink():
+    rel = Path(rel)
+    shown_dir = rel.as_posix() or "."
+    current_rel = Path(".")
+    for part in rel.parts:
+        current_rel = current_rel / part
+        current = Path(root) / current_rel
+        shown = current_rel.as_posix()
+        if panel_spec.has_symlink_component(root, current_rel):
             raise ProofError(
-                f"{output_dir.as_posix()}: path is a symlink; refusing to "
-                "write through it"
-            )
-        if not output_dir.is_dir():
-            raise ProofError(f"{output_dir.as_posix()}: not a folder")
-    try:
-        output_dir.mkdir(parents=True, exist_ok=True)
-    except OSError as exc:
-        raise ProofError(
-            f"{output_dir.as_posix()}: cannot create folder: "
-            f"{exc.strerror or 'cannot create'}"
-        ) from None
-    for existing in sorted(output_dir.glob("page-*.svg")):
-        if existing.is_symlink():
-            raise ProofError(
-                f"{existing.as_posix()}: path is a symlink; refusing to "
-                "write through it"
-            )
-        if existing.is_file():
-            try:
-                existing.unlink()
-            except OSError as exc:
-                raise ProofError(
-                    f"{existing.as_posix()}: cannot replace: "
-                    f"{exc.strerror or 'cannot replace'}"
-                ) from None
-    for name, content in svgs:
-        path = output_dir / name
-        if path.is_symlink():
-            raise ProofError(
-                f"{path.as_posix()}: path is a symlink; refusing to write "
+                f"{shown_dir}: path is a symlink; refusing to write "
                 "through it"
             )
+        if not current.exists():
+            break
+        if not current.is_dir():
+            raise ProofError(f"{shown}: not a folder")
         try:
-            fd, temp_name = tempfile.mkstemp(
-                prefix=f".{name}.", suffix=".tmp", dir=str(output_dir)
+            info = current.stat()
+        except OSError as exc:
+            raise ProofError(
+                f"{shown}: cannot write proof: "
+                f"{exc.strerror or 'cannot stat folder'}"
+            ) from None
+        if (info.st_mode & 0o222) == 0:
+            raise ProofError(
+                f"{shown}: cannot write proof: permission denied"
             )
+        if panel_spec.is_unreadable_dir(current) and current_rel == rel:
+            raise ProofError(
+                f"{shown}: cannot read folder: permission denied"
+            )
+    out_dir = Path(root) / rel
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+    except OSError as exc:
+        raise ProofError(
+            f"{shown_dir}: cannot create folder: "
+            f"{exc.strerror or 'cannot create'}"
+        ) from None
+    try:
+        existing = sorted(out_dir.glob("page-*.svg"))
+    except OSError as exc:
+        raise ProofError(
+            f"{shown_dir}: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+    expected = {name for name, _content in svgs}
+    stale = []
+    for old_path in existing:
+        shown = (rel / old_path.name).as_posix()
+        if old_path.is_symlink():
+            raise ProofError(
+                f"{shown}: path is a symlink; refusing to write through it"
+            )
+        if not old_path.is_file():
+            raise ProofError(f"{shown}: not a regular file")
+        try:
+            info = old_path.stat()
+        except OSError as exc:
+            raise ProofError(
+                f"{shown}: cannot write proof: "
+                f"{exc.strerror or 'cannot stat'}"
+            ) from None
+        if (info.st_mode & 0o222) == 0:
+            raise ProofError(f"{shown}: cannot replace: permission denied")
+        if old_path.name not in expected:
+            stale.append(old_path)
+    temps = []
+    try:
+        for name, content in svgs:
+            target = out_dir / name
+            target_shown = (rel / name).as_posix()
+            if target.is_symlink():
+                raise ProofError(
+                    f"{target_shown}: path is a symlink; refusing to "
+                    "write through it"
+                )
+            if target.exists() and not target.is_file():
+                raise ProofError(f"{target_shown}: not a regular file")
+            try:
+                fd, temp_name = tempfile.mkstemp(
+                    prefix=f".{name}.", suffix=".tmp", dir=str(out_dir)
+                )
+            except OSError as exc:
+                raise ProofError(
+                    f"{target_shown}: cannot write proof: "
+                    f"{exc.strerror or 'write failed'}"
+                ) from None
+            temp_path = Path(temp_name)
+            temps.append((temp_path, target, target_shown))
             try:
                 with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
                     handle.write(content)
                     handle.flush()
                     os.fsync(handle.fileno())
-                os.replace(temp_name, path)
-                temp_name = None
-            finally:
-                if temp_name is not None:
-                    try:
-                        os.unlink(temp_name)
-                    except OSError:
-                        pass
+            except OSError as exc:
+                raise ProofError(
+                    f"{target_shown}: cannot write proof: "
+                    f"{exc.strerror or 'write failed'}"
+                ) from None
+        if panel_spec.has_symlink_component(root, rel):
+            raise ProofError(
+                f"{shown_dir}: path is a symlink; refusing to write "
+                "through it"
+            )
+        for index in range(len(temps)):
+            temp_path, target, target_shown = temps[index]
+            if target.is_symlink():
+                raise ProofError(
+                    f"{target_shown}: path is a symlink; refusing to "
+                    "write through it"
+                )
+            try:
+                os.replace(temp_path, target)
+            except OSError as exc:
+                raise ProofError(
+                    f"{target_shown}: cannot write proof: "
+                    f"{exc.strerror or 'write failed'}"
+                ) from None
+            temps[index] = (None, target, target_shown)
+    finally:
+        for temp_path, _target, _shown in temps:
+            if temp_path is not None:
+                try:
+                    temp_path.unlink()
+                except OSError:
+                    pass
+    for old_path in stale:
+        shown = (rel / old_path.name).as_posix()
+        if old_path.is_symlink():
+            raise ProofError(
+                f"{shown}: path is a symlink; refusing to write through it"
+            )
+        try:
+            old_path.unlink()
         except OSError as exc:
             raise ProofError(
-                f"{path.as_posix()}: cannot write proof: "
-                f"{exc.strerror or 'write failed'}"
+                f"{shown}: cannot replace: "
+                f"{exc.strerror or 'cannot replace'}"
             ) from None
 
 
 def build_proof(root, issue=DEFAULT_ISSUE, output_dir=None):
+    if output_dir is None:
+        output_dir = Path(DEFAULT_OUTPUT) / issue
+    output_rel = resolve_output_dir(root, output_dir)
+    source_key = source_state(root, issue)
     shown, _plan_pages, proof_pages, print_rules, panel_rules = build_model(
         root, issue
     )
@@ -647,18 +799,18 @@ def build_proof(root, issue=DEFAULT_ISSUE, output_dir=None):
     for page in proof_pages:
         svg = render_page_svg(page, print_rules, panel_rules)
         svgs.append((f"page-{page['number']:02d}.svg", svg))
-    if output_dir is None:
-        output_dir = Path(DEFAULT_OUTPUT) / issue
-    else:
-        output_dir = Path(output_dir)
-    write_svgs(output_dir, svgs)
+    if source_state(root, issue) != source_key:
+        raise ProofError(
+            f"{shown}: script changed while building the proof; run it again"
+        )
+    write_svgs(root, output_rel, svgs)
     total_panels = sum(len(page["panels"]) for page in proof_pages)
     return {
         "shown": shown,
         "pages": len(proof_pages),
         "panels": total_panels,
         "gaps": 0,
-        "output": output_dir,
+        "output": output_rel,
     }
 
 
@@ -675,7 +827,8 @@ def print_usage():
         "\n"
         "A clean run prints 'ok (N pages, M panels, 0 gaps)' and exits 0.\n"
         "A missing page, missing panel or panel with no size prints one\n"
-        "Error line naming the page and panel and exits 1.\n"
+        "Error line naming the page and panel and exits 1. The output\n"
+        "folder must stay inside the repository and must not be a symlink.\n"
     )
 
 
