@@ -44,6 +44,8 @@ sys.dont_write_bytecode = True
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO = SCRIPT_DIR.parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 from book_rehearsal_cases import (
     BAD_CANON_REF,
     BASELINE_REL,
@@ -73,6 +75,7 @@ from book_rehearsal_cases import (
     STEP_LFS,
     STEP_PAGE_PLAN,
     STEP_PANEL,
+    STEP_PDF,
     STEP_PRINT,
     STEP_READY,
     STEP_SCRIPT,
@@ -130,8 +133,8 @@ def print_usage():
         "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
         "folder and run the real chain: continuity check, page plan, script\n"
         "check, panel spec, dialogue budget, LFS check, print check,\n"
-        "lettering check, spec drift, canon reference check, issue_ready.py\n"
-        "and the EPUB access check. Print one PASS or\n"
+        "lettering check, spec drift, canon reference check, issue_ready.py,\n"
+        "the EPUB access check and the PDF build and check. Print one PASS or\n"
         "FAIL line per step and remove the temp folder. It uses a local canon\n"
         "fixture and makes no network calls.\n"
         "\n"
@@ -679,6 +682,49 @@ def break_epub_access(root, _env, _canon_archive):
     temp.replace(path)
 
 
+def _drop_last_pdf_page(data):
+    pages_marker = data.find(b"/Type /Pages")
+    if pages_marker < 0:
+        raise RehearsalError("cannot break the fixture PDF: page tree is missing")
+    end = data.find(b"endobj", pages_marker)
+    if end < 0:
+        raise RehearsalError("cannot break the fixture PDF: page tree is not closed")
+    segment = data[pages_marker:end]
+    kids_match = re.search(rb"/Kids\s*\[([^\]]*)\]", segment, re.S)
+    if not kids_match:
+        raise RehearsalError("cannot break the fixture PDF: page kids are missing")
+    kids_body = kids_match.group(1)
+    refs = list(re.finditer(rb"\d+\s+0\s+R", kids_body))
+    if not refs:
+        raise RehearsalError("cannot break the fixture PDF: page kids are empty")
+    last = refs[-1]
+    new_kids = (
+        kids_body[: last.start()]
+        + b" " * (last.end() - last.start())
+        + kids_body[last.end() :]
+    )
+    segment = (
+        segment[: kids_match.start(1)]
+        + new_kids
+        + segment[kids_match.end(1) :]
+    )
+    count_match = re.search(rb"/Count\s+(\d+)", segment)
+    if not count_match:
+        raise RehearsalError("cannot break the fixture PDF: page count is missing")
+    old_count = count_match.group(1)
+    new_count = str(max(0, int(old_count) - 1)).encode("ascii")
+    if len(new_count) < len(old_count):
+        new_count = new_count.rjust(len(old_count), b"0")
+    if len(new_count) != len(old_count):
+        raise RehearsalError("cannot break the fixture PDF: page count width")
+    segment = (
+        segment[: count_match.start(1)]
+        + new_count
+        + segment[count_match.end(1) :]
+    )
+    return data[:pages_marker] + segment + data[end:]
+
+
 def break_empty_repo(root, _env, _canon_archive):
     pages = root / "pages"
     if pages.exists():
@@ -895,6 +941,28 @@ def run_step_ready(root, env):
     return False, details or lines[-1:]
 
 
+def run_step_pdf(root, env):
+    code, text = run_child(root, env, ["scripts/build_pdf.py"])
+    lines = clean_lines(text, root)
+    ok_lines = [
+        line
+        for line in lines
+        if line.startswith("ok (") and line.endswith("pages written)")
+    ]
+    if code != 0 or not ok_lines:
+        return False, finding_lines(text, root)
+    code, text = run_child(root, env, ["scripts/pdf_check.py"])
+    lines = clean_lines(text, root)
+    pdf_lines = [
+        line
+        for line in lines
+        if line.startswith("ok (") and line.endswith("0 problems)")
+    ]
+    if code == 0 and pdf_lines:
+        return True, pdf_lines[:1]
+    return False, finding_lines(text, root)
+
+
 def run_step_epub_access(root, env):
     code, text = run_child(
         root, env, ["scripts/epub_access_check.py", "build/unacceptable.epub"]
@@ -927,6 +995,7 @@ STEP_RUNNERS = {
     STEP_CANON: run_step_canon,
     STEP_READY: run_step_ready,
     STEP_EPUB_ACCESS: run_step_epub_access,
+    STEP_PDF: run_step_pdf,
 }
 
 
@@ -1086,6 +1155,44 @@ def run_spreads_break(root, env):
     return 1
 
 
+def run_pdf_break(root, env):
+    code, text = run_child(root, env, ["scripts/build_pdf.py"])
+    if code != 0:
+        print("FAIL pdf")
+        for line in finding_lines(text, root)[:3]:
+            print(f"  {line}")
+        print("Error: break 'pdf' could not build the fixture PDF")
+        return 1
+    pdf_path = root / "build" / "pdf" / f"{ISSUE}.pdf"
+    if not pdf_path.is_file():
+        print("FAIL pdf")
+        print("Error: break 'pdf' could not find the built fixture PDF")
+        return 1
+    try:
+        pdf_path.write_bytes(_drop_last_pdf_page(pdf_path.read_bytes()))
+    except (OSError, RehearsalError) as exc:
+        print("FAIL pdf")
+        print(f"Error: {plain_text(str(exc))}")
+        return 1
+    code, text = run_child(root, env, ["scripts/pdf_check.py"])
+    lines = clean_lines(text, root)
+    expected = BREAKS["pdf"]["needle"]
+    if code != 0 and any(line == expected for line in lines):
+        print("FAIL pdf")
+        print(f"  {expected}")
+        print("CAUGHT: break 'pdf' refused by pdf")
+        return 0
+    if code == 0:
+        print("PASS pdf")
+        print("Error: break 'pdf' was not caught by pdf")
+        return 1
+    print("FAIL pdf")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print("Error: break 'pdf' printed the wrong refusal for pdf")
+    return 1
+
+
 def run_rehearsal(break_name):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
@@ -1101,6 +1208,8 @@ def run_rehearsal(break_name):
             return run_proof_sheet_break(root, env)
         if break_name == "spreads":
             return run_spreads_break(root, env)
+        if break_name == "pdf":
+            return run_pdf_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env, stop_on_fail=break_name is not None)
