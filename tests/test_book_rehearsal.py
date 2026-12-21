@@ -27,6 +27,7 @@ STEPS = (
     "canon reference check",
     "issue ready",
     "epub access",
+    "pdf",
 )
 
 GUARD_SOURCE = '''\
@@ -167,15 +168,23 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         lines = [line for line in result.stdout.splitlines() if line.strip()]
-        self.assertEqual(len(lines), len(STEPS) + 2, result.stdout)
-        for line, step in zip(lines, STEPS):
-            self.assertEqual(line, f"PASS {step}")
+        self.assertEqual(len(lines), len(STEPS) + 3, result.stdout)
+        for index, step in enumerate(STEPS[:-1]):
+            self.assertEqual(lines[index], f"PASS {step}")
         self.assertEqual(
-            lines[len(STEPS)], "ok (5 images, 6 chapters checked)", result.stdout
+            lines[len(STEPS) - 1],
+            "ok (5 images, 6 chapters checked)",
+            result.stdout,
+        )
+        self.assertEqual(lines[len(STEPS)], "PASS pdf")
+        self.assertEqual(
+            lines[len(STEPS) + 1],
+            "ok (4 pages, 4 matched pages, 0 problems)",
+            result.stdout,
         )
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 12 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 13 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
