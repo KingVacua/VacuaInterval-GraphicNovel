@@ -11,9 +11,9 @@ README, and baseline into a temp folder. It creates one fake issue there with
 fake text only, a layout sheet, lettering that fits, two page images at the
 print rules size and ppi, fake panel images, a local canon archive and a
 matching local baseline entry. It builds a fake EPUB from that issue and then
-runs the real chain in order: script check, panel spec, dialogue budget, print
-check, lettering check, spec drift, canon reference check, issue_ready.py and
-the EPUB access check. It prints one PASS or FAIL line per step and removes
+runs the real chain in order: page plan, script check, panel spec, dialogue
+budget, print check, lettering check, spec drift, canon reference check,
+issue_ready.py and the EPUB access check. It prints one PASS or FAIL line per step and removes
 the temp folder. It makes no network calls.
 
 Without --break it exits 0 only when every step passes, and 1 when any step
@@ -57,6 +57,7 @@ FIXTURE_LINE_TWO = "TEST FIXTURE ONLY fake line two."
 FIXTURE_LINE_THREE = "TEST FIXTURE ONLY fake line three."
 MAX_LINE_CHARS = 300
 
+STEP_PAGE_PLAN = "page plan"
 STEP_SCRIPT = "script check"
 STEP_PANEL = "panel spec"
 STEP_BUDGET = "dialogue budget"
@@ -67,6 +68,7 @@ STEP_CANON = "canon reference check"
 STEP_READY = "issue ready"
 STEP_EPUB_ACCESS = "epub access"
 STEPS = (
+    STEP_PAGE_PLAN,
     STEP_SCRIPT,
     STEP_PANEL,
     STEP_BUDGET,
@@ -80,6 +82,11 @@ STEPS = (
 
 # Break name -> {step that must catch it, wording substring, short description}.
 BREAKS = {
+    "page-plan": {
+        "step": STEP_PAGE_PLAN,
+        "needle": "page 1 is repeated.",
+        "text": "page 1 is numbered twice in the fake script",
+    },
     "script": {
         "step": STEP_SCRIPT,
         "needle": "issue-01 page 1 panel 2: panel is empty",
@@ -182,6 +189,8 @@ BREAKS = {
 }
 
 BREAK_ALIASES = {
+    "page-plan-check": "page-plan",
+    "pageplan": "page-plan",
     "script-check": "script",
     "issue-script": "script",
     "panel": "panel-spec",
@@ -316,9 +325,9 @@ def print_usage():
         "Usage: python scripts/book_rehearsal.py [--break <step>]\n"
         "\n"
         "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
-        "folder and run the real chain: script check, panel spec, dialogue\n"
-        "budget, print check, lettering check, spec drift, canon reference\n"
-        "check, issue_ready.py and the EPUB access check. Print one PASS or\n"
+        "folder and run the real chain: page plan, script check, panel spec,\n"
+        "dialogue budget, print check, lettering check, spec drift, canon\n"
+        "reference check, issue_ready.py and the EPUB access check. Print one PASS or\n"
         "FAIL line per step and remove the temp folder. It uses a local canon\n"
         "fixture and makes no network calls.\n"
         "\n"
@@ -638,6 +647,20 @@ def build_fixture(root, env):
     return canon_archive
 
 
+def break_page_plan(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    wanted = "## Page 1\n"
+    if text.count(wanted) != 1:
+        raise RehearsalError(
+            "cannot break the fixture page plan: '## Page 1' is missing"
+        )
+    path.write_text(
+        text.replace(wanted, wanted + "\n" + wanted, 1),
+        encoding="utf-8",
+    )
+
+
 def break_script(root, _env, _canon_archive):
     path = root / "script" / ISSUE / "script.md"
     text = path.read_text(encoding="utf-8")
@@ -812,6 +835,7 @@ def break_page_art(root, _env, _canon_archive):
 
 
 BREAK_ACTIONS = {
+    "page-plan": break_page_plan,
     "script": break_script,
     "panel-spec": break_panel_spec,
     "dialogue-budget": break_dialogue_budget,
@@ -828,6 +852,23 @@ BREAK_ACTIONS = {
     "epub-access": break_epub_access,
     "page-art": break_page_art,
 }
+
+
+def run_step_page_plan(root, env):
+    code, text = run_child(root, env, ["scripts/page_plan_check.py"])
+    lines = clean_lines(text, root)
+    ok_lines = [
+        line
+        for line in lines
+        if line.startswith("ok (") and line.endswith("panels checked)")
+    ]
+    if code == 0 and ok_lines:
+        return True, []
+    fails = [line for line in lines if line.startswith("FAIL:")]
+    if fails:
+        return False, fails[:3]
+    errors = [line for line in lines if line.startswith("Error:")]
+    return False, (errors or lines[-1:])[:3]
 
 
 def run_step_script(root, env):
@@ -951,6 +992,7 @@ def run_step_epub_access(root, env):
 
 
 STEP_RUNNERS = {
+    STEP_PAGE_PLAN: run_step_page_plan,
     STEP_SCRIPT: run_step_script,
     STEP_PANEL: run_step_panel,
     STEP_BUDGET: run_step_budget,
@@ -1002,7 +1044,8 @@ def run_rehearsal(break_name):
     if break_name is None:
         if caught is None:
             print(
-                "OK: book rehearsal passed all 9 steps in "
+                "OK: book rehearsal passed all "
+                f"{len(STEPS)} steps in "
                 f"{elapsed:.1f} seconds"
             )
             return 0
