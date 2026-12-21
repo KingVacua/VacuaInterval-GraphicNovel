@@ -385,9 +385,6 @@ def build_model(root, issue=DEFAULT_ISSUE):
     failures, _total = page_plan_check.validate_plan_pages(
         shown, plan_pages, print_rules
     )
-    failures, _total = page_plan_check.validate_plan_pages(
-        shown, plan_pages, print_rules
-    )
     if failures:
         raise ProofError(plan_failure_text(failures[0]))
     fields = parse_panel_fields(text)
@@ -566,7 +563,7 @@ def render_page_svg(page, print_rules, panel_rules):
         '<?xml version="1.0" encoding="UTF-8"?>',
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" '
-            f'class="page-proof" data-page="{page['number']}" '
+            f'class="page-proof" data-page="{page["number"]}" '
             f'width="{num(page_w_in)}in" height="{num(page_h_in)}in" '
             f'viewBox="0 0 {num(page_w)} {num(page_h)}">'
         ),
