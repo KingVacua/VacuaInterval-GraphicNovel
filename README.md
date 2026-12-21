@@ -161,6 +161,23 @@ print check calls the sheet, so a normal gate run covers it and the gate stays
 at 15 checks. See [docs/audits/proof-sheet.md](docs/audits/proof-sheet.md) and
 [docs/audits/proof-hardening.md](docs/audits/proof-hardening.md).
 
+## Print pagination and spreads
+
+Run `python scripts/spread_check.py` to read every `script/issue-NN/script.md`
+and check saddle-stitch pagination before printing. It requires a page count
+that is a multiple of 4 and reports the exact shortfall, such as
+`need 2 filler pages`. Left pages are even and right pages are odd, so a page
+out of reading order, a chapter start on a left page, a mismatched spread tag
+or an unnamed blank page prints one plain `Error:` line naming the issue and
+pages and exits 1. Page-level markers sit under the page heading: `- Spread:
+<tag>` for a spread half, `- Chapter: <name>` for a chapter start, `- Section
+break: <name>` for a named break, and `filler` on its own line for a blank
+filler page. A clean run prints one summary line such as
+`ok (4 pages, 1 spreads, 0 filler pages)`; an empty repo prints
+`ok (0 pages, 0 spreads, 0 filler pages)`. The check runs inside the print
+check, so the gate stays at 15 checks. See
+[docs/audits/spread-check.md](docs/audits/spread-check.md).
+
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
@@ -179,13 +196,17 @@ thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
 `unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity`,
-`page-proof`, `proof-sheet` and `empty-repo`. Run
+`page-proof`, `proof-sheet`, `spreads` and `empty-repo`. Run
 `python scripts/book_rehearsal.py --break page-proof` to drop Page 1 Panel 2's
 size and expect the proof to refuse with
 `Error: script/issue-01/script.md: Page 1 Panel 2 has no size: shape 'no size'
 is not in spec/panel_rules.json.` Run
 `python scripts/book_rehearsal.py --break proof-sheet` to drop the same size
-and expect the sheet to refuse with that same line.
+and expect the sheet to refuse with that same line. Run
+`python scripts/book_rehearsal.py --break spreads` to remove Page 4 and expect
+the spread check to refuse with
+`Error: script/issue-01/script.md: issue-01 page count is 3; saddle-stitch
+needs a multiple of 4: need 1 filler page.`
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See
