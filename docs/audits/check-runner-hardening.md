@@ -16,5 +16,12 @@ new check runner hardening test suite.
 | Deterministic output and order | fixed | All five scripts sort their findings, errors and file lists. The adversarial tests run the checks under two `PYTHONHASHSEED` values and compare stdout and stderr byte for byte. |
 | Real faults always fail and never pass silently | pass | Existing content checks stay in place and were not weakened. Bad content still fails with a finding, a broken rule script still fails by name, and roles permission faults still report `may not change it`. Missing or broken inputs no longer pass silently. |
 | Existing checks, CI and ownership | pass | `scripts/check_all.py` keeps its 15 checks in order, the check table in `docs/CROSS-CHECK.md` still matches, and `tests/test_check_audit.py` and the existing check tests stay green. No canon or story text was edited. Any canon findings from earlier work remain queued for Jermont, who alone sets LOCKED. |
+| Full gate jobs time out or a nested end-to-end run repeats the test suite | fixed | `.github/workflows/pre-push-audit.yml` and `.github/workflows/status.yml` give their single job 20 minutes so the full gate can finish. The end-to-end first-issue test passes `CHECK_ALL_SKIP_TESTS=1` to the inner `scripts/check_all.py` run. `scripts/check_all.py` skips only the `tests` step for that marker, keeps all 15 checks in its list, prints `SKIP tests (CHECK_ALL_SKIP_TESTS=1)` and checks the other 14 named checks. A normal run still runs the `tests` step and prints `OK: all 15 checks passed`. The check runner tests show that the marker skips only the failing tests step and that the check count stays 15. |
+
+## Prevention rule: CI-GATE-TIMEOUT-AND-NESTED-E2E
+
+Name: `CI-GATE-TIMEOUT-AND-NESTED-E2E`
+
+A CI job that runs the full gate must have a timeout bigger than the gate's real time. An end-to-end test that runs the gate itself must not re-run the full test suite inside the copy.
 
 Run the full gate with `python scripts/check_all.py`.
