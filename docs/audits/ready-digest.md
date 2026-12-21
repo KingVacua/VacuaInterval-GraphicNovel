@@ -2,8 +2,8 @@
 
 This audit covers `scripts/ready_digest.py`, its tests and the weekly
 `.github/workflows/ready-digest.yml` workflow. The digest reads the readiness
-report that `scripts/issue_ready.py --all` already produces and turns it into
-one short table for Jermont. It changes no story text, names, canon or art.
+reports that `scripts/issue_ready.py` already produces for each scripted issue
+and turns them into one short table for Jermont. It changes no story text, names, canon or art.
 
 Run the digest with `python scripts/ready_digest.py`. Run
 `python scripts/ready_digest.py --write build/ready-digest.md` to print the
@@ -11,7 +11,8 @@ same table and save a copy inside the repository.
 
 ## Table and summary
 
-The tool calls `scripts/issue_ready.py --all` and does not copy its rules. It
+The tool calls `scripts/issue_ready.py --issue` once per scripted issue and
+does not copy its rules. It
 prints one Markdown table with columns for the issue id, ready yes/no/unknown,
 the page count as found/expected, canon as `ok` or the missing baseline name,
 the first missing thing and the page image names found under

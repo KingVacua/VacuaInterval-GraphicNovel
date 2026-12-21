@@ -62,6 +62,8 @@ def load_rehearsal_module():
 
 
 class TestBookRehearsal(unittest.TestCase):
+    rehearsal_cache = {}
+
     def setUp(self):
         if (
             os.environ.get("CHECK_AUDIT_CHILD") == "1"
@@ -101,6 +103,7 @@ class TestBookRehearsal(unittest.TestCase):
         self.tmpdir = self.base / "tmp"
         self.tmpdir.mkdir()
         self.module = load_rehearsal_module()
+        self.last_tmp_removed = False
 
     def env(self):
         env = os.environ.copy()
@@ -121,7 +124,7 @@ class TestBookRehearsal(unittest.TestCase):
         env.pop("no_proxy", None)
         return env
 
-    def run_rehearsal(self, *args, env=None):
+    def run_rehearsal_raw(self, *args, env=None):
         return subprocess.run(
             [sys.executable, str(self.repo / "scripts" / "book_rehearsal.py"), *args],
             cwd=self.repo,
@@ -132,8 +135,31 @@ class TestBookRehearsal(unittest.TestCase):
             timeout=120,
         )
 
+    def run_rehearsal(self, *args, env=None, cache=True):
+        key = tuple(args)
+        if cache and env is None and key in self.rehearsal_cache:
+            code, stdout, stderr, tmp_removed = self.rehearsal_cache[key]
+            self.last_tmp_removed = tmp_removed
+            return subprocess.CompletedProcess(
+                [str(self.repo / "scripts" / "book_rehearsal.py"), *args],
+                code,
+                stdout,
+                stderr,
+            )
+        result = self.run_rehearsal_raw(*args, env=env)
+        self.last_tmp_removed = not list(self.tmpdir.iterdir())
+        if cache and env is None:
+            self.rehearsal_cache[key] = (
+                result.returncode,
+                result.stdout,
+                result.stderr,
+                self.last_tmp_removed,
+            )
+        return result
+
     def assert_tmp_removed(self):
         self.assertEqual(list(self.tmpdir.iterdir()), [])
+        self.assertTrue(self.last_tmp_removed)
 
     def test_clean_issue_passes_every_step_and_removes_temp_folder(self):
         result = self.run_rehearsal()
@@ -165,10 +191,18 @@ class TestBookRehearsal(unittest.TestCase):
         ]
 
         def run_one(name):
-            return name, self.run_rehearsal("--break", name)
+            return name, self.run_rehearsal_raw("--break", name)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(names)) as pool:
             results = dict(pool.map(run_one, names))
+        self.last_tmp_removed = not list(self.tmpdir.iterdir())
+        for name, result in results.items():
+            self.rehearsal_cache[("--break", name)] = (
+                result.returncode,
+                result.stdout,
+                result.stderr,
+                self.last_tmp_removed,
+            )
         for name, info in self.module.BREAKS.items():
             if name == "empty-repo":
                 continue
@@ -329,7 +363,7 @@ class TestBookRehearsal(unittest.TestCase):
             "print('OK: lettering passed all checks')\nraise SystemExit(0)\n",
             encoding="utf-8",
         )
-        result = self.run_rehearsal("--break", "lettering")
+        result = self.run_rehearsal("--break", "lettering", cache=False)
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 1, text)
         self.assertEqual(result.stderr, "", text)
@@ -343,7 +377,7 @@ class TestBookRehearsal(unittest.TestCase):
 
     def test_clean_run_fails_nonzero_when_a_step_fails(self):
         (self.repo / "spec" / "panel_rules.json").unlink()
-        result = self.run_rehearsal()
+        result = self.run_rehearsal(cache=False)
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 1, text)
         self.assertEqual(result.stderr, "", text)

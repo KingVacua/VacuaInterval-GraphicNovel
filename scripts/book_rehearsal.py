@@ -930,7 +930,7 @@ STEP_RUNNERS = {
 }
 
 
-def run_chain(root, env):
+def run_chain(root, env, stop_on_fail=False):
     results = []
     for step in STEPS:
         ok, details = STEP_RUNNERS[step](root, env)
@@ -943,6 +943,8 @@ def run_chain(root, env):
                 print(f"  {line}")
         sys.stdout.flush()
         results.append((step, ok))
+        if stop_on_fail and not ok:
+            break
     return results
 
 
@@ -1101,7 +1103,7 @@ def run_rehearsal(break_name):
             return run_spreads_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
-        results = run_chain(root, env)
+        results = run_chain(root, env, stop_on_fail=break_name is not None)
     elapsed = time.perf_counter() - started
     caught = first_failure(results)
 

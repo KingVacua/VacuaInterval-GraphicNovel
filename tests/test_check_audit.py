@@ -5,6 +5,7 @@ check_all.py fails and names that check as the only failed check. It also
 checks that each check fails loudly when its input is missing or invalid.
 """
 
+import concurrent.futures
 import importlib.util
 import json
 import os
@@ -487,12 +488,32 @@ class CheckAudit(unittest.TestCase):
         }
         names = [name for name, _ in load_check_names()]
         self.assertEqual(sorted(breaks), sorted(names))
+        single = getattr(self, "_single_break", None)
+        if single is not None:
+            needle, env_extra = breaks[single]()
+            self._single_result = (self.run_all(**env_extra), needle)
+            return
+
+        def run_one(name):
+            case = CheckAudit("test_each_check_fails_on_its_own_break")
+            case.setUp()
+            try:
+                case._single_break = name
+                case.test_each_check_fails_on_its_own_break()
+                return name, case._single_result
+            finally:
+                case.doCleanups()
+
+        try:
+            available = len(os.sched_getaffinity(0))
+        except AttributeError:
+            available = os.cpu_count() or 2
+        workers = min(len(names), max(2, available))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            results = dict(pool.map(run_one, names))
         for name in names:
             with self.subTest(check=name):
-                self.doCleanups()
-                self.setUp()
-                needle, env_extra = breaks[name]()
-                result = self.run_all(**env_extra)
+                result, needle = results[name]
                 self.assert_fails_only_at(name, result, needle)
 
     def test_missing_input_fails_loudly(self):

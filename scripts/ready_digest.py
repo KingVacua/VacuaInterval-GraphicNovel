@@ -5,8 +5,8 @@ Usage:
   python scripts/ready_digest.py
   python scripts/ready_digest.py --write build/ready-digest.md
 
-This tool calls scripts/issue_ready.py --all and formats its result as one
-Markdown table. It does not copy the readiness rules. The table has columns
+This tool calls scripts/issue_ready.py once per scripted issue and formats
+its result as one Markdown table. It does not copy the readiness rules. The table has columns
 for the issue id, ready yes/no/unknown, the page count as found/expected, the
 canon state as ok or the missing baseline name, the first missing thing, and
 the page image names under pages/<issue>/. A summary line gives the ready
@@ -162,8 +162,8 @@ def print_usage():
         "count and names the issue closest to ready.\n"
         "  --write <path>  also write the digest to a file inside the repo\n"
         "\n"
-        "The tool calls scripts/issue_ready.py --all and makes no network\n"
-        "calls. Exit 0 when the digest prints, including when pages/ or\n"
+        "The tool calls scripts/issue_ready.py once per scripted issue and\n"
+        "makes no network calls. Exit 0 when the digest prints, including when pages/ or\n"
         "script/ is missing or empty; exit 1 on a refusal.\n"
     )
 
@@ -294,13 +294,13 @@ def parse_missing(rest, prefix):
     return item, value
 
 
-def read_issue_rows(root):
+def run_issue_ready_lines(root, args):
     script = issue_ready_script(root)
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     try:
         result = subprocess.run(
-            [sys.executable, str(script), "--all"],
+            [sys.executable, str(script), *args],
             cwd=str(root),
             env=env,
             capture_output=True,
@@ -327,15 +327,20 @@ def read_issue_rows(root):
             f"scripts/issue_ready.py exited {result.returncode}"
         )
     lines = [plain_text(line) for line in stdout.splitlines() if line.strip()]
-    error_lines = [line for line in lines if line.startswith("Error: ")]
-    if not error_lines:
-        error_lines = [
+    errors = [line for line in lines if line.startswith("Error: ")]
+    if not errors:
+        errors = [
             plain_text(line)
             for line in stderr.splitlines()
             if line.strip().startswith("Error: ")
         ]
-    if error_lines:
-        raise DigestError(error_lines[0][len("Error: "):])
+    if errors:
+        raise DigestError(errors[0][len("Error: "):])
+    return lines
+
+
+def read_issue_rows(root):
+    lines = run_issue_ready_lines(root, ["--all"])
     if lines == ["No issues found."] or not lines:
         raise DigestError("issue list is empty: no issue folders under script/")
     rows = []
@@ -374,48 +379,7 @@ def read_issue_rows(root):
     return rows
 
 
-def read_issue_details(root, issue_id):
-    script = issue_ready_script(root)
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script), "--issue", issue_id],
-            cwd=str(root),
-            env=env,
-            capture_output=True,
-            check=False,
-            timeout=ISSUE_TIMEOUT,
-        )
-    except subprocess.TimeoutExpired:
-        raise DigestError(
-            "scripts/issue_ready.py timed out after "
-            f"{ISSUE_TIMEOUT:g} seconds"
-        ) from None
-    except OSError as exc:
-        raise DigestError(
-            "scripts/issue_ready.py could not run: "
-            f"{exc.strerror or 'cannot run'}"
-        ) from None
-    stdout = decode_output(result.stdout, "stdout")
-    stderr = decode_output(result.stderr, "stderr")
-    combined = stdout + "\n" + stderr
-    if "Traceback (most recent call last)" in combined:
-        raise DigestError("scripts/issue_ready.py crashed")
-    if result.returncode not in (0, 1):
-        raise DigestError(
-            f"scripts/issue_ready.py exited {result.returncode}"
-        )
-    lines = [plain_text(line) for line in stdout.splitlines() if line.strip()]
-    errors = [line for line in lines if line.startswith("Error: ")]
-    if not errors:
-        errors = [
-            plain_text(line)
-            for line in stderr.splitlines()
-            if line.strip().startswith("Error: ")
-        ]
-    if errors:
-        raise DigestError(errors[0][len("Error: "):])
+def parse_issue_details(lines):
     pages = "unknown"
     canon = "unknown"
     saw_pages = False
@@ -453,6 +417,54 @@ def read_issue_details(root, issue_id):
             "cannot read scripts/issue_ready.py --issue output"
         )
     return {"pages": pages, "canon": canon}
+
+
+def read_issue_details(root, issue_id):
+    lines = run_issue_ready_lines(root, ["--issue", issue_id])
+    return parse_issue_details(lines)
+
+
+def read_issue_report(root, issue_id):
+    lines = run_issue_ready_lines(root, ["--issue", issue_id])
+    details = parse_issue_details(lines)
+    result_line = next(
+        (line for line in lines if line.startswith("Result: ")), None
+    )
+    if result_line is None:
+        raise DigestError(
+            "cannot read scripts/issue_ready.py --issue output"
+        )
+    rest = result_line[len("Result: "):]
+    if rest == "ready":
+        state = "ready"
+        status = "yes"
+        item = None
+        first = "none"
+    elif rest == "not ready" or rest.startswith("not ready: "):
+        payload = rest[len("not ready"):].lstrip(":").strip()
+        item, first = parse_missing(payload, "first missing is ")
+        state = "not ready"
+        status = "no"
+    elif rest == "unknown" or rest.startswith("unknown: "):
+        payload = rest[len("unknown"):].lstrip(":").strip()
+        item, first = parse_missing(payload, "first unknown is ")
+        state = "unknown"
+        status = "unknown"
+    else:
+        raise DigestError(
+            "cannot read scripts/issue_ready.py --issue output"
+        )
+    if not first:
+        first = "none"
+    return {
+        "id": issue_id,
+        "status": status,
+        "state": state,
+        "item": item,
+        "first": first,
+        "pages": details["pages"],
+        "canon": details["canon"],
+    }
 
 
 def check_issue_folders(root, pages_present=True):
@@ -634,7 +646,19 @@ def build_digest(root):
                     continue
                 raise DigestError(message)
     plans_by_issue = {plan["issue"]: plan for plan in plans}
-    rows = read_issue_rows(root) if script_state["scripted"] else []
+    if script_state["scripted"] and not script_state["missing_scripts"]:
+        def folder_key(name):
+            match = re.fullmatch(r"(?:issue-)?([0-9]+)", name)
+            if match:
+                return (0, int(match.group(1)), name)
+            return (1, 0, name)
+
+        rows = [
+            read_issue_report(root, folder)
+            for folder in sorted(script_state["scripted"], key=folder_key)
+        ]
+    else:
+        rows = read_issue_rows(root) if script_state["scripted"] else []
     state_lines = []
     if count_page_images(root, pages_present) == 0:
         state_lines.append("No pages yet.")
@@ -647,9 +671,12 @@ def build_digest(root):
     pages_without_art = 0
     panels_without_id = 0
     for row in rows:
-        details = read_issue_details(root, row["id"])
-        row["page_count"] = details["pages"]
-        row["canon"] = details["canon"]
+        if "pages" in row:
+            row["page_count"] = row["pages"]
+        else:
+            details = read_issue_details(root, row["id"])
+            row["page_count"] = details["pages"]
+            row["canon"] = details["canon"]
         names = page_image_names(root, row["id"])
         row["pages"] = "none" if not names else ", ".join(names)
         image_numbers = set()

@@ -23,6 +23,7 @@ import shlex
 import stat
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -960,6 +961,66 @@ def check_workflow(root, token, rel, line_no, problems):
         )
 
 
+def iter_doc_commands(rel, text):
+    """Yield (line_no, command) for each Python command claim in a doc."""
+    in_fence = False
+    for line_no, line in enumerate(text.splitlines(), start=1):
+        stripped = line.strip()
+        if rel.endswith((".yml", ".yaml")):
+            if not stripped:
+                continue
+        else:
+            if stripped.startswith("```"):
+                in_fence = not in_fence
+                continue
+            commands = []
+            if in_fence:
+                if PYTHON_COMMAND_RE.match(stripped):
+                    commands.append(stripped)
+            else:
+                for match in INLINE_CODE_RE.finditer(line):
+                    span = match.group(1).strip()
+                    if PYTHON_COMMAND_RE.match(span):
+                        commands.append(span)
+            for command in commands:
+                yield line_no, command
+            continue
+        if PYTHON_COMMAND_RE.match(stripped):
+            yield line_no, stripped
+
+
+def command_script(command):
+    """Return the script token named by a Python command, if any."""
+    try:
+        parts = shlex.split(command)
+    except ValueError:
+        return None
+    if len(parts) < 2 or not parts[1].endswith(".py"):
+        return None
+    script_rel = parts[1]
+    while script_rel.startswith("./"):
+        script_rel = script_rel[2:]
+    return script_rel
+
+
+def prefetch_help(root, sources, cache):
+    """Run --help for unique scripts early, bounded to avoid a slow serial scan."""
+    scripts = []
+    seen = set()
+    for rel, text in sources:
+        for _line_no, command in iter_doc_commands(rel, text):
+            script_rel = command_script(command)
+            if script_rel is None or script_rel in seen:
+                continue
+            seen.add(script_rel)
+            scripts.append(script_rel)
+    if len(scripts) < 2:
+        return
+    workers = min(4, len(scripts))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(lambda rel: run_help(root, rel, cache), scripts))
+
+
 def check_docs(root):
     input_errors = []
     problems = []
@@ -977,30 +1038,16 @@ def check_docs(root):
     input_errors.extend(source_errors)
     skipped.extend(source_notes)
     source_map = {}
+    prefetch_help(root, sources, cache)
     for path_rel, text in sources:
         source_map[path_rel] = text
         rel = path_rel
-        in_fence = False
+        commands_by_line = {}
+        for line_no, command in iter_doc_commands(rel, text):
+            commands_by_line.setdefault(line_no, []).append(command)
         for line_no, line in enumerate(text.splitlines(), start=1):
-            stripped = line.strip()
-            if rel.endswith((".yml", ".yaml")):
-                if not stripped:
-                    continue
-            else:
-                if stripped.startswith("```"):
-                    in_fence = not in_fence
-                    continue
-                commands = []
-                if in_fence:
-                    if PYTHON_COMMAND_RE.match(stripped):
-                        commands.append(stripped)
-                else:
-                    for match in INLINE_CODE_RE.finditer(line):
-                        span = match.group(1).strip()
-                        if PYTHON_COMMAND_RE.match(span):
-                            commands.append(span)
-                for command in commands:
-                    check_command(root, command, rel, line_no, problems, cache)
+            for command in commands_by_line.get(line_no, []):
+                check_command(root, command, rel, line_no, problems, cache)
 
             for match in FILE_RE.finditer(line):
                 token = match.group(1).rstrip(".,;:)")

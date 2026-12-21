@@ -208,14 +208,15 @@ the spread check to refuse with
 `Error: script/issue-01/script.md: issue-01 page count is 3; saddle-stitch
 needs a multiple of 4: need 1 filler page.`
 The rehearsal prints which step caught the break and exits 0 only when that is
-the matching step. The `panel art` gate entry runs the rehearsal with
+the matching step. A clean run executes all 12 steps; a break run stops at the
+first failed step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See
 [docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
 
 ## Weekly readiness digest
 
 Run `python scripts/ready_digest.py` to print one Markdown table for every
-issue. It calls `scripts/issue_ready.py --all` and does not copy its rules. The
+issue. It calls `scripts/issue_ready.py` once per scripted issue and does not copy its rules. The
 table has columns for the issue id, ready yes/no/unknown, the page count as
 found/expected, canon as `ok` or the missing baseline name, the first missing
 thing, and the page image names under `pages/<issue>/`. Three plain lines give
@@ -298,6 +299,10 @@ part named.
 
 `python scripts/check_all.py` runs every check and all tests in a fixed order,
 prints one line per check, and exits 1 if any fails.
+
+For the fast local test pass used in the runtime audit on two cores, run
+`taskset -c 0,1 python3 -B -m unittest discover -s tests` (on Windows, use
+the same unittest discover command without `taskset`).
 
 See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
 in `scripts/check_all.py` and the break it catches.
