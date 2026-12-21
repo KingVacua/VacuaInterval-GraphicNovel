@@ -23,6 +23,8 @@ NON_CHECK_SCRIPTS = {
     "spec_drift_check.py",
     "page_plan_check.py",
     "continuity_check.py",
+    "page_proof.py",
+    "page_proof_check.py",
     "issue_ready.py",
     "book_rehearsal.py",
     "ready_digest.py",

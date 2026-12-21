@@ -120,6 +120,24 @@ The lettering item calls the existing lettering check, so it reports when a
 caption or balloon does not fit its panel box. The tool is a helper script and
 is not an extra gate check, so the gate stays at 15 checks.
 
+## Page proof for issue 01
+
+Run `python scripts/page_proof.py` to read `script/issue-01/script.md` and
+write one plain SVG proof per page to `proofs/issue-01/page-NN.svg`. Each
+proof shows the bleed box, the trim box, the safe margin and one numbered
+frame per panel placed from the panel spec, with a plain label inside each
+frame holding the panel caption or first dialogue line, cut to fit. No picture
+and no text art is drawn. The `proofs/` folder is generated and is ignored by
+git, like `build/`. A clean run prints `ok (N pages, M panels, 0 gaps)`. A
+missing page, missing panel or panel with no size prints one plain `Error:`
+line naming the page and panel and exits 1. See
+[docs/audits/page-proof.md](docs/audits/page-proof.md).
+
+Run `python scripts/page_proof_check.py` to run the proof into a temp folder
+for the real repository and compare the page SVG files and frame counts with
+the page plan. It prints one line: `ok (N pages, M panels, 0 gaps)`. It runs
+inside the existing print check, so the gate stays at 15 checks.
+
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
@@ -137,8 +155,11 @@ Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
-`unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity` and
-`empty-repo`.
+`unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity`,
+`page-proof` and `empty-repo`. Run `python scripts/book_rehearsal.py --break
+page-proof` to drop Page 1 Panel 2's size and expect the proof to refuse with
+`Error: script/issue-01/script.md: Page 1 Panel 2 has no size: shape 'no size'
+is not in spec/panel_rules.json.`
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See

@@ -107,6 +107,14 @@ BREAKS = {
         ),
         "text": "Page 1 Panel 2 has a shape that is not in the rules",
     },
+    "page-proof": {
+        "step": "page proof",
+        "needle": (
+            "Error: script/issue-01/script.md: Page 1 Panel 2 has no "
+            "size: shape 'no size' is not in spec/panel_rules.json."
+        ),
+        "text": "Page 1 Panel 2 has no size in the page proof",
+    },
     "dialogue-budget": {
         "step": STEP_BUDGET,
         "needle": "dialogue has 31 words, 1 over the 30-word budget",
@@ -801,6 +809,20 @@ def break_continuity(root, _env, _canon_archive):
     )
 
 
+def break_page_proof(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    wanted = "- Shape: half width"
+    if text.count(wanted) != 1:
+        raise RehearsalError(
+            "cannot break the fixture page proof: "
+            "'- Shape: half width' is missing"
+        )
+    path.write_text(
+        text.replace(wanted, "- Shape: no size", 1), encoding="utf-8"
+    )
+
+
 def break_lettering(root, _env, _canon_archive):
     path = root / "lettering" / f"{ISSUE}.md"
     text = path.read_text(encoding="utf-8")
@@ -1216,6 +1238,34 @@ def run_empty_repo_break(root, env):
     return 1
 
 
+def run_page_proof_break(root, env):
+    break_page_proof(root, env, root / ".rehearsal-canon.zip")
+    code, text = run_child(root, env, ["scripts/page_proof.py"])
+    lines = clean_lines(text, root)
+    expected = BREAKS["page-proof"]["needle"]
+    if code != 0 and any(line == expected for line in lines):
+        print("FAIL page proof")
+        for line in lines:
+            if line.startswith("Error:"):
+                print(f"  {line}")
+                break
+        print("CAUGHT: break 'page-proof' refused by page proof")
+        return 0
+    if code == 0:
+        print("PASS page proof")
+        print(
+            "Error: break 'page-proof' was not caught by page proof"
+        )
+        return 1
+    print("FAIL page proof")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print(
+        "Error: break 'page-proof' printed the wrong refusal for page proof"
+    )
+    return 1
+
+
 def run_rehearsal(break_name):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
@@ -1225,6 +1275,8 @@ def run_rehearsal(break_name):
         env = base_env(root, canon_archive)
         if break_name == "empty-repo":
             return run_empty_repo_break(root, env)
+        if break_name == "page-proof":
+            return run_page_proof_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env)
