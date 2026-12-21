@@ -123,6 +123,29 @@ def good_files():
     }
 
 
+def page_book_files(page_number=4, with_art=False):
+    files = good_files()
+    page_name = f"page-{page_number:03d}.xhtml"
+    chapter = files.pop("OEBPS/chapter.xhtml")
+    img_line = '<img src="img/panel-01.png" alt="Panel art" />'
+    replacement = f"<h1>Page {page_number}</h1>"
+    if with_art:
+        replacement += "\n" + img_line
+    files[f"OEBPS/{page_name}"] = chapter.replace(
+        f"<h1>Chapter</h1>\n{img_line}", replacement, 1
+    )
+    files["OEBPS/content.opf"] = files["OEBPS/content.opf"].replace(
+        'href="chapter.xhtml"', f'href="{page_name}"'
+    )
+    files["OEBPS/nav.xhtml"] = files["OEBPS/nav.xhtml"].replace(
+        'href="chapter.xhtml"', f'href="{page_name}"'
+    )
+    files["OEBPS/cover.xhtml"] = files["OEBPS/cover.xhtml"].replace(
+        'href="chapter.xhtml"', f'href="{page_name}"'
+    )
+    return files
+
+
 def write_epub(path, files, duplicate=None):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UserWarning)
@@ -192,6 +215,21 @@ class TestEpubAccessCheck(unittest.TestCase):
         self.assert_refusal(
             result, "FAIL: OEBPS/img/panel-01.png has no alt text."
         )
+
+    def test_page_with_art_passes(self):
+        book = self.make_book(page_book_files(with_art=True))
+        result = self.run_check(str(book))
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertEqual(
+            result.stdout.strip(), "ok (1 images, 2 chapters checked)"
+        )
+
+    def test_page_without_art_refuses_naming_the_page(self):
+        book = self.make_book(page_book_files(with_art=False))
+        result = self.run_check(str(book))
+        self.assert_refusal(result, "FAIL: page 4 has no art in the EPUB.")
 
     def test_missing_language_refuses_naming_the_package(self):
         files = good_files()
@@ -298,7 +336,13 @@ class TestEpubAccessCheck(unittest.TestCase):
         self.assert_refusal(
             bad, "FAIL: OEBPS/img/panel-01.png has no alt text."
         )
-        for result in (good, bad):
+        page_bad = self.base / "page-bad.epub"
+        write_epub(page_bad, page_book_files(with_art=False))
+        page_result = self.run_check(str(page_bad), env=env)
+        self.assert_refusal(
+            page_result, "FAIL: page 4 has no art in the EPUB."
+        )
+        for result in (good, bad, page_result):
             self.assertNotIn("network use is blocked", result.stdout)
             self.assertNotIn("network use is blocked", result.stderr)
 
