@@ -8,9 +8,9 @@ The check opens the EPUB as a zip with the standard library only and makes no
 network calls. It refuses with one plain FAIL line per problem when an image
 has no alt text, the package has no language set, the navigation file is
 missing or its entries do not match the spine reading order, a link points to
-a file that is not in the package, or the same file is listed twice in the
-package. It exits 0 only when every rule passes and prints
-`ok (N images, N chapters checked)`.
+a file that is not in the package, the same file is listed twice in the
+package, or a page in the spine has no image. It exits 0 only when every rule
+passes and prints `ok (N images, N chapters checked)`.
 """
 import posixpath
 import re
@@ -33,6 +33,11 @@ CONTAINER_NS = "urn:oasis:names:tc:opendocument:xmlns:container"
 DC_NS = "http://purl.org/dc/elements/1.1/"
 EPUB_NS = "http://www.idpf.org/2007/ops"
 XHTML_SUFFIXES = (".xhtml", ".html", ".htm")
+PAGE_DOC_RE = re.compile(r"(?:^|/)page-(\d+)\.(?:xhtml|html|htm)$", re.I)
+PAGE_ID_RE = re.compile(r"^page-(\d+)$", re.I)
+PAGE_MARK_RE = re.compile(r"^page-mark-(\d+)$", re.I)
+PAGE_TITLE_RE = re.compile(r"^\s*Page\s+(\d+)\b", re.I)
+PAGE_HEADING_RE = re.compile(r"^\s*Page\s+(\d+)\s*$", re.I)
 
 
 def plain_text(value):
@@ -60,10 +65,11 @@ def print_usage():
     print(
         "Usage: python scripts/epub_access_check.py <book.epub>\n"
         "\n"
-        "Open one EPUB as a zip (no network) and check five screen-reader\n"
+        "Open one EPUB as a zip (no network) and check six screen-reader\n"
         "rules: every image has alt text, the package has a language, the\n"
         "navigation file matches the spine reading order, every link points\n"
-        "to a file in the package, and no file is listed twice.\n"
+        "to a file in the package, no file is listed twice, and every page\n"
+        "has art.\n"
         "\n"
         "Exit 0 with `ok (N images, N chapters checked)` only when every\n"
         "rule passes. On a refusal print one plain FAIL line per problem and\n"
@@ -105,6 +111,51 @@ def parse_xml(data, shown):
         return ET.fromstring(data)
     except ET.ParseError as exc:
         raise ValueError(f"{shown} is not valid XML: {exc}") from None
+
+
+def page_number_for(spine_path, doc_root):
+    """Return (is_page, page_number_or_None) for one spine document."""
+    is_page = False
+    numbers = []
+    for element in doc_root.iter():
+        tag = local_name(element.tag).lower()
+        epub_type = element.attrib.get(f"{{{EPUB_NS}}}type", "")
+        role = element.attrib.get("role", "").strip()
+        classes = element.attrib.get("class", "").split()
+        element_id = element.attrib.get("id", "").strip()
+        if "pagebreak" in epub_type.split() or role == "doc-pagebreak":
+            is_page = True
+            title = element.attrib.get("title", "").strip()
+            match = PAGE_TITLE_RE.match(title) if title else None
+            if match:
+                numbers.append(int(match.group(1)))
+            for pattern in (PAGE_ID_RE, PAGE_MARK_RE):
+                match = pattern.match(element_id)
+                if match:
+                    numbers.append(int(match.group(1)))
+                    break
+        if element_id:
+            match = PAGE_ID_RE.match(element_id)
+            if match:
+                is_page = True
+                numbers.append(int(match.group(1)))
+        if tag in ("section", "div", "article", "main") and "page" in classes:
+            is_page = True
+    filename_match = PAGE_DOC_RE.search(spine_path)
+    if filename_match:
+        is_page = True
+        numbers.append(int(filename_match.group(1)))
+    for element in doc_root.iter():
+        tag = local_name(element.tag).lower()
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"):
+            text = "".join(element.itertext()).strip()
+            match = PAGE_HEADING_RE.match(text)
+            if match:
+                is_page = True
+                numbers.append(int(match.group(1)))
+    if not is_page:
+        return False, None
+    return True, (numbers[0] if numbers else None)
 
 
 def parse_args(argv):
@@ -327,6 +378,7 @@ def check_book(entries, duplicates):
         for path in entries
         if path.lower().endswith(XHTML_SUFFIXES)
     )
+    spine_set = set(spine_paths)
     image_count = 0
     for doc_path in doc_paths:
         try:
@@ -334,10 +386,12 @@ def check_book(entries, duplicates):
         except ValueError:
             add_fail(f"FAIL: {doc_path} is not valid XHTML.")
             continue
+        doc_image_count = 0
         for element in doc_root.iter():
             name = local_name(element.tag)
             if name == "img":
                 image_count += 1
+                doc_image_count += 1
                 src = element.attrib.get("src", "")
                 alt = element.attrib.get("alt")
                 target = resolve_ref(doc_path, src) or src.strip() or doc_path
@@ -360,6 +414,17 @@ def check_book(entries, duplicates):
                     add_fail(
                         f"FAIL: {target} is not in the package "
                         f"(linked from {doc_path})."
+                    )
+        if doc_path in spine_set:
+            is_page, page_number = page_number_for(doc_path, doc_root)
+            if is_page and doc_image_count == 0:
+                if page_number is None:
+                    add_fail(
+                        f"FAIL: {doc_path} has no art in the EPUB."
+                    )
+                else:
+                    add_fail(
+                        f"FAIL: page {page_number} has no art in the EPUB."
                     )
 
     if fails:
