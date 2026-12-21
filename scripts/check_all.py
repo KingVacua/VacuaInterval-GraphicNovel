@@ -29,6 +29,7 @@ MAX_CRASH_REASON = 300
 EXTRA_RULES = {
     "panel art": [
         [sys.executable, "scripts/print_check.py", "--rules-only"],
+        [sys.executable, "scripts/spec_drift_check.py"],
         [
             sys.executable,
             "scripts/book_rehearsal.py",

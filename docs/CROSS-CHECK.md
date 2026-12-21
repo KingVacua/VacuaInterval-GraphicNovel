@@ -25,7 +25,7 @@ Run every check and all tests with `python scripts/check_all.py`.
 | canon references | An issue script names a canon reference that does not exist. |
 | canon sources | A path named in docs/CANON-SOURCES.md is missing from its source repo. |
 | lettering | A scripted panel with speech, caption or SFX has no lettering entry. |
-| panel art | A panel image is missing, below minimum, the wrong pixel size, or not a valid PNG or JPEG; the print rules file is invalid; the book rehearsal break is not refused by the matching step. |
+| panel art | A panel image is missing, below minimum, the wrong pixel size, or not a valid PNG or JPEG; the print rules file is invalid; the panel and print rule files disagree; the book rehearsal break is not refused by the matching step. |
 | roles | A person with the wrong role changes an issue script. |
 | preview build | The preview builder cannot create its output folder. |
 | book summary | The Page count line disagrees with the scripted pages. |
