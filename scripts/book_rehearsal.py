@@ -11,9 +11,9 @@ baseline into a temp folder. It creates one fake issue there with fake text
 only, a layout sheet, lettering that fits, two page images at the print rules
 size and ppi, a local canon archive and a matching local baseline entry. It
 then runs the real chain in order: script check, panel
-spec, dialogue budget, print check, lettering check, canon reference check and
-issue_ready.py. It prints one PASS or FAIL line per step and removes the temp
-folder. It makes no network calls.
+spec, dialogue budget, print check, lettering check, spec drift, canon reference
+check and issue_ready.py. It prints one PASS or FAIL line per step and removes
+the temp folder. It makes no network calls.
 
 Without --break it exits 0 only when every step passes, and 1 when any step
 fails. With --break it breaks one realistic thing and expects the matching step
@@ -61,6 +61,7 @@ STEP_PANEL = "panel spec"
 STEP_BUDGET = "dialogue budget"
 STEP_PRINT = "print check"
 STEP_LETTERING = "lettering check"
+STEP_DRIFT = "spec drift"
 STEP_CANON = "canon reference check"
 STEP_READY = "issue ready"
 STEPS = (
@@ -69,6 +70,7 @@ STEPS = (
     STEP_BUDGET,
     STEP_PRINT,
     STEP_LETTERING,
+    STEP_DRIFT,
     STEP_CANON,
     STEP_READY,
 )
@@ -124,6 +126,14 @@ BREAKS = {
         "needle": "panel box lands inside the 2 rem safe margin",
         "text": "a panel box lands inside the safe margin",
     },
+    "spec-drift": {
+        "step": STEP_DRIFT,
+        "needle": (
+            "spec/panel_rules.json version 2 does not match "
+            "spec/print_rules.json version 1"
+        ),
+        "text": "the two rule files disagree on a shared number",
+    },
     "canon": {
         "step": STEP_CANON,
         "needle": (
@@ -174,6 +184,8 @@ BREAK_ALIASES = {
     "extra-panel": "panel-id",
     "panel-not-in-script": "panel-id",
     "safe-margin": "margin",
+    "spec-drift-check": "spec-drift",
+    "drift": "spec-drift",
     "canon-references": "canon",
     "canon-reference-check": "canon",
     "canon-ref": "canon",
@@ -292,8 +304,9 @@ def print_usage():
         "\n"
         "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
         "folder and run the real chain: script check, panel spec, dialogue\n"
-        "budget, print check, lettering check, canon reference check and\n"
-        "issue_ready.py. Print one PASS or FAIL line per step and remove the\n"
+        "budget, print check, lettering check, spec drift, canon reference\n"
+        "check and issue_ready.py. Print one PASS or FAIL line per step and\n"
+        "remove the\n"
         "temp folder. It uses a local canon fixture and makes no network calls.\n"
         "\n"
         "  --break <step>  break one thing and expect the matching step to\n"
@@ -676,6 +689,13 @@ def break_margin(root, _env, _canon_archive):
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def break_spec_drift(root, _env, _canon_archive):
+    path = root / "spec" / "panel_rules.json"
+    data = read_json_file(path)
+    data["version"] = 2
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
 def break_canon(root, _env, _canon_archive):
     path = root / "script" / ISSUE / "script.md"
     text = path.read_text(encoding="utf-8")
@@ -709,6 +729,7 @@ BREAK_ACTIONS = {
     "lettering": break_lettering,
     "panel-id": break_panel_id,
     "margin": break_margin,
+    "spec-drift": break_spec_drift,
     "canon": break_canon,
     "issue-ready": break_issue_ready,
     "missing-page": break_missing_page,
@@ -775,6 +796,19 @@ def run_step_lettering(root, env):
     return ok, [] if ok else finding_lines(text, root)
 
 
+def run_step_spec_drift(root, env):
+    code, text = run_child(root, env, ["scripts/spec_drift_check.py"])
+    ok = code == 0 and "OK: spec drift check passed" in text
+    if ok:
+        return True, []
+    lines = clean_lines(text, root)
+    fails = [line for line in lines if line.startswith("FAIL:")]
+    if fails:
+        return False, fails[:3]
+    errors = [line for line in lines if line.startswith("Error:")]
+    return False, (errors or lines[-1:])[:3]
+
+
 def run_step_canon(root, env):
     code, text = run_child(root, env, ["scripts/canon_ref_check.py"])
     ok = code == 0 and "OK: canon references passed all checks" in text
@@ -810,6 +844,7 @@ STEP_RUNNERS = {
     STEP_BUDGET: run_step_budget,
     STEP_PRINT: run_step_print,
     STEP_LETTERING: run_step_lettering,
+    STEP_DRIFT: run_step_spec_drift,
     STEP_CANON: run_step_canon,
     STEP_READY: run_step_ready,
 }
@@ -851,7 +886,7 @@ def run_rehearsal(break_name):
     if break_name is None:
         if caught is None:
             print(
-                "OK: book rehearsal passed all 7 steps in "
+                "OK: book rehearsal passed all 8 steps in "
                 f"{elapsed:.1f} seconds"
             )
             return 0
