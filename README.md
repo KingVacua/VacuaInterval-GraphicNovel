@@ -178,25 +178,51 @@ filler page. A clean run prints one summary line such as
 check, so the gate stays at 15 checks. See
 [docs/audits/spread-check.md](docs/audits/spread-check.md).
 
+## Print PDF
+
+Run `python scripts/build_pdf.py` to build one print PDF per issue from
+`pages/<issue>/` into `build/pdf/<issue>.pdf`. Page order and count come from
+the issue script through the shared page plan and spread check, and page size,
+bleed, trim and pixels per inch come from `spec/print_rules.json`. Each PDF
+page has the full page size with bleed and the art sits on the trim. Missing
+page images, wrong size or shape, a page count not a multiple of 4, a missing
+pages folder for a named issue, an unwritable output folder, a path outside
+the repo, a symlink input and an image too large each print one plain refusal
+line and exit 1. An empty repo prints `ok (0 issues, 0 pages written)` and
+exits 0. The build writes a small valid PDF itself with the Python standard
+library, because the repo has no requirements file that guarantees a PDF
+library on CI.
+
+Run `python scripts/pdf_check.py` to read the built PDFs back and print one
+line, `ok (N pages, M matched pages, 0 problems)`, proving page count, page
+size, page trim and page order with no missing page. A wrong page, page size
+or image prints one plain `Error:` line naming the page number and exits 1.
+Both tools run inside `print_check.py --rules-only` and the book rehearsal, so
+the gate stays at 15 checks. See [docs/audits/build-pdf.md](docs/audits/build-pdf.md).
+
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
 folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: continuity
 check, page plan, script check, panel spec, dialogue budget, LFS check, print
-check, lettering check, spec drift, canon reference check, `issue_ready.py`
-and the EPUB access check. It creates a
+check, lettering check, spec drift, canon reference check, `issue_ready.py`,
+the EPUB access check and the PDF build and check. It creates a
 script, a layout sheet, lettering that fits, page images at the print rules
 size and ppi, fake panel images, a fake EPUB and a local canon fixture in the
-temp folder. It prints one `PASS` or `FAIL` line per step and the EPUB access
-`ok` line, removes the temp folder and makes no network calls. It exits 0 when
-every step passes and 1 when any step fails.
+temp folder. It prints one `PASS` or `FAIL` line per step, the EPUB access
+`ok` line and the PDF check `ok` line, removes the temp folder and makes no
+network calls. It exits 0 when every step passes and 1 when any step fails.
 
 Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
 `unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity`,
-`page-proof`, `proof-sheet`, `spreads` and `empty-repo`. Run
+`page-proof`, `proof-sheet`, `spreads`, `pdf` and `empty-repo`. Run
+`python scripts/book_rehearsal.py --break pdf` to drop page 4 from the built
+fixture PDF and expect the PDF check to refuse with
+`Error: build/pdf/issue-01.pdf: page 4 is missing (PDF has 3 pages, expected 4)`.
+Run
 `python scripts/book_rehearsal.py --break page-proof` to drop Page 1 Panel 2's
 size and expect the proof to refuse with
 `Error: script/issue-01/script.md: Page 1 Panel 2 has no size: shape 'no size'
@@ -208,7 +234,7 @@ the spread check to refuse with
 `Error: script/issue-01/script.md: issue-01 page count is 3; saddle-stitch
 needs a multiple of 4: need 1 filler page.`
 The rehearsal prints which step caught the break and exits 0 only when that is
-the matching step. A clean run executes all 12 steps; a break run stops at the
+the matching step. A clean run executes all 13 steps; a break run stops at the
 first failed step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See
 [docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
