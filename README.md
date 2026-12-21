@@ -66,7 +66,7 @@ so the gate stays at 15 checks.
 
 Run `python scripts/spec_drift_check.py` to check that `spec/panel_rules.json` and `spec/print_rules.json` agree; it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/spec-drift.md](docs/audits/spec-drift.md).
 
-Run `python scripts/epub_access_check.py build/unacceptable.epub` to check that every image has alt text, the package has a language, the navigation matches the spine order, links stay inside the package, and no file is listed twice; the existing `EPUB build` workflow step runs it, so the gate stays at 15 checks. See [docs/audits/epub-access.md](docs/audits/epub-access.md).
+Run `python scripts/epub_access_check.py build/unacceptable.epub` to check that every image has alt text, every page has art, the package has a language, the navigation matches the spine order, links stay inside the package, and no file is listed twice; the existing `EPUB build` workflow step runs it, so the gate stays at 15 checks. See [docs/audits/epub-access.md](docs/audits/epub-access.md).
 
 ## Ready check for one issue
 
@@ -99,7 +99,7 @@ Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`, `panel-id`,
 `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
-`unknown-canon-name` and `epub-access`.
+`unknown-canon-name`, `epub-access` and `page-art`.
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See

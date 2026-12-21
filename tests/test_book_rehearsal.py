@@ -231,6 +231,23 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertNotIn("Traceback", text)
         self.assert_tmp_removed()
 
+    def test_page_art_break_names_the_page_without_art(self):
+        info = self.module.BREAKS["page-art"]
+        self.assertEqual(info["step"], "epub access")
+        self.assertEqual(info["needle"], "page 1 has no art in the EPUB.")
+        result = self.run_rehearsal("--break", "page-art")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL epub access", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'page-art' refused by epub access",
+            result.stdout,
+        )
+        self.assertIn(info["needle"], result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
+
     def test_break_not_caught_exits_nonzero(self):
         (self.repo / "scripts" / "lettering_check.py").write_text(
             "print('OK: lettering passed all checks')\nraise SystemExit(0)\n",
