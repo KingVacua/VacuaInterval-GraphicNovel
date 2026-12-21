@@ -11,7 +11,9 @@ This tool reads only what is in the repository. It calls the existing checkers
 instead of copying their rules: issue_script_check.py, panel_spec.py --sheet,
 print_check.py, lettering_check.py, canon_ref_check.py and
 backup_roundtrip_check.py. Assembled page images for an issue are read from
-pages/<issue>/.
+pages/<issue>/. The pages line counts those page images against the layout
+sheet page count. The canon line checks script canon names against
+ docs/CANON-BASELINE.json without network access or updates.
 
 Exit 0 when every item is ready; exit 1 when any item is not ready or unknown,
 or when the request is refused. Refusals print one plain Error line and no
@@ -29,16 +31,26 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import canon_ref_check  # noqa: E402
+
 MAX_ARG_CHARS = 4096
 TOOL_TIMEOUT = 300.0
+BASELINE_REL = Path("docs") / "CANON-BASELINE.json"
+PAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 ITEMS = (
     "script",
     "panel spec",
     "dialogue budget",
     "page images",
+    "pages",
     "print rules",
     "lettering",
     "canon references",
+    "canon",
     "backup",
 )
 ISSUE_RE = re.compile(r"^(?:issue-)?([0-9]+)$")
@@ -199,8 +211,9 @@ def print_usage():
         "       python scripts/issue_ready.py --all [--report <path>]\n"
         "\n"
         "Print one line for each print-readiness item: script, panel spec,\n"
-        "dialogue budget, page images, print rules, lettering, canon references\n"
-        "and backup. Each line says ready, not ready or unknown with the reason.\n"
+        "dialogue budget, page images, pages, print rules, lettering, canon\n"
+        "references, canon and backup. Each line says ready, not ready or\n"
+        "unknown with the reason.\n"
         "Page images are read from pages/<issue>/.\n"
         "  --issue <name>   check one issue folder under script/\n"
         "  --all            print one summary line for every issue folder\n"
@@ -614,7 +627,7 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
     return ToolResult("fail", lines=lines, reason=reason)
 
 
-def read_json_safely(root, rel):
+def read_json_safely(root, rel, noun="sheet"):
     rel = Path(rel)
     if has_symlink_component(root, rel):
         return None, (
@@ -647,7 +660,7 @@ def read_json_safely(root, rel):
         reason = plain_text(str(exc).splitlines()[0])
         return None, f"{rel.as_posix()}: invalid JSON: {reason}"
     if not isinstance(sheet, dict):
-        return None, f"{rel.as_posix()}: sheet must be a JSON object"
+        return None, f"{rel.as_posix()}: {noun} must be a JSON object"
     return sheet, None
 
 
@@ -791,6 +804,71 @@ def page_images_item(root, folder, panel_status):
     return "ready", f"{count} {noun} {verb} the print check"
 
 
+def pages_item(root, folder, panel_status, panel_reason, sheet_data, sheet_error):
+    if panel_status == "unknown":
+        return "unknown", f"layout sheet check could not run: {panel_reason}"
+    if panel_status == "not ready":
+        return "unknown", f"layout sheet is not ready: {panel_reason}"
+    if sheet_error:
+        return "unknown", f"cannot read layout sheet: {sheet_error}"
+    pages = sheet_data.get("pages") if isinstance(sheet_data, dict) else None
+    if not isinstance(pages, list):
+        return "unknown", "layout sheet pages are missing or not a list"
+    expected = len(pages)
+    rel = Path("pages") / folder
+    if has_symlink_component(root, rel):
+        return "unknown", (
+            f"{rel.as_posix()}: path is a symlink; "
+            "refusing to read outside the repo"
+        )
+    if not is_within(root, root / rel):
+        return "unknown", f"{rel.as_posix()}: path is outside the repository"
+    path = root / rel
+    if not path.exists():
+        return "not ready", (
+            f"0/{expected} page images: {rel.as_posix()} is not found"
+        )
+    if not path.is_dir():
+        return "not ready", (
+            f"0/{expected} page images: {rel.as_posix()} is not a folder"
+        )
+    if is_unreadable_dir(path):
+        return "unknown", (
+            f"{rel.as_posix()}: cannot read folder: permission denied"
+        )
+    try:
+        entries = sorted(path.iterdir(), key=lambda item: item.name)
+    except OSError as exc:
+        return "unknown", (
+            f"{rel.as_posix()}: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
+        )
+    count = 0
+    for entry in entries:
+        if entry.name == ".gitkeep":
+            continue
+        entry_rel = rel / entry.name
+        if entry.is_symlink():
+            return "unknown", (
+                f"{entry_rel.as_posix()}: path is a symlink; "
+                "refusing to read outside the repo"
+            )
+        if entry.is_file() and entry.suffix.lower() in PAGE_EXTENSIONS:
+            count += 1
+    if count == 0:
+        return "not ready", (
+            f"0/{expected} page images: {rel.as_posix()} has no page images"
+        )
+    if count != expected:
+        return "not ready", (
+            f"{count}/{expected} page images: page count differs: "
+            f"{count} found, {expected} expected"
+        )
+    return "ready", (
+        f"{count}/{expected} page images match the layout sheet"
+    )
+
+
 def print_rules_item(root):
     result = run_tool(root, "print_check.py", ["--rules-only"], cwd=root)
     if result.status == "unknown":
@@ -849,6 +927,64 @@ def canon_item(root, folder, script_rel):
     return "ready", "all canon references match KingVacua/VacuaInterval-Canon"
 
 
+def baseline_entry_name(key):
+    text = str(key).replace("\\", "/")
+    prefix = "KingVacua/VacuaInterval-Canon/"
+    if text.startswith(prefix):
+        text = text[len(prefix):]
+    parts = text.split("/")
+    if len(parts) != 2 or parts[0] not in ("characters", "factions"):
+        return None
+    filename = parts[1]
+    if not filename.endswith(".md"):
+        return None
+    name = filename[:-3]
+    if not name or name.startswith("_") or name.casefold() == "readme":
+        return None
+    return name
+
+
+def canon_baseline_item(root, folder, script_rel):
+    script_refs = []
+    try:
+        with tempfile.TemporaryDirectory(
+            prefix="issue-ready-canon-baseline-"
+        ) as tmp:
+            tmp_path = Path(tmp)
+            copy_for_isolated_check(root, folder, script_rel, tmp_path)
+            errors = []
+            refs = canon_ref_check.collect_script_references(tmp_path, errors)
+            if errors:
+                return "unknown", (
+                    f"cannot read canon references: {errors[0]}"
+                )
+            script_refs = [
+                (issue, token)
+                for _script_file, issue, token in refs
+                if issue == folder
+            ]
+    except OSError as exc:
+        return "unknown", (
+            f"cannot prepare canon baseline check: "
+            f"{exc.strerror or 'cannot read'}"
+        )
+    baseline, error = read_json_safely(root, BASELINE_REL, noun="baseline")
+    if error:
+        return "unknown", error
+    names = set()
+    for key in baseline:
+        name = baseline_entry_name(key)
+        if name:
+            names.add(name)
+    for _issue, token in script_refs:
+        if token not in names:
+            return "not ready", (
+                f"canon name '{plain_text(token)}' is missing from "
+                f"{BASELINE_REL.as_posix()}"
+            )
+    return "ready", "all canon names have a baseline entry"
+
+
 def backup_item(root):
     result = run_tool(root, "backup_roundtrip_check.py", cwd=root)
     if result.status == "unknown":
@@ -883,6 +1019,11 @@ def build_report(root, folder, script_rel, backup_result=None):
     status, reason = page_images_item(root, folder, panel_status)
     add("page images", status, reason)
 
+    status, reason = pages_item(
+        root, folder, panel_status, panel_reason, sheet_data, sheet_error
+    )
+    add("pages", status, reason)
+
     status, reason = print_rules_item(root)
     add("print rules", status, reason)
 
@@ -891,6 +1032,9 @@ def build_report(root, folder, script_rel, backup_result=None):
 
     status, reason = canon_item(root, folder, script_rel)
     add("canon references", status, reason)
+
+    status, reason = canon_baseline_item(root, folder, script_rel)
+    add("canon", status, reason)
 
     if backup_result is None:
         backup_result = backup_item(root)
