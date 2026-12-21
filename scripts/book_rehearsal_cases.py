@@ -82,6 +82,14 @@ BREAKS = {
         ),
         "text": "Page 1 Panel 2 has no size in the proof sheet",
     },
+    "spreads": {
+        "step": "spread check",
+        "needle": (
+            "Error: script/issue-01/script.md: issue-01 page count is 3; "
+            "saddle-stitch needs a multiple of 4: need 1 filler page."
+        ),
+        "text": "Page 4 is removed so the page count is not a multiple of 4",
+    },
     "dialogue-budget": {
         "step": STEP_BUDGET,
         "needle": "dialogue has 31 words, 1 over the 30-word budget",
@@ -154,15 +162,15 @@ BREAKS = {
         "step": STEP_READY,
         "needle": (
             "page images: not ready: page count differs: "
-            "1 page image(s); sheet issue-01 says 2 page(s)"
+            "3 page image(s); sheet issue-01 says 4 page(s)"
         ),
         "text": "a page image is missing so the ready report disagrees",
     },
     "missing-page": {
         "step": STEP_READY,
         "needle": (
-            "pages: not ready: 1/2 page images: page count differs: "
-            "1 found, 2 expected"
+            "pages: not ready: 3/4 page images: page count differs: "
+            "3 found, 4 expected"
         ),
         "text": "a page image is missing so the pages count disagrees",
     },
@@ -221,9 +229,11 @@ BREAK_ALIASES = {
     "canon-baseline": "unknown-canon-name",
     "baseline": "unknown-canon-name",
     "unknown-canon": "unknown-canon-name",
+    "spread": "spreads",
+    "spread-check": "spreads",
 }
 
-PAGE_ONE_TWO = """## Page 1
+PAGE_ONE_FOUR = """## Page 1
 ### Panel 1
 - Shape: full width
 - Shot / framing: TEST FIXTURE ONLY fake shot.
@@ -249,6 +259,26 @@ PAGE_ONE_TWO = """## Page 1
 - Action: TEST FIXTURE ONLY fake action three.
 - Caption:
 - Dialogue (CHARACTER): {line_three}
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 3
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action four.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 4
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action five.
+- Caption:
+- Dialogue (CHARACTER):
 - SFX:
 - Art notes: TEST FIXTURE ONLY fake art note.
 

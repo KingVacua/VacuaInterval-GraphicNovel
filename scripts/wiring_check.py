@@ -26,6 +26,7 @@ NON_CHECK_SCRIPTS = {
     "page_proof.py",
     "page_proof_check.py",
     "proof_sheet.py",
+    "spread_check.py",
     "issue_ready.py",
     "book_rehearsal.py",
     "book_rehearsal_cases.py",

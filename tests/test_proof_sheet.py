@@ -368,12 +368,13 @@ class TestProofSheet(unittest.TestCase):
         self.assert_empty_tmp()
 
     def test_print_check_calls_proof_sheet_and_gate_stays_15(self):
+        self.script.write_text(many_pages_script(4), encoding="utf-8")
         result = self.run_script(PRINT_CHECK, "--rules-only")
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         self.assertIn(
-            "ok (2 pages, 3 panels, 0 pages not ready)", result.stdout
+            "ok (4 pages, 4 panels, 0 pages not ready)", result.stdout
         )
         self.assertIn(
             "OK: print rules passed (no page images checked)", result.stdout

@@ -16,7 +16,7 @@ REPO = Path(__file__).resolve().parents[1]
 CLEAN_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
 
 Status: script
-Page count: 1
+Page count: 4
 Canon references (character and faction IDs): none
 Game tie-in (class, ability, level), if any:
 
@@ -39,6 +39,36 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): TEST FIXTURE ONLY fake line two.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 2
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action three.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 3
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action four.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 4
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action five.
+- Caption:
+- Dialogue (CHARACTER):
 - SFX:
 - Art notes: TEST FIXTURE ONLY fake art note.
 
@@ -127,7 +157,8 @@ class TestIssueReady(unittest.TestCase):
         write_baseline(root)
         pages = root / "pages" / "issue-01"
         pages.mkdir(parents=True)
-        (pages / "page-01.jpg").write_bytes(PASS_PAGE)
+        for index in range(1, 5):
+            (pages / f"page-{index:02d}.jpg").write_bytes(PASS_PAGE)
         archive = base / "canon.zip"
         with zipfile.ZipFile(archive, "w") as zip_file:
             for rel, content in sorted(CANON_FILES.items()):
@@ -182,10 +213,10 @@ class TestIssueReady(unittest.TestCase):
         expected = (
             "script: ready: script/issue-01/script.md passes the issue script "
             "check",
-            "panel spec: ready: layout sheet built for 1 page",
+            "panel spec: ready: layout sheet built for 4 pages",
             "dialogue budget: ready: all panels are within the 30-word budget",
-            "page images: ready: 1 page image passes the print check",
-            "pages: ready: 1/1 page images match the layout sheet",
+            "page images: ready: 4 page images pass the print check",
+            "pages: ready: 4/4 page images match the layout sheet",
             "print rules: ready: spec/print_rules.json and "
             "spec/panel_rules.json pass the print rules check",
             "lettering: ready: lettering/issue-01.md matches the script",
@@ -282,29 +313,12 @@ class TestIssueReady(unittest.TestCase):
 
     def test_pages_short_of_layout_sheet_is_not_ready(self):
         root, archive = self.make_repo()
-        script = root / "script" / "issue-01" / "script.md"
-        text = script.read_text(encoding="utf-8")
-        text = text.replace("Page count: 1", "Page count: 2", 1)
-        extra_page = """## Page 2
-### Panel 1
-- Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
-- Action: TEST FIXTURE ONLY fake action three.
-- Caption: TEST FIXTURE ONLY fake caption.
-- Dialogue (CHARACTER): TEST FIXTURE ONLY fake line three.
-- SFX:
-- Art notes: TEST FIXTURE ONLY fake art note.
-
-"""
-        text = text.replace(
-            "## Continuity checks", extra_page + "## Continuity checks", 1
-        )
-        script.write_text(text, encoding="utf-8")
+        (root / "pages" / "issue-01" / "page-04.jpg").unlink()
         result = self.run_ready(root, archive, "--issue", "issue-01")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn(
-            "pages: not ready: 1/2 page images: page count differs: "
-            "1 found, 2 expected",
+            "pages: not ready: 3/4 page images: page count differs: "
+            "3 found, 4 expected",
             result.stdout,
         )
 
@@ -314,17 +328,18 @@ class TestIssueReady(unittest.TestCase):
         result = self.run_ready(root, archive, "--issue", "issue-01")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn(
-            "pages: not ready: 0/1 page images: "
+            "pages: not ready: 0/4 page images: "
             "pages/issue-01 is not found",
             result.stdout,
         )
 
         root, archive = self.make_repo()
-        (root / "pages" / "issue-01" / "page-01.jpg").unlink()
+        for index in range(1, 5):
+            (root / "pages" / "issue-01" / f"page-{index:02d}.jpg").unlink()
         result = self.run_ready(root, archive, "--issue", "issue-01")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn(
-            "pages: not ready: 0/1 page images: "
+            "pages: not ready: 0/4 page images: "
             "pages/issue-01 has no page images",
             result.stdout,
         )
@@ -450,7 +465,8 @@ class TestIssueReady(unittest.TestCase):
         )
         pages = root / "pages" / "issue-02"
         pages.mkdir()
-        (pages / "page-01.jpg").write_bytes(PASS_PAGE)
+        for index in range(1, 5):
+            (pages / f"page-{index:02d}.jpg").write_bytes(PASS_PAGE)
         result = self.run_ready(root, archive, "--all")
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 1, text)
