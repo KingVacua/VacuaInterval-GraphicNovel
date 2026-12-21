@@ -13,17 +13,21 @@ same table and save a copy inside the repository.
 
 The tool calls `scripts/issue_ready.py --all` and does not copy its rules. It
 prints one Markdown table with columns for the issue id, ready yes/no/unknown,
+the page count as found/expected, canon as `ok` or the missing baseline name,
 the first missing thing and the page image names found under
 `pages/<issue>/`. A ready issue shows `none` for the first missing thing. A
-missing page image folder shows `none` for the page images.
+missing page image folder shows `none` for the page images. The `Pages` column
+shows the found page count and the layout sheet count, for example `1/2` when
+one image exists for a two-page layout sheet. The `Canon` column shows `ok`
+or the first canon name that has no baseline entry, for example `ashen`.
 
 These are the exact lines for one ready issue and one not-ready issue:
 
 ```text
-| Issue | Ready | First missing | Page images |
-| --- | --- | --- | --- |
-| issue-01 | yes | none | page-01.jpg |
-| issue-02 | no | lettering: lettering/issue-02.md: issue-02 page 1 panel 1: missing lettering entry (script has caption, dialogue) | page-01.jpg |
+| Issue | Ready | Pages | Canon | First missing | Page images |
+| --- | --- | --- | --- | --- | --- |
+| issue-01 | yes | 1/1 | ok | none | page-01.jpg |
+| issue-02 | no | 1/1 | ok | lettering: lettering/issue-02.md: issue-02 page 1 panel 1: missing lettering entry (script has caption, dialogue) | page-01.jpg |
 
 Summary: 1 of 2 issues ready; closest to ready: issue-01 (ready)
 ```
@@ -32,18 +36,19 @@ These are the exact lines for one unknown issue when the canon source cannot
 be reached:
 
 ```text
-| Issue | Ready | First missing | Page images |
-| --- | --- | --- | --- |
-| issue-01 | unknown | canon references: canon source cannot be reached: file:///missing-canon.zip: path does not exist | page-01.jpg |
+| Issue | Ready | Pages | Canon | First missing | Page images |
+| --- | --- | --- | --- | --- | --- |
+| issue-01 | unknown | 1/1 | ok | canon references: canon source cannot be reached: file:///missing-canon.zip: path does not exist | page-01.jpg |
 
 Summary: 0 of 1 issues ready; closest to ready: issue-01 (first unknown is canon references: canon source cannot be reached: file:///missing-canon.zip: path does not exist)
 ```
 
 The summary line gives the ready count out of the total and names the issue
 closest to ready. Readiness items are checked in a fixed order: script, panel
-spec, dialogue budget, page images, print rules, lettering, canon references
-and backup. An issue whose first missing item comes later in that list is
-closer to ready. A ready issue is closest. Ties go to the lower issue number.
+spec, dialogue budget, page images, pages, print rules, lettering, canon
+references, canon and backup. An issue whose first missing item comes later in
+that list is closer to ready. A ready issue is closest. Ties go to the lower
+issue number.
 
 ## Refusals and exit codes
 
@@ -83,8 +88,9 @@ other token or secret.
 `scripts/wiring_check.py` lists `ready_digest.py` as a helper script, so it is
 not a separate gate check and `scripts/check_all.py` stays at 15 checks. The
 existing test step runs the ready digest tests. They cover the ready,
-not-ready and unknown tables, the summary counts and closest issue, both page
-and script unsupported-file refusals, the missing `pages/` refusal, the empty
+not-ready and unknown tables, page counts as found/expected and canon names
+carried into the table, the summary counts and closest issue, both page and
+script unsupported-file refusals, the missing `pages/` refusal, the empty
 issue list refusal, `--write`, bad arguments, and the workflow shape.
 
 Run the full gate with `python scripts/check_all.py`.

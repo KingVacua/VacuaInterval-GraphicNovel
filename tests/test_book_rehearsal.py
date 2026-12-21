@@ -74,6 +74,11 @@ class TestBookRehearsal(unittest.TestCase):
         )
         shutil.copytree(REPO / "spec", self.repo / "spec")
         shutil.copy2(REPO / "roles.json", self.repo / "roles.json")
+        (self.repo / "docs").mkdir()
+        shutil.copy2(
+            REPO / "docs" / "CANON-BASELINE.json",
+            self.repo / "docs" / "CANON-BASELINE.json",
+        )
         (self.repo / "script").mkdir()
         shutil.copy2(
             REPO / "script" / "_ISSUE_TEMPLATE.md",
@@ -164,6 +169,21 @@ class TestBookRehearsal(unittest.TestCase):
                 self.assertNotIn("Traceback", text)
                 self.assertNotIn("network use is blocked", text)
                 self.assert_tmp_removed()
+
+    def test_new_breaks_cover_pages_and_baseline_names(self):
+        missing_page = self.module.BREAKS["missing-page"]
+        self.assertEqual(missing_page["step"], "issue ready")
+        self.assertIn(
+            "pages: not ready: 1/2 page images: page count differs",
+            missing_page["needle"],
+        )
+        unknown_canon = self.module.BREAKS["unknown-canon-name"]
+        self.assertEqual(unknown_canon["step"], "issue ready")
+        self.assertIn(
+            "canon: not ready: canon name 'fixture' is missing from "
+            "docs/CANON-BASELINE.json",
+            unknown_canon["needle"],
+        )
 
     def test_break_not_caught_exits_nonzero(self):
         (self.repo / "scripts" / "lettering_check.py").write_text(

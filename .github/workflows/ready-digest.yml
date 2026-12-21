@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           body=build/ready-digest.md
           total=$(awk -F'|' '/^\| issue-/{count++} END{print count+0}' "$body")
-          ready=$(awk -F'|' '/^\| issue-/{cell=$3; gsub(/ /, "", cell); if (cell == "yes") count++} END{print count+0}' "$body")
+          ready=$(awk -F'|' '/^\| issue-/{cell=$4; gsub(/ /, "", cell); if (cell == "yes") count++} END{print count+0}' "$body")
           if [ "$total" -lt 1 ]; then
             echo "Error: digest table has no issue rows"
             exit 1

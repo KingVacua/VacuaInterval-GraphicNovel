@@ -68,14 +68,14 @@ so the gate stays at 15 checks.
 
 Run `python scripts/issue_ready.py --issue issue-01` to print one short report
 for one issue before it goes to the printer. It prints one line for each item:
-script, panel spec, dialogue budget, page images, print rules, lettering, canon
-references and backup. Each line says ready, not ready or unknown with the
-reason in plain words. It calls the existing checkers and reads page images
-from `pages/<issue>/`. It exits 0 when every item is ready and 1 when any item
-is not ready or unknown. Bad input and a report it cannot write print one
-plain `Error:` line and exit 1. Use `python scripts/issue_ready.py --all` for
-one summary line per issue, and add `--report <path>` to save the report. The
-lettering item calls the existing lettering check, so it reports when a
+script, panel spec, dialogue budget, page images, pages, print rules, lettering,
+canon references, canon and backup. Each line says ready, not ready or unknown
+with the reason in plain words. It calls the existing checkers and reads page
+images from `pages/<issue>/`. It exits 0 when every item is ready and 1 when
+any item is not ready or unknown. Bad input and a report it cannot write print
+one plain `Error:` line and exit 1. Use `python scripts/issue_ready.py --all`
+for one summary line per issue, and add `--report <path>` to save the report.
+The lettering item calls the existing lettering check, so it reports when a
 caption or balloon does not fit its panel box. The tool is a helper script and
 is not an extra gate check, so the gate stays at 15 checks.
 
@@ -93,16 +93,18 @@ any step fails.
 Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`, `panel-id`,
-`margin`, `canon` and `issue-ready`. The rehearsal prints which step caught the
-break and exits 0 only when that is the matching step. The `panel art` gate
-entry runs the rehearsal with `--break lettering` once, so the gate stays at 15
-checks and stays fast. See [docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
+`margin`, `canon`, `issue-ready`, `missing-page` and `unknown-canon-name`.
+The rehearsal prints which step caught the break and exits 0 only when that is
+the matching step. The `panel art` gate entry runs the rehearsal with
+`--break lettering` once, so the gate stays at 15 checks and stays fast. See
+[docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
 
 ## Weekly readiness digest
 
 Run `python scripts/ready_digest.py` to print one Markdown table for every
 issue. It calls `scripts/issue_ready.py --all` and does not copy its rules. The
-table has columns for the issue id, ready yes/no/unknown, the first missing
+table has columns for the issue id, ready yes/no/unknown, the page count as
+found/expected, canon as `ok` or the missing baseline name, the first missing
 thing, and the page image names under `pages/<issue>/`. A summary line gives
 the ready count and names the issue closest to ready. The tool makes no
 network calls and prints no token, secret or personal name. It exits 0 when it
@@ -116,7 +118,7 @@ same table and also save it inside the repository. The weekly
 and on demand. It uses the built-in token only, opens or updates one issue
 titled `Book readiness` with the label `report`, and closes that issue when
 every issue is ready. It searches by title first and updates the same issue
-in place, including a closed one, so it never opens a second issue. See
+in place, including a closed one, so it never opens a second issue. The table and the issue also show each issue's page count as found/expected and canon as `ok` or the missing baseline name. See
 [docs/audits/ready-digest.md](docs/audits/ready-digest.md).
 
 ## What the check does, and does not do

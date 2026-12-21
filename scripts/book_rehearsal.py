@@ -6,10 +6,11 @@ Usage:
   python scripts/book_rehearsal.py --break <step>
   python scripts/book_rehearsal.py --help
 
-The rehearsal copies the repo's own scripts, rule files and issue template into
-a temp folder. It creates one fake issue there with fake text only, a layout
-sheet, lettering that fits, two page images at the print rules size and ppi, and
-a local canon archive. It then runs the real chain in order: script check, panel
+The rehearsal copies the repo's own scripts, rule files, issue template and
+baseline into a temp folder. It creates one fake issue there with fake text
+only, a layout sheet, lettering that fits, two page images at the print rules
+size and ppi, a local canon archive and a matching local baseline entry. It
+then runs the real chain in order: script check, panel
 spec, dialogue budget, print check, lettering check, canon reference check and
 issue_ready.py. It prints one PASS or FAIL line per step and removes the temp
 folder. It makes no network calls.
@@ -20,6 +21,7 @@ to refuse it with the existing wording. It prints the step that caught the
 break and exits 0 only when that is the matching step. It exits 1 when the
 break is not caught by the matching step or when the arguments are bad.
 """
+import hashlib
 import json
 import math
 import os
@@ -39,9 +41,11 @@ sys.dont_write_bytecode = True
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO = SCRIPT_DIR.parent
 ISSUE = "issue-01"
-CANON_REF = "CHR-901"
-BAD_CANON_REF = "CHR-999"
+CANON_ID = "CHR-901"
 CANON_ENTRY_NAME = "fixture"
+CANON_REF = CANON_ENTRY_NAME
+BAD_CANON_REF = "CHR-999"
+BASELINE_REL = Path("docs") / "CANON-BASELINE.json"
 STEP_TIMEOUT = 180.0
 FIXTURE_TITLE = "TEST FIXTURE ONLY - NOT STORY TEXT"
 FIXTURE_SUMMARY = (
@@ -136,6 +140,22 @@ BREAKS = {
         ),
         "text": "a page image is missing so the ready report disagrees",
     },
+    "missing-page": {
+        "step": STEP_READY,
+        "needle": (
+            "pages: not ready: 1/2 page images: page count differs: "
+            "1 found, 2 expected"
+        ),
+        "text": "a page image is missing so the pages count disagrees",
+    },
+    "unknown-canon-name": {
+        "step": STEP_READY,
+        "needle": (
+            "canon: not ready: canon name 'fixture' is missing from "
+            "docs/CANON-BASELINE.json"
+        ),
+        "text": "a canon name has no entry in the baseline",
+    },
 }
 
 BREAK_ALIASES = {
@@ -159,6 +179,11 @@ BREAK_ALIASES = {
     "canon-ref": "canon",
     "ready": "issue-ready",
     "issue-ready-check": "issue-ready",
+    "missing-pages": "missing-page",
+    "pages": "missing-page",
+    "canon-baseline": "unknown-canon-name",
+    "baseline": "unknown-canon-name",
+    "unknown-canon": "unknown-canon-name",
 }
 
 PAGE_ONE_TWO = """## Page 1
@@ -378,6 +403,7 @@ def copy_repo_parts(root):
     spec_src = REPO / "spec"
     template_src = REPO / "script" / "_ISSUE_TEMPLATE.md"
     roles_src = REPO / "roles.json"
+    baseline_src = REPO / BASELINE_REL
     if not scripts_src.is_dir():
         raise RehearsalError("scripts/: folder is missing")
     if not spec_src.is_dir():
@@ -386,6 +412,8 @@ def copy_repo_parts(root):
         raise RehearsalError("script/_ISSUE_TEMPLATE.md is missing")
     if not roles_src.is_file():
         raise RehearsalError("roles.json is missing")
+    if not baseline_src.is_file():
+        raise RehearsalError("docs/CANON-BASELINE.json is missing")
     shutil.copytree(
         scripts_src,
         root / "scripts",
@@ -393,6 +421,8 @@ def copy_repo_parts(root):
     )
     shutil.copytree(spec_src, root / "spec")
     shutil.copy2(roles_src, root / "roles.json")
+    (root / "docs").mkdir()
+    shutil.copy2(baseline_src, root / BASELINE_REL)
     (root / "script").mkdir()
     shutil.copy2(template_src, root / "script" / "_ISSUE_TEMPLATE.md")
     (root / "panels").mkdir()
@@ -400,11 +430,30 @@ def copy_repo_parts(root):
     (root / "story-bible").mkdir()
 
 
+def add_baseline_entry(root, name, text):
+    path = root / BASELINE_REL
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        raise RehearsalError(
+            f"docs/CANON-BASELINE.json: cannot read JSON: {plain_text(exc)}"
+        ) from None
+    if not isinstance(data, dict):
+        raise RehearsalError(
+            "docs/CANON-BASELINE.json: baseline must be a JSON object"
+        )
+    key = f"KingVacua/VacuaInterval-Canon/characters/{name}.md"
+    data[key] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    path.write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
 def write_canon_archive(root):
     archive = root / ".rehearsal-canon.zip"
     entry = (
         "# Fixture\n\n"
-        f"Canon ID: {CANON_REF}\n"
+        f"Canon ID: {CANON_ID}\n"
     )
     with zipfile.ZipFile(archive, "w") as zip_file:
         zip_file.writestr(
@@ -413,6 +462,7 @@ def write_canon_archive(root):
         zip_file.writestr(
             f"VacuaInterval-Canon-main/characters/{CANON_ENTRY_NAME}.md", entry
         )
+    add_baseline_entry(root, CANON_ENTRY_NAME, entry)
     return archive
 
 
@@ -636,6 +686,20 @@ def break_issue_ready(root, _env, _canon_archive):
     (root / "pages" / ISSUE / "page-02.png").unlink()
 
 
+def break_missing_page(root, _env, _canon_archive):
+    (root / "pages" / ISSUE / "page-01.png").unlink()
+
+
+def break_unknown_canon_name(root, _env, _canon_archive):
+    path = root / BASELINE_REL
+    data = read_json_file(path)
+    key = f"KingVacua/VacuaInterval-Canon/characters/{CANON_ENTRY_NAME}.md"
+    data.pop(key, None)
+    path.write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
 BREAK_ACTIONS = {
     "script": break_script,
     "panel-spec": break_panel_spec,
@@ -647,6 +711,8 @@ BREAK_ACTIONS = {
     "margin": break_margin,
     "canon": break_canon,
     "issue-ready": break_issue_ready,
+    "missing-page": break_missing_page,
+    "unknown-canon-name": break_unknown_canon_name,
 }
 
 
