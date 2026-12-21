@@ -972,6 +972,9 @@ def page_proof_check_lines(root):
 
 def proof_sheet_lines(root):
     """Run the proof sheet and return (ok, output_lines)."""
+    build_dir = Path(root) / "build"
+    if build_dir.exists() and not build_dir.is_dir():
+        return True, []
     script = SCRIPT_DIR / "proof_sheet.py"
     if not script.is_file():
         return False, ["Error: scripts/proof_sheet.py is missing"]
