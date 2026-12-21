@@ -213,6 +213,28 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertNotIn("Traceback", text)
         self.assert_tmp_removed()
 
+    def test_page_proof_break_names_page_and_panel(self):
+        info = self.module.BREAKS["page-proof"]
+        self.assertEqual(info["step"], "page proof")
+        self.assertEqual(
+            info["needle"],
+            "Error: script/issue-01/script.md: Page 1 Panel 2 has no "
+            "size: shape 'no size' is not in spec/panel_rules.json.",
+        )
+        result = self.run_rehearsal("--break", "page-proof")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL page proof", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'page-proof' refused by page proof",
+            result.stdout,
+        )
+        self.assertIn(info["needle"], result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assertNotIn("network use is blocked", text)
+        self.assert_tmp_removed()
+
     def test_spec_drift_break_is_caught_by_spec_drift_step(self):
         spec_drift = self.module.BREAKS["spec-drift"]
         self.assertEqual(spec_drift["step"], "spec drift")
