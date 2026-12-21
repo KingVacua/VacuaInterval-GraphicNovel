@@ -7,9 +7,10 @@ Usage:
 
 This tool calls scripts/issue_ready.py --all and formats its result as one
 Markdown table. It does not copy the readiness rules. The table has columns
-for the issue id, ready yes/no/unknown, the first missing thing, and the page
-image names under pages/<issue>/. A summary line gives the ready count and
-names the issue closest to ready.
+for the issue id, ready yes/no/unknown, the page count as found/expected, the
+canon state as ok or the missing baseline name, the first missing thing, and
+the page image names under pages/<issue>/. A summary line gives the ready
+count and names the issue closest to ready.
 
 It makes no network calls and prints no token, secret or personal name.
 It exits 0 when it prints the digest, even when an issue is not ready. It
@@ -44,16 +45,18 @@ ITEMS = (
     "panel spec",
     "dialogue budget",
     "page images",
+    "pages",
     "print rules",
     "lettering",
     "canon references",
+    "canon",
     "backup",
 )
 ITEM_RANK = {name: index for index, name in enumerate(ITEMS)}
 READY_RANK = len(ITEMS)
 TABLE_HEADER = (
-    "| Issue | Ready | First missing | Page images |",
-    "| --- | --- | --- | --- |",
+    "| Issue | Ready | Pages | Canon | First missing | Page images |",
+    "| --- | --- | --- | --- | --- | --- |",
 )
 LINE_RE = re.compile(
     r"^(?P<id>\S[^:]*): (?P<state>ready|not ready|unknown)"
@@ -148,7 +151,8 @@ def print_usage():
         "Usage: python scripts/ready_digest.py [--write <path>]\n"
         "\n"
         "Print one Markdown table for every issue with these columns:\n"
-        "issue id, ready yes/no/unknown, first missing thing and page\n"
+        "issue id, ready yes/no/unknown, page count as found/expected, canon\n"
+        "as ok or the missing baseline name, first missing thing and page\n"
         "image names under pages/<issue>/. A summary line gives the ready\n"
         "count and names the issue closest to ready.\n"
         "  --write <path>  also write the digest to a file inside the repo\n"
@@ -290,6 +294,87 @@ def read_issue_rows(root):
     if not rows:
         raise DigestError("issue list is empty: no issue folders under script/")
     return rows
+
+
+def read_issue_details(root, issue_id):
+    script = issue_ready_script(root)
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script), "--issue", issue_id],
+            cwd=str(root),
+            env=env,
+            capture_output=True,
+            check=False,
+            timeout=ISSUE_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        raise DigestError(
+            "scripts/issue_ready.py timed out after "
+            f"{ISSUE_TIMEOUT:g} seconds"
+        ) from None
+    except OSError as exc:
+        raise DigestError(
+            "scripts/issue_ready.py could not run: "
+            f"{exc.strerror or 'cannot run'}"
+        ) from None
+    stdout = decode_output(result.stdout, "stdout")
+    stderr = decode_output(result.stderr, "stderr")
+    combined = stdout + "\n" + stderr
+    if "Traceback (most recent call last)" in combined:
+        raise DigestError("scripts/issue_ready.py crashed")
+    if result.returncode not in (0, 1):
+        raise DigestError(
+            f"scripts/issue_ready.py exited {result.returncode}"
+        )
+    lines = [plain_text(line) for line in stdout.splitlines() if line.strip()]
+    errors = [line for line in lines if line.startswith("Error: ")]
+    if not errors:
+        errors = [
+            plain_text(line)
+            for line in stderr.splitlines()
+            if line.strip().startswith("Error: ")
+        ]
+    if errors:
+        raise DigestError(errors[0][len("Error: "):])
+    pages = "unknown"
+    canon = "unknown"
+    saw_pages = False
+    saw_canon = False
+    for line in lines:
+        pages_match = re.fullmatch(
+            r"pages: (ready|not ready|unknown): (.*)", line
+        )
+        if pages_match:
+            saw_pages = True
+            state, reason = pages_match.groups()
+            if state == "unknown":
+                pages = "unknown"
+            else:
+                count_match = re.match(r"([0-9]+/[0-9]+)\b", reason)
+                pages = count_match.group(1) if count_match else "unknown"
+            continue
+        canon_match = re.fullmatch(
+            r"canon: (ready|not ready|unknown): (.*)", line
+        )
+        if canon_match:
+            saw_canon = True
+            state, reason = canon_match.groups()
+            if state == "ready":
+                canon = "ok"
+            elif state == "not ready":
+                missing_match = re.search(
+                    r"canon name '([^']+)' is missing", reason
+                )
+                canon = missing_match.group(1) if missing_match else reason
+            else:
+                canon = "unknown"
+    if not saw_pages or not saw_canon:
+        raise DigestError(
+            "cannot read scripts/issue_ready.py --issue output"
+        )
+    return {"pages": pages, "canon": canon}
 
 
 def check_issue_folders(root):
@@ -455,12 +540,16 @@ def build_digest(root):
     rows = read_issue_rows(root)
     check_issue_folders(root)
     for row in rows:
+        details = read_issue_details(root, row["id"])
+        row["page_count"] = details["pages"]
+        row["canon"] = details["canon"]
         names = page_image_names(root, row["id"])
         row["pages"] = "none" if not names else ", ".join(names)
     lines = list(TABLE_HEADER)
     for row in rows:
         lines.append(
             f"| {cell_text(row['id'])} | {row['status']} | "
+            f"{cell_text(row['page_count'])} | {cell_text(row['canon'])} | "
             f"{cell_text(row['first'])} | {cell_text(row['pages'])} |"
         )
     ready_count = sum(1 for row in rows if row["status"] == "yes")
