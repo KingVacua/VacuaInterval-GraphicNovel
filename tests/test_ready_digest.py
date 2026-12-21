@@ -1,5 +1,6 @@
 """Tests for scripts/ready_digest.py and its workflow."""
 
+import json
 import os
 import re
 import shutil
@@ -81,6 +82,23 @@ def make_jpeg(width, height, components=3):
 PASS_PAGE = make_jpeg(2063, 3132)
 
 
+def write_baseline(root, entries=("characters/vacua.md", "factions/ashen.md")):
+    docs = root / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    data = {
+        "generated_at": "2026-12-19",
+        "source_urls": {
+            "KingVacua/VacuaInterval": "https://example.invalid/book.zip",
+            "KingVacua/VacuaInterval-Canon": "https://example.invalid/canon.zip",
+        },
+    }
+    for entry in entries:
+        data[f"KingVacua/VacuaInterval-Canon/{entry}"] = "a" * 64
+    (docs / "CANON-BASELINE.json").write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
 class TestReadyDigest(unittest.TestCase):
     def make_temp(self):
         temp = tempfile.TemporaryDirectory()
@@ -103,6 +121,7 @@ class TestReadyDigest(unittest.TestCase):
         (root / "panels").mkdir()
         (root / "story-bible").mkdir()
         (root / "pages").mkdir()
+        write_baseline(root)
         self.add_issue(root, "issue-01")
         archive = base / "canon.zip"
         with zipfile.ZipFile(archive, "w") as zip_file:
@@ -178,12 +197,20 @@ class TestReadyDigest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         lines = self.lines(result)
-        self.assertEqual(lines[0], "| Issue | Ready | First missing | Page images |")
-        self.assertEqual(lines[1], "| --- | --- | --- | --- |")
-        self.assertEqual(lines[2], "| issue-01 | yes | none | page-01.jpg |")
+        self.assertEqual(
+            lines[0],
+            "| Issue | Ready | Pages | Canon | First missing | Page images |",
+        )
+        self.assertEqual(
+            lines[1], "| --- | --- | --- | --- | --- | --- |"
+        )
+        self.assertEqual(
+            lines[2], "| issue-01 | yes | 1/1 | ok | none | page-01.jpg |"
+        )
         self.assertTrue(
             lines[3].startswith(
-                "| issue-02 | no | lettering: lettering/issue-02.md: "
+                "| issue-02 | no | 1/1 | ok | lettering: "
+                "lettering/issue-02.md: "
                 "issue-02 page 1 panel 1: missing lettering entry"
             ),
             result.stdout,
@@ -209,8 +236,8 @@ class TestReadyDigest(unittest.TestCase):
         lines = self.lines(result)
         self.assertTrue(
             lines[2].startswith(
-                "| issue-01 | unknown | canon references: canon source "
-                "cannot be reached: "
+                "| issue-01 | unknown | 1/1 | ok | canon references: canon "
+                "source cannot be reached: "
             ),
             result.stdout,
         )
@@ -230,9 +257,12 @@ class TestReadyDigest(unittest.TestCase):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         lines = self.lines(result)
-        self.assertEqual(lines[2], "| issue-01 | yes | none | page-01.jpg |")
+        self.assertEqual(
+            lines[2], "| issue-01 | yes | 1/1 | ok | none | page-01.jpg |"
+        )
         self.assertTrue(
-            lines[3].startswith("| issue-02 | no | page images: "), result.stdout
+            lines[3].startswith("| issue-02 | no | 0/1 | ok | page images: "),
+            result.stdout,
         )
         self.assertEqual(
             lines[-1],
@@ -251,8 +281,8 @@ class TestReadyDigest(unittest.TestCase):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         lines = self.lines(result)
-        self.assertIn("| issue-01 | no | lettering: ", lines[2])
-        self.assertIn("| issue-02 | no | lettering: ", lines[3])
+        self.assertIn("| issue-01 | no | 1/1 | ok | lettering: ", lines[2])
+        self.assertIn("| issue-02 | no | 1/1 | ok | lettering: ", lines[3])
         self.assertTrue(
             lines[-1].startswith(
                 "Summary: 0 of 2 issues ready; closest to ready: issue-01 "
@@ -267,8 +297,8 @@ class TestReadyDigest(unittest.TestCase):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         lines = self.lines(result)
-        self.assertIn("| issue-01 | no | lettering: ", lines[2])
-        self.assertIn("| issue-02 | no | page images: ", lines[3])
+        self.assertIn("| issue-01 | no | 1/1 | ok | lettering: ", lines[2])
+        self.assertIn("| issue-02 | no | 0/1 | ok | page images: ", lines[3])
         self.assertTrue(
             lines[-1].startswith(
                 "Summary: 0 of 2 issues ready; closest to ready: issue-01 "
@@ -293,6 +323,48 @@ class TestReadyDigest(unittest.TestCase):
         )
         self.assert_refused(result, "path is outside the repository")
         self.assertFalse(outside.exists())
+
+    def test_pages_short_and_missing_canon_name_are_carried_into_table(self):
+        root, archive = self.make_repo()
+        self.add_issue(root, "issue-02")
+        script = root / "script" / "issue-02" / "script.md"
+        text = script.read_text(encoding="utf-8")
+        text = text.replace("Page count: 1", "Page count: 2", 1)
+        extra_page = """## Page 2
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action three.
+- Caption: TEST FIXTURE ONLY fake caption.
+- Dialogue (CHARACTER): TEST FIXTURE ONLY fake line three.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+"""
+        text = text.replace(
+            "## Continuity checks", extra_page + "## Continuity checks", 1
+        )
+        script.write_text(text, encoding="utf-8")
+        write_baseline(root, entries=("characters/vacua.md",))
+        self.add_issue(root, "issue-03", canon_refs="ashen")
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        rows = [line for line in self.lines(result) if line.startswith("| issue-")]
+        self.assertEqual(
+            rows[0], "| issue-01 | yes | 1/1 | ok | none | page-01.jpg |"
+        )
+        self.assertTrue(
+            rows[1].startswith("| issue-02 | no | 1/2 | ok | "), result.stdout
+        )
+        self.assertTrue(
+            rows[2].startswith(
+                "| issue-03 | no | 1/1 | ashen | canon: canon name "
+                "'ashen' is missing from docs/CANON-BASELINE.json |"
+            ),
+            result.stdout,
+        )
+        self.assertTrue(rows[2].endswith(" | page-01.jpg |"), result.stdout)
 
     def test_refuses_missing_pages_folder(self):
         root, archive = self.make_repo()

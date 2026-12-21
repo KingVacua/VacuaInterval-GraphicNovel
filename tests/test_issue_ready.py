@@ -1,5 +1,6 @@
 """Tests for scripts/issue_ready.py, the one-issue readiness report."""
 
+import json
 import os
 import struct
 import subprocess
@@ -79,6 +80,23 @@ def make_jpeg(width, height, components=3):
 PASS_PAGE = make_jpeg(2063, 3132)
 
 
+def write_baseline(root, entries=("characters/vacua.md", "factions/ashen.md")):
+    docs = root / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    data = {
+        "generated_at": "2026-12-19",
+        "source_urls": {
+            "KingVacua/VacuaInterval": "https://example.invalid/book.zip",
+            "KingVacua/VacuaInterval-Canon": "https://example.invalid/canon.zip",
+        },
+    }
+    for entry in entries:
+        data[f"KingVacua/VacuaInterval-Canon/{entry}"] = "a" * 64
+    (docs / "CANON-BASELINE.json").write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+
+
 class TestIssueReady(unittest.TestCase):
     def make_temp(self):
         temp = tempfile.TemporaryDirectory()
@@ -106,6 +124,7 @@ class TestIssueReady(unittest.TestCase):
         )
         (root / "panels").mkdir()
         (root / "story-bible").mkdir()
+        write_baseline(root)
         pages = root / "pages" / "issue-01"
         pages.mkdir(parents=True)
         (pages / "page-01.jpg").write_bytes(PASS_PAGE)
@@ -166,11 +185,13 @@ class TestIssueReady(unittest.TestCase):
             "panel spec: ready: layout sheet built for 1 page",
             "dialogue budget: ready: all panels are within the 30-word budget",
             "page images: ready: 1 page image passes the print check",
+            "pages: ready: 1/1 page images match the layout sheet",
             "print rules: ready: spec/print_rules.json and "
             "spec/panel_rules.json pass the print rules check",
             "lettering: ready: lettering/issue-01.md matches the script",
             "canon references: ready: all canon references match "
             "KingVacua/VacuaInterval-Canon",
+            "canon: ready: all canon names have a baseline entry",
             "backup: ready: backup round trip is identical",
             "Result: ready",
         )
@@ -178,7 +199,7 @@ class TestIssueReady(unittest.TestCase):
             self.assertIn(line, lines)
         self.assertNotIn("not ready", result.stdout)
         self.assertNotIn("unknown", result.stdout)
-        self.assertEqual(len([l for l in lines if ": " in l and not l.startswith("Issue ")]), 9)
+        self.assertEqual(len([l for l in lines if ": " in l and not l.startswith("Issue ")]), 11)
         report = root / "build" / "ready.txt"
         self.assertTrue(report.is_file())
         self.assertEqual(report.read_text(encoding="utf-8"), result.stdout)
@@ -201,8 +222,10 @@ class TestIssueReady(unittest.TestCase):
             "panel spec: ready:",
             "dialogue budget: ready:",
             "page images: ready:",
+            "pages: ready:",
             "print rules: ready:",
             "canon references: ready:",
+            "canon: ready:",
             "backup: ready:",
         ):
             self.assertTrue(any(line.startswith(item) for line in lines), item)
@@ -256,6 +279,88 @@ class TestIssueReady(unittest.TestCase):
         )
         self.assertIn("script: ready:", result.stdout)
         self.assertIn("print rules: ready:", result.stdout)
+
+    def test_pages_short_of_layout_sheet_is_not_ready(self):
+        root, archive = self.make_repo()
+        script = root / "script" / "issue-01" / "script.md"
+        text = script.read_text(encoding="utf-8")
+        text = text.replace("Page count: 1", "Page count: 2", 1)
+        extra_page = """## Page 2
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action three.
+- Caption: TEST FIXTURE ONLY fake caption.
+- Dialogue (CHARACTER): TEST FIXTURE ONLY fake line three.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+"""
+        text = text.replace(
+            "## Continuity checks", extra_page + "## Continuity checks", 1
+        )
+        script.write_text(text, encoding="utf-8")
+        result = self.run_ready(root, archive, "--issue", "issue-01")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(
+            "pages: not ready: 1/2 page images: page count differs: "
+            "1 found, 2 expected",
+            result.stdout,
+        )
+
+    def test_pages_folder_missing_or_empty_is_not_ready(self):
+        root, archive = self.make_repo()
+        shutil.rmtree(root / "pages" / "issue-01")
+        result = self.run_ready(root, archive, "--issue", "issue-01")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(
+            "pages: not ready: 0/1 page images: "
+            "pages/issue-01 is not found",
+            result.stdout,
+        )
+
+        root, archive = self.make_repo()
+        (root / "pages" / "issue-01" / "page-01.jpg").unlink()
+        result = self.run_ready(root, archive, "--issue", "issue-01")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(
+            "pages: not ready: 0/1 page images: "
+            "pages/issue-01 has no page images",
+            result.stdout,
+        )
+
+    def test_canon_name_missing_from_baseline_is_not_ready(self):
+        root, archive = self.make_repo()
+        script = root / "script" / "issue-01" / "script.md"
+        script.write_text(
+            script.read_text(encoding="utf-8").replace(
+                "Canon references (character and faction IDs): none",
+                "Canon references (character and faction IDs): vacua",
+            ),
+            encoding="utf-8",
+        )
+        write_baseline(root, entries=("factions/ashen.md",))
+        result = self.run_ready(root, archive, "--issue", "issue-01")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("canon references: ready:", result.stdout)
+        self.assertIn(
+            "canon: not ready: canon name 'vacua' is missing from "
+            "docs/CANON-BASELINE.json",
+            result.stdout,
+        )
+        self.assertIn(
+            "Result: not ready: first missing is canon: canon name 'vacua' "
+            "is missing from docs/CANON-BASELINE.json",
+            result.stdout,
+        )
+
+        write_baseline(root)
+        result = self.run_ready(root, archive, "--issue", "issue-01")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(
+            "canon: ready: all canon names have a baseline entry",
+            result.stdout,
+        )
 
     def test_refuses_unknown_issue_name(self):
         root, archive = self.make_repo()
