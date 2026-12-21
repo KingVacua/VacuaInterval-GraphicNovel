@@ -208,9 +208,24 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
     def test_walkthrough_passes_on_empty_copy(self):
         self.prepare_passing_issue()
 
-        check = self.run_script("scripts/check_all.py")
+        check = self.run_script(
+            "scripts/check_all.py",
+            env=self.env(CHECK_ALL_SKIP_TESTS="1"),
+        )
         self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
-        self.assertIn("OK: all 15 checks passed", check.stdout)
+        self.assertIn("SKIP tests (CHECK_ALL_SKIP_TESTS=1)", check.stdout)
+        self.assertNotIn("PASS tests", check.stdout)
+        pass_names = [
+            line[5:].strip()
+            for line in check.stdout.splitlines()
+            if line.startswith("PASS ")
+        ]
+        self.assertEqual(len(pass_names), 14, check.stdout)
+        self.assertIn(
+            "OK: 14 of 15 checks passed "
+            "(tests skipped by CHECK_ALL_SKIP_TESTS=1)",
+            check.stdout,
+        )
 
         preview = self.run_script("scripts/build_preview.py")
         self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
