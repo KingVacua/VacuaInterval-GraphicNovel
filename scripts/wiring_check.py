@@ -25,6 +25,7 @@ NON_CHECK_SCRIPTS = {
     "issue_ready.py",
     "book_rehearsal.py",
     "ready_digest.py",
+    "lfs_check.py",
 }
 PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
 MAX_SCRIPT_BYTES = panel_spec.MAX_TEXT_BYTES
