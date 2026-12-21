@@ -970,6 +970,51 @@ def page_proof_check_lines(root):
     return False, ["Error: page proof check failed"]
 
 
+def proof_sheet_lines(root):
+    """Run the proof sheet and return (ok, output_lines)."""
+    build_dir = Path(root) / "build"
+    if build_dir.exists() and not build_dir.is_dir():
+        return True, []
+    script = SCRIPT_DIR / "proof_sheet.py"
+    if not script.is_file():
+        return False, ["Error: scripts/proof_sheet.py is missing"]
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    try:
+        result = subprocess.run(
+            [sys.executable, str(script), "--issue", "01"],
+            cwd=root,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return False, ["Error: proof sheet timed out"]
+    except OSError as exc:
+        return False, [
+            "Error: proof sheet could not run: "
+            f"{exc.strerror or 'cannot run'}"
+        ]
+    lines = [
+        line.strip()
+        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
+        if line.strip()
+    ]
+    if result.returncode == 0:
+        ok_lines = [
+            line for line in lines if line.startswith("ok (") and "pages not ready" in line
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: proof sheet failed: {lines[-1]}"]
+    return False, ["Error: proof sheet failed"]
+
+
 def print_usage():
     print(
         "Usage: python scripts/print_check.py <page-image-or-folder>\n"
@@ -1003,6 +1048,13 @@ def main(argv=None):
                     print(line)
                 return 1
             for line in proof_lines:
+                print(line)
+            sheet_ok, sheet_lines = proof_sheet_lines(root)
+            if not sheet_ok:
+                for line in sheet_lines:
+                    print(line)
+                return 1
+            for line in sheet_lines:
                 print(line)
             print("OK: print rules passed (no page images checked)")
             return 0
@@ -1072,6 +1124,13 @@ def main(argv=None):
                 print(line)
             return 1
         for line in proof_lines:
+            print(line)
+        sheet_ok, sheet_lines = proof_sheet_lines(root)
+        if not sheet_ok:
+            for line in sheet_lines:
+                print(line)
+            return 1
+        for line in sheet_lines:
             print(line)
         print(f"OK: print check passed for {len(page_paths)} page image(s)")
         return 0

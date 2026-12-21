@@ -44,289 +44,40 @@ sys.dont_write_bytecode = True
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO = SCRIPT_DIR.parent
-ISSUE = "issue-01"
-CANON_ID = "CHR-901"
-CANON_ENTRY_NAME = "fixture"
-CANON_REF = CANON_ENTRY_NAME
-BAD_CANON_REF = "CHR-999"
-BASELINE_REL = Path("docs") / "CANON-BASELINE.json"
-STEP_TIMEOUT = 180.0
-FIXTURE_TITLE = "TEST FIXTURE ONLY - NOT STORY TEXT"
-FIXTURE_SUMMARY = (
-    "TEST FIXTURE ONLY. This is fake test text, not story text and not canon."
-)
-FIXTURE_CAPTION = "TEST FIXTURE ONLY fake caption."
-FIXTURE_LINE_TWO = "TEST FIXTURE ONLY fake line two."
-FIXTURE_LINE_THREE = "TEST FIXTURE ONLY fake line three."
-MAX_LINE_CHARS = 300
-
-STEP_CONTINUITY = "continuity check"
-STEP_PAGE_PLAN = "page plan"
-STEP_SCRIPT = "script check"
-STEP_PANEL = "panel spec"
-STEP_BUDGET = "dialogue budget"
-STEP_LFS = "lfs check"
-STEP_PRINT = "print check"
-STEP_LETTERING = "lettering check"
-STEP_DRIFT = "spec drift"
-STEP_CANON = "canon reference check"
-STEP_READY = "issue ready"
-STEP_EPUB_ACCESS = "epub access"
-STEPS = (
-    STEP_CONTINUITY,
-    STEP_PAGE_PLAN,
-    STEP_SCRIPT,
-    STEP_PANEL,
+from book_rehearsal_cases import (
+    BAD_CANON_REF,
+    BASELINE_REL,
+    BREAKS,
+    BREAK_ALIASES,
+    CANON_ENTRY_NAME,
+    CANON_ID,
+    CANON_REF,
+    CONTINUITY_SECOND_ISSUE,
+    EMPTY_PANEL_TWO,
+    FIXTURE_CAPTION,
+    FIXTURE_LINE_THREE,
+    FIXTURE_LINE_TWO,
+    FIXTURE_SUMMARY,
+    FIXTURE_TITLE,
+    ISSUE,
+    LETTERING_TEXT,
+    MAX_LINE_CHARS,
+    PAGE_ONE_TWO,
+    STEPS,
     STEP_BUDGET,
-    STEP_LFS,
-    STEP_PRINT,
-    STEP_LETTERING,
-    STEP_DRIFT,
     STEP_CANON,
-    STEP_READY,
+    STEP_CONTINUITY,
+    STEP_DRIFT,
     STEP_EPUB_ACCESS,
+    STEP_LETTERING,
+    STEP_LFS,
+    STEP_PAGE_PLAN,
+    STEP_PANEL,
+    STEP_PRINT,
+    STEP_READY,
+    STEP_SCRIPT,
+    STEP_TIMEOUT,
 )
-
-# Break name -> {step that must catch it, wording substring, short description}.
-BREAKS = {
-    "page-plan": {
-        "step": STEP_PAGE_PLAN,
-        "needle": "page 1 is repeated.",
-        "text": "page 1 is numbered twice in the fake script",
-    },
-    "script": {
-        "step": STEP_SCRIPT,
-        "needle": "issue-01 page 1 panel 2: panel is empty",
-        "text": "Page 1 Panel 2 has no filled panel field",
-    },
-    "panel-spec": {
-        "step": STEP_PANEL,
-        "needle": (
-            "Page 1 Panel 2: shape 'quarter width' is not in "
-            "spec/panel_rules.json"
-        ),
-        "text": "Page 1 Panel 2 has a shape that is not in the rules",
-    },
-    "page-proof": {
-        "step": "page proof",
-        "needle": (
-            "Error: script/issue-01/script.md: Page 1 Panel 2 has no "
-            "size: shape 'no size' is not in spec/panel_rules.json."
-        ),
-        "text": "Page 1 Panel 2 has no size in the page proof",
-    },
-    "dialogue-budget": {
-        "step": STEP_BUDGET,
-        "needle": "dialogue has 31 words, 1 over the 30-word budget",
-        "text": "Page 1 Panel 2 dialogue is over the word budget",
-    },
-    "lfs": {
-        "step": STEP_LFS,
-        "needle": (
-            "pages/issue-01/page-01.png is an LFS pointer, not a picture. "
-            "Run git lfs pull."
-        ),
-        "text": "a page image is an unresolved Git LFS pointer",
-    },
-    "continuity": {
-        "step": STEP_CONTINUITY,
-        "needle": (
-            "Error: TestAlpha also appears as Test-Alpha in "
-            "script/issue-02/script.md:9. Pick one spelling."
-        ),
-        "text": "one name has two spellings and another has no role in issue 2",
-    },
-    "print-check": {
-        "step": STEP_PRINT,
-        "needle": "pixel size does not reach the required 300 pixels per inch",
-        "text": "a page image is under the ppi floor",
-    },
-    "bleed": {
-        "step": STEP_PRINT,
-        "needle": "no bleed area",
-        "text": "a page image has no bleed area",
-    },
-    "lettering": {
-        "step": STEP_LETTERING,
-        "needle": (
-            "issue-01 page 1 panel 2: Balloons text needs 9 lines; "
-            "the box holds 8 lines at 22 characters per line"
-        ),
-        "text": "a balloon needs one line more than the box holds",
-    },
-    "panel-id": {
-        "step": STEP_LETTERING,
-        "needle": (
-            "issue-01 page 2 panel 9: extra lettering entry; "
-            "panel does not exist in script"
-        ),
-        "text": "a lettering entry names a panel id not in the script",
-    },
-    "margin": {
-        "step": STEP_LETTERING,
-        "needle": "panel box lands inside the 2 rem safe margin",
-        "text": "a panel box lands inside the safe margin",
-    },
-    "spec-drift": {
-        "step": STEP_DRIFT,
-        "needle": (
-            "spec/panel_rules.json version 2 does not match "
-            "spec/print_rules.json version 1"
-        ),
-        "text": "the two rule files disagree on a shared number",
-    },
-    "canon": {
-        "step": STEP_CANON,
-        "needle": (
-            "canon reference 'CHR-999' does not exist in "
-            "KingVacua/VacuaInterval-Canon"
-        ),
-        "text": "a canon name that no canon source holds",
-    },
-    "issue-ready": {
-        "step": STEP_READY,
-        "needle": (
-            "page images: not ready: page count differs: "
-            "1 page image(s); sheet issue-01 says 2 page(s)"
-        ),
-        "text": "a page image is missing so the ready report disagrees",
-    },
-    "missing-page": {
-        "step": STEP_READY,
-        "needle": (
-            "pages: not ready: 1/2 page images: page count differs: "
-            "1 found, 2 expected"
-        ),
-        "text": "a page image is missing so the pages count disagrees",
-    },
-    "unknown-canon-name": {
-        "step": STEP_READY,
-        "needle": (
-            "canon: not ready: canon name 'fixture' is missing from "
-            "docs/CANON-BASELINE.json"
-        ),
-        "text": "a canon name has no entry in the baseline",
-    },
-    "epub-access": {
-        "step": STEP_EPUB_ACCESS,
-        "needle": "OEBPS/images/panel-001.png has no alt text.",
-        "text": "one image in the fake EPUB has its alt text removed",
-    },
-    "page-art": {
-        "step": STEP_EPUB_ACCESS,
-        "needle": "page 1 has no art in the EPUB.",
-        "text": "one page in the fake EPUB has its art removed",
-    },
-    "empty-repo": {
-        "step": "empty state",
-        "needle": "No pages yet.",
-        "text": "the fake book has no pages and no script",
-    },
-}
-
-BREAK_ALIASES = {
-    "page-plan-check": "page-plan",
-    "pageplan": "page-plan",
-    "script-check": "script",
-    "issue-script": "script",
-    "panel": "panel-spec",
-    "spec": "panel-spec",
-    "panel-spec-check": "panel-spec",
-    "budget": "dialogue-budget",
-    "dialogue": "dialogue-budget",
-    "print": "print-check",
-    "ppi": "print-check",
-    "no-bleed": "bleed",
-    "print-check-bleed": "bleed",
-    "lettering-check": "lettering",
-    "extra-panel": "panel-id",
-    "panel-not-in-script": "panel-id",
-    "safe-margin": "margin",
-    "spec-drift-check": "spec-drift",
-    "drift": "spec-drift",
-    "canon-references": "canon",
-    "canon-reference-check": "canon",
-    "canon-ref": "canon",
-    "ready": "issue-ready",
-    "issue-ready-check": "issue-ready",
-    "missing-pages": "missing-page",
-    "pages": "missing-page",
-    "canon-baseline": "unknown-canon-name",
-    "baseline": "unknown-canon-name",
-    "unknown-canon": "unknown-canon-name",
-}
-
-PAGE_ONE_TWO = """## Page 1
-### Panel 1
-- Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
-- Action: TEST FIXTURE ONLY fake action one.
-- Caption: {caption}
-- Dialogue (CHARACTER):
-- SFX:
-- Art notes: TEST FIXTURE ONLY fake art note.
-
-### Panel 2
-- Shape: half width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
-- Action: TEST FIXTURE ONLY fake action two.
-- Caption:
-- Dialogue (CHARACTER): {line_two}
-- SFX:
-- Art notes: TEST FIXTURE ONLY fake art note.
-
-## Page 2
-### Panel 1
-- Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
-- Action: TEST FIXTURE ONLY fake action three.
-- Caption:
-- Dialogue (CHARACTER): {line_three}
-- SFX:
-- Art notes: TEST FIXTURE ONLY fake art note.
-
-"""
-
-EMPTY_PANEL_TWO = """### Panel 2
-- Shape:
-- Shot / framing:
-- Action:
-- Caption:
-- Dialogue (CHARACTER):
-- SFX:
-- Art notes:
-
-"""
-
-CONTINUITY_SECOND_ISSUE = """# Issue 02: TEST FIXTURE ONLY - NOT STORY TEXT
-
-Status: script
-Page count: 0
-Canon references (character and faction IDs): none
-Game tie-in (class, ability, level), if any:
-
-## Summary
-TEST FIXTURE ONLY. Test-Alpha waits with TestPilot.
-
-## Continuity checks
-- [ ] Characters match Canon files
-- [ ] Timeline matches Canon timeline
-- [ ] New canon facts logged in CANON-CHANGELOG.md
-"""
-
-LETTERING_TEXT = """# Lettering: issue-01
-
-## Page 1
-### Panel 1
-- Captions: {caption}
-
-### Panel 2
-- Balloons: {line_two}
-
-## Page 2
-### Panel 1
-- Balloons: {line_three}
-"""
 
 
 class RehearsalError(Exception):
@@ -823,6 +574,10 @@ def break_page_proof(root, _env, _canon_archive):
     )
 
 
+def break_proof_sheet(root, env, canon_archive):
+    break_page_proof(root, env, canon_archive)
+
+
 def break_lettering(root, _env, _canon_archive):
     path = root / "lettering" / f"{ISSUE}.md"
     text = path.read_text(encoding="utf-8")
@@ -1266,6 +1021,35 @@ def run_page_proof_break(root, env):
     return 1
 
 
+def run_proof_sheet_break(root, env):
+    break_proof_sheet(root, env, root / ".rehearsal-canon.zip")
+    code, text = run_child(root, env, ["scripts/proof_sheet.py"])
+    lines = clean_lines(text, root)
+    expected = BREAKS["proof-sheet"]["needle"]
+    if code != 0 and any(line == expected for line in lines):
+        print("FAIL proof sheet")
+        for line in lines:
+            if line.startswith("Error:"):
+                print(f"  {line}")
+                break
+        print("CAUGHT: break 'proof-sheet' refused by proof sheet")
+        return 0
+    if code == 0:
+        print("PASS proof sheet")
+        print(
+            "Error: break 'proof-sheet' was not caught by proof sheet"
+        )
+        return 1
+    print("FAIL proof sheet")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print(
+        "Error: break 'proof-sheet' printed the wrong refusal for proof "
+        "sheet"
+    )
+    return 1
+
+
 def run_rehearsal(break_name):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
@@ -1277,6 +1061,8 @@ def run_rehearsal(break_name):
             return run_empty_repo_break(root, env)
         if break_name == "page-proof":
             return run_page_proof_break(root, env)
+        if break_name == "proof-sheet":
+            return run_proof_sheet_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env)
