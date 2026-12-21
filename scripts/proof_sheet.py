@@ -53,7 +53,7 @@ MIN_SHEET_WIDTH = 760.0
 SUMMARY_HEIGHT = 126.0
 EMPTY_SUMMARY_HEIGHT = 152.0
 SUMMARY_GAP = 18.0
-FRAME_RE = re.compile(r'class="panel-frame"')
+FRAME_RE = re.compile(r'<rect class="panel-frame"')
 
 
 class SheetError(Exception):
@@ -278,6 +278,14 @@ def write_sheet(root, rel, content):
             f"{rel.parent.as_posix()}: path is a symlink; refusing to write "
             "through it"
         )
+    out_path = root / rel
+    if out_path.is_symlink():
+        raise SheetError(
+            f"{rel.as_posix()}: path is a symlink; refusing to write "
+            "through it"
+        )
+    if not panel_spec.is_within(root, root / rel):
+        raise SheetError(f"{rel.as_posix()}: path is outside the repository")
     current = root
     for part in rel.parent.parts:
         current = current / part
@@ -337,6 +345,13 @@ def write_sheet(root, rel, content):
             handle.write(content)
             handle.flush()
             os.fsync(handle.fileno())
+        if panel_spec.has_symlink_component(root, rel) or out_path.is_symlink():
+            raise SheetError(
+                f"{rel.as_posix()}: path is a symlink; refusing to write "
+                "through it"
+            )
+        if out_path.exists() and not out_path.is_file():
+            raise SheetError(f"{rel.as_posix()}: not a regular file")
         os.replace(temp_name, out_path)
         temp_name = None
     except OSError as exc:
@@ -354,6 +369,7 @@ def write_sheet(root, rel, content):
 
 def build_sheet(root, raw_issue=DEFAULT_ISSUE):
     issue, _has_script = check_issue_inputs(root, raw_issue)
+    source_key = page_proof.source_state(root, issue)
     shown, _plan_pages, proof_pages, print_rules, panel_rules = (
         page_proof.build_model(root, issue)
     )
@@ -366,6 +382,10 @@ def build_sheet(root, raw_issue=DEFAULT_ISSUE):
     svg, summary = build_sheet_svg(
         issue, proof_pages, print_rules, panel_rules
     )
+    if page_proof.source_state(root, issue) != source_key:
+        raise SheetError(
+            f"{shown}: script changed while building the sheet; run it again"
+        )
     output_rel = OUTPUT_ROOT / issue / "sheet.svg"
     write_sheet(root, output_rel, svg)
     summary.update(
