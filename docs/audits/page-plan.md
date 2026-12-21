@@ -24,7 +24,7 @@ under `script/` today, so the real page plan prints:
 
 | Risk | Result | What was found or fixed |
 | --- | --- | --- |
-| A page number is repeated or skipped | fixed | Each page heading is compared with the run of pages and the `Page count` line. A repeated page prints `FAIL: script/issue-01/script.md: page 1 is repeated.` A skipped page prints `FAIL: script/issue-01/script.md: page 2 is skipped.` |
+| A page number is repeated or skipped | fixed | Each page heading is compared with the run of pages. A repeated page prints `FAIL: script/issue-01/script.md: page 1 is repeated.` A skipped page prints `FAIL: script/issue-01/script.md: page 2 is skipped.` A wrong `Page count` line stays the book summary check's job. |
 | A panel number is repeated or skipped inside a page | fixed | Each panel heading is compared with the run of panels on its page. A repeated panel prints `FAIL: script/issue-01/script.md: page 1 panel 1 is repeated.` A skipped panel prints `FAIL: script/issue-01/script.md: page 1 panel 2 is skipped.` |
 | A panel has no script id | fixed | A panel heading with no number, such as `### Panel`, prints `FAIL: script/issue-01/script.md: page 1 has a panel with no script id.` |
 | Two panels share one script id | fixed | Each panel gets its script id in reading order, such as `p01`. A repeated panel keeps the same id and prints `FAIL: script/issue-01/script.md: page 1 panel 1 shares script id p01 with another panel.` |

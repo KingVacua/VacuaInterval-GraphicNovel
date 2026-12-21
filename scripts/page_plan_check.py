@@ -29,7 +29,6 @@ PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
 PAGE_LIKE_RE = re.compile(r"^##\s+Page(?![A-Za-z])")
 PANEL_LIKE_RE = re.compile(r"^###\s+Panel(?![A-Za-z])")
-PAGE_COUNT_RE = re.compile(r"^Page\s+count:\s*([0-9]+)\s*$")
 MAX_ARG_CHARS = 4096
 
 
@@ -71,19 +70,10 @@ def parse_plan_text(shown, text):
     seen_pages = set()
     reported_skips = set()
     expected_page = 1
-    declared_pages = None
     panel_index = 0
 
     for line_no, line in enumerate(text.splitlines(), start=1):
         if len(line) > panel_spec.MAX_LINE_CHARS:
-            continue
-        count_match = PAGE_COUNT_RE.match(line)
-        if count_match and declared_pages is None:
-            digits = count_match.group(1)
-            if len(digits) <= panel_spec.MAX_NUMBER_DIGITS:
-                value = int(digits)
-                if value <= panel_spec.MAX_PAGES:
-                    declared_pages = value
             continue
         if PAGE_LIKE_RE.match(line):
             match = PAGE_RE.match(line)
@@ -191,16 +181,6 @@ def parse_plan_text(shown, text):
                 {"panel": number, "script_id": script_id}
             )
             continue
-
-    if declared_pages is not None:
-        for missing in range(1, declared_pages + 1):
-            if missing in seen_pages:
-                continue
-            key = (shown, missing)
-            if key in reported_skips:
-                continue
-            reported_skips.add(key)
-            failures.append(f"FAIL: {shown}: page {missing} is skipped.")
 
     for page in pages:
         for private in ("_seen_panels", "_expected_panel", "_panel_ids"):
