@@ -36,6 +36,7 @@ from panel_spec import (  # noqa: E402
     is_unreadable_dir,
     is_within,
 )
+from page_plan_check import PlanError, load_issue_plans  # noqa: E402
 
 MAX_ARG_CHARS = 4096
 ISSUE_TIMEOUT = 900.0
@@ -61,6 +62,9 @@ TABLE_HEADER = (
 LINE_RE = re.compile(
     r"^(?P<id>\S[^:]*): (?P<state>ready|not ready|unknown)"
     r"(?:: (?P<rest>.*))?$"
+)
+PAGE_IMAGE_RE = re.compile(
+    r"^page-0*([0-9]+)\.(?:png|jpe?g)$", re.IGNORECASE
 )
 
 
@@ -539,12 +543,38 @@ def build_digest(root):
     check_pages(root)
     rows = read_issue_rows(root)
     check_issue_folders(root)
+    try:
+        plans = load_issue_plans(root)
+    except PlanError as exc:
+        raise DigestError(str(exc)) from None
+    plans_by_issue = {plan["issue"]: plan for plan in plans}
+    pages_with_art = 0
+    pages_without_art = 0
+    panels_without_id = 0
     for row in rows:
         details = read_issue_details(root, row["id"])
         row["page_count"] = details["pages"]
         row["canon"] = details["canon"]
         names = page_image_names(root, row["id"])
         row["pages"] = "none" if not names else ", ".join(names)
+        image_numbers = set()
+        for name in names:
+            match = PAGE_IMAGE_RE.match(name)
+            if match:
+                image_numbers.add(int(match.group(1)))
+        plan = plans_by_issue.get(row["id"], {"pages": []})
+        seen_pages = set()
+        for page in plan["pages"]:
+            number = page.get("number")
+            if isinstance(number, int) and number not in seen_pages:
+                seen_pages.add(number)
+                if number in image_numbers:
+                    pages_with_art += 1
+                else:
+                    pages_without_art += 1
+            for panel in page.get("panels", []):
+                if not panel.get("script_id"):
+                    panels_without_id += 1
     lines = list(TABLE_HEADER)
     for row in rows:
         lines.append(
@@ -568,6 +598,10 @@ def build_digest(root):
         f"Summary: {ready_count} of {len(rows)} issues ready; "
         f"closest to ready: {detail}"
     )
+    lines.append("")
+    lines.append(f"Pages with art: {pages_with_art}")
+    lines.append(f"Pages without art: {pages_without_art}")
+    lines.append(f"Panels without a script id: {panels_without_id}")
     lines.append("")
     lines.append(summary)
     return "\n".join(lines) + "\n"
