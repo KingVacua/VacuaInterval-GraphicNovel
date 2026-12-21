@@ -18,7 +18,7 @@ WORKFLOW = REPO / ".github" / "workflows" / "ready-digest.yml"
 CLEAN_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
 
 Status: script
-Page count: 1
+Page count: 4
 Canon references (character and faction IDs): none
 Game tie-in (class, ability, level), if any:
 
@@ -41,6 +41,36 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): TEST FIXTURE ONLY fake line two.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 2
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action three.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 3
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action four.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 4
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action five.
+- Caption:
+- Dialogue (CHARACTER):
 - SFX:
 - Art notes: TEST FIXTURE ONLY fake art note.
 
@@ -154,7 +184,8 @@ class TestReadyDigest(unittest.TestCase):
         if page:
             pages = root / "pages" / folder
             pages.mkdir(parents=True, exist_ok=True)
-            (pages / "page-01.jpg").write_bytes(PASS_PAGE)
+            for index in range(1, 5):
+                (pages / f"page-{index:02d}.jpg").write_bytes(PASS_PAGE)
 
     @staticmethod
     def run_digest(root, *args, archive=None, env_extra=None, timeout=120):
@@ -205,18 +236,25 @@ class TestReadyDigest(unittest.TestCase):
             lines[1], "| --- | --- | --- | --- | --- | --- |"
         )
         self.assertEqual(
-            lines[2], "| issue-01 | yes | 1/1 | ok | none | page-01.jpg |"
+            lines[2],
+            "| issue-01 | yes | 4/4 | ok | none | "
+            "page-01.jpg, page-02.jpg, page-03.jpg, page-04.jpg |",
         )
         self.assertTrue(
             lines[3].startswith(
-                "| issue-02 | no | 1/1 | ok | lettering: "
+                "| issue-02 | no | 4/4 | ok | lettering: "
                 "lettering/issue-02.md: "
                 "issue-02 page 1 panel 1: missing lettering entry"
             ),
             result.stdout,
         )
-        self.assertTrue(lines[3].endswith(" | page-01.jpg |"), result.stdout)
-        self.assertEqual(lines[4], "Pages with art: 2")
+        self.assertTrue(
+            lines[3].endswith(
+                " | page-01.jpg, page-02.jpg, page-03.jpg, page-04.jpg |"
+            ),
+            result.stdout,
+        )
+        self.assertEqual(lines[4], "Pages with art: 8")
         self.assertEqual(lines[5], "Pages without art: 0")
         self.assertEqual(lines[6], "Panels without a script id: 0")
         self.assertEqual(
@@ -239,12 +277,17 @@ class TestReadyDigest(unittest.TestCase):
         lines = self.lines(result)
         self.assertTrue(
             lines[2].startswith(
-                "| issue-01 | unknown | 1/1 | ok | canon references: canon "
+                "| issue-01 | unknown | 4/4 | ok | canon references: canon "
                 "source cannot be reached: "
             ),
             result.stdout,
         )
-        self.assertTrue(lines[2].endswith(" | page-01.jpg |"), result.stdout)
+        self.assertTrue(
+            lines[2].endswith(
+                " | page-01.jpg, page-02.jpg, page-03.jpg, page-04.jpg |"
+            ),
+            result.stdout,
+        )
         self.assertTrue(
             lines[-1].startswith(
                 "Summary: 0 of 1 issues ready; closest to ready: issue-01 "
@@ -261,10 +304,12 @@ class TestReadyDigest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         lines = self.lines(result)
         self.assertEqual(
-            lines[2], "| issue-01 | yes | 1/1 | ok | none | page-01.jpg |"
+            lines[2],
+            "| issue-01 | yes | 4/4 | ok | none | "
+            "page-01.jpg, page-02.jpg, page-03.jpg, page-04.jpg |",
         )
         self.assertTrue(
-            lines[3].startswith("| issue-02 | no | 0/1 | ok | page images: "),
+            lines[3].startswith("| issue-02 | no | 0/4 | ok | page images: "),
             result.stdout,
         )
         self.assertEqual(
@@ -284,8 +329,8 @@ class TestReadyDigest(unittest.TestCase):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         lines = self.lines(result)
-        self.assertIn("| issue-01 | no | 1/1 | ok | lettering: ", lines[2])
-        self.assertIn("| issue-02 | no | 1/1 | ok | lettering: ", lines[3])
+        self.assertIn("| issue-01 | no | 4/4 | ok | lettering: ", lines[2])
+        self.assertIn("| issue-02 | no | 4/4 | ok | lettering: ", lines[3])
         self.assertTrue(
             lines[-1].startswith(
                 "Summary: 0 of 2 issues ready; closest to ready: issue-01 "
@@ -300,8 +345,8 @@ class TestReadyDigest(unittest.TestCase):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         lines = self.lines(result)
-        self.assertIn("| issue-01 | no | 1/1 | ok | lettering: ", lines[2])
-        self.assertIn("| issue-02 | no | 0/1 | ok | page images: ", lines[3])
+        self.assertIn("| issue-01 | no | 4/4 | ok | lettering: ", lines[2])
+        self.assertIn("| issue-02 | no | 0/4 | ok | page images: ", lines[3])
         self.assertTrue(
             lines[-1].startswith(
                 "Summary: 0 of 2 issues ready; closest to ready: issue-01 "
@@ -330,24 +375,7 @@ class TestReadyDigest(unittest.TestCase):
     def test_pages_short_and_missing_canon_name_are_carried_into_table(self):
         root, archive = self.make_repo()
         self.add_issue(root, "issue-02")
-        script = root / "script" / "issue-02" / "script.md"
-        text = script.read_text(encoding="utf-8")
-        text = text.replace("Page count: 1", "Page count: 2", 1)
-        extra_page = """## Page 2
-### Panel 1
-- Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
-- Action: TEST FIXTURE ONLY fake action three.
-- Caption: TEST FIXTURE ONLY fake caption.
-- Dialogue (CHARACTER): TEST FIXTURE ONLY fake line three.
-- SFX:
-- Art notes: TEST FIXTURE ONLY fake art note.
-
-"""
-        text = text.replace(
-            "## Continuity checks", extra_page + "## Continuity checks", 1
-        )
-        script.write_text(text, encoding="utf-8")
+        (root / "pages" / "issue-02" / "page-04.jpg").unlink()
         write_baseline(root, entries=("characters/vacua.md",))
         self.add_issue(root, "issue-03", canon_refs="ashen")
         result = self.run_digest(root, archive=archive)
@@ -355,19 +383,26 @@ class TestReadyDigest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         rows = [line for line in self.lines(result) if line.startswith("| issue-")]
         self.assertEqual(
-            rows[0], "| issue-01 | yes | 1/1 | ok | none | page-01.jpg |"
+            rows[0],
+            "| issue-01 | yes | 4/4 | ok | none | "
+            "page-01.jpg, page-02.jpg, page-03.jpg, page-04.jpg |",
         )
         self.assertTrue(
-            rows[1].startswith("| issue-02 | no | 1/2 | ok | "), result.stdout
+            rows[1].startswith("| issue-02 | no | 3/4 | ok | "), result.stdout
         )
         self.assertTrue(
             rows[2].startswith(
-                "| issue-03 | no | 1/1 | ashen | canon: canon name "
+                "| issue-03 | no | 4/4 | ashen | canon: canon name "
                 "'ashen' is missing from docs/CANON-BASELINE.json |"
             ),
             result.stdout,
         )
-        self.assertTrue(rows[2].endswith(" | page-01.jpg |"), result.stdout)
+        self.assertTrue(
+            rows[2].endswith(
+                " | page-01.jpg, page-02.jpg, page-03.jpg, page-04.jpg |"
+            ),
+            result.stdout,
+        )
 
     def test_reports_art_pages_and_panels_without_script_id(self):
         root, archive = self.make_repo()
@@ -381,8 +416,8 @@ class TestReadyDigest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         lines = self.lines(result)
-        self.assertIn("Pages with art: 1", lines)
-        self.assertIn("Pages without art: 1", lines)
+        self.assertIn("Pages with art: 4", lines)
+        self.assertIn("Pages without art: 4", lines)
         self.assertIn("Panels without a script id: 1", lines)
 
     def test_missing_pages_folder_reports_empty_state(self):
@@ -395,7 +430,7 @@ class TestReadyDigest(unittest.TestCase):
         lines = self.lines(result)
         self.assertIn("No pages yet.", lines)
         self.assertIn("Pages with art: 0", lines)
-        self.assertIn("Pages without art: 1", lines)
+        self.assertIn("Pages without art: 4", lines)
         self.assertIn("Panels without a script id: 0", lines)
         self.assertNotIn("Error:", result.stdout)
         self.assertNotIn("Traceback", text)
