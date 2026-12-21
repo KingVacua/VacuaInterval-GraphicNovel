@@ -62,7 +62,7 @@ from book_rehearsal_cases import (
     ISSUE,
     LETTERING_TEXT,
     MAX_LINE_CHARS,
-    PAGE_ONE_TWO,
+    PAGE_ONE_FOUR,
     STEPS,
     STEP_BUDGET,
     STEP_CANON,
@@ -320,7 +320,7 @@ def fill_fixture_script(generated):
     replacements = (
         (r"^# Issue .*$", f"# Issue 01: {FIXTURE_TITLE}"),
         (r"^Status:.*$", "Status: script"),
-        (r"^Page count:.*$", "Page count: 2"),
+        (r"^Page count:.*$", "Page count: 4"),
         (
             r"^Canon references.*$",
             f"Canon references (character and faction IDs): {CANON_REF}",
@@ -348,7 +348,7 @@ def fill_fixture_script(generated):
             "script/_ISSUE_TEMPLATE.md: '## Continuity checks' section is "
             "missing"
         )
-    pages = PAGE_ONE_TWO.format(
+    pages = PAGE_ONE_FOUR.format(
         caption=FIXTURE_CAPTION,
         line_two=FIXTURE_LINE_TWO,
         line_three=FIXTURE_LINE_THREE,
@@ -439,12 +439,12 @@ def build_fixture(root, env):
     page_bytes = png_bytes(width, height)
     pages_dir = root / "pages" / ISSUE
     pages_dir.mkdir(parents=True)
-    (pages_dir / "page-01.png").write_bytes(page_bytes)
-    (pages_dir / "page-02.png").write_bytes(page_bytes)
+    for index in (1, 2, 3, 4):
+        (pages_dir / f"page-{index:02d}.png").write_bytes(page_bytes)
     panels_dir = root / "panels" / ISSUE
     panels_dir.mkdir(parents=True)
     panel_bytes = png_bytes(64, 64)
-    for index in (1, 2, 3):
+    for index in (1, 2, 3, 4, 5):
         (panels_dir / f"{ISSUE}_p{index:02d}_inks.png").write_bytes(panel_bytes)
     code, output = run_child(
         root, env, ["scripts/build_epub.py"], timeout=60
@@ -576,6 +576,18 @@ def break_page_proof(root, _env, _canon_archive):
 
 def break_proof_sheet(root, env, canon_archive):
     break_page_proof(root, env, canon_archive)
+
+
+def break_spreads(root, _env, _canon_archive):
+    path = root / "script" / ISSUE / "script.md"
+    text = path.read_text(encoding="utf-8")
+    start = text.find("## Page 4\n")
+    end = text.find("## Continuity checks")
+    if start < 0 or end < 0 or end <= start:
+        raise RehearsalError(
+            "cannot break the fixture spreads: Page 4 block is missing"
+        )
+    path.write_text(text[:start] + text[end:], encoding="utf-8")
 
 
 def break_lettering(root, _env, _canon_archive):
@@ -725,6 +737,7 @@ BREAK_ACTIONS = {
     "panel-id": break_panel_id,
     "margin": break_margin,
     "spec-drift": break_spec_drift,
+    "spreads": break_spreads,
     "canon": break_canon,
     "issue-ready": break_issue_ready,
     "missing-page": break_missing_page,
@@ -1050,6 +1063,27 @@ def run_proof_sheet_break(root, env):
     return 1
 
 
+def run_spreads_break(root, env):
+    break_spreads(root, env, root / ".rehearsal-canon.zip")
+    code, text = run_child(root, env, ["scripts/spread_check.py"])
+    lines = clean_lines(text, root)
+    expected = BREAKS["spreads"]["needle"]
+    if code != 0 and any(line == expected for line in lines):
+        print("FAIL spread check")
+        print(f"  {expected}")
+        print("CAUGHT: break 'spreads' refused by spread check")
+        return 0
+    if code == 0:
+        print("PASS spread check")
+        print("Error: break 'spreads' was not caught by spread check")
+        return 1
+    print("FAIL spread check")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print("Error: break 'spreads' printed the wrong refusal for spread check")
+    return 1
+
+
 def run_rehearsal(break_name):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
@@ -1063,6 +1097,8 @@ def run_rehearsal(break_name):
             return run_page_proof_break(root, env)
         if break_name == "proof-sheet":
             return run_proof_sheet_break(root, env)
+        if break_name == "spreads":
+            return run_spreads_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env)
