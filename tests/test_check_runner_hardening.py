@@ -49,6 +49,7 @@ RULE_SCRIPTS = (
     "spec_drift_check.py",
     "page_plan_check.py",
     "book_rehearsal.py",
+    "lfs_check.py",
 )
 
 GOOD_SCRIPT = """# Issue 01: Placeholder
@@ -193,7 +194,7 @@ class FixtureCase(unittest.TestCase):
             json.dumps(sample_roles()), encoding="utf-8"
         )
         (root / ".gitattributes").write_text(
-            "*.png filter=lfs diff=lfs merge=lfs -text\n", encoding="utf-8"
+            "*.png filter=lfs diff=lfs merge=lfs -text\n"
         )
         (root / "README.md").write_text("# Test\n", encoding="utf-8")
         self.git(root, "add", "-A")
@@ -282,7 +283,8 @@ class FixtureCase(unittest.TestCase):
         for path in sorted(root.rglob("*")):
             rel = path.relative_to(root).as_posix()
             if path.is_symlink():
-                data[rel] = ("link", os.readlink(path))
+                data[rel] = ("link",
+                os.readlink(path))
             elif path.is_dir():
                 data[rel] = ("dir", stat.S_IMODE(path.stat().st_mode))
             elif path.is_file():
