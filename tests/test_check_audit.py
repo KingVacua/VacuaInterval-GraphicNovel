@@ -87,7 +87,7 @@ def make_png(width, height):
 FAKE_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
 
 Status: script
-Page count: 1
+Page count: 4
 Canon references (character and faction IDs): none
 Game tie-in (class, ability, level), if any:
 
@@ -108,6 +108,57 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): TEST FIXTURE ONLY fake dialogue line.
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 2
+### Panel 1
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action three.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+### Panel 2
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action four.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 3
+### Panel 1
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action five.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+### Panel 2
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action six.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+## Page 4
+### Panel 1
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action seven.
+- Caption:
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY fake art note.
+
+### Panel 2
+- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Action: TEST FIXTURE ONLY fake action eight.
+- Caption:
+- Dialogue (CHARACTER):
 - SFX:
 - Art notes: TEST FIXTURE ONLY fake art note.
 
@@ -209,8 +260,8 @@ class CheckAudit(unittest.TestCase):
         panels = self.repo / "panels" / "issue-01"
         panels.mkdir(parents=True)
         png = make_png(1632, 1224)
-        (panels / "issue-01_p01_inks.png").write_bytes(png)
-        (panels / "issue-01_p02_inks.png").write_bytes(png)
+        for index in range(1, 9):
+            (panels / f"issue-01_p{index:02d}_inks.png").write_bytes(png)
         (self.repo / "lettering" / "issue-01.md").write_text(
             FAKE_LETTERING, encoding="utf-8"
         )
@@ -364,7 +415,7 @@ class CheckAudit(unittest.TestCase):
             path = self.script_path()
             path.write_text(
                 path.read_text(encoding="utf-8").replace(
-                    "Page count: 1", "Page count: 99"
+                    "Page count: 4", "Page count: 99"
                 ),
                 encoding="utf-8",
             )
