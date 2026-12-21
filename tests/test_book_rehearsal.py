@@ -145,7 +145,7 @@ class TestBookRehearsal(unittest.TestCase):
         for line, step in zip(lines, STEPS):
             self.assertEqual(line, f"PASS {step}")
         self.assertEqual(
-            lines[len(STEPS)], "ok (3 images, 4 chapters checked)", result.stdout
+            lines[len(STEPS)], "ok (5 images, 6 chapters checked)", result.stdout
         )
         self.assertRegex(
             lines[-1],
@@ -260,7 +260,7 @@ class TestBookRehearsal(unittest.TestCase):
         missing_page = self.module.BREAKS["missing-page"]
         self.assertEqual(missing_page["step"], "issue ready")
         self.assertIn(
-            "pages: not ready: 1/2 page images: page count differs",
+            "pages: not ready: 3/4 page images: page count differs",
             missing_page["needle"],
         )
         unknown_canon = self.module.BREAKS["unknown-canon-name"]

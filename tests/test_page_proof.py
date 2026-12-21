@@ -358,11 +358,38 @@ class TestPageProof(unittest.TestCase):
         self.assertFalse(
             any("page_proof_check.py" in command for command in flat)
         )
+        extra_pages = """## Page 3
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY.
+- Action: TEST FIXTURE ONLY fake action four.
+- Caption: TEST FIXTURE ONLY caption four.
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY.
+
+## Page 4
+### Panel 1
+- Shape: full width
+- Shot / framing: TEST FIXTURE ONLY.
+- Action: TEST FIXTURE ONLY fake action five.
+- Caption: TEST FIXTURE ONLY caption five.
+- Dialogue (CHARACTER):
+- SFX:
+- Art notes: TEST FIXTURE ONLY.
+
+"""
+        self.script.write_text(
+            CLEAN_SCRIPT.replace(
+                "## Continuity checks", extra_pages + "## Continuity checks", 1
+            ),
+            encoding="utf-8",
+        )
         fixture = self.run_script(PRINT_CHECK, "--rules-only")
         fixture_text = fixture.stdout + fixture.stderr
         self.assertEqual(fixture.returncode, 0, fixture_text)
         self.assertIn(
-            "ok (2 pages, 3 panels, 0 gaps)", fixture.stdout
+            "ok (4 pages, 5 panels, 0 gaps)", fixture.stdout
         )
 
     def test_help_and_bad_arguments_are_plain(self):
