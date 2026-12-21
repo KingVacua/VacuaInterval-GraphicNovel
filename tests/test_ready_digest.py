@@ -216,12 +216,15 @@ class TestReadyDigest(unittest.TestCase):
             result.stdout,
         )
         self.assertTrue(lines[3].endswith(" | page-01.jpg |"), result.stdout)
+        self.assertEqual(lines[4], "Pages with art: 2")
+        self.assertEqual(lines[5], "Pages without art: 0")
+        self.assertEqual(lines[6], "Panels without a script id: 0")
         self.assertEqual(
             lines[-1],
             "Summary: 1 of 2 issues ready; closest to ready: "
             "issue-01 (ready)",
         )
-        self.assertEqual(len(lines), 5, result.stdout)
+        self.assertEqual(len(lines), 8, result.stdout)
 
     def test_table_for_unknown_issue_with_summary(self):
         root, _archive = self.make_repo()
@@ -365,6 +368,22 @@ class TestReadyDigest(unittest.TestCase):
             result.stdout,
         )
         self.assertTrue(rows[2].endswith(" | page-01.jpg |"), result.stdout)
+
+    def test_reports_art_pages_and_panels_without_script_id(self):
+        root, archive = self.make_repo()
+        self.add_issue(root, "issue-02", page=False)
+        script = root / "script" / "issue-02" / "script.md"
+        text = script.read_text(encoding="utf-8")
+        text = text.replace("### Panel 2", "### Panel", 1)
+        script.write_text(text, encoding="utf-8")
+        result = self.run_digest(root, archive=archive)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        lines = self.lines(result)
+        self.assertIn("Pages with art: 1", lines)
+        self.assertIn("Pages without art: 1", lines)
+        self.assertIn("Panels without a script id: 1", lines)
 
     def test_refuses_missing_pages_folder(self):
         root, archive = self.make_repo()

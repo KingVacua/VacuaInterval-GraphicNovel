@@ -15,6 +15,7 @@ REHEARSAL = REPO / "scripts" / "book_rehearsal.py"
 REHEARSAL_NAME = "book_rehearsal_under_test"
 
 STEPS = (
+    "page plan",
     "script check",
     "panel spec",
     "dialogue budget",
@@ -143,7 +144,7 @@ class TestBookRehearsal(unittest.TestCase):
         )
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 9 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 10 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
@@ -211,6 +212,23 @@ class TestBookRehearsal(unittest.TestCase):
             "docs/CANON-BASELINE.json",
             unknown_canon["needle"],
         )
+
+    def test_page_plan_break_names_the_repeated_page(self):
+        info = self.module.BREAKS["page-plan"]
+        self.assertEqual(info["step"], "page plan")
+        self.assertEqual(info["needle"], "page 1 is repeated.")
+        result = self.run_rehearsal("--break", "page-plan")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL page plan", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'page-plan' refused by page plan",
+            result.stdout,
+        )
+        self.assertIn("page 1 is repeated.", result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
 
     def test_epub_access_break_names_the_image_without_alt(self):
         info = self.module.BREAKS["epub-access"]

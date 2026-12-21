@@ -66,6 +66,8 @@ so the gate stays at 15 checks.
 
 Run `python scripts/spec_drift_check.py` to check that `spec/panel_rules.json` and `spec/print_rules.json` agree; it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/spec-drift.md](docs/audits/spec-drift.md).
 
+Run `python scripts/page_plan_check.py` to refuse repeated or skipped page and panel numbers, a panel with no script id, two panels with one script id, and a panel size that does not fit its page under `spec/print_rules.json`; it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/page-plan.md](docs/audits/page-plan.md).
+
 Run `python scripts/epub_access_check.py build/unacceptable.epub` to check that every image has alt text, every page has art, the package has a language, the navigation matches the spine order, links stay inside the package, and no file is listed twice; the existing `EPUB build` workflow step runs it, so the gate stays at 15 checks. See [docs/audits/epub-access.md](docs/audits/epub-access.md).
 
 ## Ready check for one issue
@@ -97,8 +99,8 @@ every step passes and 1 when any step fails.
 
 Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
-`script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`, `panel-id`,
-`margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
+`page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
+`panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
 `unknown-canon-name`, `epub-access` and `page-art`.
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
@@ -111,8 +113,9 @@ Run `python scripts/ready_digest.py` to print one Markdown table for every
 issue. It calls `scripts/issue_ready.py --all` and does not copy its rules. The
 table has columns for the issue id, ready yes/no/unknown, the page count as
 found/expected, canon as `ok` or the missing baseline name, the first missing
-thing, and the page image names under `pages/<issue>/`. A summary line gives
-the ready count and names the issue closest to ready. The tool makes no
+thing, and the page image names under `pages/<issue>/`. Three plain lines give
+pages with art, pages without art, and panels without a script id. A summary
+line gives the ready count and names the issue closest to ready. The tool makes no
 network calls and prints no token, secret or personal name. It exits 0 when it
 prints the digest and 1 with one plain line when `pages/` is missing, when an
 issue folder holds an unsupported file, when the issue list is empty, or when

@@ -26,6 +26,7 @@ SCRIPT_NAMES = (
     "doc_truth_check.py",
     "print_check.py",
     "spec_drift_check.py",
+    "page_plan_check.py",
     "book_rehearsal.py",
 )
 

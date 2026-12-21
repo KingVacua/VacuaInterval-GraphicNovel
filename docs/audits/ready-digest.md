@@ -29,6 +29,10 @@ These are the exact lines for one ready issue and one not-ready issue:
 | issue-01 | yes | 1/1 | ok | none | page-01.jpg |
 | issue-02 | no | 1/1 | ok | lettering: lettering/issue-02.md: issue-02 page 1 panel 1: missing lettering entry (script has caption, dialogue) | page-01.jpg |
 
+Pages with art: 2
+Pages without art: 0
+Panels without a script id: 0
+
 Summary: 1 of 2 issues ready; closest to ready: issue-01 (ready)
 ```
 
@@ -40,8 +44,17 @@ be reached:
 | --- | --- | --- | --- | --- | --- |
 | issue-01 | unknown | 1/1 | ok | canon references: canon source cannot be reached: file:///missing-canon.zip: path does not exist | page-01.jpg |
 
+Pages with art: 1
+Pages without art: 0
+Panels without a script id: 0
+
 Summary: 0 of 1 issues ready; closest to ready: issue-01 (first unknown is canon references: canon source cannot be reached: file:///missing-canon.zip: path does not exist)
 ```
+
+Before the summary, three plain lines report the whole book counts: pages with
+art, pages without art, and panels without a script id. A planned page has art
+when its `pages/<issue>/page-NN.png` or `page-NN.jpg` image exists. These
+counts come from the same page plan as `scripts/page_plan_check.py`.
 
 The summary line gives the ready count out of the total and names the issue
 closest to ready. Readiness items are checked in a fixed order: script, panel
