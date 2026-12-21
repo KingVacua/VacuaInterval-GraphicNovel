@@ -19,6 +19,7 @@ STEPS = (
     "script check",
     "panel spec",
     "dialogue budget",
+    "lfs check",
     "print check",
     "lettering check",
     "spec drift",
@@ -78,6 +79,9 @@ class TestBookRehearsal(unittest.TestCase):
         shutil.copytree(REPO / "spec", self.repo / "spec")
         shutil.copy2(REPO / "roles.json", self.repo / "roles.json")
         shutil.copy2(REPO / "README.md", self.repo / "README.md")
+        shutil.copy2(
+            REPO / ".gitattributes", self.repo / ".gitattributes"
+        )
         (self.repo / "docs").mkdir()
         shutil.copy2(
             REPO / "docs" / "CANON-BASELINE.json",
@@ -144,7 +148,7 @@ class TestBookRehearsal(unittest.TestCase):
         )
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 10 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 11 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
