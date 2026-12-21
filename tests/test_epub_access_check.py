@@ -356,15 +356,7 @@ class TestEpubAccessCheck(unittest.TestCase):
         finally:
             os.chdir(old)
         self.assertEqual(len(checks), 15)
-        extras = module.EXTRA_RULES["panel art"]
-        self.assertTrue(
-            any(
-                "book_rehearsal.py" in " ".join(str(part) for part in command)
-                and "epub-access" in command
-                for command in extras
-            ),
-            extras,
-        )
+        self.assertNotIn("epub access", [name for name, _command in checks])
         ci_text = CI.read_text(encoding="utf-8")
         self.assertIn("scripts/epub_access_check.py build/unacceptable.epub", ci_text)
         build_pos = ci_text.index("scripts/build_epub.py")
