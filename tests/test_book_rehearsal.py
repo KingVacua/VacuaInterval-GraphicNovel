@@ -154,7 +154,10 @@ class TestBookRehearsal(unittest.TestCase):
 
     def test_each_break_is_caught_by_its_own_step(self):
         self.assertTrue(self.module.BREAKS)
-        names = list(self.module.BREAKS)
+        self.assertIn("empty-repo", self.module.BREAKS)
+        names = [
+            name for name in self.module.BREAKS if name != "empty-repo"
+        ]
 
         def run_one(name):
             return name, self.run_rehearsal("--break", name)
@@ -162,6 +165,8 @@ class TestBookRehearsal(unittest.TestCase):
         with concurrent.futures.ThreadPoolExecutor(max_workers=len(names)) as pool:
             results = dict(pool.map(run_one, names))
         for name, info in self.module.BREAKS.items():
+            if name == "empty-repo":
+                continue
             with self.subTest(case=name):
                 result = results[name]
                 text = result.stdout + result.stderr
@@ -294,6 +299,32 @@ class TestBookRehearsal(unittest.TestCase):
             "FAILED: first failure caught by panel spec", result.stdout
         )
         self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
+
+    def test_empty_repo_break_reports_plain_state_in_digest_and_page_plan(self):
+        info = self.module.BREAKS["empty-repo"]
+        self.assertEqual(info["step"], "empty state")
+        self.assertIn("No pages yet.", info["needle"])
+        result = self.run_rehearsal("--break", "empty-repo")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("PASS empty state page plan", result.stdout)
+        self.assertIn("ok (0 pages, 0 panels checked)", result.stdout)
+        self.assertIn("PASS empty state digest", result.stdout)
+        self.assertIn("No pages yet.", result.stdout)
+        self.assertIn("No script yet.", result.stdout)
+        self.assertIn("Pages with art: 0", result.stdout)
+        self.assertIn("Pages without art: 0", result.stdout)
+        self.assertIn("Panels without a script id: 0", result.stdout)
+        self.assertNotIn("Error:", result.stdout)
+        self.assertIn(
+            "OK: break 'empty-repo' reported the empty state in digest "
+            "and page plan",
+            result.stdout,
+        )
+        self.assertNotIn("Traceback", text)
+        self.assertNotIn("network use is blocked", text)
         self.assert_tmp_removed()
 
     def test_break_alias_matches_step_name(self):
