@@ -46,6 +46,7 @@ RULE_SCRIPTS = (
     "backup_roundtrip_check.py",
     "doc_truth_check.py",
     "print_check.py",
+    "spec_drift_check.py",
     "book_rehearsal.py",
 )
 

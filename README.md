@@ -64,6 +64,8 @@ Jermont changes only that JSON. `python scripts/print_check.py --rules-only`
 checks the rule files with no page images and runs inside the existing gate,
 so the gate stays at 15 checks.
 
+Run `python scripts/spec_drift_check.py` to check that `spec/panel_rules.json` and `spec/print_rules.json` agree; it runs inside the panel art gate entry, so the gate stays at 15 checks. See [docs/audits/spec-drift.md](docs/audits/spec-drift.md).
+
 ## Ready check for one issue
 
 Run `python scripts/issue_ready.py --issue issue-01` to print one short report
@@ -83,8 +85,8 @@ is not an extra gate check, so the gate stays at 15 checks.
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
 folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: script check,
-panel spec, dialogue budget, print check, lettering check, canon reference
-check and `issue_ready.py`. It creates a script, a layout sheet, lettering that
+panel spec, dialogue budget, print check, lettering check, spec drift, canon
+reference check and `issue_ready.py`. It creates a script, a layout sheet, lettering that
 fits, page images at the print rules size and ppi, and a local canon fixture in
 the temp folder. It prints one `PASS` or `FAIL` line per step, removes the temp
 folder and makes no network calls. It exits 0 when every step passes and 1 when
@@ -93,7 +95,8 @@ any step fails.
 Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
 thing and prove the matching step still refuses it. Other break names are
 `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`, `panel-id`,
-`margin`, `canon`, `issue-ready`, `missing-page` and `unknown-canon-name`.
+`margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page` and
+`unknown-canon-name`.
 The rehearsal prints which step caught the break and exits 0 only when that is
 the matching step. The `panel art` gate entry runs the rehearsal with
 `--break lettering` once, so the gate stays at 15 checks and stays fast. See

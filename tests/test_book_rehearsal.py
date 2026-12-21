@@ -20,6 +20,7 @@ STEPS = (
     "dialogue budget",
     "print check",
     "lettering check",
+    "spec drift",
     "canon reference check",
     "issue ready",
 )
@@ -137,7 +138,7 @@ class TestBookRehearsal(unittest.TestCase):
             self.assertEqual(line, f"PASS {step}")
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 7 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 8 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
@@ -169,6 +170,27 @@ class TestBookRehearsal(unittest.TestCase):
                 self.assertNotIn("Traceback", text)
                 self.assertNotIn("network use is blocked", text)
                 self.assert_tmp_removed()
+
+    def test_spec_drift_break_is_caught_by_spec_drift_step(self):
+        spec_drift = self.module.BREAKS["spec-drift"]
+        self.assertEqual(spec_drift["step"], "spec drift")
+        self.assertIn(
+            "spec/panel_rules.json version 2 does not match "
+            "spec/print_rules.json version 1",
+            spec_drift["needle"],
+        )
+        result = self.run_rehearsal("--break", "spec-drift")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL spec drift", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'spec-drift' refused by spec drift",
+            result.stdout,
+        )
+        self.assertIn(spec_drift["needle"], result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
 
     def test_new_breaks_cover_pages_and_baseline_names(self):
         missing_page = self.module.BREAKS["missing-page"]
