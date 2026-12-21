@@ -12,8 +12,8 @@ fake text only, a layout sheet, lettering that fits, two page images at the
 print rules size and ppi, fake panel images, a local canon archive and a
 matching local baseline entry. It builds a fake EPUB from that issue and then
 runs the real chain in order: page plan, script check, panel spec, dialogue
-budget, print check, lettering check, spec drift, canon reference check,
-issue_ready.py and the EPUB access check. It prints one PASS or FAIL line per step and removes
+budget, LFS check, print check, lettering check, spec drift, canon reference
+check, issue_ready.py and the EPUB access check. It prints one PASS or FAIL line per step and removes
 the temp folder. It makes no network calls.
 
 Without --break it exits 0 only when every step passes, and 1 when any step
@@ -64,6 +64,7 @@ STEP_PAGE_PLAN = "page plan"
 STEP_SCRIPT = "script check"
 STEP_PANEL = "panel spec"
 STEP_BUDGET = "dialogue budget"
+STEP_LFS = "lfs check"
 STEP_PRINT = "print check"
 STEP_LETTERING = "lettering check"
 STEP_DRIFT = "spec drift"
@@ -75,6 +76,7 @@ STEPS = (
     STEP_SCRIPT,
     STEP_PANEL,
     STEP_BUDGET,
+    STEP_LFS,
     STEP_PRINT,
     STEP_LETTERING,
     STEP_DRIFT,
@@ -107,6 +109,14 @@ BREAKS = {
         "step": STEP_BUDGET,
         "needle": "dialogue has 31 words, 1 over the 30-word budget",
         "text": "Page 1 Panel 2 dialogue is over the word budget",
+    },
+    "lfs": {
+        "step": STEP_LFS,
+        "needle": (
+            "pages/issue-01/page-01.png is an LFS pointer, not a picture. "
+            "Run git lfs pull."
+        ),
+        "text": "a page image is an unresolved Git LFS pointer",
     },
     "print-check": {
         "step": STEP_PRINT,
@@ -334,8 +344,8 @@ def print_usage():
         "\n"
         "Build one throwaway issue from script/_ISSUE_TEMPLATE.md in a temp\n"
         "folder and run the real chain: page plan, script check, panel spec,\n"
-        "dialogue budget, print check, lettering check, spec drift, canon\n"
-        "reference check, issue_ready.py and the EPUB access check. Print one PASS or\n"
+        "dialogue budget, LFS check, print check, lettering check, spec drift,\n"
+        "canon reference check, issue_ready.py and the EPUB access check. Print one PASS or\n"
         "FAIL line per step and remove the temp folder. It uses a local canon\n"
         "fixture and makes no network calls.\n"
         "\n"
@@ -450,6 +460,7 @@ def copy_repo_parts(root):
     roles_src = REPO / "roles.json"
     baseline_src = REPO / BASELINE_REL
     readme_src = REPO / "README.md"
+    attributes_src = REPO / ".gitattributes"
     if not scripts_src.is_dir():
         raise RehearsalError("scripts/: folder is missing")
     if not spec_src.is_dir():
@@ -462,6 +473,8 @@ def copy_repo_parts(root):
         raise RehearsalError("docs/CANON-BASELINE.json is missing")
     if not readme_src.is_file():
         raise RehearsalError("README.md is missing")
+    if not attributes_src.is_file():
+        raise RehearsalError(".gitattributes is missing")
     shutil.copytree(
         scripts_src,
         root / "scripts",
@@ -472,6 +485,7 @@ def copy_repo_parts(root):
     (root / "docs").mkdir()
     shutil.copy2(baseline_src, root / BASELINE_REL)
     shutil.copy2(readme_src, root / "README.md")
+    shutil.copy2(attributes_src, root / ".gitattributes")
     (root / "script").mkdir()
     shutil.copy2(template_src, root / "script" / "_ISSUE_TEMPLATE.md")
     (root / "panels").mkdir()
@@ -726,6 +740,20 @@ def break_bleed(root, _env, _canon_archive):
     _replace_first_page_image(root, width, height)
 
 
+def break_lfs(root, _env, _canon_archive):
+    path = root / "pages" / ISSUE / "page-01.png"
+    if not path.is_file():
+        raise RehearsalError(
+            "cannot break the fixture for LFS: "
+            f"pages/{ISSUE}/page-01.png is missing"
+        )
+    path.write_bytes(
+        b"version https://git-lfs.github.com/spec/v1\n"
+        b"oid sha256:" + b"0" * 64 + b"\n"
+        b"size 12345\n"
+    )
+
+
 def break_lettering(root, _env, _canon_archive):
     path = root / "lettering" / f"{ISSUE}.md"
     text = path.read_text(encoding="utf-8")
@@ -865,6 +893,7 @@ BREAK_ACTIONS = {
     "script": break_script,
     "panel-spec": break_panel_spec,
     "dialogue-budget": break_dialogue_budget,
+    "lfs": break_lfs,
     "print-check": break_ppi,
     "bleed": break_bleed,
     "lettering": break_lettering,
@@ -938,6 +967,15 @@ def run_step_budget(root, env):
                 f"{warning.get('message')}."
             )
     return not details, details[:3]
+
+
+def run_step_lfs(root, env):
+    code, text = run_child(root, env, ["scripts/lfs_check.py"])
+    lines = clean_lines(text, root)
+    ok = code == 0 and any(
+        line.startswith("ok (") and "files checked" in line for line in lines
+    )
+    return ok, [] if ok else finding_lines(text, root)
 
 
 def run_step_print(root, env):
@@ -1022,6 +1060,7 @@ STEP_RUNNERS = {
     STEP_SCRIPT: run_step_script,
     STEP_PANEL: run_step_panel,
     STEP_BUDGET: run_step_budget,
+    STEP_LFS: run_step_lfs,
     STEP_PRINT: run_step_print,
     STEP_LETTERING: run_step_lettering,
     STEP_DRIFT: run_step_spec_drift,
