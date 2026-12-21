@@ -7,5 +7,6 @@ Thumbs.db
 __pycache__/
 .pre-push-audit.conf
 build/
+proofs/
 drift.txt
 changed-files.txt
