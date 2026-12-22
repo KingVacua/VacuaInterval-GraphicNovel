@@ -212,6 +212,17 @@ BREAKS = {
         ),
         "text": "checklist.txt is removed from the finished handoff folder",
     },
+    "publish": {
+        "step": "publish check",
+        "needle": (
+            "PUBLISH: issue-01 not ready: page images: not ready: "
+            "pages/issue-01/page-01.png: no bleed area:"
+        ),
+        "text": (
+            "a page image has no bleed, so issue ready stops the publish "
+            "check before PDF build or pack"
+        ),
+    },
     "empty-repo": {
         "step": "empty state",
         "needle": "No pages yet.",
@@ -255,6 +266,8 @@ BREAK_ALIASES = {
     "print-pdf": "pdf",
     "print-handoff": "handoff",
     "handoff-check": "handoff",
+    "publish-check": "publish",
+    "publish-pack": "publish",
 }
 
 PAGE_ONE_FOUR = """## Page 1

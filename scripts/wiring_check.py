@@ -32,6 +32,8 @@ NON_CHECK_SCRIPTS = {
     "print_handoff.py",
     "handoff_check.py",
     "issue_ready.py",
+    "publish_check.py",
+    "publish_pack.py",
     "book_rehearsal.py",
     "book_rehearsal_cases.py",
     "ready_digest.py",
