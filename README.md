@@ -358,7 +358,10 @@ prints one line per check, and exits 1 if any fails.
 
 For the fast local test pass used in the runtime audit on two cores, run
 `taskset -c 0,1 python3 -B -m unittest discover -s tests` (on Windows, use
-the same unittest discover command without `taskset`).
+the same unittest discover command without `taskset`). See
+[docs/audits/test-runtime-2.md](docs/audits/test-runtime-2.md) for the second
+test runtime audit: before and after two-core timings, the slowest tests and
+the in-process helper changes.
 
 See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
 in `scripts/check_all.py` and the break it catches.
