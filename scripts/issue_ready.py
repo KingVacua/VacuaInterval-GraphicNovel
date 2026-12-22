@@ -19,14 +19,21 @@ Exit 0 when every item is ready; exit 1 when any item is not ready or unknown,
 or when the request is refused. Refusals print one plain Error line and no
 partial report.
 """
+import contextlib
+import importlib.util
+import io
+import itertools
 import json
 import os
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import traceback
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -58,6 +65,13 @@ ISSUE_RE = re.compile(r"^(?:issue-)?([0-9]+)$")
 
 class Refusal(Exception):
     """One plain refusal line, with no partial report."""
+
+
+class _ToolTimeout(BaseException):
+    """Raised by the alarm when an in-process checker runs too long."""
+
+
+_INPROCESS_RUNS = itertools.count()
 
 
 class ToolResult:
@@ -546,22 +560,91 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
             ),
         )
     run_cwd = Path(cwd) if cwd is not None else root
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    script_dir = (root / "scripts").resolve()
+    names = {path.stem for path in script_dir.glob("*.py")}
+    for cached_name in list(sys.modules):
+        if cached_name not in names:
+            continue
+        cached = sys.modules.get(cached_name)
+        filename = getattr(cached, "__file__", None)
+        if not filename:
+            continue
+        try:
+            parent = Path(filename).resolve().parent
+        except (OSError, RuntimeError):
+            continue
+        if parent != script_dir:
+            del sys.modules[cached_name]
+    module_key = (
+        f"_issue_ready_{Path(name).stem}_{next(_INPROCESS_RUNS)}"
+    )
+    out = io.StringIO()
+    err = io.StringIO()
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_dont_write = sys.dont_write_bytecode
+    use_alarm = (
+        hasattr(signal, "SIGALRM")
+        and threading.current_thread() is threading.main_thread()
+    )
+    old_handler = None
+
+    def _on_timeout(_signum, _frame):
+        raise _ToolTimeout()
+
+    timed_out = False
+    code = 0
     try:
-        result = subprocess.run(
-            [sys.executable, str(script), *args],
-            cwd=str(run_cwd),
-            env=env,
-            capture_output=True,
-            check=False,
-            timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        return ToolResult(
-            "unknown",
-            reason=f"{rel.as_posix()} timed out after {timeout:g} seconds",
-        )
+        os.chdir(str(run_cwd))
+        sys.argv = [str(script), *args]
+        if str(script_dir) not in sys.path:
+            sys.path.insert(0, str(script_dir))
+        sys.dont_write_bytecode = True
+        if use_alarm:
+            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
+            signal.setitimer(signal.ITIMER_REAL, float(timeout))
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                spec = importlib.util.spec_from_file_location(
+                    module_key, script
+                )
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                try:
+                    value = module.main()
+                except SystemExit as exc:
+                    value = exc.code
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        err.write(f"{value}\n")
+                        code = 1
+                else:
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, bool):
+                        code = 0 if value else 1
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        code = 0 if value else 1
+            except SystemExit as exc:
+                value = exc.code
+                if value is None:
+                    code = 0
+                elif isinstance(value, int):
+                    code = value
+                else:
+                    err.write(f"{value}\n")
+                    code = 1
+            except _ToolTimeout:
+                timed_out = True
+            except Exception:
+                traceback.print_exc(file=err)
+                code = 1
     except OSError as exc:
         return ToolResult(
             "unknown",
@@ -570,6 +653,29 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
                 f"{exc.strerror or 'cannot run'}"
             ),
         )
+    finally:
+        if use_alarm:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            if old_handler is not None:
+                signal.signal(signal.SIGALRM, old_handler)
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        sys.dont_write_bytecode = old_dont_write
+        try:
+            os.chdir(old_cwd)
+        except OSError:
+            pass
+    if timed_out:
+        return ToolResult(
+            "unknown",
+            reason=f"{rel.as_posix()} timed out after {timeout:g} seconds",
+        )
+    result = subprocess.CompletedProcess(
+        [str(script), *args],
+        code,
+        out.getvalue().encode("utf-8", errors="replace"),
+        err.getvalue().encode("utf-8", errors="replace"),
+    )
     raw = result.stdout or b""
     if result.stderr:
         if raw:
