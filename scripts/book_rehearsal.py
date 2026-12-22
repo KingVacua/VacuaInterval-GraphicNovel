@@ -71,6 +71,7 @@ from book_rehearsal_cases import (
     STEP_CONTINUITY,
     STEP_DRIFT,
     STEP_EPUB_ACCESS,
+    STEP_HANDOFF,
     STEP_LETTERING,
     STEP_LFS,
     STEP_PAGE_PLAN,
@@ -963,6 +964,29 @@ def run_step_pdf(root, env):
     return False, finding_lines(text, root)
 
 
+def run_step_handoff(root, env):
+    code, text = run_child(root, env, ["scripts/print_handoff.py"])
+    lines = clean_lines(text, root)
+    ok_lines = [
+        line
+        for line in lines
+        if line.startswith("ok (") and line.endswith("folders written)")
+    ]
+    if code != 0 or not ok_lines:
+        return False, finding_lines(text, root)
+    code, text = run_child(root, env, ["scripts/handoff_check.py"])
+    lines = clean_lines(text, root)
+    check_lines = [
+        line
+        for line in lines
+        if line.startswith("ok (")
+        and line.endswith("note lines, 0 problems)")
+    ]
+    if code == 0 and check_lines:
+        return True, check_lines[:1]
+    return False, finding_lines(text, root)
+
+
 def run_step_epub_access(root, env):
     code, text = run_child(
         root, env, ["scripts/epub_access_check.py", "build/unacceptable.epub"]
@@ -996,6 +1020,7 @@ STEP_RUNNERS = {
     STEP_READY: run_step_ready,
     STEP_EPUB_ACCESS: run_step_epub_access,
     STEP_PDF: run_step_pdf,
+    STEP_HANDOFF: run_step_handoff,
 }
 
 
@@ -1193,6 +1218,49 @@ def run_pdf_break(root, env):
     return 1
 
 
+def run_handoff_break(root, env):
+    code, text = run_child(root, env, ["scripts/print_handoff.py"])
+    if code != 0:
+        print("FAIL handoff")
+        for line in finding_lines(text, root)[:3]:
+            print(f"  {line}")
+        print("Error: break 'handoff' could not build the fixture handoff")
+        return 1
+    handoff_dir = root / "build" / "handoff" / ISSUE
+    checklist = handoff_dir / "checklist.txt"
+    if not checklist.is_file():
+        print("FAIL handoff")
+        print(
+            "Error: break 'handoff' could not find the fixture handoff "
+            "checklist"
+        )
+        return 1
+    try:
+        checklist.unlink()
+    except OSError as exc:
+        print("FAIL handoff")
+        print(f"Error: {plain_text(str(exc))}")
+        return 1
+    code, text = run_child(root, env, ["scripts/handoff_check.py"])
+    lines = clean_lines(text, root)
+    expected = BREAKS["handoff"]["needle"]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if code != 0 and errors == [expected]:
+        print("FAIL handoff")
+        print(f"  {expected}")
+        print("CAUGHT: break 'handoff' refused by handoff")
+        return 0
+    if code == 0:
+        print("PASS handoff")
+        print("Error: break 'handoff' was not caught by handoff")
+        return 1
+    print("FAIL handoff")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print("Error: break 'handoff' printed the wrong refusal for handoff")
+    return 1
+
+
 def run_rehearsal(break_name):
     started = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="book-rehearsal-") as tmp:
@@ -1210,6 +1278,8 @@ def run_rehearsal(break_name):
             return run_spreads_break(root, env)
         if break_name == "pdf":
             return run_pdf_break(root, env)
+        if break_name == "handoff":
+            return run_handoff_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env, stop_on_fail=break_name is not None)
