@@ -403,7 +403,7 @@ class TestPrintHandoff(unittest.TestCase):
             "print_handoff.py", "b73_outside_build"
         )
         check_module = self.load_script(
-            "handoff_check.py", "b73_missing_extra_check"
+            "handoff_check.py", "b73_outside_check"
         )
         outside = self.base / "outside"
         outside.mkdir()
