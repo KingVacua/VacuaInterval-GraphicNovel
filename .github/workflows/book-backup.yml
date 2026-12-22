@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: book-backup-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   backup:
