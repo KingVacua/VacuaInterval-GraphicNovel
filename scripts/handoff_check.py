@@ -138,6 +138,14 @@ def handoff_folders(root):
                 f"{rel.as_posix()}: path is a symlink; refusing to read "
                 "outside the repo"
             )
+        if entry.name.startswith(".") and (
+            entry.name.endswith(".tmp")
+            or entry.name.endswith(".tmp.old")
+            or entry.name.endswith(".tmp.discard")
+        ):
+            raise HandoffCheckError(
+                f"{rel.as_posix()}: stale temporary entry is present"
+            )
         if not entry.is_dir():
             raise HandoffCheckError(
                 f"{rel.as_posix()}: not an issue folder"
@@ -190,7 +198,7 @@ def read_note(note_rel, note_bytes):
         raise HandoffCheckError(
             f"{note_rel.as_posix()}: not valid UTF-8"
         ) from None
-    if not note_text:
+    if not note_text.strip():
         raise HandoffCheckError(f"{note_rel.as_posix()}: file is empty")
     lines = note_text.splitlines()
     values = {}
@@ -216,6 +224,11 @@ def read_note(note_rel, note_bytes):
             if name in file_entries:
                 raise HandoffCheckError(
                     f"{note_rel.as_posix()}: file line is repeated: {name}"
+                )
+            if len(size_text) > 20:
+                raise HandoffCheckError(
+                    f"{note_rel.as_posix()}: line {index} has a file size "
+                    "that is too long"
                 )
             file_entries[name] = int(size_text)
             continue
@@ -246,6 +259,37 @@ def read_note(note_rel, note_bytes):
                 f"{note_rel.as_posix()}: note line is missing: {key}"
             )
     return lines, values, file_entries
+
+
+def read_checklist(check_rel, checklist_bytes, issue):
+    try:
+        checklist_text = checklist_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        raise HandoffCheckError(
+            f"{check_rel.as_posix()}: not valid UTF-8"
+        ) from None
+    if not checklist_text.strip():
+        raise HandoffCheckError(f"{check_rel.as_posix()}: file is empty")
+    lines = checklist_text.splitlines()
+    expected = print_handoff.build_checklist(issue).decode("utf-8").splitlines()
+    for index, wanted in enumerate(expected, start=1):
+        if index > len(lines):
+            raise HandoffCheckError(
+                f"{check_rel.as_posix()}: checklist line is missing: "
+                f"{short_arg(wanted)}"
+            )
+        if lines[index - 1] != wanted:
+            raise HandoffCheckError(
+                f"{check_rel.as_posix()}: line {index} is "
+                f"'{short_arg(lines[index - 1])}'; expected "
+                f"'{short_arg(wanted)}'"
+            )
+    if len(lines) > len(expected):
+        extra = len(expected) + 1
+        raise HandoffCheckError(
+            f"{check_rel.as_posix()}: line {extra} is unexpected: "
+            f"'{short_arg(lines[len(expected)])}'"
+        )
 
 
 def check_handoff_folder(root, issue, print_rules):
@@ -370,8 +414,24 @@ def check_handoff_folder(root, issue, print_rules):
                 f"bytes; actual size is {actual} bytes"
             )
 
+    checklist_rel = rel / CHECKLIST_NAME
+    try:
+        checklist_bytes = (root / checklist_rel).read_bytes()
+    except OSError as exc:
+        raise HandoffCheckError(
+            f"{checklist_rel.as_posix()}: cannot read: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+    read_checklist(checklist_rel, checklist_bytes, issue)
+
     pdf_rel = rel / print_handoff.pdf_name(issue)
-    pdf_bytes = (root / pdf_rel).read_bytes()
+    try:
+        pdf_bytes = (root / pdf_rel).read_bytes()
+    except OSError as exc:
+        raise HandoffCheckError(
+            f"{pdf_rel.as_posix()}: cannot read: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
     try:
         objects = pdf_check.parse_pdf(pdf_bytes)
         page_ids = pdf_check.page_ids_from_objects(objects)
