@@ -191,7 +191,11 @@ the repo, a symlink input and an image too large each print one plain refusal
 line and exit 1. An empty repo prints `ok (0 issues, 0 pages written)` and
 exits 0. The build writes a small valid PDF itself with the Python standard
 library, because the repo has no requirements file that guarantees a PDF
-library on CI.
+library on CI. The build writes each PDF to a temp file and renames it into
+place only when it is complete; bad input prints one plain `Error:` line and
+leaves no partial PDF behind. Page images use the `spec/print_rules.json` size
+cap and the built PDF cap is 256 MB. See
+[docs/audits/pdf-hardening.md](docs/audits/pdf-hardening.md).
 
 Run `python scripts/pdf_check.py` to read the built PDFs back and print one
 line, `ok (N pages, M matched pages, 0 problems)`, proving page count, page
