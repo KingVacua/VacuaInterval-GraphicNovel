@@ -93,4 +93,6 @@ The PDF tests cover a clean fixture build and check, each refusal line above,
 the empty state, a dropped page and a shrunk page each caught by the PDF check,
 wrong page order, a socket guard that blocks network use, and removal of temp
 folders. The helper scripts are listed in `scripts/wiring_check.py` as helper
-tools covered by tests, not separate workflow checks.
+tools covered by tests, not separate workflow checks. The hardening pass,
+size caps and exact bad-input lines with what stays on disk are in
+[pdf-hardening.md](pdf-hardening.md).
