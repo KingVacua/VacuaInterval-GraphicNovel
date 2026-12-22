@@ -29,8 +29,8 @@ this order:
 7. `reader build`
 
 Each step prints one line, `step: PASS` or `step: FAIL: <one plain reason>`.
-A failed step stops that issue before later steps and before any publish folder
-is written. The final line is one of:
+Every step runs in one pass, so every blocker is listed before the final line.
+No publish folder is written when any step fails. The final line is one of:
 
 ```
 PUBLISH: issue-01 ready to ship (print pack, EPUB, reader)
@@ -111,14 +111,14 @@ still prints `OK: all 15 checks passed` and adds no 16th check.
 
 ## Tests and runtime
 
-The new publish test module under `tests/` covers the clean issue passing
-every step, the exact ready and not-ready lines, both exit codes, the empty
-state, every guard refusal line above, a failed step stopping before the folder
-write, temp folder removal and old folder restore on a simulated write failure,
-the size cap, and the socket guard that blocks network use. Every subprocess test
-runs under the socket guard. The new test file runs in about 12 seconds alone on
-this machine. The full two-core timed run was 584.252 s for 672 unittest
-methods (585 s wall), under the 700 s target and the 900 s rule.
+The publish test module under `tests/` covers the clean issue passing every
+step, the exact ready and not-ready lines, both exit codes, the empty state,
+every guard refusal line above, a failed step stopping before the folder write,
+temp folder removal and old folder restore on a simulated write failure, the
+size cap, and the socket guard that blocks network use. Every subprocess test
+runs under the socket guard. The B78 hardening tests and refusal lines are in
+[docs/audits/publish-hardening.md](publish-hardening.md). The full two-core
+timed run is recorded in that audit, under the 700 s target and the 900 s rule.
 
 ## Left for Jermont
 

@@ -28,6 +28,7 @@ import io
 import itertools
 import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -284,6 +285,255 @@ def validate_build_guard(root):
         raise PublishError("cannot write build/: folder is read-only")
 
 
+PACK_DIR_REL = Path("build") / "publish"
+
+
+def _check_output_folder(root, rel):
+    shown = rel.as_posix()
+    if panel_spec.has_symlink_component(root, rel):
+        raise PublishError(
+            f"cannot write {shown}: path is a symlink; refusing to write "
+            "through it"
+        )
+    if not panel_spec.is_within(root, root / rel):
+        raise PublishError(f"cannot write {shown}: path is outside the repository")
+    path = root / rel
+    if path.exists():
+        if not path.is_dir():
+            raise PublishError(f"cannot write {shown}: path is not a folder")
+        try:
+            mode = path.stat().st_mode
+        except OSError as exc:
+            raise PublishError(
+                f"cannot write {shown}: {exc.strerror or 'cannot stat'}"
+            ) from None
+        if (mode & 0o222) == 0:
+            raise PublishError(f"cannot write {shown}: folder is read-only")
+        return
+    parent = path.parent
+    if parent.exists():
+        if not parent.is_dir():
+            raise PublishError(
+                f"cannot write {shown}: parent path is not a folder"
+            )
+        try:
+            mode = parent.stat().st_mode
+        except OSError as exc:
+            raise PublishError(
+                f"cannot write {shown}: {exc.strerror or 'cannot stat'}"
+            ) from None
+        if (mode & 0o222) == 0:
+            raise PublishError(f"cannot write {shown}: folder is read-only")
+
+
+def _check_output_file(root, rel):
+    shown = rel.as_posix()
+    if panel_spec.has_symlink_component(root, rel):
+        raise PublishError(
+            f"cannot write {shown}: path is a symlink; refusing to write "
+            "through it"
+        )
+    if not panel_spec.is_within(root, root / rel):
+        raise PublishError(f"cannot write {shown}: path is outside the repository")
+    path = root / rel
+    if path.exists():
+        if not path.is_file():
+            raise PublishError(
+                f"cannot write {shown}: path is not a regular file"
+            )
+        try:
+            mode = path.stat().st_mode
+        except OSError as exc:
+            raise PublishError(
+                f"cannot write {shown}: {exc.strerror or 'cannot stat'}"
+            ) from None
+        if (mode & 0o222) == 0:
+            raise PublishError(f"cannot write {shown}: file is read-only")
+    parent = path.parent
+    if parent.exists():
+        if not parent.is_dir():
+            raise PublishError(
+                f"cannot write {shown}: parent path is not a folder"
+            )
+        try:
+            mode = parent.stat().st_mode
+        except OSError as exc:
+            raise PublishError(
+                f"cannot write {shown}: {exc.strerror or 'cannot stat'}"
+            ) from None
+        if (mode & 0o222) == 0:
+            raise PublishError(f"cannot write {shown}: folder is read-only")
+
+
+def validate_step_output_guards(root, issue):
+    """Refuse symlinked, read-only or wrong output paths before any step."""
+    folders = (
+        Path("build") / "spec",
+        Path("build") / "pdf",
+        Path("build") / "handoff",
+        Path("build") / "handoff" / issue,
+    )
+    files = (
+        Path("build") / "spec" / f"{issue}.md",
+        Path("build") / "spec" / f"{issue}.json",
+        Path("build") / "pdf" / f"{issue}.pdf",
+        Path("build") / "unacceptable.epub",
+        Path("build") / "reader.html",
+    )
+    for rel in folders:
+        _check_output_folder(root, rel)
+    for rel in files:
+        _check_output_file(root, rel)
+    handoff_rel = Path("build") / "handoff" / issue
+    handoff_path = root / handoff_rel
+    if handoff_path.exists() and handoff_path.is_dir():
+        if panel_spec.is_unreadable_dir(handoff_path):
+            raise PublishError(
+                f"cannot write {handoff_rel.as_posix()}: cannot read "
+                "folder: permission denied"
+            )
+        try:
+            children = sorted(handoff_path.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            raise PublishError(
+                f"cannot write {handoff_rel.as_posix()}: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for child in children:
+            child_rel = handoff_rel / child.name
+            child_shown = child_rel.as_posix()
+            if child.is_symlink() or panel_spec.has_symlink_component(
+                root, child_rel
+            ):
+                raise PublishError(
+                    f"cannot write {child_shown}: path is a symlink; "
+                    "refusing to write through it"
+                )
+            if child.is_dir():
+                if (child.stat().st_mode & 0o222) == 0:
+                    raise PublishError(
+                        f"cannot write {child_shown}: folder is read-only"
+                    )
+                raise PublishError(
+                    f"cannot write {child_shown}: not a regular file"
+                )
+            if not child.is_file():
+                raise PublishError(
+                    f"cannot write {child_shown}: not a regular file"
+                )
+            if (child.stat().st_mode & 0o222) == 0:
+                raise PublishError(
+                    f"cannot write {child_shown}: file is read-only"
+                )
+    target_rel = PACK_DIR_REL / issue
+    shown = target_rel.as_posix()
+    if panel_spec.has_symlink_component(root, PACK_DIR_REL):
+        raise PublishError(
+            f"cannot write {shown}: build/publish: path is a symlink; "
+            "refusing to write through it"
+        )
+    pub_path = root / PACK_DIR_REL
+    if pub_path.exists():
+        if not pub_path.is_dir():
+            raise PublishError(
+                f"cannot write {shown}: parent path is not a folder"
+            )
+        if (pub_path.stat().st_mode & 0o222) == 0:
+            raise PublishError(f"cannot write {shown}: folder is read-only")
+        if panel_spec.is_unreadable_dir(pub_path):
+            raise PublishError(
+                f"cannot write {shown}: cannot read folder: permission denied"
+            )
+    if panel_spec.has_symlink_component(root, target_rel):
+        raise PublishError(
+            f"cannot write {shown}: path is a symlink; refusing to write "
+            "through it"
+        )
+    target = root / target_rel
+    if target.exists():
+        if not target.is_dir():
+            raise PublishError(f"cannot write {shown}: path is not a folder")
+        if (target.stat().st_mode & 0o222) == 0:
+            raise PublishError(f"cannot write {shown}: folder is read-only")
+        if panel_spec.is_unreadable_dir(target):
+            raise PublishError(
+                f"cannot write {shown}: cannot read folder: permission denied"
+            )
+        try:
+            children = sorted(target.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            raise PublishError(
+                f"cannot write {shown}: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for child in children:
+            child_rel = target_rel / child.name
+            child_shown = child_rel.as_posix()
+            if child.is_symlink() or panel_spec.has_symlink_component(
+                root, child_rel
+            ):
+                raise PublishError(
+                    f"cannot write {child_shown}: path is a symlink; "
+                    "refusing to write through it"
+                )
+            if child.is_dir():
+                if (child.stat().st_mode & 0o222) == 0:
+                    raise PublishError(
+                        f"cannot write {child_shown}: folder is read-only"
+                    )
+            elif child.is_file():
+                if (child.stat().st_mode & 0o222) == 0:
+                    raise PublishError(
+                        f"cannot write {child_shown}: file is read-only"
+                    )
+            else:
+                raise PublishError(
+                    f"cannot write {child_shown}: not a regular file"
+                )
+
+
+def cleanup_stale_publish_temps(root, issues):
+    """Remove temp folders left in build/publish by an earlier run."""
+    if not issues or panel_spec.has_symlink_component(root, PACK_DIR_REL):
+        return
+    parent = root / PACK_DIR_REL
+    if not parent.exists() or not parent.is_dir():
+        return
+    if panel_spec.is_unreadable_dir(parent):
+        raise PublishError(
+            "cannot clean stale temp build/publish: cannot read folder: "
+            "permission denied"
+        )
+    try:
+        entries = sorted(parent.iterdir(), key=lambda item: item.name)
+    except OSError as exc:
+        raise PublishError(
+            "cannot clean stale temp build/publish: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+    for path in entries:
+        name = path.name
+        if not name.endswith(".tmp"):
+            continue
+        if not any(name.startswith(f".{issue}.") for issue in issues):
+            continue
+        rel = PACK_DIR_REL / name
+        try:
+            if path.is_symlink() or not path.is_dir():
+                path.unlink()
+            else:
+                shutil.rmtree(path)
+        except OSError as exc:
+            raise PublishError(
+                f"cannot clean stale temp {rel.as_posix()}: "
+                f"{exc.strerror or 'cannot remove'}"
+            ) from None
+        if path.exists() or path.is_symlink():
+            raise PublishError(
+                f"cannot clean stale temp {rel.as_posix()}: still present"
+            )
+
+
 def _purge_other_script_modules(root):
     scripts_dir = (root / "scripts").resolve()
     if not scripts_dir.is_dir():
@@ -432,14 +682,20 @@ def step_reason(lines):
     return "step failed"
 
 
-def issue_ready_reason(lines):
-    for line in lines:
-        if ": not ready:" in line or ": unknown:" in line:
-            return line
+def issue_ready_reasons(lines):
+    blockers = []
     for line in lines:
         if line.startswith("Result:"):
-            return line
-    return step_reason(lines)
+            continue
+        if ": not ready:" in line or ": unknown:" in line:
+            if line not in blockers:
+                blockers.append(line)
+    if blockers:
+        return blockers
+    for line in lines:
+        if line.startswith("Result:"):
+            return [line]
+    return [step_reason(lines)]
 
 
 def _truncate_reason(reason):
@@ -464,7 +720,7 @@ def step_issue_ready(root, issue, timeout):
     lines = clean_lines(text, root)
     if code == 0 and "Result: ready" in lines:
         return True, ""
-    return False, issue_ready_reason(lines)
+    return False, issue_ready_reasons(lines)
 
 
 def step_print_spreads(root, issue, timeout):
@@ -556,28 +812,45 @@ STEP_RUNNERS = {
 
 
 def check_issue(root, issue, timeout=None):
-    """Run every ship step until the first failure; return results."""
+    """Run every ship step and collect every blocker; return results."""
     if timeout is None:
         timeout = configured_timeout()
     results = []
+    first_reason = ""
     for step in STEPS:
-        ok, reason = STEP_RUNNERS[step](root, issue, timeout)
+        try:
+            ok, value = STEP_RUNNERS[step](root, issue, timeout)
+        except PublishError as exc:
+            ok, value = False, [str(exc)]
+        except Exception as exc:  # never show a traceback
+            ok, value = False, [f"{step} failed: {exc.__class__.__name__}"]
         if ok:
-            results.append((step, True, ""))
+            results.append((step, True, []))
             continue
-        clean_reason = _truncate_reason(reason)
-        results.append((step, False, clean_reason))
-        return results, False, clean_reason
-    return results, True, ""
+        raw_reasons = value if isinstance(value, list) else [value]
+        clean_reasons = []
+        for reason in raw_reasons:
+            text = _truncate_reason(reason) if str(reason).strip() else ""
+            if text and text not in clean_reasons:
+                clean_reasons.append(text)
+        if not clean_reasons:
+            clean_reasons = ["step failed"]
+        results.append((step, False, clean_reasons))
+        if not first_reason:
+            first_reason = clean_reasons[0]
+    return results, not first_reason, first_reason
 
 
 def print_results(issue, results, multi=False):
     prefix = f"{issue} " if multi else ""
-    for step, ok, reason in results:
+    for step, ok, reasons in results:
         if ok:
             print(f"{prefix}{step}: PASS")
         else:
-            print(f"{prefix}{step}: FAIL: {reason}")
+            if isinstance(reasons, str):
+                reasons = [reasons]
+            for reason in reasons:
+                print(f"{prefix}{step}: FAIL: {reason}")
 
 
 def final_line(issue, ok, reason=""):
@@ -603,6 +876,9 @@ def main(argv=None):
         for issue in issues:
             validate_input_guards(root, issue)
         validate_build_guard(root)
+        for issue in issues:
+            validate_step_output_guards(root, issue)
+        cleanup_stale_publish_temps(root, issues)
         multi = len(issues) > 1
         any_failed = False
         for issue in issues:

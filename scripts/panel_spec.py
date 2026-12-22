@@ -1304,6 +1304,7 @@ def render_sheet_markdown(data):
 
 def write_sheet_outputs(root, outputs):
     for path, _ in outputs:
+        shown = path.as_posix()
         if has_symlink_component(root, path):
             fail(
                 f"{path.as_posix()}: path is a symlink; refusing to write "
@@ -1311,6 +1312,28 @@ def write_sheet_outputs(root, outputs):
             )
         if not is_within(root, root / path):
             fail(f"{path.as_posix()}: path is outside the repository")
+        target = root / path
+        if target.exists():
+            if not target.is_file():
+                fail(f"cannot write {shown}: path is not a regular file")
+            try:
+                mode = target.stat().st_mode
+            except OSError as exc:
+                fail(f"cannot write {shown}: {exc.strerror or 'cannot stat'}")
+            if (mode & 0o222) == 0:
+                fail(f"cannot write {shown}: file is read-only")
+        parent = target.parent
+        if parent.exists():
+            if not parent.is_dir():
+                fail(
+                    f"cannot write {shown}: parent path is not a folder"
+                )
+            try:
+                mode = parent.stat().st_mode
+            except OSError as exc:
+                fail(f"cannot write {shown}: {exc.strerror or 'cannot stat'}")
+            if (mode & 0o222) == 0:
+                fail(f"cannot write {shown}: folder is read-only")
     temps = []
     try:
         for path, text in outputs:
@@ -1324,8 +1347,10 @@ def write_sheet_outputs(root, outputs):
                 handle.write(text)
                 handle.flush()
                 os.fsync(handle.fileno())
+            os.chmod(temp_path, 0o644)
         for temp_path, path in temps:
             os.replace(temp_path, path)
+        temps = []
     except OSError as exc:
         for temp_path, _ in temps:
             try:

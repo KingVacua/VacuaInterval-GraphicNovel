@@ -223,6 +223,17 @@ BREAKS = {
             "check before PDF build or pack"
         ),
     },
+    "publish-symlink": {
+        "step": "publish check",
+        "needle": (
+            "Error: cannot write build/publish/issue-01: build/publish: "
+            "path is a symlink; refusing to write through it"
+        ),
+        "text": (
+            "build/publish is a symlink, so the publish guard refuses it "
+            "before any step runs"
+        ),
+    },
     "empty-repo": {
         "step": "empty state",
         "needle": "No pages yet.",
@@ -268,6 +279,7 @@ BREAK_ALIASES = {
     "handoff-check": "handoff",
     "publish-check": "publish",
     "publish-pack": "publish",
+    "publish-link": "publish-symlink",
 }
 
 PAGE_ONE_FOUR = """## Page 1

@@ -528,15 +528,22 @@ class PublishCheckCase(unittest.TestCase):
             ),
             result.stdout,
         )
-        self.assertEqual(len(lines), 2, result.stdout)
         self.assertTrue(
-            lines[1].startswith(
+            lines[-1].startswith(
                 "PUBLISH: issue-01 not ready: page images: not ready: "
                 "pages/issue-01/page-01.png: no bleed area:"
             ),
             result.stdout,
         )
+        self.assertEqual(
+            len([line for line in lines if line.startswith("PUBLISH:")]),
+            1,
+            result.stdout,
+        )
         self.assertNotIn("PDF build and PDF check: PASS", result.stdout)
+        self.assertNotIn(
+            "PUBLISH: issue-01 ready to ship", result.stdout
+        )
         self.assertFalse((self.repo / "build" / "publish").exists())
         self.assertFalse(
             any(
