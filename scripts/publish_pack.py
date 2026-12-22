@@ -117,6 +117,48 @@ def validate_output_path(root, issue):
             raise PackError(f"cannot write {shown}: path is not a folder")
         if (target.stat().st_mode & 0o222) == 0:
             raise PackError(f"cannot write {shown}: folder is read-only")
+        if panel_spec.is_unreadable_dir(target):
+            raise PackError(
+                f"cannot write {shown}: cannot read folder: permission denied"
+            )
+        try:
+            children = sorted(target.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            raise PackError(
+                f"cannot write {shown}: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for child in children:
+            child_rel = rel / child.name
+            child_shown = child_rel.as_posix()
+            if child.is_symlink() or panel_spec.has_symlink_component(
+                root, child_rel
+            ):
+                raise PackError(
+                    f"cannot write {child_shown}: path is a symlink; "
+                    "refusing to write through it"
+                )
+            try:
+                child_mode = child.stat().st_mode
+            except OSError as exc:
+                raise PackError(
+                    f"cannot write {child_shown}: "
+                    f"{exc.strerror or 'cannot stat'}"
+                ) from None
+            if child.is_dir():
+                if (child_mode & 0o222) == 0:
+                    raise PackError(
+                        f"cannot write {child_shown}: folder is read-only"
+                    )
+            elif child.is_file():
+                if (child_mode & 0o222) == 0:
+                    raise PackError(
+                        f"cannot write {child_shown}: file is read-only"
+                    )
+            else:
+                raise PackError(
+                    f"cannot write {child_shown}: not a regular file"
+                )
 
 
 def validate_source_guards(root, issue):
@@ -268,12 +310,29 @@ def _write_file_bytes(path, data):
     os.chmod(path, 0o644)
 
 
-def _copy_file(source, destination):
+def _copy_file(source, destination, limit=None, shown=""):
+    try:
+        source_size = os.path.getsize(source)
+    except OSError:
+        source_size = None
+    if limit is not None and source_size is not None and source_size > limit:
+        raise PackError(
+            f"{shown}: file is too large: {source_size} bytes; cap is "
+            f"{format_byte_cap(limit)}"
+        )
+    written = 0
     with open(source, "rb") as reader, open(destination, "wb") as writer:
         while True:
             chunk = reader.read(1024 * 1024)
             if not chunk:
                 break
+            written += len(chunk)
+            if limit is not None and written > limit:
+                raise PackError(
+                    f"{shown}: file is too large: more than "
+                    f"{format_byte_cap(limit)}; cap is "
+                    f"{format_byte_cap(limit)}"
+                )
             writer.write(chunk)
         writer.flush()
         os.fsync(writer.fileno())
@@ -283,10 +342,25 @@ def _copy_file(source, destination):
 def pack_issue(root, issue, max_bytes=MAX_PACK_BYTES):
     """Write build/publish/<issue>/ through a temp folder and one swap."""
     validate_output_path(root, issue)
+    try:
+        publish_check.cleanup_stale_publish_temps(root, [issue])
+    except publish_check.PublishError as exc:
+        raise PackError(str(exc)) from None
     validate_source_guards(root, issue)
     entries, note_data, total_bytes = collect_pack_entries(root, issue)
     rel = target_rel_for(issue)
     shown = rel.as_posix()
+    oversized = [
+        (name, size)
+        for name, source, size in entries
+        if source is not None and size > max_bytes
+    ]
+    if oversized:
+        name, size = oversized[0]
+        raise PackError(
+            f"{shown}/{name}: file is too large: {size} bytes; cap is "
+            f"{format_byte_cap(max_bytes)}"
+        )
     if total_bytes > max_bytes:
         raise PackError(
             f"{shown}: folder is too large: {total_bytes} bytes; cap is "
@@ -326,12 +400,36 @@ def pack_issue(root, issue, max_bytes=MAX_PACK_BYTES):
                 if source is None:
                     _write_file_bytes(destination, note_data)
                 else:
-                    _copy_file(source, destination)
+                    _copy_file(
+                        source,
+                        destination,
+                        limit=max_bytes,
+                        shown=f"{shown}/{name}",
+                    )
             except OSError as exc:
                 reason = exc.strerror or str(exc) or "cannot write"
                 raise PackError(
                     f"cannot write {shown}/{name}: {reason}"
                 ) from None
+        try:
+            staged = sorted(
+                (path.name, path.stat().st_size)
+                for path in temp_dir.iterdir()
+            )
+        except OSError as exc:
+            raise PackError(
+                f"cannot write {shown}: {exc.strerror or 'cannot read temp'}"
+            ) from None
+        expected = sorted((name, size) for name, _source, size in entries)
+        if staged != expected:
+            for name, size in expected:
+                actual = dict(staged).get(name, -1)
+                if actual != size:
+                    raise PackError(
+                        f"cannot write {shown}/{name}: size changed while "
+                        f"packing (expected {size} bytes, got {actual})"
+                    )
+            raise PackError(f"cannot write {shown}: packed file list differs")
         try:
             if target.exists():
                 backup = parent / (
@@ -342,7 +440,12 @@ def pack_issue(root, issue, max_bytes=MAX_PACK_BYTES):
             os.replace(temp_dir, target)
             temp_dir = None
             if backup is not None:
-                _remove_tree(backup)
+                backup_shown = (PACK_DIR_REL / backup.name).as_posix()
+                if not _remove_tree(backup):
+                    raise PackError(
+                        f"cannot clean stale temp {backup_shown}: "
+                        "cannot remove"
+                    )
                 backup = None
         except OSError as exc:
             if moved_old and backup is not None and backup.exists() and not target.exists():
@@ -371,7 +474,23 @@ def pack_issue(root, issue, max_bytes=MAX_PACK_BYTES):
 def _remove_tree(path):
     import shutil
 
-    shutil.rmtree(path, ignore_errors=True)
+    target = Path(path)
+
+    def force(func, name, _exc):
+        try:
+            os.chmod(name, 0o700)
+            func(name)
+        except OSError:
+            pass
+
+    try:
+        if target.is_symlink() or target.is_file():
+            target.unlink()
+        elif target.exists():
+            shutil.rmtree(target, onerror=force)
+    except OSError:
+        pass
+    return not (target.exists() or target.is_symlink())
 
 
 def main(argv=None):
@@ -392,6 +511,8 @@ def main(argv=None):
             publish_check.validate_input_guards(root, issue)
             validate_output_path(root, issue)
             validate_source_guards(root, issue)
+            publish_check.validate_step_output_guards(root, issue)
+        publish_check.cleanup_stale_publish_temps(root, issues)
         multi = len(issues) > 1
         evaluated = []
         any_failed = False
