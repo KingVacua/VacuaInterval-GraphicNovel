@@ -34,6 +34,8 @@ NON_CHECK_SCRIPTS = {
     "issue_ready.py",
     "publish_check.py",
     "publish_pack.py",
+    "ship_status.py",
+    "art_sizes.py",
     "book_rehearsal.py",
     "book_rehearsal_cases.py",
     "ready_digest.py",

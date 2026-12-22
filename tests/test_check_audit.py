@@ -409,8 +409,9 @@ class CheckAudit(unittest.TestCase):
             return "may not change it", {"CHECK_ALL_ACTOR": "FixtureLetterer"}
 
         def preview_build():
-            (self.repo / "build").write_text("not a folder\n", encoding="utf-8")
-            return "cannot create build/ folder", {}
+            target = self.repo / "build" / "issue-01.html"
+            target.mkdir(parents=True)
+            return "cannot write build/issue-01.html", {}
 
         def book_summary():
             path = self.script_path()

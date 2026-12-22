@@ -362,6 +362,17 @@ on its own line before the final `PUBLISH:` line. Run
 refusal. See [docs/audits/publish-hardening.md](docs/audits/publish-hardening.md)
 for the hardening audit and refusal lines.
 
+`python scripts/ship_status.py` runs the existing checks for every issue and
+writes `build/ship-status.md`, with one `SHIP: issue-NN ready` or
+`SHIP: issue-NN not ready` line per issue and one line per blocker naming the
+file and the exact number needed. `python scripts/art_sizes.py` writes
+`build/art-sizes/<issue>.md` with the exact pixel size for each page and panel
+with bleed, without bleed and the safe-margin box, using the same numbers as
+`scripts/print_check.py` and `scripts/page_proof.py`. Both are read-only
+helpers inside the existing `panel art` check and keep the gate at 15 checks.
+See [docs/audits/ship-status.md](docs/audits/ship-status.md) for both file
+shapes, the guards and a real example.
+
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area:
 
