@@ -17,13 +17,16 @@ Exit 1 if any claim is false.
 import argparse
 import ast
 import importlib.util
+import io
+import itertools
 import os
 import re
 import shlex
+import signal
 import stat
-import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+import threading
+import traceback
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -668,6 +671,39 @@ def command_timeout(env=None):
     return value
 
 
+class _HelpTimeout(BaseException):
+    """Raised by the alarm when a documented --help command runs too long."""
+
+
+_HELP_SEQUENCE = itertools.count()
+
+
+class _OutputCapture:
+    """Capture text and raw bytes printed by an in-process --help run."""
+
+    def __init__(self):
+        self.buffer = io.BytesIO()
+        self.encoding = "utf-8"
+        self.errors = "strict"
+
+    def write(self, text):
+        if isinstance(text, bytes):
+            self.buffer.write(text)
+            return len(text)
+        data = str(text).encode("utf-8", errors="surrogatepass")
+        self.buffer.write(data)
+        return len(text)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+    def getvalue(self):
+        return self.buffer.getvalue()
+
+
 def crash_reason(text, root):
     reason = ""
     for raw in text.splitlines():
@@ -729,22 +765,76 @@ def run_help(root, script_rel, cache, timeout=None):
         return result
     if timeout is None:
         timeout = command_timeout()
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    env.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
+    stdout_capture = _OutputCapture()
+    stderr_capture = _OutputCapture()
+    old_stdout = sys.stdout
+    old_stderr = sys.stderr
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_dont_write = sys.dont_write_bytecode
+    had_timeout_env = "DOC_TRUTH_COMMAND_TIMEOUT" in os.environ
+    old_timeout_env = os.environ.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
+    use_alarm = (
+        hasattr(signal, "SIGALRM")
+        and threading.current_thread() is threading.main_thread()
+    )
+    old_handler = None
+
+    def _on_timeout(_signum, _frame):
+        raise _HelpTimeout()
+
+    timed_out = False
+    returncode = 0
+
+    def _exit_code(value):
+        if value is None:
+            return 0
+        if isinstance(value, bool):
+            return 0 if value else 1
+        if isinstance(value, int):
+            return value
+        stderr_capture.write(f"{value}\n")
+        return 1
+
+    module_key = f"_doc_truth_help_{next(_HELP_SEQUENCE)}"
     try:
-        run = subprocess.run(
-            [sys.executable, str(script), "--help"],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            check=False,
-            timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        result = ("timeout", 0, "")
-        cache[script_rel] = result
-        return result
+        os.chdir(str(root))
+        sys.argv = [str(script), "--help"]
+        sys.path.insert(0, str(script.parent.resolve()))
+        sys.dont_write_bytecode = True
+        sys.stdout = stdout_capture
+        sys.stderr = stderr_capture
+        if use_alarm:
+            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
+            signal.setitimer(signal.ITIMER_REAL, float(timeout))
+        try:
+            spec = importlib.util.spec_from_file_location(module_key, script)
+            module = importlib.util.module_from_spec(spec)
+            try:
+                spec.loader.exec_module(module)
+            except SystemExit as exc:
+                returncode = _exit_code(exc.code)
+            else:
+                if hasattr(module, "main"):
+                    try:
+                        value = module.main()
+                    except SystemExit as exc:
+                        returncode = _exit_code(exc.code)
+                    else:
+                        returncode = _exit_code(value)
+                else:
+                    returncode = 0
+        except _HelpTimeout:
+            timed_out = True
+        except Exception:
+            traceback.print_exc(file=sys.stderr)
+            returncode = 1
+        finally:
+            if use_alarm:
+                signal.setitimer(signal.ITIMER_REAL, 0)
+                if old_handler is not None:
+                    signal.signal(signal.SIGALRM, old_handler)
     except OSError as exc:
         result = (
             "error",
@@ -753,7 +843,25 @@ def run_help(root, script_rel, cache, timeout=None):
         )
         cache[script_rel] = result
         return result
-    raw = (run.stdout or b"") + (b"\n" + run.stderr if run.stderr else b"")
+    finally:
+        sys.stdout = old_stdout
+        sys.stderr = old_stderr
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        sys.dont_write_bytecode = old_dont_write
+        if had_timeout_env:
+            os.environ["DOC_TRUTH_COMMAND_TIMEOUT"] = old_timeout_env
+        try:
+            os.chdir(old_cwd)
+        except OSError:
+            pass
+    if timed_out:
+        result = ("timeout", 0, "")
+        cache[script_rel] = result
+        return result
+    raw_out = stdout_capture.getvalue()
+    raw_err = stderr_capture.getvalue()
+    raw = raw_out + (b"\n" + raw_err if raw_err else b"")
     try:
         decoded = raw.decode("utf-8")
     except UnicodeDecodeError:
@@ -776,15 +884,15 @@ def run_help(root, script_rel, cache, timeout=None):
     if "Traceback (most recent call last)" in cleaned:
         reason = crash_reason(cleaned, root)
         detail = f"rule crashed: {reason}" if reason else "rule crashed"
-        result = ("crash", run.returncode, detail)
+        result = ("crash", returncode, detail)
         cache[script_rel] = result
         return result
     lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
     detail = " ".join(lines[:1])
     if len(detail) > 300:
         detail = detail[:300] + " ..."
-    if run.returncode != 0:
-        result = ("ran", run.returncode, detail)
+    if returncode != 0:
+        result = ("ran", returncode, detail)
     else:
         result = ("ran", 0, detail)
     cache[script_rel] = result
@@ -845,7 +953,7 @@ def check_command(root, command, rel, line_no, problems, cache):
         )
 
 
-def check_file(root, token, rel, line_no, problems):
+def check_file(root, token, rel, line_no, problems, scan=None):
     if token_leaves_repo(token):
         problems.append(
             f"{rel}:{line_no}: names path '{token}', which is outside "
@@ -881,31 +989,46 @@ def check_file(root, token, rel, line_no, problems):
     if lower.endswith(".yml") or lower.endswith(".yaml"):
         return
     if lower.endswith(".py"):
-        matches = []
-        symlink_match = False
-        nonfile_match = False
-        for path in sorted(root.rglob("*.py")):
-            rel_path = path.relative_to(root)
-            if ".git" in rel_path.parts or path.name != token:
-                continue
-            if has_symlink_component(root, rel_path):
-                symlink_match = True
-                continue
-            if not path.is_file():
-                nonfile_match = True
-                continue
-            matches.append(path)
-        if symlink_match:
+        if scan is None:
+            scan = {"py_paths": None, "py_names": {}}
+        state = scan["py_names"].get(token)
+        if state is None:
+            if scan["py_paths"] is None:
+                scan["py_paths"] = sorted(root.rglob("*.py"))
+            matches = []
+            symlink_match = False
+            nonfile_match = False
+            for path in scan["py_paths"]:
+                rel_path = path.relative_to(root)
+                if ".git" in rel_path.parts or path.name != token:
+                    continue
+                if has_symlink_component(root, rel_path):
+                    symlink_match = True
+                    continue
+                if not path.is_file():
+                    nonfile_match = True
+                    continue
+                matches.append(path)
+            if symlink_match:
+                state = "symlink"
+            elif not matches and nonfile_match:
+                state = "nonfile"
+            elif not matches:
+                state = "missing"
+            else:
+                state = "found"
+            scan["py_names"][token] = state
+        if state == "symlink":
             problems.append(
                 f"{rel}:{line_no}: names script '{token}', which is a symlink; "
                 "refusing to read outside the repository now"
             )
-        elif not matches and nonfile_match:
+        elif state == "nonfile":
             problems.append(
                 f"{rel}:{line_no}: names script '{token}', which is not a "
                 "regular file now"
             )
-        elif not matches:
+        elif state == "missing":
             problems.append(
                 f"{rel}:{line_no}: names script '{token}', which does not exist now"
             )
@@ -1016,9 +1139,8 @@ def prefetch_help(root, sources, cache):
             scripts.append(script_rel)
     if len(scripts) < 2:
         return
-    workers = min(4, len(scripts))
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        list(pool.map(lambda rel: run_help(root, rel, cache), scripts))
+    for rel in scripts:
+        run_help(root, rel, cache)
 
 
 def check_docs(root):
@@ -1038,6 +1160,7 @@ def check_docs(root):
     input_errors.extend(source_errors)
     skipped.extend(source_notes)
     source_map = {}
+    scan = {"py_paths": None, "py_names": {}}
     prefetch_help(root, sources, cache)
     for path_rel, text in sources:
         source_map[path_rel] = text
@@ -1056,7 +1179,7 @@ def check_docs(root):
                 if token.endswith((".yml", ".yaml")):
                     check_workflow(root, token, rel, line_no, problems)
                 else:
-                    check_file(root, token, rel, line_no, problems)
+                    check_file(root, token, rel, line_no, problems, scan)
 
             seen_tokens = set()
             for pattern in TEST_COUNT_RES:
