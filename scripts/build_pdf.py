@@ -18,7 +18,9 @@ build/pdf/<issue>.pdf. A clean run prints one line such as
 import os
 import re
 import stat
+import struct
 import sys
+import tempfile
 import zlib
 from pathlib import Path
 
@@ -28,7 +30,6 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import build_reader  # noqa: E402
 import page_plan_check  # noqa: E402
 import panel_spec  # noqa: E402
 import print_check  # noqa: E402
@@ -38,10 +39,20 @@ PDF_POINTS_PER_INCH = 72.0
 PDF_PAGE_EXTENSIONS = (".png", ".jpg", ".jpeg")
 ISSUE_RE = re.compile(r"^(?:issue-)?([0-9]+)$")
 MAX_ARG_CHARS = 4096
+MAX_PDF_BYTES = 256 * 1024 * 1024
 
 
 class PdfBuildError(Exception):
     """One plain refusal line."""
+
+
+def format_byte_cap(value):
+    value = int(value)
+    if value >= 1024 * 1024 and value % (1024 * 1024) == 0:
+        return f"{value // (1024 * 1024)} MB"
+    if value >= 1024 and value % 1024 == 0:
+        return f"{value // 1024} KB"
+    return f"{value} bytes"
 
 
 def short_arg(raw, limit=80):
@@ -64,8 +75,9 @@ def normalize_issue(raw):
         or ".." in text
         or Path(text).is_absolute()
     ):
+        shown = Path(text).name if Path(text).is_absolute() else text
         raise PdfBuildError(
-            f"{short_arg(text)}: path is outside the repository"
+            f"{short_arg(shown)}: path is outside the repository"
         )
     if any(ord(char) < 32 or ord(char) == 127 for char in text):
         raise PdfBuildError("argument contains control characters")
@@ -204,6 +216,7 @@ def page_extensions_for(number):
 
 def resolve_page_image(root, issue, number):
     folder_rel = Path("pages") / issue
+    found = []
     for name in page_extensions_for(number):
         rel = folder_rel / name
         if panel_spec.has_symlink_component(root, rel):
@@ -218,7 +231,14 @@ def resolve_page_image(root, issue, number):
             raise PdfBuildError(
                 f"{rel.as_posix()}: not a regular file"
             )
-        return rel
+        found.append(rel)
+    if len(found) > 1:
+        raise PdfBuildError(
+            f"{found[1].as_posix()}: duplicate image for page {number} "
+            f"({found[0].name} already exists)"
+        )
+    if found:
+        return found[0]
     expected = " or ".join(
         f"page-{number:02d}{ext}" for ext in (".png", ".jpg")
     )
@@ -226,6 +246,99 @@ def resolve_page_image(root, issue, number):
         f"{folder_rel.as_posix()}/: page {number} image is missing "
         f"(expected {expected})"
     )
+
+
+def _png_header_size(path):
+    try:
+        with path.open("rb") as handle:
+            head = handle.read(24)
+    except OSError:
+        return None
+    if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    if head[12:16] != b"IHDR":
+        return None
+    if struct.unpack(">I", head[8:12])[0] != 13:
+        return None
+    return struct.unpack(">II", head[16:24])
+
+
+def _jpeg_header_size(path):
+    try:
+        with path.open("rb") as handle:
+            if handle.read(2) != b"\xff\xd8":
+                return None
+            while True:
+                lead = handle.read(1)
+                if lead != b"\xff":
+                    return None
+                marker = handle.read(1)
+                while marker == b"\xff":
+                    marker = handle.read(1)
+                if not marker:
+                    return None
+                code = marker[0]
+                if code == 0xD9:
+                    return None
+                if code in (0x01, 0xD8) or 0xD0 <= code <= 0xD7:
+                    continue
+                length_data = handle.read(2)
+                if len(length_data) < 2:
+                    return None
+                length = int.from_bytes(length_data, "big")
+                if length < 2:
+                    return None
+                if code in print_check.JPEG_SOF_MARKERS:
+                    payload = handle.read(length - 2)
+                    if len(payload) < 5:
+                        return None
+                    height, width = struct.unpack(">HH", payload[1:5])
+                    return width, height
+                if code == 0xDA:
+                    return None
+                handle.seek(length - 2, os.SEEK_CUR)
+    except OSError:
+        return None
+
+
+def check_image_limits(root, rel, print_rules):
+    """Refuse a page image over the size caps before full decoding."""
+    rel = Path(rel)
+    path = root / rel
+    try:
+        info = path.stat()
+    except OSError:
+        return
+    if not stat.S_ISREG(info.st_mode):
+        return
+    cap = print_rules["size_cap"]
+    file_mb = cap["file_mb"]
+    cap_bytes = float(file_mb) * 1024 * 1024
+    if info.st_size > cap_bytes:
+        raise PdfBuildError(
+            f"{rel.as_posix()}: image is too large: page is above the "
+            "size cap: file is "
+            f"{info.st_size / (1024 * 1024):.1f} MB, cap is "
+            f"{print_check.fmt_number(file_mb)} MB"
+        )
+    suffix = rel.suffix.lower()
+    if suffix == ".png":
+        dims = _png_header_size(path)
+    elif suffix in (".jpg", ".jpeg"):
+        dims = _jpeg_header_size(path)
+    else:
+        return
+    if dims is None:
+        return
+    width, height = dims
+    cap_w = int(cap["width_px"])
+    cap_h = int(cap["height_px"])
+    if width > cap_w or height > cap_h:
+        raise PdfBuildError(
+            f"{rel.as_posix()}: image is too large: page is above the "
+            "size cap: image is "
+            f"{width} x {height} pixels, cap is {cap_w} x {cap_h} pixels"
+        )
 
 
 def _pdf_number(value):
@@ -401,6 +514,37 @@ def image_payload(image, data):
     }
 
 
+def validate_png_filters(image, rel):
+    if image["format"] != "PNG":
+        return
+    png = image["png"]
+    raw = png["raw"]
+    row_bytes = (
+        png["width"] * png["channels"] * png["depth"] + 7
+    ) // 8
+    stride = row_bytes + 1
+    for y in range(png["height"]):
+        offset = y * stride
+        if offset >= len(raw) or raw[offset] not in (0, 1, 2, 3, 4):
+            raise PdfBuildError(
+                f"{Path(rel).as_posix()}: not a readable image: PNG filter "
+                "type is not valid"
+            )
+
+
+def image_payload_checked(rel, image, data):
+    validate_png_filters(image, rel)
+    try:
+        return image_payload(image, data)
+    except print_check.ImageError as exc:
+        raise PdfBuildError(f"{Path(rel).as_posix()}: {exc}") from None
+    except (zlib.error, ValueError, IndexError, struct.error):
+        raise PdfBuildError(
+            f"{Path(rel).as_posix()}: not a readable image: cannot encode "
+            "page image"
+        ) from None
+
+
 def _image_dict(payload, smask_ref=None):
     parts = [
         "/Type /XObject",
@@ -530,6 +674,7 @@ def prepare_issue(root, plan, print_rules):
     images = []
     for number in numbers:
         image_rel = resolve_page_image(root, issue, number)
+        check_image_limits(root, image_rel, print_rules)
         try:
             image = print_check.read_image(root, image_rel)
         except print_check.lfs_check.LfsPointerError as exc:
@@ -556,9 +701,16 @@ def prepare_issue(root, plan, print_rules):
                 f"{image_rel.as_posix()}: cannot read: "
                 f"{exc.strerror or 'cannot read'}"
             ) from None
-        payload = image_payload(image, data)
+        payload = image_payload_checked(image_rel, image, data)
         images.append((number, payload))
-    return build_pdf_bytes(images, print_rules), len(images)
+    pdf_bytes = build_pdf_bytes(images, print_rules)
+    if len(pdf_bytes) > MAX_PDF_BYTES:
+        rel = output_rel_for(issue)
+        raise PdfBuildError(
+            f"{rel.as_posix()}: built PDF is too large: {len(pdf_bytes)} "
+            f"bytes; cap is {format_byte_cap(MAX_PDF_BYTES)}"
+        )
+    return pdf_bytes, len(images)
 
 
 def selected_plans(root, issue):
@@ -607,6 +759,88 @@ def selected_plans(root, issue):
     return selected
 
 
+def write_pdfs_atomic(root, jobs):
+    """Stage every PDF in a temp file, then rename complete files."""
+    created = []
+    staged = []
+    try:
+        for rel, data in jobs:
+            rel = Path(rel)
+            parent = root / rel.parent
+            if not parent.exists():
+                missing = []
+                current = parent
+                while current != root and not current.exists():
+                    missing.append(current)
+                    current = current.parent
+                for directory in reversed(missing):
+                    try:
+                        directory.mkdir()
+                    except OSError as exc:
+                        reason = exc.strerror or str(exc) or "cannot write"
+                        raise PdfBuildError(
+                            f"cannot write {rel.as_posix()}: {reason}"
+                        ) from None
+                    created.append(directory)
+            if panel_spec.has_symlink_component(root, rel):
+                raise PdfBuildError(
+                    f"cannot write {rel.as_posix()}: path is a symlink; "
+                    "refusing to write through it"
+                )
+            target = root / rel
+            mode = 0o644
+            if target.exists():
+                if not target.is_file():
+                    raise PdfBuildError(
+                        f"cannot write {rel.as_posix()}: path is not a "
+                        "regular file"
+                    )
+                mode = stat.S_IMODE(target.stat().st_mode)
+            try:
+                fd, tmp_name = tempfile.mkstemp(
+                    prefix=f".{rel.name}.",
+                    suffix=".tmp",
+                    dir=str(parent),
+                )
+            except OSError as exc:
+                reason = exc.strerror or str(exc) or "cannot write"
+                raise PdfBuildError(
+                    f"cannot write {rel.as_posix()}: {reason}"
+                ) from None
+            staged.append((rel, tmp_name))
+            try:
+                with os.fdopen(fd, "wb") as handle:
+                    handle.write(data)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+                os.chmod(tmp_name, mode)
+            except OSError as exc:
+                reason = exc.strerror or str(exc) or "cannot write"
+                raise PdfBuildError(
+                    f"cannot write {rel.as_posix()}: {reason}"
+                ) from None
+        for rel, tmp_name in list(staged):
+            try:
+                os.replace(tmp_name, root / rel)
+            except OSError as exc:
+                reason = exc.strerror or str(exc) or "cannot write"
+                raise PdfBuildError(
+                    f"cannot write {rel.as_posix()}: {reason}"
+                ) from None
+            staged.remove((rel, tmp_name))
+    finally:
+        for _rel, tmp_name in staged:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+        for directory in reversed(created):
+            try:
+                directory.rmdir()
+            except OSError:
+                pass
+
+
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
@@ -632,17 +866,14 @@ def main(argv=None):
                 root, plan, print_rules
             )
             jobs.append((plan["issue"], page_count, pdf_bytes))
-        total_pages = 0
-        for issue, page_count, pdf_bytes in jobs:
-            rel = output_rel_for(issue)
-            try:
-                build_reader.write_output(root, rel, pdf_bytes)
-            except OSError as exc:
-                reason = exc.strerror or str(exc) or "cannot write"
-                raise PdfBuildError(
-                    f"cannot write {rel.as_posix()}: {reason}"
-                ) from None
-            total_pages += page_count
+        write_pdfs_atomic(
+            root,
+            [
+                (output_rel_for(issue), pdf_bytes)
+                for issue, _page_count, pdf_bytes in jobs
+            ],
+        )
+        total_pages = sum(page_count for _issue, page_count, _b in jobs)
         print(f"ok ({len(jobs)} issues, {total_pages} pages written)")
         return 0
     except PdfBuildError as exc:
