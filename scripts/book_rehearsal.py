@@ -1338,6 +1338,47 @@ def run_pdf_break(root, env):
     return 1
 
 
+def run_publish_break(root, env):
+    break_bleed(root, env, root / ".rehearsal-canon.zip")
+    code, text = run_child(
+        root, env, ["scripts/publish_check.py", ISSUE]
+    )
+    lines = clean_lines(text, root)
+    expected = BREAKS["publish"]["needle"]
+    step_lines = [
+        line
+        for line in lines
+        if line.startswith("issue ready: FAIL:")
+        and "no bleed area" in line
+    ]
+    final_lines = [
+        line
+        for line in lines
+        if line.startswith(expected)
+    ]
+    if code != 0 and step_lines and final_lines:
+        print("FAIL publish check")
+        print(f"  {step_lines[0]}")
+        print(f"  {final_lines[-1]}")
+        print(
+            "CAUGHT: break 'publish' refused by publish check at step "
+            "issue ready"
+        )
+        return 0
+    if code == 0:
+        print("PASS publish check")
+        print("Error: break 'publish' was not caught by publish check")
+        return 1
+    print("FAIL publish check")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print(
+        "Error: break 'publish' printed the wrong refusal for publish "
+        "check"
+    )
+    return 1
+
+
 def run_handoff_break(root, env):
     code, text = run_child(root, env, ["scripts/print_handoff.py"])
     if code != 0:
@@ -1400,6 +1441,8 @@ def run_rehearsal(break_name):
             return run_pdf_break(root, env)
         if break_name == "handoff":
             return run_handoff_break(root, env)
+        if break_name == "publish":
+            return run_publish_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env, stop_on_fail=break_name is not None)
