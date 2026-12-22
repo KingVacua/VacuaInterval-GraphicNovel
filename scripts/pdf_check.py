@@ -105,8 +105,8 @@ def resolve_pdf_path(root, raw):
             rel = abs_path.relative_to(root_abs)
         except ValueError:
             raise PdfCheckError(
-                f"{print_check.short_arg(raw)}: path is outside the "
-                "repository"
+                f"{print_check.short_arg(candidate.name or raw)}: path is "
+                "outside the repository"
             ) from None
     else:
         if ".." in raw.replace("\\", "/").split("/"):
@@ -116,12 +116,12 @@ def resolve_pdf_path(root, raw):
             )
         rel = candidate
     shown = rel.as_posix() or "."
-    if not panel_spec.is_within(root, root / rel):
-        raise PdfCheckError(f"{shown}: path is outside the repository")
     if panel_spec.has_symlink_component(root, rel):
         raise PdfCheckError(
             f"{shown}: path is a symlink; refusing to read outside the repo"
         )
+    if not panel_spec.is_within(root, root / rel):
+        raise PdfCheckError(f"{shown}: path is outside the repository")
     path = root / rel
     if not path.exists():
         raise PdfCheckError(f"{shown} is not found")
@@ -298,6 +298,10 @@ def expected_pages(root, issue, print_rules):
         except build_pdf.PdfBuildError as exc:
             raise PdfCheckError(str(exc)) from None
         try:
+            build_pdf.check_image_limits(root, image_rel, print_rules)
+        except build_pdf.PdfBuildError as exc:
+            raise PdfCheckError(str(exc)) from None
+        try:
             image = print_check.read_image(root, image_rel)
         except print_check.lfs_check.LfsPointerError as exc:
             raise PdfCheckError(str(exc)) from None
@@ -321,13 +325,17 @@ def expected_pages(root, issue, print_rules):
                 f"{image_rel.as_posix()}: cannot read: "
                 f"{exc.strerror or 'cannot read'}"
             ) from None
+        try:
+            payload = build_pdf.image_payload_checked(image_rel, image, data)
+        except build_pdf.PdfBuildError as exc:
+            raise PdfCheckError(str(exc)) from None
         pages.append(
             {
                 "number": number,
                 "path": image_rel.as_posix(),
                 "width": image["width"],
                 "height": image["height"],
-                "payload": build_pdf.image_payload(image, data),
+                "payload": payload,
             }
         )
     return pages
@@ -336,18 +344,41 @@ def expected_pages(root, issue, print_rules):
 def check_one_pdf(root, pdf_rel, issue, print_rules):
     path = root / pdf_rel
     try:
+        info = path.stat()
+    except OSError as exc:
+        raise PdfCheckError(
+            f"{pdf_rel.as_posix()}: cannot read: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+    if info.st_size > build_pdf.MAX_PDF_BYTES:
+        raise PdfCheckError(
+            f"{pdf_rel.as_posix()}: built PDF is too large: "
+            f"{info.st_size} bytes; cap is "
+            f"{build_pdf.format_byte_cap(build_pdf.MAX_PDF_BYTES)}"
+        )
+    try:
         data = path.read_bytes()
     except OSError as exc:
         raise PdfCheckError(
             f"{pdf_rel.as_posix()}: cannot read: "
             f"{exc.strerror or 'cannot read'}"
         ) from None
+    if len(data) > build_pdf.MAX_PDF_BYTES:
+        raise PdfCheckError(
+            f"{pdf_rel.as_posix()}: built PDF is too large: "
+            f"{len(data)} bytes; cap is "
+            f"{build_pdf.format_byte_cap(build_pdf.MAX_PDF_BYTES)}"
+        )
     expected = expected_pages(root, issue, print_rules)
     try:
         objects = parse_pdf(data)
+        page_ids = page_ids_from_objects(objects)
     except PdfCheckError as exc:
         raise PdfCheckError(f"{pdf_rel.as_posix()}: {exc}") from None
-    page_ids = page_ids_from_objects(objects)
+    except (ValueError, IndexError, re.error):
+        raise PdfCheckError(
+            f"{pdf_rel.as_posix()}: not a valid PDF: cannot read structure"
+        ) from None
     if len(page_ids) < len(expected):
         missing = len(page_ids) + 1
         raise PdfCheckError(
@@ -508,15 +539,9 @@ def main(argv=None):
             issue = args["issue"] or pdf_rel.stem
             targets = [(pdf_rel, issue)]
         elif args["issue"] is not None:
-            pdf_rel = build_pdf.output_rel_for(args["issue"])
-            if not (root / pdf_rel).exists():
-                raise PdfCheckError(
-                    f"{pdf_rel.as_posix()} is not found"
-                )
-            if not (root / pdf_rel).is_file():
-                raise PdfCheckError(
-                    f"{pdf_rel.as_posix()}: not a regular file"
-                )
+            pdf_rel = resolve_pdf_path(
+                root, build_pdf.output_rel_for(args["issue"]).as_posix()
+            )
             targets = [(pdf_rel, args["issue"])]
         else:
             targets = built_pdfs(root)
