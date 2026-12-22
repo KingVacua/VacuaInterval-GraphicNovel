@@ -119,7 +119,7 @@ def normalize_issue(raw):
     return f"issue-{number:02d}"
 
 
-def load_json_object(root, rel):
+def load_json_object(root, rel, include_values=False):
     text, error = panel_spec.safe_read_text(root, rel)
     if error:
         raise ProofError(error)
@@ -127,24 +127,40 @@ def load_json_object(root, rel):
         data = json.loads(text, object_pairs_hook=panel_spec._json_no_duplicates)
     except ValueError as exc:
         reason = " ".join(str(exc).splitlines())
+        if include_values:
+            snippet = " ".join(text.split())
+            if snippet:
+                shown = panel_spec._short_json_value(snippet, 60)
+                reason += f" (near {shown})"
         raise ProofError(f"{rel.as_posix()}: invalid JSON: {reason}") from None
     if not isinstance(data, dict):
-        raise ProofError(f"{rel.as_posix()}: must be a JSON object")
+        note = (
+            f" (got {panel_spec._short_json_value(data)})"
+            if include_values
+            else ""
+        )
+        raise ProofError(
+            f"{rel.as_posix()}: must be a JSON object{note}"
+        )
     return data
 
 
-def load_panel_rules(root):
+def load_panel_rules(root, include_values=False):
     rel = Path("spec/panel_rules.json")
-    data = load_json_object(root, rel)
-    problems = panel_spec.validate_panel_rules(data)
+    data = load_json_object(root, rel, include_values=include_values)
+    problems = panel_spec.validate_panel_rules(
+        data, include_values=include_values
+    )
     if problems:
         raise ProofError(f"{rel.as_posix()}: " + "; ".join(problems))
     return data
 
 
-def load_print_rules(root):
+def load_print_rules(root, include_values=False):
     try:
-        return print_check.load_print_rules(root)
+        return print_check.load_print_rules(
+            root, include_values=include_values
+        )
     except print_check.PrintError as exc:
         raise ProofError(str(exc)) from None
 

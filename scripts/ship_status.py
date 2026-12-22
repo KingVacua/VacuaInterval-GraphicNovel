@@ -19,6 +19,7 @@ script, canon or art file.
 """
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -30,8 +31,193 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import panel_spec  # noqa: E402
-import publish_check  # noqa: E402
+REQUIRED_SCRIPTS = (
+    "panel_spec.py",
+    "publish_check.py",
+    "print_check.py",
+    "page_proof.py",
+    "page_plan_check.py",
+    "spread_check.py",
+    "build_pdf.py",
+    "pdf_check.py",
+    "print_handoff.py",
+    "handoff_check.py",
+    "issue_ready.py",
+    "build_epub.py",
+    "epub_access_check.py",
+    "build_reader.py",
+    "layout_sheet.py",
+    "lfs_check.py",
+    "timeout_guard.py",
+)
+
+
+def _has_symlink_parent(base, path):
+    try:
+        if Path(base).is_symlink():
+            return True
+        current = Path(base)
+        for part in Path(path).parts[len(Path(base).parts):]:
+            current = current / part
+            if current.is_symlink():
+                return True
+    except OSError:
+        return True
+    return False
+
+
+def precheck_import_scripts():
+    for name in REQUIRED_SCRIPTS:
+        path = SCRIPT_DIR / name
+        rel = f"scripts/{name}"
+        if _has_symlink_parent(SCRIPT_DIR, path):
+            print(
+                f"Error: {rel}: path is a symlink; refusing to read outside "
+                "the repo"
+            )
+            raise SystemExit(1)
+        if not path.exists():
+            print(f"Error: {rel} is not found")
+            raise SystemExit(1)
+        if not path.is_file():
+            print(f"Error: {rel}: not a regular file")
+            raise SystemExit(1)
+        try:
+            mode = path.stat().st_mode
+        except OSError as exc:
+            print(
+                f"Error: {rel}: cannot read: {exc.strerror or 'cannot read'}"
+            )
+            raise SystemExit(1) from None
+        if (mode & 0o444) == 0:
+            print(f"Error: {rel}: cannot read: permission denied")
+            raise SystemExit(1)
+
+
+precheck_import_scripts()
+
+try:
+    import page_proof  # noqa: E402
+    import panel_spec  # noqa: E402
+    import print_check  # noqa: E402
+except ModuleNotFoundError as exc:
+    missing = getattr(exc, "name", "") or "helper"
+    print(f"Error: scripts/{missing}.py is not found")
+    raise SystemExit(1) from None
+except BaseException as exc:  # never show a traceback for a broken helper
+    print(f"Error: scripts: cannot load helper: {exc.__class__.__name__}")
+    raise SystemExit(1) from None
+
+try:
+    import publish_check  # noqa: E402
+except BaseException:
+    # A broken publish_check.py is a failed ship step, not a crash. Keep the
+    # rest of the report running and let the subprocess failure become a
+    # blocker line so the SHIP line cannot say ready.
+    publish_check = None
+
+
+class FallbackPublishError(Exception):
+    """Plain issue selection error when publish_check.py cannot be loaded."""
+
+
+def issue_sort_key(name):
+    if publish_check is not None:
+        return publish_check.issue_sort_key(name)
+    match = re.fullmatch(r"issue-(\d+)", name)
+    if match:
+        return (0, int(match.group(1)), name)
+    return (1, 0, name)
+
+
+def fallback_normalize_issue(raw):
+    text = str(raw)
+    if len(text) > 4096:
+        raise FallbackPublishError("argument is too long")
+    if not text.strip():
+        raise FallbackPublishError("--issue needs an issue name")
+    if (
+        text.startswith("-")
+        or "/" in text
+        or "\\" in text
+        or ".." in text
+        or Path(text).is_absolute()
+    ):
+        shown = Path(text).name if Path(text).is_absolute() else text
+        raise FallbackPublishError(
+            f"{shown}: path is outside the repository"
+        )
+    if any(ord(char) < 32 or ord(char) == 127 for char in text):
+        raise FallbackPublishError("argument contains control characters")
+    match = re.fullmatch(r"(?:issue-)?([0-9]+)", text)
+    if match:
+        number = int(match.group(1))
+        if number < 1:
+            raise FallbackPublishError(
+                f"issue number '{text}' must be 1 or more"
+            )
+        return f"issue-{number:02d}"
+    return text
+
+
+def select_issues(root, raw_issue):
+    if publish_check is not None:
+        try:
+            return publish_check.select_issues(root, raw_issue)
+        except publish_check.PublishError as exc:
+            raise Refusal(plain_text(exc)) from None
+    try:
+        issue = fallback_normalize_issue(raw_issue)
+    except FallbackPublishError as exc:
+        raise Refusal(plain_text(exc)) from None
+    script_rel = Path("script") / issue / "script.md"
+    if panel_spec.has_symlink_component(root, Path("script")):
+        raise Refusal(
+            "script: path is a symlink; refusing to read outside the repo"
+        )
+    if panel_spec.has_symlink_component(root, Path("script") / issue):
+        raise Refusal(
+            f"script/{issue}: path is a symlink; refusing to read outside "
+            "the repo"
+        )
+    if panel_spec.has_symlink_component(root, script_rel):
+        raise Refusal(
+            f"{script_rel.as_posix()}: path is a symlink; refusing to read "
+            "outside the repo"
+        )
+    if not (root / script_rel).is_file():
+        raise Refusal(
+            f"unknown issue '{issue}': {script_rel.as_posix()} is not found"
+        )
+    return [issue]
+
+
+def validate_build_guard(root):
+    if publish_check is not None:
+        try:
+            publish_check.validate_build_guard(root)
+        except publish_check.PublishError as exc:
+            raise Refusal(plain_text(exc)) from None
+        return
+    rel = Path("build")
+    if panel_spec.has_symlink_component(root, rel):
+        raise Refusal(
+            "cannot write build/: path is a symlink; refusing to write "
+            "through it"
+        )
+    path = root / rel
+    if path.exists():
+        if not path.is_dir():
+            raise Refusal("cannot write build/: parent path is not a folder")
+        if (path.stat().st_mode & 0o222) == 0:
+            raise Refusal("cannot write build/: folder is read-only")
+        return
+    try:
+        mode = root.stat().st_mode
+    except OSError:
+        mode = 0
+    if (mode & 0o222) == 0:
+        raise Refusal("cannot write build/: folder is read-only")
 
 ITEM_RE = re.compile(
     r"^(?:script|panel spec|dialogue budget|page images|pages|print rules|"
@@ -212,6 +398,84 @@ def write_text_atomic(root, rel, text):
                 pass
 
 
+def check_script_file(root, script_name):
+    rel = Path("scripts") / script_name
+    shown = rel.as_posix()
+    if panel_spec.has_symlink_component(root, rel):
+        raise Refusal(
+            f"{shown}: path is a symlink; refusing to read outside the repo"
+        )
+    if not panel_spec.is_within(root, root / rel):
+        raise Refusal(f"{shown}: path is outside the repository")
+    path = root / rel
+    if not path.exists():
+        raise Refusal(f"{shown} is not found")
+    if not path.is_file():
+        raise Refusal(f"{shown}: not a regular file")
+    try:
+        mode = path.stat().st_mode
+    except OSError as exc:
+        raise Refusal(
+            f"{shown}: cannot read: {exc.strerror or 'cannot read'}"
+        ) from None
+    if (mode & 0o444) == 0:
+        raise Refusal(f"{shown}: cannot read: permission denied")
+
+
+def preflight_rules(root):
+    try:
+        print_check.load_print_rules(root, include_values=True)
+        page_proof.load_panel_rules(root, include_values=True)
+    except print_check.PrintError as exc:
+        raise Refusal(plain_text(exc)) from None
+    except page_proof.ProofError as exc:
+        raise Refusal(plain_text(exc)) from None
+
+
+def remove_stale_report(root, rel):
+    try:
+        if panel_spec.has_symlink_component(root, rel):
+            return
+        path = root / rel
+        if path.is_symlink() or not path.is_file():
+            return
+        path.unlink()
+    except OSError:
+        pass
+
+
+def clean_stale_temps(root, rel):
+    parent_rel = rel.parent
+    if panel_spec.has_symlink_component(root, parent_rel):
+        return
+    parent = root / parent_rel
+    if not parent.exists() or not parent.is_dir():
+        return
+    prefix = f".{rel.name}."
+    try:
+        children = sorted(parent.iterdir(), key=lambda item: item.name)
+    except OSError as exc:
+        raise Refusal(
+            f"cannot clean stale temp in {parent_rel.as_posix()}: "
+            f"{exc.strerror or 'cannot read folder'}"
+        ) from None
+    for child in children:
+        if not (child.name.startswith(prefix) and child.name.endswith(".tmp")):
+            continue
+        shown = (parent_rel / child.name).as_posix()
+        if child.is_symlink() or not child.is_file():
+            raise Refusal(
+                f"cannot clean stale temp {shown}: not a regular file"
+            )
+        try:
+            child.unlink()
+        except OSError as exc:
+            raise Refusal(
+                f"cannot clean stale temp {shown}: "
+                f"{exc.strerror or 'cannot remove'}"
+            ) from None
+
+
 def discover_issue_names(root):
     rel = Path("script")
     if panel_spec.has_symlink_component(root, rel):
@@ -248,10 +512,11 @@ def discover_issue_names(root):
             )
         if (root / script_rel).is_file():
             issues.append(entry.name)
-    return sorted(issues, key=publish_check.issue_sort_key)
+    return sorted(issues, key=issue_sort_key)
 
 
 def run_tool(root, script, args, timeout=180):
+    check_script_file(root, script)
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     command = [sys.executable, str(root / "scripts" / script), *args]
@@ -267,8 +532,10 @@ def run_tool(root, script, args, timeout=180):
         )
     except subprocess.TimeoutExpired:
         return None
-    except OSError:
-        return None
+    except OSError as exc:
+        raise Refusal(
+            f"scripts/{script}: cannot run: {exc.strerror or 'run failed'}"
+        ) from None
 
 
 def output_lines(result, prefixes):
@@ -391,30 +658,31 @@ def run_issue_checks(root, issue, global_raw):
     raws = [line for line in global_raw if belongs_to_issue(issue, line)]
     panel_result = run_tool(root, "panel_spec.py", ["--sheet", issue])
     panel_ok = panel_result is not None and panel_result.returncode == 0
-    if not panel_ok:
-        if panel_result is None:
-            raws.append(f"Error: scripts/panel_spec.py did not finish")
-        else:
-            raws.extend(output_lines(panel_result, ("Error:",)))
-            if panel_result.returncode != 0 and not output_lines(
-                panel_result, ("Error:",)
-            ):
-                raws.append(
-                    f"Error: scripts/panel_spec.py exited "
-                    f"{panel_result.returncode}"
-                )
+    if panel_result is None:
+        raws.append("Error: scripts/panel_spec.py did not finish")
+    else:
+        panel_errors = output_lines(panel_result, ("Error:", "FAIL:"))
+        raws.extend(panel_errors)
+        if panel_result.returncode != 0 and not panel_errors:
+            raws.append(
+                f"Error: scripts/panel_spec.py exited {panel_result.returncode}"
+            )
+        elif panel_errors:
+            panel_ok = False
     print_args = ["--sheet", issue] if panel_ok else []
     print_args.append(f"pages/{issue}")
     print_result = run_tool(root, "print_check.py", print_args)
     if print_result is None:
         raws.append("Error: scripts/print_check.py did not finish")
     else:
-        for line in output_lines(print_result, ("Error:", "Warning:")):
-            if f"pages/{issue}/" in line:
-                raws.append(line)
-        if print_result.returncode != 0 and not any(
-            f"pages/{issue}/" in line for line in raws
-        ):
+        print_errors = output_lines(print_result, ("Error:", "FAIL:"))
+        raws.extend(print_errors)
+        page_errors = [
+            line
+            for line in print_errors
+            if f"pages/{issue}/" in line or f"spec/" in line
+        ]
+        if print_result.returncode != 0 and not page_errors:
             fallback = output_lines(print_result, ("Error:",))
             if fallback:
                 raws.extend(fallback)
@@ -423,71 +691,105 @@ def run_issue_checks(root, issue, global_raw):
                     f"Error: scripts/print_check.py exited "
                     f"{print_result.returncode}"
                 )
+        for line in output_lines(print_result, ("Warning:",)):
+            if f"pages/{issue}/" in line and print_result.returncode != 0:
+                raws.append(line)
     pdf_result = run_tool(root, "build_pdf.py", ["--issue", issue])
+    pdf_ok = pdf_result is not None and pdf_result.returncode == 0
     if pdf_result is None:
         raws.append("Error: scripts/build_pdf.py did not finish")
-    elif pdf_result.returncode != 0:
-        lines = output_lines(pdf_result, ("Error:",))
-        raws.extend(
-            lines
-            or [f"Error: scripts/build_pdf.py exited {pdf_result.returncode}"]
-        )
+        pdf_ok = False
     else:
+        pdf_errors = output_lines(pdf_result, ("Error:", "FAIL:"))
+        raws.extend(pdf_errors)
+        if pdf_result.returncode != 0 and not pdf_errors:
+            raws.append(
+                f"Error: scripts/build_pdf.py exited {pdf_result.returncode}"
+            )
+        elif pdf_errors:
+            pdf_ok = False
+    if pdf_ok:
         pdf_check = run_tool(root, "pdf_check.py", ["--issue", issue])
         if pdf_check is None:
             raws.append("Error: scripts/pdf_check.py did not finish")
-        elif pdf_check.returncode != 0:
-            lines = output_lines(pdf_check, ("Error:", "FAIL:"))
-            raws.extend(
-                lines
-                or [f"Error: scripts/pdf_check.py exited {pdf_check.returncode}"]
-            )
-    handoff_result = run_tool(
-        root, "print_handoff.py", ["--issue", issue]
-    )
+        else:
+            check_errors = output_lines(pdf_check, ("Error:", "FAIL:"))
+            raws.extend(check_errors)
+            if pdf_check.returncode != 0 and not check_errors:
+                raws.append(
+                    f"Error: scripts/pdf_check.py exited "
+                    f"{pdf_check.returncode}"
+                )
+    else:
+        raws.append(
+            "Error: scripts/pdf_check.py was skipped because "
+            "scripts/build_pdf.py failed"
+        )
+    handoff_result = run_tool(root, "print_handoff.py", ["--issue", issue])
+    handoff_ok = handoff_result is not None and handoff_result.returncode == 0
     if handoff_result is None:
         raws.append("Error: scripts/print_handoff.py did not finish")
-    elif handoff_result.returncode != 0:
-        lines = output_lines(handoff_result, ("Error:",))
-        raws.extend(
-            lines
-            or [
-                "Error: scripts/print_handoff.py exited "
-                f"{handoff_result.returncode}"
-            ]
-        )
+        handoff_ok = False
     else:
-        handoff_check = run_tool(
-            root, "handoff_check.py", ["--issue", issue]
-        )
+        handoff_errors = output_lines(handoff_result, ("Error:", "FAIL:"))
+        raws.extend(handoff_errors)
+        if handoff_result.returncode != 0 and not handoff_errors:
+            raws.append(
+                f"Error: scripts/print_handoff.py exited "
+                f"{handoff_result.returncode}"
+            )
+        elif handoff_errors:
+            handoff_ok = False
+    if handoff_ok:
+        handoff_check = run_tool(root, "handoff_check.py", ["--issue", issue])
         if handoff_check is None:
             raws.append("Error: scripts/handoff_check.py did not finish")
-        elif handoff_check.returncode != 0:
-            lines = output_lines(handoff_check, ("Error:", "FAIL:"))
-            raws.extend(
-                lines
-                or [
-                    "Error: scripts/handoff_check.py exited "
+        else:
+            check_errors = output_lines(handoff_check, ("Error:", "FAIL:"))
+            raws.extend(check_errors)
+            if handoff_check.returncode != 0 and not check_errors:
+                raws.append(
+                    f"Error: scripts/handoff_check.py exited "
                     f"{handoff_check.returncode}"
-                ]
-            )
+                )
+    else:
+        raws.append(
+            "Error: scripts/handoff_check.py was skipped because "
+            "scripts/print_handoff.py failed"
+        )
     publish_result = run_tool(root, "publish_check.py", [issue])
     if publish_result is None:
         raws.append("Error: scripts/publish_check.py did not finish")
     else:
-        for raw in publish_result.stdout.splitlines():
-            line = raw.strip()
-            if not line:
-                continue
-            if ": FAIL: " in line or line.startswith("Error:"):
-                raws.append(line)
-        if publish_result.returncode != 0 and not any(
-            line.startswith("Error:") or ": FAIL: " in line
-            for line in publish_result.stdout.splitlines()
-        ):
+        publish_lines = publish_result.stdout.splitlines()
+        publish_errors = [
+            line.strip()
+            for line in publish_lines
+            if line.strip()
+            and (
+                ": FAIL: " in line
+                or line.strip().startswith("Error:")
+                or line.strip().startswith("FAIL:")
+                or (
+                    line.strip().startswith("PUBLISH:")
+                    and "not ready" in line
+                )
+            )
+        ]
+        raws.extend(publish_errors)
+        ready_line = (
+            f"PUBLISH: {issue} ready to ship (print pack, EPUB, reader)"
+        )
+        if publish_result.returncode != 0 and not publish_errors:
             raws.append(
                 f"Error: scripts/publish_check.py exited "
                 f"{publish_result.returncode}"
+            )
+        elif publish_result.returncode == 0 and not any(
+            line.strip() == ready_line for line in publish_lines
+        ):
+            raws.append(
+                "Error: scripts/publish_check.py did not report ready"
             )
     return collect_blockers(issue, raws)
 
@@ -543,14 +845,17 @@ def main(argv=None):
         if raw_issue is None:
             issues = discover_issue_names(root)
         else:
-            try:
-                issues = publish_check.select_issues(root, raw_issue)
-            except publish_check.PublishError as exc:
-                raise Refusal(plain_text(exc)) from None
-        publish_check.validate_build_guard(root)
+            issues = select_issues(root, raw_issue)
+        validate_build_guard(root)
         rel = Path("build") / "ship-status.md"
         check_file(root, rel)
-        report = build_report(root, issues)
+        clean_stale_temps(root, rel)
+        try:
+            preflight_rules(root)
+            report = build_report(root, issues)
+        except Refusal:
+            remove_stale_report(root, rel)
+            raise
         write_text_atomic(root, rel, report)
         print("Wrote build/ship-status.md")
         return 0
