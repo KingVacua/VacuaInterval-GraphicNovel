@@ -53,6 +53,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 from book_rehearsal_cases import (
     BAD_CANON_REF,
     BASELINE_REL,
@@ -95,11 +96,8 @@ class RehearsalError(Exception):
     """One plain error line for bad input or a broken fixture."""
 
 
-class _ChildTimeout(BaseException):
-    """Raised by the alarm when a rehearsal step runs too long."""
-
-
 _CHILD_SEQUENCE = itertools.count()
+STEP_TIMEOUT_ENV = "BOOK_REHEARSAL_STEP_TIMEOUT"
 
 
 def short_arg(raw, limit=80):
@@ -375,7 +373,25 @@ def fill_fixture_script(generated):
     return text
 
 
-def run_child(root, env, args, timeout=STEP_TIMEOUT):
+def configured_step_timeout(env=None):
+    source = os.environ if env is None else env
+    raw = source.get(STEP_TIMEOUT_ENV, "").strip()
+    if not raw:
+        return float(STEP_TIMEOUT)
+    try:
+        value = float(raw)
+    except ValueError:
+        raise RehearsalError(
+            f"{STEP_TIMEOUT_ENV}: must be a positive number of seconds"
+        ) from None
+    if not (0 < value <= 3600):
+        raise RehearsalError(
+            f"{STEP_TIMEOUT_ENV}: must be a positive number of seconds"
+        )
+    return value
+
+
+def run_child(root, env, args, timeout=None):
     label = " ".join(args)
     if not args:
         return 1, "Error:  could not run: cannot run"
@@ -383,6 +399,9 @@ def run_child(root, env, args, timeout=STEP_TIMEOUT):
     script = root_path / args[0]
     if not script.is_file():
         return 1, f"Error: {label} could not run: No such file or directory"
+    if timeout is None:
+        timeout = configured_step_timeout()
+    message = f"Error: {label} timed out after {timeout:g} seconds"
     scripts_dir = (root_path / "scripts").resolve()
     if scripts_dir.is_dir():
         names = {path.stem for path in scripts_dir.glob("*.py")}
@@ -407,16 +426,8 @@ def run_child(root, env, args, timeout=STEP_TIMEOUT):
     old_argv = sys.argv
     old_path = list(sys.path)
     old_dont_write = sys.dont_write_bytecode
-    use_alarm = (
-        hasattr(signal, "SIGALRM")
-        and threading.current_thread() is threading.main_thread()
-    )
-    old_handler = None
-
-    def _on_timeout(_signum, _frame):
-        raise _ChildTimeout()
-
-    timed_out = False
+    limit = None
+    unavailable = None
     code = 0
     try:
         os.environ.clear()
@@ -426,58 +437,53 @@ def run_child(root, env, args, timeout=STEP_TIMEOUT):
         if str(scripts_dir) not in sys.path:
             sys.path.insert(0, str(scripts_dir))
         sys.dont_write_bytecode = True
-        if use_alarm:
-            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
-            signal.setitimer(signal.ITIMER_REAL, float(timeout))
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            try:
-                spec = importlib.util.spec_from_file_location(
-                    module_key, script
-                )
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                try:
-                    value = module.main()
-                except SystemExit as exc:
-                    value = exc.code
-                    if value is None:
-                        code = 0
-                    elif isinstance(value, int):
-                        code = value
-                    else:
-                        err.write(f"{value}\n")
+        try:
+            with time_limit(timeout, message) as limit:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        spec = importlib.util.spec_from_file_location(
+                            module_key, script
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        try:
+                            value = module.main()
+                        except SystemExit as exc:
+                            value = exc.code
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                err.write(f"{value}\n")
+                                code = 1
+                        else:
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, bool):
+                                code = 0 if value else 1
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                code = 0 if value else 1
+                    except SystemExit as exc:
+                        value = exc.code
+                        if value is None:
+                            code = 0
+                        elif isinstance(value, int):
+                            code = value
+                        else:
+                            err.write(f"{value}\n")
+                            code = 1
+                    except Exception:
+                        traceback.print_exc(file=err)
                         code = 1
-                else:
-                    if value is None:
-                        code = 0
-                    elif isinstance(value, bool):
-                        code = 0 if value else 1
-                    elif isinstance(value, int):
-                        code = value
-                    else:
-                        code = 0 if value else 1
-            except SystemExit as exc:
-                value = exc.code
-                if value is None:
-                    code = 0
-                elif isinstance(value, int):
-                    code = value
-                else:
-                    err.write(f"{value}\n")
-                    code = 1
-            except _ChildTimeout:
-                timed_out = True
-            except Exception:
-                traceback.print_exc(file=err)
-                code = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
     except OSError as exc:
         reason = plain_text(exc.strerror or "cannot run")
         return 1, f"Error: {label} could not run: {reason}"
     finally:
-        if use_alarm:
-            signal.setitimer(signal.ITIMER_REAL, 0)
-            if old_handler is not None:
-                signal.signal(signal.SIGALRM, old_handler)
         os.environ.clear()
         os.environ.update(old_env)
         sys.argv = old_argv
@@ -487,8 +493,10 @@ def run_child(root, env, args, timeout=STEP_TIMEOUT):
             os.chdir(old_cwd)
         except OSError:
             pass
-    if timed_out:
-        return 124, f"Error: {label} timed out after {timeout:g} seconds"
+    if unavailable is not None:
+        return 1, f"Error: {label} could not enforce time limit: {unavailable}"
+    if limit is not None and limit.expired:
+        return 124, message
     raw = out.getvalue() + ("\n" + err.getvalue() if err.getvalue() else "")
     return code, raw
 
@@ -1435,6 +1443,7 @@ def main(argv=None):
         if args["help"]:
             print_usage()
             return 0
+        configured_step_timeout()
         return run_rehearsal(args["break"])
     except RehearsalError as exc:
         print(f"Error: {plain_text(exc)}")

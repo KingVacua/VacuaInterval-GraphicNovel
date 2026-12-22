@@ -35,6 +35,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import layout_sheet  # noqa: E402
 import lfs_check  # noqa: E402
 import panel_spec  # noqa: E402
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 PRINT_RULES_PATH = Path("spec/print_rules.json")
 SHEET_DIR = Path("build/spec")
@@ -58,6 +59,8 @@ PNG_ALLOWED_DEPTHS = {
     6: {8, 16},
 }
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
+HELPER_TIMEOUT = 300.0
+HELPER_TIMEOUT_ENV = "PRINT_CHECK_HELPER_TIMEOUT"
 
 
 class PrintError(Exception):
@@ -934,11 +937,29 @@ def parse_args(argv):
     return {"path": paths[0], "sheet": sheet_arg}
 
 
+def helper_timeout(env=None):
+    source = os.environ if env is None else env
+    raw = source.get(HELPER_TIMEOUT_ENV, "").strip()
+    if not raw:
+        return float(HELPER_TIMEOUT)
+    try:
+        value = float(raw)
+    except ValueError:
+        raise PrintError(
+            f"{HELPER_TIMEOUT_ENV}: must be a positive number of seconds"
+        ) from None
+    if not (0 < value <= 3600):
+        raise PrintError(
+            f"{HELPER_TIMEOUT_ENV}: must be a positive number of seconds"
+        )
+    return value
+
+
 _INPROCESS_SEQUENCE = itertools.count()
 
 
-def _run_helper_module(root, script_name, argv, key):
-    """Run one helper script in this process and capture its plain lines."""
+def _run_helper_module(root, script_name, argv, key, timeout=None):
+    """Run one helper script in this process under a real time limit."""
     script = SCRIPT_DIR / script_name
     if not script.is_file():
         return None, None
@@ -957,54 +978,71 @@ def _run_helper_module(root, script_name, argv, key):
             continue
         if parent != scripts_dir:
             del sys.modules[name]
+    if timeout is None:
+        timeout = helper_timeout()
+    message = f"Error: scripts/{script_name} timed out after {timeout:g} seconds"
     module_key = f"_print_check_{key}_{next(_INPROCESS_SEQUENCE)}"
-    try:
-        spec = importlib.util.spec_from_file_location(module_key, script)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-    except Exception as exc:
-        return 1, [f"Error: {exc.__class__.__name__}: {exc}"]
     out = io.StringIO()
     err = io.StringIO()
     old_cwd = os.getcwd()
     old_argv = sys.argv
     old_path = list(sys.path)
     old_dont_write = sys.dont_write_bytecode
+    limit = None
+    code = 0
     try:
         os.chdir(root)
         sys.argv = [str(script), *argv]
         if str(SCRIPT_DIR) not in sys.path:
             sys.path.insert(0, str(SCRIPT_DIR))
         sys.dont_write_bytecode = True
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            try:
-                result = module.main()
-            except SystemExit as exc:
-                value = exc.code
-                if value is None:
-                    code = 0
-                elif isinstance(value, int):
-                    code = value
-                else:
-                    err.write(f"{value}\n")
-                    code = 1
-            except Exception as exc:
-                err.write(f"{exc.__class__.__name__}: {exc}\n")
-                code = 1
-            else:
-                if result is None:
-                    code = 0
-                elif isinstance(result, bool):
-                    code = 0 if result else 1
-                elif isinstance(result, int):
-                    code = result
-                else:
-                    code = 0 if result else 1
+        try:
+            with time_limit(timeout, message) as limit:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        spec = importlib.util.spec_from_file_location(
+                            module_key, script
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                    except Exception as exc:
+                        err.write(f"{exc.__class__.__name__}: {exc}\n")
+                        code = 1
+                    else:
+                        try:
+                            result = module.main()
+                        except SystemExit as exc:
+                            value = exc.code
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                err.write(f"{value}\n")
+                                code = 1
+                        except Exception as exc:
+                            err.write(f"{exc.__class__.__name__}: {exc}\n")
+                            code = 1
+                        else:
+                            if result is None:
+                                code = 0
+                            elif isinstance(result, bool):
+                                code = 0 if result else 1
+                            elif isinstance(result, int):
+                                code = result
+                            else:
+                                code = 0 if result else 1
+        except TimeoutUnavailable as exc:
+            return 1, [
+                f"Error: scripts/{script_name} could not enforce time limit: {exc}"
+            ]
     finally:
         sys.argv = old_argv
         sys.path[:] = old_path
         sys.dont_write_bytecode = old_dont_write
         os.chdir(old_cwd)
+    if limit is not None and limit.expired:
+        return 1, [message]
     combined = out.getvalue()
     if err.getvalue():
         combined += "\n" + err.getvalue()
@@ -1113,33 +1151,61 @@ def pdf_check_lines(root):
     return False, ["Error: PDF check failed"]
 
 
-def _run_handoff_module(root, script_name, module_name, noun):
-    """Run one handoff helper in this process and capture its plain lines."""
+def _run_handoff_module(root, script_name, module_name, noun, timeout=None):
+    """Run one handoff helper in this process under a real time limit."""
     script = SCRIPT_DIR / script_name
     if not script.is_file():
         return False, [f"Error: scripts/{script_name} is missing"], None
+    if timeout is None:
+        timeout = helper_timeout()
+    message = f"Error: {noun} timed out after {timeout:g} seconds"
     module_key = f"_print_check_{module_name}_{id(root)}"
-    try:
-        spec = importlib.util.spec_from_file_location(module_key, script)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-    except Exception as exc:
-        return False, [
-            f"Error: {noun} could not run: {exc.__class__.__name__}"
-        ], None
     out = io.StringIO()
     err = io.StringIO()
     old = os.getcwd()
+    limit = None
+    code = 0
     try:
         os.chdir(root)
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            code = module.main([])
-    except Exception as exc:
-        return False, [
-            f"Error: {noun} could not run: {exc.__class__.__name__}"
-        ], None
+        try:
+            with time_limit(timeout, message) as limit:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        spec = importlib.util.spec_from_file_location(
+                            module_key, script
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        value = module.main([])
+                    except SystemExit as exc:
+                        value = exc.code
+                        if value is None:
+                            code = 0
+                        elif isinstance(value, int):
+                            code = value
+                        else:
+                            code = 1
+                    except Exception as exc:
+                        return False, [
+                            f"Error: {noun} could not run: {exc.__class__.__name__}"
+                        ], None
+                    else:
+                        if value is None:
+                            code = 0
+                        elif isinstance(value, bool):
+                            code = 0 if value else 1
+                        elif isinstance(value, int):
+                            code = value
+                        else:
+                            code = 0 if value else 1
+        except TimeoutUnavailable as exc:
+            return False, [
+                f"Error: {noun} could not enforce time limit: {exc}"
+            ], None
     finally:
         os.chdir(old)
+    if limit is not None and limit.expired:
+        return False, [message], 124
     lines = [
         line.strip()
         for line in ((out.getvalue() or "") + "\n" + (err.getvalue() or "")).splitlines()
@@ -1215,6 +1281,7 @@ def main(argv=None):
         if args.get("help"):
             print_usage()
             return 0
+        helper_timeout()
         root = Path(".")
         panel_rules = load_panel_rules(root)
         print_rules = load_print_rules(root)

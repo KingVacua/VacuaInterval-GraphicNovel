@@ -361,7 +361,10 @@ For the fast local test pass used in the runtime audit on two cores, run
 the same unittest discover command without `taskset`). See
 [docs/audits/test-runtime-2.md](docs/audits/test-runtime-2.md) for the second
 test runtime audit: before and after two-core timings, the slowest tests and
-the in-process helper changes.
+the in-process helper changes. See
+[docs/audits/test-runtime-3.md](docs/audits/test-runtime-3.md) for the helper
+timeout hardening audit: the gaps found, the shared nested deadline guard and
+the slow-helper checks.
 
 See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
 in `scripts/check_all.py` and the break it catches.

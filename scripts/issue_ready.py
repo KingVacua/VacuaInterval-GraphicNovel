@@ -43,9 +43,11 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import canon_ref_check  # noqa: E402
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 MAX_ARG_CHARS = 4096
 TOOL_TIMEOUT = 300.0
+TOOL_TIMEOUT_ENV = "ISSUE_READY_TOOL_TIMEOUT"
 BASELINE_REL = Path("docs") / "CANON-BASELINE.json"
 PAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 ITEMS = (
@@ -503,7 +505,25 @@ def first_finding(lines):
     return ""
 
 
-def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
+def configured_tool_timeout(env=None):
+    source = os.environ if env is None else env
+    raw = source.get(TOOL_TIMEOUT_ENV, "").strip()
+    if not raw:
+        return float(TOOL_TIMEOUT)
+    try:
+        value = float(raw)
+    except ValueError:
+        raise Refusal(
+            f"{TOOL_TIMEOUT_ENV}: must be a positive number of seconds"
+        ) from None
+    if not (0 < value <= 3600):
+        raise Refusal(
+            f"{TOOL_TIMEOUT_ENV}: must be a positive number of seconds"
+        )
+    return value
+
+
+def run_tool(root, name, args=(), cwd=None, timeout=None):
     rel = Path("scripts") / name
     if has_symlink_component(root, rel):
         return ToolResult(
@@ -584,16 +604,11 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
     old_argv = sys.argv
     old_path = list(sys.path)
     old_dont_write = sys.dont_write_bytecode
-    use_alarm = (
-        hasattr(signal, "SIGALRM")
-        and threading.current_thread() is threading.main_thread()
-    )
-    old_handler = None
-
-    def _on_timeout(_signum, _frame):
-        raise _ToolTimeout()
-
-    timed_out = False
+    if timeout is None:
+        timeout = configured_tool_timeout()
+    message = f"{rel.as_posix()} timed out after {timeout:g} seconds"
+    limit = None
+    unavailable = None
     code = 0
     try:
         os.chdir(str(run_cwd))
@@ -601,50 +616,49 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
         if str(script_dir) not in sys.path:
             sys.path.insert(0, str(script_dir))
         sys.dont_write_bytecode = True
-        if use_alarm:
-            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
-            signal.setitimer(signal.ITIMER_REAL, float(timeout))
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            try:
-                spec = importlib.util.spec_from_file_location(
-                    module_key, script
-                )
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                try:
-                    value = module.main()
-                except SystemExit as exc:
-                    value = exc.code
-                    if value is None:
-                        code = 0
-                    elif isinstance(value, int):
-                        code = value
-                    else:
-                        err.write(f"{value}\n")
+        try:
+            with time_limit(timeout, message) as limit:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        spec = importlib.util.spec_from_file_location(
+                            module_key, script
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        try:
+                            value = module.main()
+                        except SystemExit as exc:
+                            value = exc.code
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                err.write(f"{value}\n")
+                                code = 1
+                        else:
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, bool):
+                                code = 0 if value else 1
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                code = 0 if value else 1
+                    except SystemExit as exc:
+                        value = exc.code
+                        if value is None:
+                            code = 0
+                        elif isinstance(value, int):
+                            code = value
+                        else:
+                            err.write(f"{value}\n")
+                            code = 1
+                    except Exception:
+                        traceback.print_exc(file=err)
                         code = 1
-                else:
-                    if value is None:
-                        code = 0
-                    elif isinstance(value, bool):
-                        code = 0 if value else 1
-                    elif isinstance(value, int):
-                        code = value
-                    else:
-                        code = 0 if value else 1
-            except SystemExit as exc:
-                value = exc.code
-                if value is None:
-                    code = 0
-                elif isinstance(value, int):
-                    code = value
-                else:
-                    err.write(f"{value}\n")
-                    code = 1
-            except _ToolTimeout:
-                timed_out = True
-            except Exception:
-                traceback.print_exc(file=err)
-                code = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
     except OSError as exc:
         return ToolResult(
             "unknown",
@@ -654,10 +668,6 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
             ),
         )
     finally:
-        if use_alarm:
-            signal.setitimer(signal.ITIMER_REAL, 0)
-            if old_handler is not None:
-                signal.signal(signal.SIGALRM, old_handler)
         sys.argv = old_argv
         sys.path[:] = old_path
         sys.dont_write_bytecode = old_dont_write
@@ -665,11 +675,15 @@ def run_tool(root, name, args=(), cwd=None, timeout=TOOL_TIMEOUT):
             os.chdir(old_cwd)
         except OSError:
             pass
-    if timed_out:
+    if unavailable is not None:
         return ToolResult(
             "unknown",
-            reason=f"{rel.as_posix()} timed out after {timeout:g} seconds",
+            reason=(
+                f"{rel.as_posix()} could not enforce time limit: {unavailable}"
+            ),
         )
+    if limit is not None and limit.expired:
+        return ToolResult("unknown", reason=message)
     result = subprocess.CompletedProcess(
         [str(script), *args],
         code,
@@ -1276,6 +1290,7 @@ def main(argv=None):
         if args.get("help"):
             print_usage()
             return 0
+        configured_tool_timeout()
         root = Path.cwd()
         report_rel = None
         if args.get("report") is not None:

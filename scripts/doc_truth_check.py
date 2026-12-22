@@ -41,6 +41,7 @@ from panel_spec import (  # noqa: E402
     is_unreadable_dir,
     safe_read_text,
 )
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 TEST_COUNT_TOLERANCE = 2
 MAX_LINE_LENGTH = 2000
@@ -671,10 +672,6 @@ def command_timeout(env=None):
     return value
 
 
-class _HelpTimeout(BaseException):
-    """Raised by the alarm when a documented --help command runs too long."""
-
-
 _HELP_SEQUENCE = itertools.count()
 
 
@@ -765,6 +762,9 @@ def run_help(root, script_rel, cache, timeout=None):
         return result
     if timeout is None:
         timeout = command_timeout()
+    message = (
+        f"Error: {script_rel}: timed out on --help after {timeout:g} seconds"
+    )
     stdout_capture = _OutputCapture()
     stderr_capture = _OutputCapture()
     old_stdout = sys.stdout
@@ -775,16 +775,8 @@ def run_help(root, script_rel, cache, timeout=None):
     old_dont_write = sys.dont_write_bytecode
     had_timeout_env = "DOC_TRUTH_COMMAND_TIMEOUT" in os.environ
     old_timeout_env = os.environ.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
-    use_alarm = (
-        hasattr(signal, "SIGALRM")
-        and threading.current_thread() is threading.main_thread()
-    )
-    old_handler = None
-
-    def _on_timeout(_signum, _frame):
-        raise _HelpTimeout()
-
-    timed_out = False
+    limit = None
+    unavailable = None
     returncode = 0
 
     def _exit_code(value):
@@ -805,36 +797,32 @@ def run_help(root, script_rel, cache, timeout=None):
         sys.dont_write_bytecode = True
         sys.stdout = stdout_capture
         sys.stderr = stderr_capture
-        if use_alarm:
-            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
-            signal.setitimer(signal.ITIMER_REAL, float(timeout))
         try:
-            spec = importlib.util.spec_from_file_location(module_key, script)
-            module = importlib.util.module_from_spec(spec)
-            try:
-                spec.loader.exec_module(module)
-            except SystemExit as exc:
-                returncode = _exit_code(exc.code)
-            else:
-                if hasattr(module, "main"):
+            with time_limit(timeout, message) as limit:
+                try:
+                    spec = importlib.util.spec_from_file_location(
+                        module_key, script
+                    )
+                    module = importlib.util.module_from_spec(spec)
                     try:
-                        value = module.main()
+                        spec.loader.exec_module(module)
                     except SystemExit as exc:
                         returncode = _exit_code(exc.code)
                     else:
-                        returncode = _exit_code(value)
-                else:
-                    returncode = 0
-        except _HelpTimeout:
-            timed_out = True
-        except Exception:
-            traceback.print_exc(file=sys.stderr)
-            returncode = 1
-        finally:
-            if use_alarm:
-                signal.setitimer(signal.ITIMER_REAL, 0)
-                if old_handler is not None:
-                    signal.signal(signal.SIGALRM, old_handler)
+                        if hasattr(module, "main"):
+                            try:
+                                value = module.main()
+                            except SystemExit as exc:
+                                returncode = _exit_code(exc.code)
+                            else:
+                                returncode = _exit_code(value)
+                        else:
+                            returncode = 0
+                except Exception:
+                    traceback.print_exc(file=sys.stderr)
+                    returncode = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
     except OSError as exc:
         result = (
             "error",
@@ -855,7 +843,15 @@ def run_help(root, script_rel, cache, timeout=None):
             os.chdir(old_cwd)
         except OSError:
             pass
-    if timed_out:
+    if unavailable is not None:
+        result = (
+            "error",
+            0,
+            f"{script_rel}: could not enforce time limit: {unavailable}",
+        )
+        cache[script_rel] = result
+        return result
+    if limit is not None and limit.expired:
         result = ("timeout", 0, "")
         cache[script_rel] = result
         return result
