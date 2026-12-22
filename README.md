@@ -245,7 +245,8 @@ thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
 `unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity`,
-`page-proof`, `proof-sheet`, `spreads`, `pdf`, `handoff` and `empty-repo`. Run
+`page-proof`, `proof-sheet`, `spreads`, `pdf`, `handoff`, `publish-symlink` and
+`empty-repo`. Run
 `python scripts/book_rehearsal.py --break pdf` to drop page 4 from the built
 fixture PDF and expect the PDF check to refuse with
 `Error: build/pdf/issue-01.pdf: page 4 is missing (PDF has 3 pages, expected 4)`.
@@ -351,6 +352,15 @@ staged in a temp folder and swapped into place in one step, and temp files are
 cleared on failure. See
 [docs/audits/publish-check.md](docs/audits/publish-check.md) for the audit,
 refusal lines and rehearsal break.
+
+The publish tools refuse a symlinked or read-only output path, clean stale temp
+folders before a new run, refuse a single oversized file or a folder over the
+400 MB cap before writing the bulk, and keep an earlier good folder unchanged
+when a write fails. When an issue is not ready, the check lists every blocker
+on its own line before the final `PUBLISH:` line. Run
+`python scripts/book_rehearsal.py --break publish-symlink` to see the symlink
+refusal. See [docs/audits/publish-hardening.md](docs/audits/publish-hardening.md)
+for the hardening audit and refusal lines.
 
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area:
