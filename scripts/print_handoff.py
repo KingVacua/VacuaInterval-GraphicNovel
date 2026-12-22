@@ -84,6 +84,46 @@ def handoff_file_names(issue):
     return (CHECKLIST_NAME, NOTE_NAME, pdf_name(issue))
 
 
+def is_stale_temp_name(name, issues):
+    if not any(name.startswith(f".{issue}.") for issue in issues):
+        return False
+    return (
+        name.endswith(".tmp")
+        or name.endswith(".tmp.old")
+        or name.endswith(".tmp.discard")
+    )
+
+
+def cleanup_stale_temps(root, issues):
+    """Remove temp entries left in build/handoff by an earlier run."""
+    parent = root / HANDOFF_DIR
+    if panel_spec.has_symlink_component(root, HANDOFF_DIR):
+        return
+    if not parent.exists() or not parent.is_dir():
+        return
+    try:
+        entries = sorted(parent.iterdir(), key=lambda path: path.name)
+    except OSError as exc:
+        reason = exc.strerror or str(exc) or "cannot read"
+        raise HandoffError(
+            f"cannot write {HANDOFF_DIR.as_posix()}: {reason}"
+        ) from None
+    for path in entries:
+        if not is_stale_temp_name(path.name, issues):
+            continue
+        rel = HANDOFF_DIR / path.name
+        try:
+            if path.is_symlink() or not path.is_dir():
+                path.unlink()
+            else:
+                shutil.rmtree(path)
+        except OSError as exc:
+            reason = exc.strerror or str(exc) or "cannot write"
+            raise HandoffError(
+                f"cannot write {rel.as_posix()}: {reason}"
+            ) from None
+
+
 def parse_args(argv):
     if argv in (["-h"], ["--help"]):
         return {"help": True, "issue": None}
@@ -504,6 +544,7 @@ def main(argv=None):
             return 0
         issues = [plan["issue"] for plan in plans]
         check_output_ready(root, issues)
+        cleanup_stale_temps(root, issues)
         run_pdf_build(root, args["issue"])
         date_text = datetime.date.today().isoformat()
         jobs = []
@@ -521,6 +562,17 @@ def main(argv=None):
             if not pdf_path.is_file():
                 raise HandoffError(
                     f"{pdf_rel.as_posix()}: not a regular file"
+                )
+            try:
+                pdf_mode = pdf_path.stat().st_mode
+            except OSError as exc:
+                raise HandoffError(
+                    f"{pdf_rel.as_posix()}: cannot read: "
+                    f"{exc.strerror or 'cannot read'}"
+                ) from None
+            if (pdf_mode & 0o444) == 0:
+                raise HandoffError(
+                    f"{pdf_rel.as_posix()}: cannot read: permission denied"
                 )
             try:
                 pdf_bytes = pdf_path.read_bytes()

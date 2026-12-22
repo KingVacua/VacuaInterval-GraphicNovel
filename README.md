@@ -222,6 +222,8 @@ plain `Error:` line naming the file or value. Both tools run inside
 `print_check.py --rules-only` and the book rehearsal `handoff` step, so the
 gate stays at 15 checks. See
 [docs/audits/print-handoff.md](docs/audits/print-handoff.md).
+The adversarial hardening audit for both handoff tools is in
+[docs/audits/handoff-hardening.md](docs/audits/handoff-hardening.md).
 
 ## Book rehearsal
 
