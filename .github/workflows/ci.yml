@@ -11,6 +11,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   checks:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # scripts/check_all.py runs the full local gate; CI runs each named step once.
@@ -97,6 +99,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   network:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -115,6 +119,8 @@ jobs:
       - name: Readiness report
         run: python scripts/readiness.py
   canon-live:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
