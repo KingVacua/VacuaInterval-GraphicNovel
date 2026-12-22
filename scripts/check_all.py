@@ -39,6 +39,12 @@ EXTRA_RULES = {
             "--break",
             "lettering",
         ],
+        [
+            sys.executable,
+            "scripts/book_rehearsal.py",
+            "--break",
+            "publish",
+        ],
     ],
 }
 

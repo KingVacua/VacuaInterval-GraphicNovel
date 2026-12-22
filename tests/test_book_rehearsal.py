@@ -451,6 +451,26 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertNotIn("network use is blocked", text)
         self.assert_tmp_removed()
 
+    def test_publish_break_shows_issue_ready_catches_missing_bleed(self):
+        info = self.module.BREAKS["publish"]
+        self.assertEqual(info["step"], "publish check")
+        result = self.run_rehearsal("--break", "publish")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL publish check", result.stdout)
+        self.assertIn("issue ready: FAIL:", result.stdout)
+        self.assertIn("no bleed area", result.stdout)
+        self.assertIn(info["needle"], result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'publish' refused by publish check at step "
+            "issue ready",
+            result.stdout,
+        )
+        self.assertNotIn("Traceback", text)
+        self.assertNotIn("network use is blocked", text)
+        self.assert_tmp_removed()
+
     def test_break_alias_matches_step_name(self):
         self.assertEqual(self.module.canonical_break("lettering check"), "lettering")
         self.assertEqual(self.module.canonical_break("panel spec"), "panel-spec")
