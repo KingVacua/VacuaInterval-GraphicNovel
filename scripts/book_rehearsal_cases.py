@@ -31,6 +31,7 @@ STEP_DRIFT = "spec drift"
 STEP_CANON = "canon reference check"
 STEP_READY = "issue ready"
 STEP_EPUB_ACCESS = "epub access"
+STEP_PDF = "pdf"
 STEPS = (
     STEP_CONTINUITY,
     STEP_PAGE_PLAN,
@@ -44,6 +45,7 @@ STEPS = (
     STEP_CANON,
     STEP_READY,
     STEP_EPUB_ACCESS,
+    STEP_PDF,
 )
 
 # Break name -> {step that must catch it, wording substring, short description}.
@@ -192,6 +194,14 @@ BREAKS = {
         "needle": "page 1 has no art in the EPUB.",
         "text": "one page in the fake EPUB has its art removed",
     },
+    "pdf": {
+        "step": STEP_PDF,
+        "needle": (
+            "Error: build/pdf/issue-01.pdf: page 4 is missing "
+            "(PDF has 3 pages, expected 4)"
+        ),
+        "text": "one page is dropped from the built print PDF",
+    },
     "empty-repo": {
         "step": "empty state",
         "needle": "No pages yet.",
@@ -231,6 +241,8 @@ BREAK_ALIASES = {
     "unknown-canon": "unknown-canon-name",
     "spread": "spreads",
     "spread-check": "spreads",
+    "pdf-check": "pdf",
+    "print-pdf": "pdf",
 }
 
 PAGE_ONE_FOUR = """## Page 1

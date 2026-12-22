@@ -870,7 +870,31 @@ def pages_item(root, folder, panel_status, panel_reason, sheet_data, sheet_error
 
 
 def print_rules_item(root):
-    result = run_tool(root, "print_check.py", ["--rules-only"], cwd=root)
+    spec_rel = Path("spec")
+    spec_src = root / spec_rel
+    if (
+        spec_src.is_dir()
+        and not has_symlink_component(root, spec_rel)
+    ):
+        try:
+            with tempfile.TemporaryDirectory(
+                prefix="issue-ready-rules-"
+            ) as tmp:
+                tmp_path = Path(tmp)
+                shutil.copytree(spec_src, tmp_path / "spec")
+                result = run_tool(
+                    root,
+                    "print_check.py",
+                    ["--rules-only"],
+                    cwd=tmp_path,
+                )
+        except OSError as exc:
+            return "unknown", (
+                "cannot read spec rules: "
+                f"{exc.strerror or 'cannot read'}"
+            )
+    else:
+        result = run_tool(root, "print_check.py", ["--rules-only"], cwd=root)
     if result.status == "unknown":
         return "unknown", result.reason
     if result.status == "fail":
