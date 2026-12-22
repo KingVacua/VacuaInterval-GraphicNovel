@@ -268,7 +268,14 @@ class TestSpecDriftCheck(unittest.TestCase):
             sum("print_check.py" in command for command in flat), 1
         )
         self.assertEqual(
-            sum("book_rehearsal.py" in command for command in flat), 1
+            sum("book_rehearsal.py" in command for command in flat), 2
+        )
+        self.assertEqual(
+            sum(
+                "book_rehearsal.py --break publish" in command
+                for command in flat
+            ),
+            1,
         )
 
     def test_bad_inputs_are_plain_and_help_works(self):

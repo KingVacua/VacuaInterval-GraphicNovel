@@ -336,6 +336,22 @@ at `build/issue-NN.html` (ignored by git) for one issue or all issues. It shows
 each page and panel with its script text, its panel image or a `missing` mark,
 and its lettering entry.
 
+`python scripts/publish_check.py issue-01` runs the real ship steps in order
+(issue ready, print order and spreads, PDF build and PDF check, print handoff,
+EPUB build, EPUB access, reader build), prints one line per step and one final
+`PUBLISH:` line. With no issue name it checks every issue; an empty repo prints
+`PUBLISH: nothing to ship (0 issues, 0 folders written)`. The final line is
+`PUBLISH: issue-01 ready to ship (print pack, EPUB, reader)` only when every
+step passes, or `PUBLISH: issue-01 not ready: <first missing thing>`.
+
+`python scripts/publish_pack.py issue-01` runs the same check and, only when
+it passes, writes `build/publish/issue-01/` with the handoff files, the EPUB,
+the reader HTML and `ship-note.txt`. The whole folder has a 400 MB cap, is
+staged in a temp folder and swapped into place in one step, and temp files are
+cleared on failure. See
+[docs/audits/publish-check.md](docs/audits/publish-check.md) for the audit,
+refusal lines and rehearsal break.
+
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area:
 
