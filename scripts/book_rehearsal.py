@@ -1379,6 +1379,69 @@ def run_publish_break(root, env):
     return 1
 
 
+def run_publish_symlink_break(root, env):
+    build = root / "build"
+    if not build.is_dir() or build.is_symlink():
+        print("FAIL publish check")
+        print(
+            "Error: break 'publish-symlink' could not find the fixture "
+            "build folder"
+        )
+        return 1
+    outside = root.parent / f"{root.name}-outside-publish"
+    pub = build / "publish"
+    try:
+        if outside.exists():
+            shutil.rmtree(outside)
+        outside.mkdir()
+        (outside / "keep.txt").write_text("keep\n", encoding="utf-8")
+        if pub.exists() or pub.is_symlink():
+            if pub.is_symlink() or pub.is_file():
+                pub.unlink()
+            else:
+                shutil.rmtree(pub)
+        pub.symlink_to(outside, target_is_directory=True)
+        code, text = run_child(
+            root, env, ["scripts/publish_check.py", ISSUE]
+        )
+        lines = clean_lines(text, root)
+        expected = BREAKS["publish-symlink"]["needle"]
+        if code != 0 and lines == [expected]:
+            print("FAIL publish check")
+            print(f"  {expected}")
+            print(
+                "CAUGHT: break 'publish-symlink' refused by publish check "
+                "at step build guard"
+            )
+            return 0
+        if code == 0:
+            print("PASS publish check")
+            print(
+                "Error: break 'publish-symlink' was not caught by publish "
+                "check"
+            )
+            return 1
+        print("FAIL publish check")
+        for line in lines[:4]:
+            print(f"  {line}")
+        print(
+            "Error: break 'publish-symlink' printed the wrong refusal for "
+            "publish check"
+        )
+        return 1
+    except OSError as exc:
+        print("FAIL publish check")
+        print(f"Error: {plain_text(exc.strerror or 'cannot set up symlink')}")
+        return 1
+    finally:
+        try:
+            if pub.is_symlink():
+                pub.unlink()
+        except OSError:
+            pass
+        shutil.rmtree(outside, ignore_errors=True)
+
+
 def run_handoff_break(root, env):
     code, text = run_child(root, env, ["scripts/print_handoff.py"])
     if code != 0:
@@ -1443,6 +1506,8 @@ def run_rehearsal(break_name):
             return run_handoff_break(root, env)
         if break_name == "publish":
             return run_publish_break(root, env)
+        if break_name == "publish-symlink":
+            return run_publish_symlink_break(root, env)
         if break_name is not None:
             BREAK_ACTIONS[break_name](root, env, canon_archive)
         results = run_chain(root, env, stop_on_fail=break_name is not None)
