@@ -28,6 +28,7 @@ STEPS = (
     "issue ready",
     "epub access",
     "pdf",
+    "handoff",
 )
 
 GUARD_SOURCE = '''\
@@ -168,23 +169,23 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         lines = [line for line in result.stdout.splitlines() if line.strip()]
-        self.assertEqual(len(lines), len(STEPS) + 3, result.stdout)
-        for index, step in enumerate(STEPS[:-1]):
-            self.assertEqual(lines[index], f"PASS {step}")
-        self.assertEqual(
-            lines[len(STEPS) - 1],
-            "ok (5 images, 6 chapters checked)",
-            result.stdout,
-        )
-        self.assertEqual(lines[len(STEPS)], "PASS pdf")
-        self.assertEqual(
-            lines[len(STEPS) + 1],
-            "ok (4 pages, 4 matched pages, 0 problems)",
-            result.stdout,
-        )
+        expected = []
+        for step in STEPS:
+            expected.append(f"PASS {step}")
+            if step == "epub access":
+                expected.append("ok (5 images, 6 chapters checked)")
+            elif step == "pdf":
+                expected.append(
+                    "ok (4 pages, 4 matched pages, 0 problems)"
+                )
+            elif step == "handoff":
+                expected.append(
+                    "ok (3 files, 11 note lines, 0 problems)"
+                )
+        self.assertEqual(lines[:-1], expected, result.stdout)
         self.assertRegex(
             lines[-1],
-            r"^OK: book rehearsal passed all 13 steps in [0-9]+\.[0-9] seconds$",
+            r"^OK: book rehearsal passed all 14 steps in [0-9]+\.[0-9] seconds$",
         )
         self.assertNotIn("FAIL", result.stdout)
         self.assertNotIn("Traceback", text)
@@ -423,9 +424,38 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertNotIn("network use is blocked", text)
         self.assert_tmp_removed()
 
+    def test_handoff_break_removes_checklist_and_names_it(self):
+        info = self.module.BREAKS["handoff"]
+        self.assertEqual(info["step"], "handoff")
+        self.assertEqual(
+            info["needle"],
+            "Error: build/handoff/issue-01: note names missing file: "
+            "checklist.txt",
+        )
+        result = self.run_rehearsal("--break", "handoff")
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL handoff", result.stdout)
+        self.assertIn(
+            "CAUGHT: break 'handoff' refused by handoff", result.stdout
+        )
+        self.assertIn(info["needle"], result.stdout)
+        errors = [
+            line.strip()
+            for line in result.stdout.splitlines()
+            if line.strip().startswith("Error:")
+        ]
+        self.assertEqual(errors, [info["needle"]], result.stdout)
+        self.assertNotIn("Traceback", text)
+        self.assertNotIn("network use is blocked", text)
+        self.assert_tmp_removed()
+
     def test_break_alias_matches_step_name(self):
         self.assertEqual(self.module.canonical_break("lettering check"), "lettering")
         self.assertEqual(self.module.canonical_break("panel spec"), "panel-spec")
+        self.assertEqual(self.module.canonical_break("handoff" ), "handoff")
+        self.assertEqual(self.module.canonical_break("print-handoff"), "handoff")
         self.assertIsNone(self.module.canonical_break("not-a-step"))
 
     def test_help_and_bad_arguments_are_plain(self):
