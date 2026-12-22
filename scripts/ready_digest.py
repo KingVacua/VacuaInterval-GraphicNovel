@@ -45,9 +45,11 @@ from panel_spec import (  # noqa: E402
     is_within,
 )
 from page_plan_check import PlanError, load_issue_plans  # noqa: E402
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 MAX_ARG_CHARS = 4096
 ISSUE_TIMEOUT = 900.0
+ISSUE_TIMEOUT_ENV = "READY_DIGEST_TIMEOUT"
 PAGE_EXTENSIONS = {".png", ".jpg", ".jpeg"}
 ITEMS = (
     "script",
@@ -308,7 +310,25 @@ def parse_missing(rest, prefix):
     return item, value
 
 
-def run_issue_ready_lines(root, args):
+def configured_issue_timeout(env=None):
+    source = os.environ if env is None else env
+    raw = source.get(ISSUE_TIMEOUT_ENV, "").strip()
+    if not raw:
+        return float(ISSUE_TIMEOUT)
+    try:
+        value = float(raw)
+    except ValueError:
+        raise DigestError(
+            f"{ISSUE_TIMEOUT_ENV}: must be a positive number of seconds"
+        ) from None
+    if not (0 < value <= 3600):
+        raise DigestError(
+            f"{ISSUE_TIMEOUT_ENV}: must be a positive number of seconds"
+        )
+    return value
+
+
+def run_issue_ready_lines(root, args, timeout=None):
     script = issue_ready_script(root)
     script_dir = (root / "scripts").resolve()
     names = {path.stem for path in script_dir.glob("*.py")}
@@ -332,16 +352,11 @@ def run_issue_ready_lines(root, args):
     old_argv = sys.argv
     old_path = list(sys.path)
     old_dont_write = sys.dont_write_bytecode
-    use_alarm = (
-        hasattr(signal, "SIGALRM")
-        and threading.current_thread() is threading.main_thread()
-    )
-    old_handler = None
-
-    def _on_timeout(_signum, _frame):
-        raise _DigestTimeout()
-
-    timed_out = False
+    if timeout is None:
+        timeout = configured_issue_timeout()
+    message = f"scripts/issue_ready.py timed out after {timeout:g} seconds"
+    limit = None
+    unavailable = None
     code = 0
     try:
         os.chdir(str(root))
@@ -349,60 +364,55 @@ def run_issue_ready_lines(root, args):
         if str(script_dir) not in sys.path:
             sys.path.insert(0, str(script_dir))
         sys.dont_write_bytecode = True
-        if use_alarm:
-            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
-            signal.setitimer(signal.ITIMER_REAL, float(ISSUE_TIMEOUT))
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            try:
-                spec = importlib.util.spec_from_file_location(
-                    module_key, script
-                )
-                module = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(module)
-                try:
-                    value = module.main()
-                except SystemExit as exc:
-                    value = exc.code
-                    if value is None:
-                        code = 0
-                    elif isinstance(value, int):
-                        code = value
-                    else:
-                        err.write(f"{value}\n")
+        try:
+            with time_limit(timeout, message) as limit:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    try:
+                        spec = importlib.util.spec_from_file_location(
+                            module_key, script
+                        )
+                        module = importlib.util.module_from_spec(spec)
+                        spec.loader.exec_module(module)
+                        try:
+                            value = module.main()
+                        except SystemExit as exc:
+                            value = exc.code
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                err.write(f"{value}\n")
+                                code = 1
+                        else:
+                            if value is None:
+                                code = 0
+                            elif isinstance(value, bool):
+                                code = 0 if value else 1
+                            elif isinstance(value, int):
+                                code = value
+                            else:
+                                code = 0 if value else 1
+                    except SystemExit as exc:
+                        value = exc.code
+                        if value is None:
+                            code = 0
+                        elif isinstance(value, int):
+                            code = value
+                        else:
+                            err.write(f"{value}\n")
+                            code = 1
+                    except Exception:
+                        traceback.print_exc(file=err)
                         code = 1
-                else:
-                    if value is None:
-                        code = 0
-                    elif isinstance(value, bool):
-                        code = 0 if value else 1
-                    elif isinstance(value, int):
-                        code = value
-                    else:
-                        code = 0 if value else 1
-            except SystemExit as exc:
-                value = exc.code
-                if value is None:
-                    code = 0
-                elif isinstance(value, int):
-                    code = value
-                else:
-                    err.write(f"{value}\n")
-                    code = 1
-            except _DigestTimeout:
-                timed_out = True
-            except Exception:
-                traceback.print_exc(file=err)
-                code = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
     except OSError as exc:
         raise DigestError(
             "scripts/issue_ready.py could not run: "
             f"{exc.strerror or 'cannot run'}"
         ) from None
     finally:
-        if use_alarm:
-            signal.setitimer(signal.ITIMER_REAL, 0)
-            if old_handler is not None:
-                signal.signal(signal.SIGALRM, old_handler)
         sys.argv = old_argv
         sys.path[:] = old_path
         sys.dont_write_bytecode = old_dont_write
@@ -410,11 +420,13 @@ def run_issue_ready_lines(root, args):
             os.chdir(old_cwd)
         except OSError:
             pass
-    if timed_out:
+    if unavailable is not None:
         raise DigestError(
-            "scripts/issue_ready.py timed out after "
-            f"{ISSUE_TIMEOUT:g} seconds"
+            "scripts/issue_ready.py could not enforce time limit: "
+            f"{unavailable}"
         )
+    if limit is not None and limit.expired:
+        raise DigestError(message)
     stdout = out.getvalue()
     stderr = err.getvalue()
     combined = stdout + "\n" + stderr
@@ -921,6 +933,7 @@ def main(argv=None):
         if args.get("help"):
             print_usage()
             return 0
+        configured_issue_timeout()
         root = Path.cwd()
         write_rel = None
         if args.get("write") is not None:
