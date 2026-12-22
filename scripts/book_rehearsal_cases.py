@@ -32,6 +32,7 @@ STEP_CANON = "canon reference check"
 STEP_READY = "issue ready"
 STEP_EPUB_ACCESS = "epub access"
 STEP_PDF = "pdf"
+STEP_HANDOFF = "handoff"
 STEPS = (
     STEP_CONTINUITY,
     STEP_PAGE_PLAN,
@@ -46,6 +47,7 @@ STEPS = (
     STEP_READY,
     STEP_EPUB_ACCESS,
     STEP_PDF,
+    STEP_HANDOFF,
 )
 
 # Break name -> {step that must catch it, wording substring, short description}.
@@ -202,6 +204,14 @@ BREAKS = {
         ),
         "text": "one page is dropped from the built print PDF",
     },
+    "handoff": {
+        "step": STEP_HANDOFF,
+        "needle": (
+            "Error: build/handoff/issue-01: note names missing file: "
+            "checklist.txt"
+        ),
+        "text": "checklist.txt is removed from the finished handoff folder",
+    },
     "empty-repo": {
         "step": "empty state",
         "needle": "No pages yet.",
@@ -243,6 +253,8 @@ BREAK_ALIASES = {
     "spread-check": "spreads",
     "pdf-check": "pdf",
     "print-pdf": "pdf",
+    "print-handoff": "handoff",
+    "handoff-check": "handoff",
 }
 
 PAGE_ONE_FOUR = """## Page 1

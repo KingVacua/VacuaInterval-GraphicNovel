@@ -11,6 +11,9 @@ spec/print_rules.json. The safe margin and panel shapes come from
 spec/panel_rules.json. The layout sheet JSON at build/spec/<issue>.json is
 used only for the --sheet page count and the panel safe-margin warning.
 """
+import contextlib
+import importlib.util
+import io
 import json
 import math
 import os
@@ -1147,6 +1150,85 @@ def pdf_check_lines(root):
     return False, ["Error: PDF check failed"]
 
 
+def _run_handoff_module(root, script_name, module_name, noun):
+    """Run one handoff helper in this process and capture its plain lines."""
+    script = SCRIPT_DIR / script_name
+    if not script.is_file():
+        return False, [f"Error: scripts/{script_name} is missing"], None
+    module_key = f"_print_check_{module_name}_{id(root)}"
+    try:
+        spec = importlib.util.spec_from_file_location(module_key, script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    except Exception as exc:
+        return False, [
+            f"Error: {noun} could not run: {exc.__class__.__name__}"
+        ], None
+    out = io.StringIO()
+    err = io.StringIO()
+    old = os.getcwd()
+    try:
+        os.chdir(root)
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            code = module.main([])
+    except Exception as exc:
+        return False, [
+            f"Error: {noun} could not run: {exc.__class__.__name__}"
+        ], None
+    finally:
+        os.chdir(old)
+    lines = [
+        line.strip()
+        for line in ((out.getvalue() or "") + "\n" + (err.getvalue() or "")).splitlines()
+        if line.strip()
+    ]
+    return code == 0, lines, code
+
+
+def handoff_build_lines(root):
+    """Run the handoff build and return (ok, output_lines)."""
+    ok, lines, code = _run_handoff_module(
+        root, "print_handoff.py", "print_handoff", "handoff build"
+    )
+    if code is None:
+        return False, lines
+    if ok:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("folders written)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: handoff build failed: {lines[-1]}"]
+    return False, ["Error: handoff build failed"]
+
+
+def handoff_check_lines(root):
+    """Run the handoff check and return (ok, output_lines)."""
+    ok, lines, code = _run_handoff_module(
+        root, "handoff_check.py", "handoff_check", "handoff check"
+    )
+    if code is None:
+        return False, lines
+    if ok:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("0 problems)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: handoff check failed: {lines[-1]}"]
+    return False, ["Error: handoff check failed"]
+
+
 def print_usage():
     print(
         "Usage: python scripts/print_check.py <page-image-or-folder>\n"
@@ -1208,6 +1290,20 @@ def main(argv=None):
                     print(line)
                 return 1
             for line in pdf_lines:
+                print(line)
+            handoff_ok, handoff_lines = handoff_build_lines(root)
+            if not handoff_ok:
+                for line in handoff_lines:
+                    print(line)
+                return 1
+            for line in handoff_lines:
+                print(line)
+            handoff_check_ok, handoff_check_output = handoff_check_lines(root)
+            if not handoff_check_ok:
+                for line in handoff_check_output:
+                    print(line)
+                return 1
+            for line in handoff_check_output:
                 print(line)
             print("OK: print rules passed (no page images checked)")
             return 0

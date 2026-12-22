@@ -29,6 +29,8 @@ NON_CHECK_SCRIPTS = {
     "spread_check.py",
     "build_pdf.py",
     "pdf_check.py",
+    "print_handoff.py",
+    "handoff_check.py",
     "issue_ready.py",
     "book_rehearsal.py",
     "book_rehearsal_cases.py",

@@ -204,17 +204,38 @@ or image prints one plain `Error:` line naming the page number and exits 1.
 Both tools run inside `print_check.py --rules-only` and the book rehearsal, so
 the gate stays at 15 checks. See [docs/audits/build-pdf.md](docs/audits/build-pdf.md).
 
+## Printer handoff
+
+Run `python scripts/print_handoff.py` to build one printer-ready folder per
+issue at `build/handoff/<issue>/`. It calls `scripts/build_pdf.py` for the
+built PDF and adds `delivery-note.txt` and `checklist.txt`. The note lists the
+issue, page count, trim size, bleed, pixels per inch, paper side, spread rule,
+date and every file with its size in bytes. An empty repo prints
+`ok (0 issues, 0 folders written)` and exits 0. A clean run prints
+`ok (1 issues, 1 folders written)`.
+
+Run `python scripts/handoff_check.py` to read the folders back and print
+`ok (3 files, 11 note lines, 0 problems)`. It refuses a missing or wrong note
+line, a file the note names that is absent, an unnamed file in the folder, a
+symlink, an unwritable path and a folder over the 300 MB total cap with one
+plain `Error:` line naming the file or value. Both tools run inside
+`print_check.py --rules-only` and the book rehearsal `handoff` step, so the
+gate stays at 15 checks. See
+[docs/audits/print-handoff.md](docs/audits/print-handoff.md).
+
 ## Book rehearsal
 
 Run `python scripts/book_rehearsal.py` to build one throwaway issue in a temp
 folder from `script/_ISSUE_TEMPLATE.md` and run the real chain: continuity
 check, page plan, script check, panel spec, dialogue budget, LFS check, print
 check, lettering check, spec drift, canon reference check, `issue_ready.py`,
-the EPUB access check and the PDF build and check. It creates a
+the EPUB access check, the PDF build and check and the printer handoff build
+and check. It creates a
 script, a layout sheet, lettering that fits, page images at the print rules
 size and ppi, fake panel images, a fake EPUB and a local canon fixture in the
 temp folder. It prints one `PASS` or `FAIL` line per step, the EPUB access
-`ok` line and the PDF check `ok` line, removes the temp folder and makes no
+`ok` line, the PDF check `ok` line and the handoff check `ok` line, removes
+the temp folder and makes no
 network calls. It exits 0 when every step passes and 1 when any step fails.
 
 Run `python scripts/book_rehearsal.py --break lettering` to break one realistic
@@ -222,7 +243,7 @@ thing and prove the matching step still refuses it. Other break names are
 `page-plan`, `script`, `panel-spec`, `dialogue-budget`, `print-check`, `bleed`,
 `panel-id`, `margin`, `spec-drift`, `canon`, `issue-ready`, `missing-page`,
 `unknown-canon-name`, `epub-access`, `page-art`, `lfs`, `continuity`,
-`page-proof`, `proof-sheet`, `spreads`, `pdf` and `empty-repo`. Run
+`page-proof`, `proof-sheet`, `spreads`, `pdf`, `handoff` and `empty-repo`. Run
 `python scripts/book_rehearsal.py --break pdf` to drop page 4 from the built
 fixture PDF and expect the PDF check to refuse with
 `Error: build/pdf/issue-01.pdf: page 4 is missing (PDF has 3 pages, expected 4)`.
@@ -236,9 +257,12 @@ and expect the sheet to refuse with that same line. Run
 `python scripts/book_rehearsal.py --break spreads` to remove Page 4 and expect
 the spread check to refuse with
 `Error: script/issue-01/script.md: issue-01 page count is 3; saddle-stitch
-needs a multiple of 4: need 1 filler page.`
+needs a multiple of 4: need 1 filler page.` Run
+`python scripts/book_rehearsal.py --break handoff` to remove `checklist.txt`
+from the finished handoff folder and expect `handoff_check.py` to refuse with
+`Error: build/handoff/issue-01: note names missing file: checklist.txt`.
 The rehearsal prints which step caught the break and exits 0 only when that is
-the matching step. A clean run executes all 13 steps; a break run stops at the
+the matching step. A clean run executes all 14 steps; a break run stops at the
 first failed step. The `panel art` gate entry runs the rehearsal with
 `--break lettering`, so the gate stays at 15 checks and stays fast. See
 [docs/audits/book-rehearsal.md](docs/audits/book-rehearsal.md).
