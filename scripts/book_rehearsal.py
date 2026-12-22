@@ -25,17 +25,24 @@ caught the break and exits 0 only when that is the matching step. It exits 1
 when the break is not caught by the matching step or when the arguments are
 bad.
 """
+import contextlib
 import hashlib
+import importlib.util
+import io
+import itertools
 import json
 import math
 import os
 import re
 import shutil
+import signal
 import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
+import traceback
 import zipfile
 import zlib
 from pathlib import Path
@@ -86,6 +93,13 @@ from book_rehearsal_cases import (
 
 class RehearsalError(Exception):
     """One plain error line for bad input or a broken fixture."""
+
+
+class _ChildTimeout(BaseException):
+    """Raised by the alarm when a rehearsal step runs too long."""
+
+
+_CHILD_SEQUENCE = itertools.count()
 
 
 def short_arg(raw, limit=80):
@@ -362,23 +376,121 @@ def fill_fixture_script(generated):
 
 
 def run_child(root, env, args, timeout=STEP_TIMEOUT):
+    label = " ".join(args)
+    if not args:
+        return 1, "Error:  could not run: cannot run"
+    root_path = Path(root)
+    script = root_path / args[0]
+    if not script.is_file():
+        return 1, f"Error: {label} could not run: No such file or directory"
+    scripts_dir = (root_path / "scripts").resolve()
+    if scripts_dir.is_dir():
+        names = {path.stem for path in scripts_dir.glob("*.py")}
+        for cached_name in list(sys.modules):
+            if cached_name not in names:
+                continue
+            cached = sys.modules.get(cached_name)
+            filename = getattr(cached, "__file__", None)
+            if not filename:
+                continue
+            try:
+                parent = Path(filename).resolve().parent
+            except (OSError, RuntimeError):
+                continue
+            if parent != scripts_dir:
+                del sys.modules[cached_name]
+    module_key = f"_book_rehearsal_child_{next(_CHILD_SEQUENCE)}"
+    out = io.StringIO()
+    err = io.StringIO()
+    old_env = os.environ.copy()
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_dont_write = sys.dont_write_bytecode
+    use_alarm = (
+        hasattr(signal, "SIGALRM")
+        and threading.current_thread() is threading.main_thread()
+    )
+    old_handler = None
+
+    def _on_timeout(_signum, _frame):
+        raise _ChildTimeout()
+
+    timed_out = False
+    code = 0
     try:
-        result = subprocess.run(
-            [sys.executable, *args],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            check=False,
-            timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        return 124, f"Error: {' '.join(args)} timed out after {timeout:g} seconds"
+        os.environ.clear()
+        os.environ.update(env)
+        os.chdir(str(root_path))
+        sys.argv = [str(script), *args[1:]]
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        sys.dont_write_bytecode = True
+        if use_alarm:
+            old_handler = signal.signal(signal.SIGALRM, _on_timeout)
+            signal.setitimer(signal.ITIMER_REAL, float(timeout))
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                spec = importlib.util.spec_from_file_location(
+                    module_key, script
+                )
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                try:
+                    value = module.main()
+                except SystemExit as exc:
+                    value = exc.code
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        err.write(f"{value}\n")
+                        code = 1
+                else:
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, bool):
+                        code = 0 if value else 1
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        code = 0 if value else 1
+            except SystemExit as exc:
+                value = exc.code
+                if value is None:
+                    code = 0
+                elif isinstance(value, int):
+                    code = value
+                else:
+                    err.write(f"{value}\n")
+                    code = 1
+            except _ChildTimeout:
+                timed_out = True
+            except Exception:
+                traceback.print_exc(file=err)
+                code = 1
     except OSError as exc:
         reason = plain_text(exc.strerror or "cannot run")
-        return 1, f"Error: {' '.join(args)} could not run: {reason}"
-    raw = (result.stdout or b"") + (b"\n" + result.stderr if result.stderr else b"")
-    text = raw.decode("utf-8", errors="replace")
-    return result.returncode, text
+        return 1, f"Error: {label} could not run: {reason}"
+    finally:
+        if use_alarm:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            if old_handler is not None:
+                signal.signal(signal.SIGALRM, old_handler)
+        os.environ.clear()
+        os.environ.update(old_env)
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        sys.dont_write_bytecode = old_dont_write
+        try:
+            os.chdir(old_cwd)
+        except OSError:
+            pass
+    if timed_out:
+        return 124, f"Error: {label} timed out after {timeout:g} seconds"
+    raw = out.getvalue() + ("\n" + err.getvalue() if err.getvalue() else "")
+    return code, raw
 
 
 def clean_lines(text, root):
