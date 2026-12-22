@@ -32,6 +32,8 @@ SCRIPT_NAMES = (
     "continuity_check.py",
     "book_rehearsal.py",
     "lfs_check.py",
+    "ship_status.py",
+    "art_sizes.py",
 )
 
 
