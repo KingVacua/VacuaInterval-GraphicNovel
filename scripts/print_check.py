@@ -14,6 +14,7 @@ used only for the --sheet page count and the panel safe-margin warning.
 import contextlib
 import importlib.util
 import io
+import itertools
 import json
 import math
 import os
@@ -933,36 +934,92 @@ def parse_args(argv):
     return {"path": paths[0], "sheet": sheet_arg}
 
 
+_INPROCESS_SEQUENCE = itertools.count()
+
+
+def _run_helper_module(root, script_name, argv, key):
+    """Run one helper script in this process and capture its plain lines."""
+    script = SCRIPT_DIR / script_name
+    if not script.is_file():
+        return None, None
+    scripts_dir = SCRIPT_DIR.resolve()
+    names = {path.stem for path in scripts_dir.glob("*.py")}
+    for name in list(sys.modules):
+        if name not in names:
+            continue
+        cached = sys.modules.get(name)
+        filename = getattr(cached, "__file__", None)
+        if not filename:
+            continue
+        try:
+            parent = Path(filename).resolve().parent
+        except (OSError, RuntimeError):
+            continue
+        if parent != scripts_dir:
+            del sys.modules[name]
+    module_key = f"_print_check_{key}_{next(_INPROCESS_SEQUENCE)}"
+    try:
+        spec = importlib.util.spec_from_file_location(module_key, script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    except Exception as exc:
+        return 1, [f"Error: {exc.__class__.__name__}: {exc}"]
+    out = io.StringIO()
+    err = io.StringIO()
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_dont_write = sys.dont_write_bytecode
+    try:
+        os.chdir(root)
+        sys.argv = [str(script), *argv]
+        if str(SCRIPT_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPT_DIR))
+        sys.dont_write_bytecode = True
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                result = module.main()
+            except SystemExit as exc:
+                value = exc.code
+                if value is None:
+                    code = 0
+                elif isinstance(value, int):
+                    code = value
+                else:
+                    err.write(f"{value}\n")
+                    code = 1
+            except Exception as exc:
+                err.write(f"{exc.__class__.__name__}: {exc}\n")
+                code = 1
+            else:
+                if result is None:
+                    code = 0
+                elif isinstance(result, bool):
+                    code = 0 if result else 1
+                elif isinstance(result, int):
+                    code = result
+                else:
+                    code = 0 if result else 1
+    finally:
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        sys.dont_write_bytecode = old_dont_write
+        os.chdir(old_cwd)
+    combined = out.getvalue()
+    if err.getvalue():
+        combined += "\n" + err.getvalue()
+    lines = [line.strip() for line in combined.splitlines() if line.strip()]
+    return code, lines
+
+
 def page_proof_check_lines(root):
     """Run the page proof check and return (ok, output_lines)."""
-    script = SCRIPT_DIR / "page_proof_check.py"
-    if not script.is_file():
+    code, lines = _run_helper_module(
+        root, "page_proof_check.py", [], "page_proof_check"
+    )
+    if code is None:
         return False, ["Error: scripts/page_proof_check.py is missing"]
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script)],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-    except subprocess.TimeoutExpired:
-        return False, ["Error: page proof check timed out"]
-    except OSError as exc:
-        return False, [
-            "Error: page proof check could not run: "
-            f"{exc.strerror or 'cannot run'}"
-        ]
-    lines = [
-        line.strip()
-        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
-        if line.strip()
-    ]
-    if result.returncode == 0:
+    if code == 0:
         ok_lines = [line for line in lines if line.startswith("ok (")]
         return True, ok_lines[-1:]
     errors = [line for line in lines if line.startswith("Error:")]
@@ -978,34 +1035,12 @@ def proof_sheet_lines(root):
     build_dir = Path(root) / "build"
     if build_dir.exists() and not build_dir.is_dir():
         return True, []
-    script = SCRIPT_DIR / "proof_sheet.py"
-    if not script.is_file():
+    code, lines = _run_helper_module(
+        root, "proof_sheet.py", ["--issue", "01"], "proof_sheet"
+    )
+    if code is None:
         return False, ["Error: scripts/proof_sheet.py is missing"]
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script), "--issue", "01"],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-    except subprocess.TimeoutExpired:
-        return False, ["Error: proof sheet timed out"]
-    except OSError as exc:
-        return False, [
-            "Error: proof sheet could not run: "
-            f"{exc.strerror or 'cannot run'}"
-        ]
-    lines = [
-        line.strip()
-        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
-        if line.strip()
-    ]
-    if result.returncode == 0:
+    if code == 0:
         ok_lines = [
             line for line in lines if line.startswith("ok (") and "pages not ready" in line
         ]
@@ -1020,34 +1055,12 @@ def proof_sheet_lines(root):
 
 def spread_check_lines(root):
     """Run the spread check and return (ok, output_lines)."""
-    script = SCRIPT_DIR / "spread_check.py"
-    if not script.is_file():
+    code, lines = _run_helper_module(
+        root, "spread_check.py", [], "spread_check"
+    )
+    if code is None:
         return False, ["Error: scripts/spread_check.py is missing"]
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script)],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-    except subprocess.TimeoutExpired:
-        return False, ["Error: spread check timed out"]
-    except OSError as exc:
-        return False, [
-            "Error: spread check could not run: "
-            f"{exc.strerror or 'cannot run'}"
-        ]
-    lines = [
-        line.strip()
-        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
-        if line.strip()
-    ]
-    if result.returncode == 0:
+    if code == 0:
         ok_lines = [
             line
             for line in lines
@@ -1064,34 +1077,10 @@ def spread_check_lines(root):
 
 def build_pdf_lines(root):
     """Run the PDF build and return (ok, output_lines)."""
-    script = SCRIPT_DIR / "build_pdf.py"
-    if not script.is_file():
+    code, lines = _run_helper_module(root, "build_pdf.py", [], "build_pdf")
+    if code is None:
         return False, ["Error: scripts/build_pdf.py is missing"]
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script)],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-    except subprocess.TimeoutExpired:
-        return False, ["Error: PDF build timed out"]
-    except OSError as exc:
-        return False, [
-            "Error: PDF build could not run: "
-            f"{exc.strerror or 'cannot run'}"
-        ]
-    lines = [
-        line.strip()
-        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
-        if line.strip()
-    ]
-    if result.returncode == 0:
+    if code == 0:
         ok_lines = [
             line
             for line in lines
@@ -1108,38 +1097,12 @@ def build_pdf_lines(root):
 
 def pdf_check_lines(root):
     """Run the PDF check and return (ok, output_lines)."""
-    script = SCRIPT_DIR / "pdf_check.py"
-    if not script.is_file():
+    code, lines = _run_helper_module(root, "pdf_check.py", [], "pdf_check")
+    if code is None:
         return False, ["Error: scripts/pdf_check.py is missing"]
-    env = os.environ.copy()
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    try:
-        result = subprocess.run(
-            [sys.executable, str(script)],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=120,
-        )
-    except subprocess.TimeoutExpired:
-        return False, ["Error: PDF check timed out"]
-    except OSError as exc:
-        return False, [
-            "Error: PDF check could not run: "
-            f"{exc.strerror or 'cannot run'}"
-        ]
-    lines = [
-        line.strip()
-        for line in ((result.stdout or "") + "\n" + (result.stderr or "")).splitlines()
-        if line.strip()
-    ]
-    if result.returncode == 0:
+    if code == 0:
         ok_lines = [
-            line
-            for line in lines
-            if line.startswith("ok (") and line.endswith("0 problems)")
+            line for line in lines if line.startswith("ok (") and line.endswith("0 problems)")
         ]
         return True, ok_lines[-1:]
     errors = [line for line in lines if line.startswith("Error:")]
