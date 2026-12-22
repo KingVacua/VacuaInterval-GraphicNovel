@@ -98,6 +98,26 @@ def fmt_number(value):
     return f"{value:g}" if isinstance(value, float) else str(value)
 
 
+def short_value(value, limit=60):
+    if isinstance(value, str):
+        text = json.dumps(value)
+    else:
+        try:
+            text = json.dumps(value)
+        except (TypeError, ValueError):
+            text = str(value)
+    text = clean_text(text)
+    if len(text) > limit:
+        text = text[: limit - 3] + "..."
+    return text
+
+
+def value_note(value, include_values):
+    if not include_values:
+        return ""
+    return f" (got {short_value(value)})"
+
+
 def is_number(value):
     return (
         isinstance(value, (int, float))
@@ -123,7 +143,7 @@ def json_no_duplicates(pairs):
     return data
 
 
-def load_json_text(root, rel):
+def load_json_text(root, rel, include_values=False):
     text, error = panel_spec.safe_read_text(root, rel)
     if error:
         raise PrintError(error)
@@ -131,18 +151,27 @@ def load_json_text(root, rel):
         data = json.loads(text, object_pairs_hook=json_no_duplicates)
     except ValueError as exc:
         reason = " ".join(str(exc).splitlines())
+        if include_values:
+            snippet = " ".join(text.split())
+            if snippet:
+                reason += f" (near {short_value(snippet, 60)})"
         raise PrintError(f"{rel.as_posix()}: invalid JSON: {reason}") from None
     return data
 
 
-def _dimension_problem(container, label, errors):
+def _dimension_problem(container, label, errors, include_values=False):
     if not isinstance(container, dict):
-        errors.append(f"{label} must be an object")
+        errors.append(
+            f"{label} must be an object{value_note(container, include_values)}"
+        )
         return
     for unit in ("in", "mm"):
         value = container.get(unit)
         if not is_number(value) or value <= 0:
-            errors.append(f"{label} {unit} must be a positive number")
+            errors.append(
+                f"{label} {unit} must be a positive number"
+                f"{value_note(value, include_values)}"
+            )
     if all(is_number(container.get(unit)) for unit in ("in", "mm")):
         inches = float(container["in"])
         millimetres = float(container["mm"])
@@ -153,31 +182,49 @@ def _dimension_problem(container, label, errors):
             )
 
 
-def validate_print_rules(data):
+def validate_print_rules(data, include_values=False):
     errors = []
     if not isinstance(data, dict):
-        return ["top level must be an object"]
+        return [
+            "top level must be an object"
+            f"{value_note(data, include_values)}"
+        ]
     if "version" in data and data["version"] != 1:
-        errors.append("version must be 1")
+        errors.append(
+            f"version must be 1{value_note(data['version'], include_values)}"
+        )
 
     page_size = data.get("page_size")
     if not isinstance(page_size, dict):
-        errors.append("page_size must be an object")
+        errors.append(
+            "page_size must be an object"
+            f"{value_note(page_size, include_values)}"
+        )
         page_size = None
     else:
-        _dimension_problem(page_size.get("width"), "page_size width", errors)
-        _dimension_problem(page_size.get("height"), "page_size height", errors)
+        _dimension_problem(
+            page_size.get("width"), "page_size width", errors, include_values
+        )
+        _dimension_problem(
+            page_size.get("height"), "page_size height", errors, include_values
+        )
 
     bleed = data.get("bleed")
-    _dimension_problem(bleed, "bleed", errors)
+    _dimension_problem(bleed, "bleed", errors, include_values)
 
     trim = data.get("trim")
     if not isinstance(trim, dict):
-        errors.append("trim must be an object")
+        errors.append(
+            f"trim must be an object{value_note(trim, include_values)}"
+        )
         trim = None
     else:
-        _dimension_problem(trim.get("width"), "trim width", errors)
-        _dimension_problem(trim.get("height"), "trim height", errors)
+        _dimension_problem(
+            trim.get("width"), "trim width", errors, include_values
+        )
+        _dimension_problem(
+            trim.get("height"), "trim height", errors, include_values
+        )
 
     if (
         isinstance(page_size, dict)
@@ -212,41 +259,67 @@ def validate_print_rules(data):
 
     tolerance = data.get("shape_tolerance")
     if not is_number(tolerance) or not (0 < float(tolerance) <= 0.25):
-        errors.append("shape_tolerance must be a number above 0 and at most 0.25")
+        errors.append(
+            "shape_tolerance must be a number above 0 and at most 0.25"
+            f"{value_note(tolerance, include_values)}"
+        )
 
     ppi = data.get("required_ppi")
     if not is_number(ppi) or ppi <= 0 or ppi > 2400:
-        errors.append("required_ppi must be a number above 0 and at most 2400")
+        errors.append(
+            "required_ppi must be a number above 0 and at most 2400"
+            f"{value_note(ppi, include_values)}"
+        )
 
     size_cap = data.get("size_cap")
     if not isinstance(size_cap, dict):
-        errors.append("size_cap must be an object")
+        errors.append(
+            f"size_cap must be an object{value_note(size_cap, include_values)}"
+        )
     else:
         for field in ("width_px", "height_px", "file_mb"):
             value = size_cap.get(field)
             if not is_number(value) or value <= 0:
-                errors.append(f"size_cap {field} must be a positive number")
+                errors.append(
+                    f"size_cap {field} must be a positive number"
+                    f"{value_note(value, include_values)}"
+                )
 
     colour = data.get("colour_space")
     if not isinstance(colour, dict):
-        errors.append("colour_space must be an object")
+        errors.append(
+            "colour_space must be an object"
+            f"{value_note(colour, include_values)}"
+        )
     else:
         required = colour.get("required")
         if not isinstance(required, str) or not required.strip():
-            errors.append("colour_space required must be non-empty text")
+            errors.append(
+                "colour_space required must be non-empty text"
+                f"{value_note(required, include_values)}"
+            )
         elif required.strip().upper() not in ("RGB", "CMYK"):
-            errors.append("colour_space required must be RGB or CMYK")
+            errors.append(
+                "colour_space required must be RGB or CMYK"
+                f"{value_note(required, include_values)}"
+            )
         note = colour.get("note")
         if not isinstance(note, str) or not note.strip():
-            errors.append("colour_space note must be non-empty text")
+            errors.append(
+                "colour_space note must be non-empty text"
+                f"{value_note(note, include_values)}"
+            )
         elif len(note) > 500 or panel_spec._has_control(note):
-            errors.append("colour_space note contains unsupported characters")
+            errors.append(
+                "colour_space note contains unsupported characters"
+                f"{value_note(note, include_values)}"
+            )
     return errors
 
 
-def load_print_rules(root):
-    data = load_json_text(root, PRINT_RULES_PATH)
-    problems = validate_print_rules(data)
+def load_print_rules(root, include_values=False):
+    data = load_json_text(root, PRINT_RULES_PATH, include_values=include_values)
+    problems = validate_print_rules(data, include_values=include_values)
     if problems:
         raise PrintError(f"{PRINT_RULES_REL}: " + "; ".join(problems))
     return data

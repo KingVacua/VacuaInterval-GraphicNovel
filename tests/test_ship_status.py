@@ -4,7 +4,10 @@ Every test runs the tools in a throwaway repository under a socket guard.
 No network is allowed.
 """
 
+import contextlib
+import errno
 import importlib.util
+import io
 import json
 import os
 import re
@@ -15,6 +18,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -423,6 +427,367 @@ class ShipStatusCase(unittest.TestCase):
         self.assertIn(
             "issue-01: page-04.png is 2063 x 3132 pixels; needs at least "
             "3975 x 6113 pixels for 6.625 x 10.187 in at 600 ppi",
+            report,
+        )
+        self.assertNotIn("2063 x 3132 pixels for 0.125", report)
+
+    def test_symlinked_build_and_report_paths_refuse_plainly(self):
+        outside = self.base / "outside"
+        outside.mkdir()
+        marker = outside / "keep.txt"
+        marker.write_text("keep\n", encoding="utf-8")
+        build = self.repo / "build"
+        build.symlink_to(outside, target_is_directory=True)
+        expected_build = (
+            "Error: cannot write build/: path is a symlink; refusing to "
+            "write through it"
+        )
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script, target="build"):
+                result = self.run_tool(script, "issue-01")
+                self.assert_one_error_line(result, expected_build)
+        self.assertEqual(
+            sorted(path.name for path in outside.iterdir()), ["keep.txt"]
+        )
+        build.unlink()
+
+        build.mkdir()
+        report = build / "ship-status.md"
+        report.symlink_to(outside / "ship-status.md")
+        result = self.run_tool("ship_status.py", "issue-01")
+        self.assert_one_error_line(
+            result,
+            "Error: cannot write build/ship-status.md: path is a symlink; "
+            "refusing to write through it",
+        )
+        report.unlink()
+
+        art_dir = build / "art-sizes"
+        art_dir.symlink_to(outside, target_is_directory=True)
+        result = self.run_tool("art_sizes.py", "issue-01")
+        self.assert_one_error_line(
+            result,
+            "Error: cannot write build/art-sizes: path is a symlink; "
+            "refusing to write through it",
+        )
+        self.assertEqual(
+            sorted(path.name for path in outside.iterdir()), ["keep.txt"]
+        )
+        art_dir.unlink()
+
+        art_dir.mkdir()
+        art_file = art_dir / "issue-01.md"
+        art_file.symlink_to(outside / "issue-01.md")
+        result = self.run_tool("art_sizes.py", "issue-01")
+        self.assert_one_error_line(
+            result,
+            "Error: cannot write build/art-sizes/issue-01.md: path is a "
+            "symlink; refusing to write through it",
+        )
+        self.assertEqual(
+            sorted(path.name for path in outside.iterdir()), ["keep.txt"]
+        )
+
+    def test_stale_reports_removed_when_issue_is_gone(self):
+        report = self.repo / "build" / "ship-status.md"
+        art = self.repo / "build" / "art-sizes" / "issue-01.md"
+        report.parent.mkdir(parents=True, exist_ok=True)
+        art.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text("SHIP: issue-01 ready\n", encoding="utf-8")
+        art.write_text("# old art sizes\n", encoding="utf-8")
+        shutil.rmtree(self.repo / "script" / "issue-01")
+        result = self.run_tool("ship_status.py")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            report.read_text(encoding="utf-8"), "SHIP: no issues\n"
+        )
+        result = self.run_tool("art_sizes.py")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.strip(), "OK: no issues to size")
+        self.assertFalse(art.exists())
+        self.assertNotIn("SHIP: issue-01 ready", report.read_text(encoding="utf-8"))
+
+    def test_bad_or_malformed_rules_refuse_with_file_and_value(self):
+        rules_path = self.repo / "spec" / "print_rules.json"
+        original = rules_path.read_text(encoding="utf-8")
+        rules = json.loads(original)
+        report = self.repo / "build" / "ship-status.md"
+        art = self.repo / "build" / "art-sizes" / "issue-01.md"
+        report.parent.mkdir(parents=True, exist_ok=True)
+        art.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text("SHIP: issue-01 ready\n", encoding="utf-8")
+        art.write_text("# old art sizes\n", encoding="utf-8")
+        self.assertTrue(report.is_file())
+        self.assertTrue(art.is_file())
+
+        cases = (
+            (0, "required_ppi must be a number above 0 and at most 2400 (got 0)"),
+            (-5, "required_ppi must be a number above 0 and at most 2400 (got -5)"),
+            (
+                "fast",
+                'required_ppi must be a number above 0 and at most 2400 '
+                '(got "fast")',
+            ),
+        )
+        for value, needle in cases:
+            data = json.loads(original)
+            data["required_ppi"] = value
+            rules_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+            for script in ("ship_status.py", "art_sizes.py"):
+                with self.subTest(script=script, value=value):
+                    result = self.run_tool(script, "issue-01")
+                    self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                    self.assertEqual(result.stderr, "")
+                    lines = [
+                        line
+                        for line in result.stdout.splitlines()
+                        if line.strip()
+                    ]
+                    self.assertEqual(len(lines), 1, result.stdout)
+                    self.assertIn("Error: spec/print_rules.json: ", lines[0])
+                    self.assertIn(needle, lines[0])
+                    self.assertNotIn("Traceback", result.stdout)
+                    if script == "ship_status.py":
+                        self.assertFalse(report.exists())
+                    else:
+                        self.assertFalse(art.exists())
+
+        data = json.loads(original)
+        data["bleed"]["in"] = 0
+        data["bleed"]["mm"] = 0
+        rules_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        result = self.run_tool("ship_status.py", "issue-01")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("spec/print_rules.json", result.stdout)
+        self.assertIn("bleed in must be a positive number (got 0)", result.stdout)
+        rules_path.write_text(original, encoding="utf-8")
+
+        panel_path = self.repo / "spec" / "panel_rules.json"
+        panel_original = panel_path.read_text(encoding="utf-8")
+        panel_data = json.loads(panel_original)
+        panel_data["safe_margin"]["value"] = "wide"
+        panel_path.write_text(json.dumps(panel_data, indent=2), encoding="utf-8")
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script, panel="wide"):
+                result = self.run_tool(script, "issue-01")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                lines = [
+                    line
+                    for line in result.stdout.splitlines()
+                    if line.strip()
+                ]
+                self.assertEqual(len(lines), 1, result.stdout)
+                self.assertIn(
+                    'Error: spec/panel_rules.json: safe_margin value must be '
+                    'a number (got "wide")',
+                    lines[0],
+                )
+                self.assertNotIn("Traceback", result.stdout)
+        panel_path.write_text(panel_original, encoding="utf-8")
+
+        rules_path.write_text("{ not json\n", encoding="utf-8")
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script, malformed=True):
+                result = self.run_tool(script, "issue-01")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                lines = [
+                    line
+                    for line in result.stdout.splitlines()
+                    if line.strip()
+                ]
+                self.assertEqual(len(lines), 1, result.stdout)
+                self.assertIn("Error: spec/print_rules.json: invalid JSON:", lines[0])
+                self.assertNotIn("Traceback", result.stdout)
+
+        rules_path.write_text(original, encoding="utf-8")
+        os.chmod(rules_path, 0)
+        self.addCleanup(lambda: os.chmod(rules_path, 0o644))
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script, unreadable=True):
+                result = self.run_tool(script, "issue-01")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                lines = [
+                    line
+                    for line in result.stdout.splitlines()
+                    if line.strip()
+                ]
+                self.assertEqual(len(lines), 1, result.stdout)
+                self.assertIn(
+                    "Error: spec/print_rules.json: cannot read: permission denied",
+                    lines[0],
+                )
+                self.assertNotIn("Traceback", result.stdout)
+
+    def test_missing_helper_script_refuses_plainly(self):
+        helper = self.repo / "scripts" / "print_check.py"
+        saved = helper.read_bytes()
+        helper.unlink()
+        try:
+            for script in ("ship_status.py", "art_sizes.py"):
+                with self.subTest(script=script):
+                    result = self.run_tool(script, "issue-01")
+                    self.assert_one_error_line(
+                        result, "Error: scripts/print_check.py is not found"
+                    )
+        finally:
+            helper.write_bytes(saved)
+
+        helper = self.repo / "scripts" / "page_plan_check.py"
+        saved = helper.read_bytes()
+        helper.unlink()
+        try:
+            for script in ("ship_status.py", "art_sizes.py"):
+                with self.subTest(script=script, page_plan=True):
+                    result = self.run_tool(script, "issue-01")
+                    self.assert_one_error_line(
+                        result,
+                        "Error: scripts/page_plan_check.py is not found",
+                    )
+        finally:
+            helper.write_bytes(saved)
+
+    def test_full_or_failed_write_cleans_temp_and_keeps_old_report(self):
+        build = self.repo / "build"
+        art_dir = build / "art-sizes"
+        art_dir.mkdir(parents=True)
+        report = build / "ship-status.md"
+        report.write_text("old report\n", encoding="utf-8")
+        art = art_dir / "issue-01.md"
+        art.write_text("old sizes\n", encoding="utf-8")
+        (build / ".ship-status.md.stale.tmp").write_text(
+            "stale\n", encoding="utf-8"
+        )
+        (art_dir / ".issue-01.md.stale.tmp").write_text(
+            "stale\n", encoding="utf-8"
+        )
+        spec = importlib.util.spec_from_file_location(
+            "b80_ship_status_writer", self.repo / "scripts" / "ship_status.py"
+        )
+        ship = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ship)
+        old = os.getcwd()
+        try:
+            os.chdir(self.repo)
+            ship.clean_stale_temps(self.repo, Path("build") / "ship-status.md")
+            with mock.patch(
+                "os.replace",
+                side_effect=OSError(errno.ENOSPC, "No space left on device"),
+            ):
+                with self.assertRaises(ship.Refusal) as caught:
+                    ship.write_text_atomic(
+                        self.repo, Path("build") / "ship-status.md", "new\n"
+                    )
+        finally:
+            os.chdir(old)
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write build/ship-status.md: No space left on device",
+        )
+        self.assertEqual(report.read_text(encoding="utf-8"), "old report\n")
+        self.assertEqual(
+            [path.name for path in build.glob("*.tmp")], []
+        )
+
+        spec = importlib.util.spec_from_file_location(
+            "b80_art_sizes_writer", self.repo / "scripts" / "art_sizes.py"
+        )
+        art_module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(art_module)
+        try:
+            os.chdir(self.repo)
+            art_module.clean_stale_temps(self.repo)
+            with mock.patch(
+                "os.replace",
+                side_effect=OSError(errno.ENOSPC, "No space left on device"),
+            ):
+                with self.assertRaises(art_module.Refusal) as caught:
+                    art_module.stage_and_swap_reports(
+                        self.repo,
+                        [
+                            (
+                                Path("build") / "art-sizes" / "issue-01.md",
+                                "new\n",
+                            )
+                        ],
+                    )
+        finally:
+            os.chdir(old)
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write build/art-sizes/issue-01.md: No space left on device",
+        )
+        self.assertEqual(art.read_text(encoding="utf-8"), "old sizes\n")
+        self.assertEqual(
+            sorted(path.name for path in art_dir.iterdir()), ["issue-01.md"]
+        )
+
+    def test_late_failed_and_skipped_steps_never_report_ready(self):
+        late = self.repo / "scripts" / "publish_check.py"
+        saved_late = late.read_bytes()
+        pdf_build = self.repo / "scripts" / "build_pdf.py"
+        saved_pdf = pdf_build.read_bytes()
+        late.write_text("import sys\nsys.exit(1)\n", encoding="utf-8")
+        pdf_build.write_text("import sys\nsys.exit(1)\n", encoding="utf-8")
+        try:
+            result = self.run_tool("ship_status.py", "issue-01")
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            text = (self.repo / "build" / "ship-status.md").read_text(
+                encoding="utf-8"
+            )
+            lines = [line for line in text.splitlines() if line.strip()]
+            self.assertEqual(lines[0], "SHIP: issue-01 not ready")
+            self.assertNotIn("SHIP: issue-01 ready", text)
+            self.assertTrue(
+                any("scripts/publish_check.py exited 1" in line for line in lines),
+                text,
+            )
+            self.assertTrue(
+                any("scripts/build_pdf.py exited 1" in line for line in lines),
+                text,
+            )
+            self.assertTrue(
+                any(
+                    "scripts/pdf_check.py was skipped because "
+                    "scripts/build_pdf.py failed" in line
+                    for line in lines
+                ),
+                text,
+            )
+        finally:
+            late.write_bytes(saved_late)
+            pdf_build.write_bytes(saved_pdf)
+
+    def test_bleed_change_changes_both_files(self):
+        rules_path = self.repo / "spec" / "print_rules.json"
+        rules = json.loads(rules_path.read_text(encoding="utf-8"))
+        rules["bleed"] = {"in": 0.25, "mm": 6.35}
+        rules["page_size"]["width"] = {"in": 7.125, "mm": 180.975}
+        rules["page_size"]["height"] = {"in": 10.687, "mm": 271.4498}
+        rules_path.write_text(json.dumps(rules, indent=2) + "\n", encoding="utf-8")
+        result = self.run_tool("art_sizes.py", "issue-01")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        art = (self.repo / "build" / "art-sizes" / "issue-01.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "with bleed 2138 x 3207 pixels; without bleed 1988 x 3057 pixels; "
+            "safe-margin box 1916 x 2985 pixels.",
+            art,
+        )
+        self.assertIn("with 0.25 in bleed", art)
+        self.assertNotIn("with bleed 2063 x 3132", art)
+        result = self.run_tool("ship_status.py", "issue-01")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = (self.repo / "build" / "ship-status.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertEqual(report.splitlines()[0], "SHIP: issue-01 not ready")
+        self.assertIn(
+            "issue-01: page-01.png is 2063 x 3132 pixels; needs at least "
+            "2138 x 3207 pixels for 0.25 in bleed at 300 ppi",
             report,
         )
         self.assertNotIn("2063 x 3132 pixels for 0.125", report)

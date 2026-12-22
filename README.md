@@ -371,7 +371,9 @@ with bleed, without bleed and the safe-margin box, using the same numbers as
 `scripts/print_check.py` and `scripts/page_proof.py`. Both are read-only
 helpers inside the existing `panel art` check and keep the gate at 15 checks.
 See [docs/audits/ship-status.md](docs/audits/ship-status.md) for both file
-shapes, the guards and a real example.
+shapes, the guards and a real example. The hardening audit for both helpers
+is in [docs/audits/ship-hardening.md](docs/audits/ship-hardening.md); it lists
+the refusal lines and the attack cases.
 
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area:

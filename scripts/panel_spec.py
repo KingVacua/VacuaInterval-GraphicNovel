@@ -825,19 +825,47 @@ def _json_no_duplicates(pairs):
     return data
 
 
-def validate_panel_rules(data):
+def _short_json_value(value, limit=60):
+    try:
+        text = json.dumps(value)
+    except (TypeError, ValueError):
+        text = str(value)
+    text = "".join(
+        char if 32 <= ord(char) < 127 else "?" for char in text
+    )
+    if len(text) > limit:
+        text = text[: limit - 3] + "..."
+    return text
+
+
+def _rule_note(value, include_values):
+    if not include_values:
+        return ""
+    return f" (got {_short_json_value(value)})"
+
+
+def validate_panel_rules(data, include_values=False):
     if not isinstance(data, dict):
-        return ["rules must be a JSON object"]
+        return [
+            "rules must be a JSON object"
+            f"{_rule_note(data, include_values)}"
+        ]
     errors = []
     shapes = data.get("allowed_shapes")
     if not isinstance(shapes, dict) or not shapes:
-        errors.append("allowed_shapes must be a non-empty object")
+        errors.append(
+            "allowed_shapes must be a non-empty object"
+            f"{_rule_note(shapes, include_values)}"
+        )
         shapes = None
     else:
         seen = set()
         for name, spec in shapes.items():
             if not isinstance(name, str) or not name.strip():
-                errors.append("allowed_shapes names must be non-empty text")
+                errors.append(
+                    "allowed_shapes names must be non-empty text"
+                    f"{_rule_note(name, include_values)}"
+                )
                 continue
             if _has_control(name) or _has_non_ascii(name):
                 errors.append(
@@ -849,70 +877,104 @@ def validate_panel_rules(data):
                 errors.append(f"shape name {name!r} is duplicated")
             seen.add(lowered)
             if not isinstance(spec, dict):
-                errors.append(f"shape {name!r} must be an object")
+                errors.append(
+                    f"shape {name!r} must be an object"
+                    f"{_rule_note(spec, include_values)}"
+                )
                 continue
             for field in ("width_ratio", "height_ratio"):
                 value = spec.get(field)
                 if not _is_number(value):
-                    errors.append(f"shape {name!r} {field} must be a number")
+                    errors.append(
+                        f"shape {name!r} {field} must be a number"
+                        f"{_rule_note(value, include_values)}"
+                    )
                 elif value <= 0 or value > MAX_SHAPE_RATIO:
                     errors.append(
                         f"shape {name!r} {field} is out of range "
                         f"(min greater than 0, max {MAX_SHAPE_RATIO})"
+                        f"{_rule_note(value, include_values)}"
                     )
     limits = data.get("line_limits")
     if not isinstance(limits, dict):
-        errors.append("line_limits must be an object")
+        errors.append(
+            f"line_limits must be an object"
+            f"{_rule_note(limits, include_values)}"
+        )
     else:
         for field in ("characters_per_line", "lines"):
             value = limits.get(field)
             if isinstance(value, bool) or not isinstance(value, int):
-                errors.append(f"line_limits {field} must be a whole number")
+                errors.append(
+                    f"line_limits {field} must be a whole number"
+                    f"{_rule_note(value, include_values)}"
+                )
             elif value < 1 or value > MAX_RULE_NUMBER:
                 errors.append(
                     f"line_limits {field} is out of range "
                     f"(min 1, max {MAX_RULE_NUMBER})"
+                    f"{_rule_note(value, include_values)}"
                 )
     budget = data.get("words_per_panel_budget")
     if isinstance(budget, bool) or not isinstance(budget, int):
-        errors.append("words_per_panel_budget must be a whole number")
+        errors.append(
+            "words_per_panel_budget must be a whole number"
+            f"{_rule_note(budget, include_values)}"
+        )
     elif budget < 0 or budget > MAX_RULE_NUMBER:
         errors.append(
             "words_per_panel_budget is out of range "
             f"(min 0, max {MAX_RULE_NUMBER})"
+            f"{_rule_note(budget, include_values)}"
         )
     margin = data.get("safe_margin")
     if not isinstance(margin, dict):
-        errors.append("safe_margin must be an object")
+        errors.append(
+            f"safe_margin must be an object"
+            f"{_rule_note(margin, include_values)}"
+        )
     else:
         value = margin.get("value")
         if not _is_number(value):
-            errors.append("safe_margin value must be a number")
+            errors.append(
+                "safe_margin value must be a number"
+                f"{_rule_note(value, include_values)}"
+            )
         elif value < 0 or value > MAX_SAFE_MARGIN:
             errors.append(
                 "safe_margin value is out of range "
                 f"(min 0, max {MAX_SAFE_MARGIN})"
+                f"{_rule_note(value, include_values)}"
             )
         unit = margin.get("unit")
         if not isinstance(unit, str) or not unit.strip():
-            errors.append("safe_margin unit must be non-empty text")
+            errors.append(
+                "safe_margin unit must be non-empty text"
+                f"{_rule_note(unit, include_values)}"
+            )
         elif _has_control(unit) or _has_non_ascii(unit):
-            errors.append("safe_margin unit contains unsupported characters")
+            errors.append(
+                "safe_margin unit contains unsupported characters"
+                f"{_rule_note(unit, include_values)}"
+            )
     defaults = data.get("default_shape_by_panel_count")
     if not isinstance(defaults, dict) or not defaults:
         errors.append(
             "default_shape_by_panel_count must be a non-empty object"
+            f"{_rule_note(defaults, include_values)}"
         )
     else:
         for key, value in defaults.items():
             if not isinstance(key, str) or not key.strip():
                 errors.append(
                     "default_shape_by_panel_count keys must be non-empty text"
+                    f"{_rule_note(key, include_values)}"
                 )
                 continue
             if not isinstance(value, str) or not value.strip():
                 errors.append(
                     "default_shape_by_panel_count values must be shape names"
+                    f"{_rule_note(value, include_values)}"
                 )
             elif shapes is not None and value.lower() not in {
                 name.lower() for name in shapes

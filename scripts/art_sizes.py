@@ -26,10 +26,81 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import page_proof  # noqa: E402
-import panel_spec  # noqa: E402
-import print_check  # noqa: E402
-import publish_check  # noqa: E402
+REQUIRED_SCRIPTS = (
+    "panel_spec.py",
+    "publish_check.py",
+    "build_pdf.py",
+    "print_check.py",
+    "page_proof.py",
+    "page_plan_check.py",
+    "spread_check.py",
+    "layout_sheet.py",
+    "lfs_check.py",
+    "timeout_guard.py",
+)
+
+
+def _has_symlink_parent(base, path):
+    try:
+        if Path(base).is_symlink():
+            return True
+        current = Path(base)
+        for part in Path(path).parts[len(Path(base).parts):]:
+            current = current / part
+            if current.is_symlink():
+                return True
+    except OSError:
+        return True
+    return False
+
+
+def precheck_import_scripts():
+    for name in REQUIRED_SCRIPTS:
+        path = SCRIPT_DIR / name
+        rel = f"scripts/{name}"
+        if _has_symlink_parent(SCRIPT_DIR, path):
+            print(
+                f"Error: {rel}: path is a symlink; refusing to read outside "
+                "the repo"
+            )
+            raise SystemExit(1)
+        if not path.exists():
+            print(f"Error: {rel} is not found")
+            raise SystemExit(1)
+        if not path.is_file():
+            print(f"Error: {rel}: not a regular file")
+            raise SystemExit(1)
+        try:
+            mode = path.stat().st_mode
+        except OSError as exc:
+            print(
+                f"Error: {rel}: cannot read: {exc.strerror or 'cannot read'}"
+            )
+            raise SystemExit(1) from None
+        if (mode & 0o444) == 0:
+            print(f"Error: {rel}: cannot read: permission denied")
+            raise SystemExit(1)
+
+
+precheck_import_scripts()
+
+try:
+    import page_proof  # noqa: E402
+    import panel_spec  # noqa: E402
+    import print_check  # noqa: E402
+except ModuleNotFoundError as exc:
+    missing = getattr(exc, "name", "") or "helper"
+    print(f"Error: scripts/{missing}.py is not found")
+    raise SystemExit(1) from None
+except BaseException as exc:  # never show a traceback for a broken helper
+    print(f"Error: scripts: cannot load helper: {exc.__class__.__name__}")
+    raise SystemExit(1) from None
+
+try:
+    import publish_check  # noqa: E402
+except BaseException:
+    print("Error: scripts/publish_check.py: cannot load helper")
+    raise SystemExit(1) from None
 
 
 class Refusal(Exception):
@@ -195,6 +266,166 @@ def write_text_atomic(root, rel, text):
                 pass
 
 
+def preflight_rules(root):
+    try:
+        print_check.load_print_rules(root, include_values=True)
+        page_proof.load_panel_rules(root, include_values=True)
+    except print_check.PrintError as exc:
+        raise Refusal(plain_text(exc)) from None
+    except page_proof.ProofError as exc:
+        raise Refusal(plain_text(exc)) from None
+
+
+def art_folder_rel():
+    return Path("build") / "art-sizes"
+
+
+def report_children(root):
+    folder_rel = art_folder_rel()
+    if panel_spec.has_symlink_component(root, folder_rel):
+        raise Refusal(
+            "cannot write build/art-sizes: path is a symlink; refusing to "
+            "write through it"
+        )
+    folder = root / folder_rel
+    if not folder.exists():
+        return []
+    if not folder.is_dir():
+        raise Refusal("cannot write build/art-sizes: path is not a folder")
+    if panel_spec.is_unreadable_dir(folder):
+        raise Refusal(
+            "cannot write build/art-sizes: cannot read folder: permission "
+            "denied"
+        )
+    try:
+        return sorted(folder.iterdir(), key=lambda item: item.name)
+    except OSError as exc:
+        raise Refusal(
+            f"cannot write build/art-sizes: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
+        ) from None
+
+
+def clean_stale_temps(root):
+    folder_rel = art_folder_rel()
+    for child in report_children(root):
+        if not (child.name.startswith(".") and child.name.endswith(".tmp")):
+            continue
+        shown = (folder_rel / child.name).as_posix()
+        if child.is_symlink() or not child.is_file():
+            raise Refusal(
+                f"cannot clean stale temp {shown}: not a regular file"
+            )
+        try:
+            child.unlink()
+        except OSError as exc:
+            raise Refusal(
+                f"cannot clean stale temp {shown}: "
+                f"{exc.strerror or 'cannot remove'}"
+            ) from None
+
+
+def remove_report_files(root, keep=()):
+    folder_rel = art_folder_rel()
+    keep_names = set(keep)
+    folder = root / folder_rel
+    removed = False
+    for child in report_children(root):
+        if not child.name.endswith(".md"):
+            continue
+        if child.name in keep_names:
+            continue
+        shown = (folder_rel / child.name).as_posix()
+        if child.is_symlink():
+            raise Refusal(
+                f"cannot write {shown}: path is a symlink; refusing to "
+                "write through it"
+            )
+        if not child.is_file():
+            raise Refusal(
+                f"cannot write {shown}: path is not a regular file"
+            )
+        try:
+            child.unlink()
+            removed = True
+        except OSError as exc:
+            raise Refusal(
+                f"cannot remove stale report {shown}: "
+                f"{exc.strerror or 'cannot remove'}"
+            ) from None
+    if removed and folder.exists():
+        try:
+            if not any(folder.iterdir()):
+                folder.rmdir()
+        except OSError:
+            pass
+
+
+def stage_and_swap_reports(root, items):
+    items = list(items)
+    for rel, _text in items:
+        check_file(root, rel)
+    clean_stale_temps(root)
+    staged = []
+    backups = {}
+    replaced = []
+    current_rel = items[0][0] if items else None
+    try:
+        for rel, text in items:
+            current_rel = rel
+            path = root / rel
+            parent = path.parent
+            parent.mkdir(parents=True, exist_ok=True)
+            if path.exists() and path not in backups:
+                try:
+                    backups[path] = path.read_bytes()
+                except OSError:
+                    backups[path] = None
+            else:
+                backups.setdefault(path, None)
+            handle = tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=parent,
+                prefix=f".{path.name}.",
+                suffix=".tmp",
+                delete=False,
+            )
+            temp_path = Path(handle.name)
+            staged.append((temp_path, path, rel))
+            try:
+                handle.write(text)
+            finally:
+                handle.close()
+            os.chmod(temp_path, 0o644)
+        for index, (temp_path, path, rel) in enumerate(staged):
+            current_rel = rel
+            os.replace(temp_path, path)
+            staged[index] = (None, path, rel)
+            replaced.append((path, backups.get(path)))
+    except OSError as exc:
+        for path, old in reversed(replaced):
+            try:
+                if old is None:
+                    if path.exists():
+                        path.unlink()
+                else:
+                    path.write_bytes(old)
+            except OSError:
+                pass
+        shown = current_rel.as_posix() if current_rel else "build/art-sizes"
+        raise Refusal(
+            f"cannot write {shown}: {exc.strerror or 'write failed'}"
+        ) from None
+    finally:
+        for temp_path, _path, _rel in staged:
+            if temp_path is not None:
+                try:
+                    temp_path.unlink()
+                except OSError:
+                    pass
+
+
 def discover_issue_names(root):
     rel = Path("script")
     if panel_spec.has_symlink_component(root, rel):
@@ -237,8 +468,10 @@ def discover_issue_names(root):
 def format_sizes(issue):
     root = Path.cwd()
     try:
-        print_rules = print_check.load_print_rules(root)
-        panel_rules = page_proof.load_panel_rules(root)
+        print_rules = print_check.load_print_rules(root, include_values=True)
+        panel_rules = page_proof.load_panel_rules(
+            root, include_values=True
+        )
     except (print_check.PrintError, page_proof.ProofError) as exc:
         raise Refusal(plain_text(exc)) from None
     limits = print_check.image_limits(print_rules)
@@ -270,8 +503,7 @@ def format_sizes(issue):
             page_proof.build_model(root, issue)
         )
     except page_proof.ProofError as exc:
-        lines.append(f"Error: {plain_text(exc)}")
-        return "\n".join(lines) + "\n"
+        raise Refusal(plain_text(exc)) from None
     if not proof_pages:
         lines.append(
             f"No pages or panels in {shown}: nothing to size for this issue."
@@ -312,17 +544,36 @@ def main(argv=None):
             except publish_check.PublishError as exc:
                 raise Refusal(plain_text(exc)) from None
         publish_check.validate_build_guard(root)
-        if not issues:
-            print("OK: no issues to size")
-            return 0
+        folder_rel = art_folder_rel()
+        check_folder(root, folder_rel)
+        current_names = {f"{issue}.md" for issue in issues}
+        if raw_issue is None:
+            keep_names = current_names
+        else:
+            keep_names = {
+                f"{name}.md" for name in discover_issue_names(root)
+            }
+        report_children(root)
         for issue in issues:
-            rel = Path("build") / "art-sizes" / f"{issue}.md"
-            check_folder(root, Path("build") / "art-sizes")
+            rel = folder_rel / f"{issue}.md"
             check_file(root, rel)
-        for issue in issues:
-            text = format_sizes(issue)
-            rel = Path("build") / "art-sizes" / f"{issue}.md"
-            write_text_atomic(root, rel, text)
+        clean_stale_temps(root)
+        try:
+            preflight_rules(root)
+            if not issues:
+                remove_report_files(root)
+                print("OK: no issues to size")
+                return 0
+            items = []
+            for issue in issues:
+                text = format_sizes(issue)
+                rel = folder_rel / f"{issue}.md"
+                items.append((rel, text))
+        except Refusal:
+            remove_report_files(root)
+            raise
+        stage_and_swap_reports(root, items)
+        remove_report_files(root, keep=keep_names)
         for issue in issues:
             print(f"Wrote build/art-sizes/{issue}.md")
         return 0
