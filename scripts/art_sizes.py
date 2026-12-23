@@ -80,6 +80,9 @@ def precheck_import_scripts():
         if (mode & 0o444) == 0:
             print(f"Error: {rel}: cannot read: permission denied")
             raise SystemExit(1)
+        if (mode & 0o111) == 0:
+            print(f"Error: {rel} is not executable")
+            raise SystemExit(1)
 
 
 precheck_import_scripts()
@@ -92,8 +95,8 @@ except ModuleNotFoundError as exc:
     missing = getattr(exc, "name", "") or "helper"
     print(f"Error: scripts/{missing}.py is not found")
     raise SystemExit(1) from None
-except BaseException as exc:  # never show a traceback for a broken helper
-    print(f"Error: scripts: cannot load helper: {exc.__class__.__name__}")
+except BaseException as exc:
+    print("Error: scripts: cannot load helper: " + exc.__class__.__name__)
     raise SystemExit(1) from None
 
 try:
@@ -582,7 +585,7 @@ def main(argv=None):
         return 1
     except SystemExit:
         raise
-    except Exception as exc:  # no traceback for a plain report tool
+    except Exception as exc:
         print(f"Error: {plain_text(exc)}")
         return 1
 

@@ -37,6 +37,7 @@ if str(SCRIPT_DIR) not in sys.path:
 REQUIRED_SCRIPTS = (
     "panel_spec.py",
     "publish_check.py",
+    "publish_pack.py",
     "print_check.py",
     "page_proof.py",
     "page_plan_check.py",
@@ -94,6 +95,9 @@ def precheck_import_scripts():
             raise SystemExit(1) from None
         if (mode & 0o444) == 0:
             print(f"Error: {rel}: cannot read: permission denied")
+            raise SystemExit(1)
+        if (mode & 0o111) == 0:
+            print(f"Error: {rel} is not executable")
             raise SystemExit(1)
 
 
@@ -423,6 +427,98 @@ def check_script_file(root, script_name):
         ) from None
     if (mode & 0o444) == 0:
         raise Refusal(f"{shown}: cannot read: permission denied")
+    if (mode & 0o111) == 0:
+        raise Refusal(f"{shown} is not executable")
+
+
+def _refuse_read_symlinks(root, rel):
+    shown = rel.as_posix()
+    if panel_spec.has_symlink_component(root, rel):
+        raise Refusal(
+            f"{shown}: path is a symlink; refusing to read outside the repo"
+        )
+    path = root / rel
+    if not path.exists() or not path.is_dir():
+        return
+    stack = [path]
+    while stack:
+        current = stack.pop()
+        try:
+            entries = sorted(current.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            current_rel = current.relative_to(root).as_posix()
+            raise Refusal(
+                f"{current_rel}: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for child in entries:
+            child_rel = child.relative_to(root)
+            child_shown = child_rel.as_posix()
+            if child.is_symlink() or panel_spec.has_symlink_component(
+                root, child_rel
+            ):
+                raise Refusal(
+                    f"{child_shown}: path is a symlink; refusing to read "
+                    "outside the repo"
+                )
+            if child.is_dir():
+                stack.append(child)
+
+
+def guard_input_paths(root, issues):
+    for top in (Path("script"), Path("pages"), Path("panels"), Path("lettering")):
+        if panel_spec.has_symlink_component(root, top):
+            raise Refusal(
+                f"{top.as_posix()}: path is a symlink; refusing to read "
+                "outside the repo"
+            )
+    for issue in issues:
+        for rel in (
+            Path("script") / issue,
+            Path("pages") / issue,
+            Path("panels") / issue,
+            Path("lettering") / f"{issue}.md",
+        ):
+            _refuse_read_symlinks(root, rel)
+
+
+def _refuse_write_symlinks(root, rel):
+    shown = rel.as_posix()
+    if panel_spec.has_symlink_component(root, rel):
+        raise Refusal(
+            f"cannot write {shown}: path is a symlink; refusing to write "
+            "through it"
+        )
+    path = root / rel
+    if not path.exists() or not path.is_dir():
+        return
+    stack = [path]
+    while stack:
+        current = stack.pop()
+        try:
+            entries = sorted(current.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            current_rel = current.relative_to(root).as_posix()
+            raise Refusal(
+                f"cannot write {current_rel}: cannot read folder: "
+                f"{exc.strerror or 'cannot read'}"
+            ) from None
+        for child in entries:
+            child_rel = child.relative_to(root)
+            child_shown = child_rel.as_posix()
+            if child.is_symlink() or panel_spec.has_symlink_component(
+                root, child_rel
+            ):
+                raise Refusal(
+                    f"cannot write {child_shown}: path is a symlink; "
+                    "refusing to write through it"
+                )
+            if child.is_dir():
+                stack.append(child)
+
+
+def guard_pack_output_paths(root):
+    _refuse_write_symlinks(root, Path("build"))
 
 
 def preflight_rules(root):
@@ -717,6 +813,65 @@ def run_unscripted_issue(root, issue, global_raw):
     return collect_blockers(issue, raws)
 
 
+PACK_STEP_SCRIPTS = (
+    ("EPUB build", "build_epub.py"),
+    ("EPUB access", "epub_access_check.py"),
+    ("reader build", "build_reader.py"),
+)
+PUBLISH_STEP_RE = re.compile(
+    r"^(?:issue-[0-9]+ )?(?P<label>issue ready|print order and spreads|"
+    r"PDF build and PDF check|print handoff|EPUB build|EPUB access|"
+    r"reader build): (?P<state>PASS|FAIL: (?P<reason>.*))$"
+)
+
+
+def publish_step_blockers(issue, result, cause_script):
+    lines = [
+        line.strip()
+        for line in result.stdout.splitlines()
+        if line.strip()
+    ]
+    raws = []
+    seen = {}
+    for line in lines:
+        match = PUBLISH_STEP_RE.match(line)
+        if not match:
+            continue
+        label = match.group("label")
+        if label not in dict(PACK_STEP_SCRIPTS):
+            continue
+        if match.group("state") == "PASS":
+            seen[label] = True
+            continue
+        seen[label] = False
+        script = dict(PACK_STEP_SCRIPTS)[label]
+        reason = plain_text(match.group("reason") or "step failed")
+        raws.append(f"Error: scripts/{script} failed: {reason}")
+    for line in lines:
+        if line.startswith("Error:"):
+            raws.append(line)
+        elif ": FAIL: " in line and not PUBLISH_STEP_RE.match(line):
+            raws.append(f"Error: {line}")
+        elif line.startswith("FAIL:"):
+            raws.append(f"Error: {line}")
+    failed_seen = any(value is False for value in seen.values())
+    failed_script = next(
+        (
+            script
+            for label, script in PACK_STEP_SCRIPTS
+            if seen.get(label) is False
+        ),
+        cause_script,
+    )
+    for label, script in PACK_STEP_SCRIPTS:
+        if label not in seen:
+            raws.append(
+                f"Error: scripts/{script} was skipped because "
+                f"scripts/{failed_script} failed"
+            )
+    return raws, seen, failed_seen
+
+
 def run_issue_checks(root, issue, global_raw):
     script_rel = Path("script") / issue / "script.md"
     if not (root / script_rel).is_file():
@@ -760,6 +915,25 @@ def run_issue_checks(root, issue, global_raw):
         for line in output_lines(print_result, ("Warning:",)):
             if f"pages/{issue}/" in line and print_result.returncode != 0:
                 raws.append(line)
+    if not (root / "pages" / issue).is_dir():
+        for skipped in (
+            "build_pdf.py",
+            "pdf_check.py",
+            "print_handoff.py",
+            "handoff_check.py",
+            "publish_check.py",
+            "publish_pack.py",
+        ):
+            raws.append(
+                f"Error: scripts/{skipped} was skipped because "
+                f"pages/{issue} is missing"
+            )
+        for label, script in PACK_STEP_SCRIPTS:
+            raws.append(
+                f"Error: scripts/{script} was skipped because "
+                f"pages/{issue} is missing"
+            )
+        return collect_blockers(issue, raws)
     pdf_result = run_tool(root, "build_pdf.py", ["--issue", issue])
     pdf_ok = pdf_result is not None and pdf_result.returncode == 0
     if pdf_result is None:
@@ -823,14 +997,68 @@ def run_issue_checks(root, issue, global_raw):
             "Error: scripts/handoff_check.py was skipped because "
             "scripts/print_handoff.py failed"
         )
-    publish_result = run_tool(root, "publish_check.py", [issue])
-    if publish_result is None:
-        raws.append("Error: scripts/publish_check.py did not finish")
+    core_failed = bool(collect_blockers(issue, raws))
+    ready_line = f"PUBLISH: {issue} ready to ship (print pack, EPUB, reader)"
+    if core_failed:
+        publish_result = run_tool(root, "publish_check.py", [issue])
+        if publish_result is None:
+            raws.append("Error: scripts/publish_check.py did not finish")
+            for label, script in PACK_STEP_SCRIPTS:
+                raws.append(
+                    f"Error: scripts/{script} was skipped because "
+                    "scripts/publish_check.py failed"
+                )
+        else:
+            publish_lines = publish_result.stdout.splitlines()
+            publish_errors = [
+                line.strip()
+                for line in publish_lines
+                if line.strip()
+                and (
+                    ": FAIL: " in line
+                    or line.strip().startswith("Error:")
+                    or line.strip().startswith("FAIL:")
+                    or (
+                        line.strip().startswith("PUBLISH:")
+                        and "not ready" in line
+                    )
+                )
+            ]
+            raws.extend(publish_errors)
+            step_raws, _seen, failed_seen = publish_step_blockers(
+                issue, publish_result, "publish_check.py"
+            )
+            raws.extend(step_raws)
+            if publish_result.returncode != 0:
+                if not publish_errors and not failed_seen:
+                    raws.append(
+                        f"Error: scripts/publish_check.py exited "
+                        f"{publish_result.returncode}"
+                    )
+            elif not any(
+                line.strip() == ready_line for line in publish_lines
+            ):
+                raws.append(
+                    "Error: scripts/publish_check.py did not report ready"
+                )
+        raws.append(
+            "Error: scripts/publish_pack.py was skipped because "
+            "scripts/publish_check.py failed"
+        )
+        return collect_blockers(issue, raws)
+    pack_result = run_tool(root, "publish_pack.py", [issue])
+    if pack_result is None:
+        raws.append("Error: scripts/publish_pack.py did not finish")
+        for label, script in PACK_STEP_SCRIPTS:
+            raws.append(
+                f"Error: scripts/{script} was skipped because "
+                "scripts/publish_pack.py failed"
+            )
     else:
-        publish_lines = publish_result.stdout.splitlines()
-        publish_errors = [
+        pack_lines = pack_result.stdout.splitlines()
+        pack_errors = [
             line.strip()
-            for line in publish_lines
+            for line in pack_lines
             if line.strip()
             and (
                 ": FAIL: " in line
@@ -842,20 +1070,36 @@ def run_issue_checks(root, issue, global_raw):
                 )
             )
         ]
-        raws.extend(publish_errors)
-        ready_line = (
-            f"PUBLISH: {issue} ready to ship (print pack, EPUB, reader)"
+        raws.extend(pack_errors)
+        pack_step_raws, _pack_seen, pack_failed = publish_step_blockers(
+            issue, pack_result, "publish_pack.py"
         )
-        if publish_result.returncode != 0 and not publish_errors:
+        raws.extend(pack_step_raws)
+        pack_marker = f"PACK: build/publish/{issue} written "
+        marker_ok = any(
+            line.strip().startswith(pack_marker) for line in pack_lines
+        )
+        pack_dir = root / "build" / "publish" / issue
+        note = pack_dir / "ship-note.txt"
+        if pack_result.returncode != 0:
+            if not pack_errors and not pack_failed:
+                raws.append(
+                    f"Error: scripts/publish_pack.py exited "
+                    f"{pack_result.returncode}"
+                )
+        elif not marker_ok or not pack_dir.is_dir():
             raws.append(
-                f"Error: scripts/publish_check.py exited "
-                f"{publish_result.returncode}"
+                f"Error: scripts/publish_pack.py did not write "
+                f"build/publish/{issue}"
             )
-        elif publish_result.returncode == 0 and not any(
-            line.strip() == ready_line for line in publish_lines
-        ):
+        elif note.is_symlink() or not note.is_file():
             raws.append(
-                "Error: scripts/publish_check.py did not report ready"
+                f"Error: scripts/publish_pack.py did not write "
+                f"build/publish/{issue}/ship-note.txt"
+            )
+        elif not any(line.strip() == ready_line for line in pack_lines):
+            raws.append(
+                "Error: scripts/publish_pack.py did not report ready"
             )
     return collect_blockers(issue, raws)
 
@@ -918,6 +1162,8 @@ def main(argv=None):
         clean_stale_temps(root, rel)
         try:
             preflight_rules(root)
+            guard_input_paths(root, issues)
+            guard_pack_output_paths(root)
             report = build_report(root, issues)
         except Refusal:
             remove_stale_report(root, rel)
