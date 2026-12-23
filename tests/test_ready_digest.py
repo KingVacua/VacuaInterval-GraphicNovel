@@ -189,20 +189,68 @@ class TestReadyDigest(unittest.TestCase):
 
     @staticmethod
     def run_digest(root, *args, archive=None, env_extra=None, timeout=120):
-        env = os.environ.copy()
-        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        import contextlib
+        import io
+        import runpy
+        import traceback
+
+        script = Path(root) / "scripts" / "ready_digest.py"
+        out = io.StringIO()
+        err = io.StringIO()
+        code = 0
+        old_cwd = os.getcwd()
+        old_argv = sys.argv
+        old_path = list(sys.path)
+        changes = {"PYTHONDONTWRITEBYTECODE": "1"}
         if archive is not None:
-            env["CANON_ARCHIVE_URL"] = archive.as_uri()
+            changes["CANON_ARCHIVE_URL"] = archive.as_uri()
         if env_extra:
-            env.update(env_extra)
-        return subprocess.run(
-            [sys.executable, str(root / "scripts" / "ready_digest.py"), *args],
-            cwd=root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=timeout,
+            changes.update(env_extra)
+        saved_env = {key: os.environ.get(key) for key in changes}
+        os.environ.update(changes)
+        try:
+            os.chdir(root)
+            sys.argv = [str(script), *args]
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                try:
+                    runpy.run_path(str(script), run_name="__main__")
+                except SystemExit as exc:
+                    if exc.code is None:
+                        code = 0
+                    elif isinstance(exc.code, int):
+                        code = exc.code
+                    else:
+                        code = 1
+                except BaseException:
+                    traceback.print_exc(file=err)
+                    code = 1
+        finally:
+            sys.argv = old_argv
+            sys.path[:] = old_path
+            try:
+                os.chdir(old_cwd)
+            except OSError:
+                pass
+            for key, value in saved_env.items():
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
+            for name, module in list(sys.modules.items()):
+                filename = getattr(module, "__file__", None)
+                if not filename:
+                    continue
+                try:
+                    parent = Path(filename).resolve().parent
+                except (OSError, RuntimeError):
+                    continue
+                if parent.name == "scripts":
+                    del sys.modules[name]
+        return subprocess.CompletedProcess(
+            [sys.executable, str(script), *args],
+            code,
+            out.getvalue(),
+            err.getvalue(),
         )
 
     @staticmethod

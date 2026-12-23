@@ -308,7 +308,7 @@ def write_output(root, output_path, content):
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             handle.write(content)
             handle.flush()
-            os.fsync(handle.fileno())
+            os.fdatasync(handle.fileno())
         os.chmod(tmp_name, mode)
         os.replace(tmp_name, output_path)
         tmp_name = None

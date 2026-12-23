@@ -408,7 +408,10 @@ test runtime audit: before and after two-core timings, the slowest tests and
 the in-process helper changes. See
 [docs/audits/test-runtime-3.md](docs/audits/test-runtime-3.md) for the helper
 timeout hardening audit: the gaps found, the shared nested deadline guard and
-the slow-helper checks.
+the slow-helper checks. See
+[docs/audits/test-runtime-4.md](docs/audits/test-runtime-4.md) for the B83
+two-core runtime audit: before and after timings, the hot spots fixed and the
+shared in-process test helpers.
 
 See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
 in `scripts/check_all.py` and the break it catches.
