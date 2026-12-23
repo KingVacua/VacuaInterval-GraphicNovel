@@ -265,6 +265,31 @@ class ShipStatusCase(unittest.TestCase):
         self.assertEqual(result.stdout.strip(), "OK: no issues to size")
         self.assertFalse((empty_repo / "build" / "art-sizes").exists())
 
+    def test_pages_without_script_are_reported(self):
+        shutil.rmtree(self.repo / "script" / "issue-01")
+        page = self.repo / "pages" / "issue-01" / "page-01.png"
+        page.write_bytes(HELPERS.trim_page_png())
+        notes = self.repo / "script" / "issue-02"
+        notes.mkdir()
+        (notes / "notes.txt").write_text("draft\n", encoding="utf-8")
+        result = self.run_tool("ship_status.py")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+        text = (self.repo / "build" / "ship-status.md").read_text(
+            encoding="utf-8"
+        )
+        lines = [line for line in text.splitlines() if line.strip()]
+        self.assertEqual(lines[0], "SHIP: issue-01 not ready")
+        self.assertIn("issue-01: script/issue-01/script.md is not found", lines)
+        self.assertIn(
+            "issue-01: page-01.png is 1988 x 3057 pixels; needs at least "
+            "2063 x 3132 pixels for 0.125 in bleed at 300 ppi",
+            lines,
+        )
+        self.assertIn("SHIP: issue-02 not ready", lines)
+        self.assertIn("issue-02: script/issue-02/script.md is not found", lines)
+        self.assertNotIn("SHIP: no issues", text)
+
     def test_bad_issue_name_refuses_plainly(self):
         cases = (
             ("../x", "Error: ../x: path is outside the repository"),
@@ -496,6 +521,9 @@ class ShipStatusCase(unittest.TestCase):
         report.write_text("SHIP: issue-01 ready\n", encoding="utf-8")
         art.write_text("# old art sizes\n", encoding="utf-8")
         shutil.rmtree(self.repo / "script" / "issue-01")
+        shutil.rmtree(self.repo / "pages" / "issue-01")
+        shutil.rmtree(self.repo / "panels" / "issue-01")
+        (self.repo / "lettering" / "issue-01.md").unlink()
         result = self.run_tool("ship_status.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(

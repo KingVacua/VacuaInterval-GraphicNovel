@@ -7,12 +7,15 @@ Usage:
   python scripts/ship_status.py --issue issue-01
   python scripts/ship_status.py --help
 
-For every issue this runs the existing checks: page plan, panel spec, page
-images and print sizes, spreads, PDF, print handoff and publish. It writes
-build/ship-status.md with one line per issue: "SHIP: issue-01 ready" or
-"SHIP: issue-01 not ready". Each blocker line starts with the issue name,
-names the exact file and gives the exact number needed. When the repository
-has no issues the report is one line: "SHIP: no issues".
+It covers the whole print pack: every issue folder under script/ and every
+issue page folder under pages/. For every issue this runs the existing checks:
+page plan, panel spec, page images and print sizes, spreads, PDF, print
+handoff and publish. A pages folder with no script.md is reported, and every
+page image in it is checked. It writes build/ship-status.md with one line per
+issue: "SHIP: issue-01 ready" or "SHIP: issue-01 not ready". Each blocker
+line starts with the issue name, names the exact file and gives the exact
+number needed. When the repository has no issues the report is one line:
+"SHIP: no issues".
 
 It writes only under build/, follows no symlinks and changes no book, gate,
 script, canon or art file.
@@ -476,43 +479,76 @@ def clean_stale_temps(root, rel):
             ) from None
 
 
-def discover_issue_names(root):
-    rel = Path("script")
+def _scan_issue_root(root, rel, kind):
+    shown = rel.as_posix()
     if panel_spec.has_symlink_component(root, rel):
         raise Refusal(
-            "script: path is a symlink; refusing to read outside the repo"
+            f"{shown}: path is a symlink; refusing to read outside the repo"
         )
-    script_dir = root / rel
-    if not script_dir.exists():
+    if not panel_spec.is_within(root, root / rel):
+        raise Refusal(f"{shown}: path is outside the repository")
+    folder = root / rel
+    if not folder.exists():
         return []
-    if not script_dir.is_dir():
-        raise Refusal("script/: not a folder")
+    if not folder.is_dir():
+        raise Refusal(f"{shown}/: not a folder")
+    if panel_spec.is_unreadable_dir(folder):
+        raise Refusal(
+            f"{shown}/: cannot read folder: permission denied"
+        )
     try:
-        entries = sorted(script_dir.iterdir(), key=lambda item: item.name)
+        entries = sorted(folder.iterdir(), key=lambda item: item.name)
     except OSError as exc:
         raise Refusal(
-            f"script/: cannot read folder: {exc.strerror or 'cannot read'}"
+            f"{shown}/: cannot read folder: "
+            f"{exc.strerror or 'cannot read'}"
         ) from None
     issues = []
     for entry in entries:
         if entry.name.startswith("."):
             continue
+        rel_entry = rel / entry.name
         if entry.is_symlink():
             raise Refusal(
-                f"script/{entry.name}: path is a symlink; refusing to read "
+                f"{rel_entry.as_posix()}: path is a symlink; refusing to read "
                 "outside the repo"
             )
         if not entry.is_dir():
             continue
-        script_rel = Path("script") / entry.name / "script.md"
-        if panel_spec.has_symlink_component(root, script_rel):
-            raise Refusal(
-                f"{script_rel.as_posix()}: path is a symlink; refusing to "
-                "read outside the repo"
+        if kind == "script":
+            script_rel = rel_entry / "script.md"
+            if panel_spec.has_symlink_component(root, script_rel):
+                raise Refusal(
+                    f"{script_rel.as_posix()}: path is a symlink; refusing to "
+                    "read outside the repo"
+                )
+            has_content = (root / script_rel).is_file()
+        else:
+            has_content = False
+        if not has_content:
+            try:
+                children = sorted(
+                    entry.iterdir(), key=lambda item: item.name
+                )
+            except OSError as exc:
+                raise Refusal(
+                    f"{rel_entry.as_posix()}: cannot read folder: "
+                    f"{exc.strerror or 'cannot read'}"
+                ) from None
+            has_content = any(
+                not child.name.startswith(".")
+                and child.name != ".gitkeep"
+                for child in children
             )
-        if (root / script_rel).is_file():
+        if has_content:
             issues.append(entry.name)
-    return sorted(issues, key=issue_sort_key)
+    return issues
+
+
+def discover_issue_names(root):
+    names = set(_scan_issue_root(root, Path("script"), "script"))
+    names.update(_scan_issue_root(root, Path("pages"), "pages"))
+    return sorted(names, key=issue_sort_key)
 
 
 def run_tool(root, script, args, timeout=180):
@@ -654,7 +690,37 @@ def collect_blockers(issue, raws):
     return blockers
 
 
+def run_unscripted_issue(root, issue, global_raw):
+    raws = []
+    for line in global_raw:
+        if not belongs_to_issue(issue, line):
+            continue
+        if "script.md" in line and (
+            "missing" in line or "not found" in line
+        ):
+            continue
+        raws.append(line)
+    raws.append(f"Error: script/{issue}/script.md is not found")
+    pages_rel = Path("pages") / issue
+    pages_path = root / pages_rel
+    if pages_path.is_dir() and not panel_spec.has_symlink_component(
+        root, pages_rel
+    ):
+        result = run_tool(root, "print_check.py", [pages_rel.as_posix()])
+        if result is None:
+            raws.append("Error: scripts/print_check.py did not finish")
+        else:
+            prefix = pages_rel.as_posix() + "/"
+            for line in output_lines(result, ("Error:", "Warning:")):
+                if prefix in line or line.startswith(f"Error: {pages_rel.as_posix()}:"):
+                    raws.append(line)
+    return collect_blockers(issue, raws)
+
+
 def run_issue_checks(root, issue, global_raw):
+    script_rel = Path("script") / issue / "script.md"
+    if not (root / script_rel).is_file():
+        return run_unscripted_issue(root, issue, global_raw)
     raws = [line for line in global_raw if belongs_to_issue(issue, line)]
     panel_result = run_tool(root, "panel_spec.py", ["--sheet", issue])
     panel_ok = panel_result is not None and panel_result.returncode == 0
