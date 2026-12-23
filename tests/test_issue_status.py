@@ -175,17 +175,66 @@ class TestIssueStatus(unittest.TestCase):
 
     @staticmethod
     def run_status(root, *args, env=None):
-        run_env = os.environ.copy()
-        run_env.pop("CANON_ARCHIVE_URL", None)
+        import contextlib
+        import io
+        import runpy
+        import traceback
+
+        out = io.StringIO()
+        err = io.StringIO()
+        code = 0
+        old_cwd = os.getcwd()
+        old_argv = sys.argv
+        old_path = list(sys.path)
+        saved_env = {"CANON_ARCHIVE_URL": os.environ.get("CANON_ARCHIVE_URL")}
+        os.environ.pop("CANON_ARCHIVE_URL", None)
         if env:
-            run_env.update(env)
-        return subprocess.run(
+            for key, value in env.items():
+                saved_env[key] = os.environ.get(key)
+                os.environ[key] = value
+        try:
+            os.chdir(root)
+            sys.argv = [str(STATUS), *args]
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                try:
+                    runpy.run_path(str(STATUS), run_name="__main__")
+                except SystemExit as exc:
+                    if exc.code is None:
+                        code = 0
+                    elif isinstance(exc.code, int):
+                        code = exc.code
+                    else:
+                        code = 1
+                except BaseException:
+                    traceback.print_exc(file=err)
+                    code = 1
+        finally:
+            sys.argv = old_argv
+            sys.path[:] = old_path
+            try:
+                os.chdir(old_cwd)
+            except OSError:
+                pass
+            for key, value in saved_env.items():
+                if value is None:
+                    os.environ.pop(key, None)
+                else:
+                    os.environ[key] = value
+            for name, module in list(sys.modules.items()):
+                filename = getattr(module, "__file__", None)
+                if not filename:
+                    continue
+                try:
+                    parent = Path(filename).resolve().parent
+                except (OSError, RuntimeError):
+                    continue
+                if parent.name == "scripts":
+                    del sys.modules[name]
+        return subprocess.CompletedProcess(
             [sys.executable, str(STATUS), *args],
-            cwd=root,
-            env=run_env,
-            capture_output=True,
-            text=True,
-            check=False,
+            code,
+            out.getvalue(),
+            err.getvalue(),
         )
 
     def assert_one_plain_error(self, result, needle):

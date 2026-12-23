@@ -34,7 +34,10 @@ class PublishHardeningCase(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(prefix="b78-test-")
         self.addCleanup(temp.cleanup)
-        self.base = Path(temp.name)
+        self.setup_workspace(Path(temp.name))
+
+    def setup_workspace(self, base):
+        self.base = base
         self.repo = self.base / "repo"
         self.make_repo(self.repo, with_issue=True)
         self.guard = self.base / "guard"
@@ -53,6 +56,31 @@ class PublishHardeningCase(unittest.TestCase):
                 "VacuaInterval-Canon-main/characters/fixture.md",
                 "# Fixture\n\nCanon ID: CHR-901\n",
             )
+
+    @classmethod
+    def prepared_workspace(cls, key, tool):
+        cache = cls.__dict__.get("_prepared_cache")
+        if cache is None:
+            cache = {}
+            cls._prepared_cache = cache
+        if key not in cache:
+            temp = tempfile.TemporaryDirectory(prefix="b78-class-")
+            cls.addClassCleanup(temp.cleanup)
+            case = cls("test_ready_and_empty_exit_codes_are_unchanged")
+            case.setup_workspace(Path(temp.name))
+            result = case.run_tool(tool, "issue-01")
+            cache[key] = (case, result)
+        return cache[key]
+
+    def use_prepared_pack(self):
+        case, result = self.prepared_workspace("pack", "publish_pack.py")
+        shutil.rmtree(self.repo)
+        shutil.copytree(case.repo, self.repo)
+        return result
+
+    def prepared_check_result(self):
+        _case, result = self.prepared_workspace("check", "publish_check.py")
+        return result
 
     def make_repo(self, repo, with_issue=True):
         repo.mkdir(parents=True)
@@ -311,7 +339,7 @@ class PublishHardeningCase(unittest.TestCase):
         )
 
     def test_stale_publish_folder_and_temps_are_replaced_cleanly(self):
-        result = self.run_tool("publish_pack.py", "issue-01")
+        result = self.use_prepared_pack()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         target = self.repo / "build" / "publish" / "issue-01"
         (target / "old-extra.txt").write_text("old\n", encoding="utf-8")
@@ -368,7 +396,7 @@ class PublishHardeningCase(unittest.TestCase):
             stale.chmod(0o755)
 
     def test_failed_run_keeps_earlier_good_folder_unchanged(self):
-        result = self.run_tool("publish_pack.py", "issue-01")
+        result = self.use_prepared_pack()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         target = self.repo / "build" / "publish" / "issue-01"
         before = {
@@ -565,7 +593,7 @@ class PublishHardeningCase(unittest.TestCase):
                 )
 
     def test_ready_and_empty_exit_codes_are_unchanged(self):
-        result = self.run_tool("publish_check.py", "issue-01")
+        result = self.prepared_check_result()
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
@@ -608,7 +636,7 @@ class PublishHardeningCase(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
         self.assertIn("network use is blocked", result.stdout)
-        result = self.run_tool("publish_check.py", "issue-01")
+        result = self.prepared_check_result()
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         self.assertNotIn("network use is blocked", text)

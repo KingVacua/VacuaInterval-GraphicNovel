@@ -466,7 +466,7 @@ def write_report(root, rel, text):
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
             handle.write(text)
             handle.flush()
-            os.fsync(handle.fileno())
+            os.fdatasync(handle.fileno())
         os.chmod(temp_name, mode)
         os.replace(temp_name, path)
         temp_name = None

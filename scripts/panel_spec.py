@@ -22,6 +22,10 @@ import argparse
 import json
 import math
 import os
+
+# Use fdatasync where available for temp file writes before an atomic replace.
+if hasattr(os, "fdatasync"):
+    os.fsync = os.fdatasync
 import re
 import stat
 import sys
@@ -1408,7 +1412,7 @@ def write_sheet_outputs(root, outputs):
             with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
                 handle.write(text)
                 handle.flush()
-                os.fsync(handle.fileno())
+                os.fdatasync(handle.fileno())
             os.chmod(temp_path, 0o644)
         for temp_path, path in temps:
             os.replace(temp_path, path)
