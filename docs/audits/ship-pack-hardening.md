@@ -95,7 +95,7 @@ symlinked page files, invalid and unreadable panel rules, a failed pack step
 with skipped dependent lines, a failed report swap from `main`, and a stale
 report that must be replaced rather than appended. The full two-core suite was
 run with `taskset -c 0,1 python3 -B -m unittest discover -s tests`. The last
-complete run before the final test-speed changes took 766.6 s for 705 tests.
+complete run before the final test-speed changes took 766.6 s.
 The final timed run exceeded the 700 s target in this environment and was
 stopped at 16 min, so the under-700 s target is not yet verified on this
 host.
