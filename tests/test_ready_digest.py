@@ -551,6 +551,7 @@ class TestReadyDigest(unittest.TestCase):
         self.assertEqual(text.count("Book readiness"), 1)
         self.assertIn("ISSUE_TITLE: Book readiness", text)
         self.assertIn("workflow_dispatch:", text)
+        self.assertIn("group: ready-digest-${{ github.ref }}-${{ github.sha }}", text)
         crons = re.findall(
             r"(?m)^\s*-\s*cron:\s*[\"']?([^\"'\n]+)[\"']?\s*$", text
         )

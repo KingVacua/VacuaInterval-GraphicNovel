@@ -65,9 +65,10 @@ demand with `workflow_dispatch`. It uses the built-in `GITHUB_TOKEN` with
 needs no new secret. The weekly minute is odd so it does not pile onto other
 jobs.
 
-The existing `concurrency:` group (`canon-drift`, `cancel-in-progress: false`)
-serializes runs, so a manual run waits for a scheduled run instead of running
-at the same time. The issue path is also guarded for a second runner that
+The `concurrency:` group (`canon-drift-${{ github.ref }}-${{ github.sha }}`,
+`cancel-in-progress: false`) serializes runs for the same ref and commit, so a
+manual run waits for a scheduled run instead of running at the same time. Two
+different commits do not share one queue. The issue path is also guarded for a second runner that
 reaches it after the first. An issue opened by the watch has a plain
 `Canon drift watch managed issue` marker line and a `Last handled:` UTC
 timestamp. If a managed issue was handled in the last 15 minutes, a second run

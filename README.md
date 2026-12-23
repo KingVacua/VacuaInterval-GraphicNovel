@@ -292,7 +292,9 @@ and on demand. It uses the built-in token only, opens or updates one issue
 titled `Book readiness` with the label `report`, and closes that issue when
 every issue is ready. It searches by title first and updates the same issue
 in place, including a closed one, so it never opens a second issue. The table and the issue also show each issue's page count as found/expected and canon as `ok` or the missing baseline name. See
-[docs/audits/ready-digest.md](docs/audits/ready-digest.md).
+[docs/audits/ready-digest.md](docs/audits/ready-digest.md). The cause and
+prevention rule for scheduled workflow concurrency groups are in
+[docs/audits/scheduled-concurrency.md](docs/audits/scheduled-concurrency.md).
 
 ## What the check does, and does not do
 
