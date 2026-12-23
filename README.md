@@ -378,6 +378,7 @@ is in [docs/audits/ship-hardening.md](docs/audits/ship-hardening.md); it lists
 the refusal lines and the attack cases. The whole print pack coverage extension,
 including page folders without a script, is in
 [docs/audits/ship-extend.md](docs/audits/ship-extend.md).
+Pack report hardening audit: [docs/audits/ship-pack-hardening.md](docs/audits/ship-pack-hardening.md).
 
 `scripts/roles_check.py` reads `roles.json` and checks that the person who made a
 change may change each touched area:

@@ -193,6 +193,9 @@ class ShipStatusCase(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertEqual(report, "SHIP: issue-01 ready\n")
+        self.assertTrue(
+            (self.repo / "build" / "publish" / "issue-01" / "ship-note.txt").is_file()
+        )
         self.assertNotIn("network use is blocked", result.stdout)
         result = self.run_tool("art_sizes.py", "issue-01")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -648,6 +651,43 @@ class ShipStatusCase(unittest.TestCase):
                     lines[0],
                 )
                 self.assertNotIn("Traceback", result.stdout)
+        os.chmod(rules_path, 0o644)
+
+        panel_path.write_text("{ not json\n", encoding="utf-8")
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script, panel_malformed=True):
+                result = self.run_tool(script, "issue-01")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                lines = [
+                    line
+                    for line in result.stdout.splitlines()
+                    if line.strip()
+                ]
+                self.assertEqual(len(lines), 1, result.stdout)
+                self.assertIn(
+                    "Error: spec/panel_rules.json: invalid JSON:", lines[0]
+                )
+                self.assertNotIn("Traceback", result.stdout)
+        panel_path.write_text(panel_original, encoding="utf-8")
+        os.chmod(panel_path, 0)
+        self.addCleanup(lambda: os.chmod(panel_path, 0o644))
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script, panel_unreadable=True):
+                result = self.run_tool(script, "issue-01")
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+                lines = [
+                    line
+                    for line in result.stdout.splitlines()
+                    if line.strip()
+                ]
+                self.assertEqual(len(lines), 1, result.stdout)
+                self.assertIn(
+                    "Error: spec/panel_rules.json: cannot read: permission denied",
+                    lines[0],
+                )
+                self.assertNotIn("Traceback", result.stdout)
 
     def test_missing_helper_script_refuses_plainly(self):
         helper = self.repo / "scripts" / "print_check.py"
@@ -662,6 +702,7 @@ class ShipStatusCase(unittest.TestCase):
                     )
         finally:
             helper.write_bytes(saved)
+            helper.chmod(0o755)
 
         helper = self.repo / "scripts" / "page_plan_check.py"
         saved = helper.read_bytes()
@@ -676,6 +717,19 @@ class ShipStatusCase(unittest.TestCase):
                     )
         finally:
             helper.write_bytes(saved)
+            helper.chmod(0o755)
+
+        helper = self.repo / "scripts" / "publish_pack.py"
+        saved = helper.read_bytes()
+        helper.unlink()
+        try:
+            result = self.run_tool("ship_status.py", "issue-01")
+            self.assert_one_error_line(
+                result, "Error: scripts/publish_pack.py is not found"
+            )
+        finally:
+            helper.write_bytes(saved)
+            helper.chmod(0o755)
 
     def test_full_or_failed_write_cleans_temp_and_keeps_old_report(self):
         build = self.repo / "build"
@@ -708,6 +762,21 @@ class ShipStatusCase(unittest.TestCase):
                     ship.write_text_atomic(
                         self.repo, Path("build") / "ship-status.md", "new\n"
                     )
+            with mock.patch.object(
+                ship, "build_report", return_value="new\n"
+            ), mock.patch(
+                "os.replace",
+                side_effect=OSError(errno.ENOSPC, "No space left on device"),
+            ):
+                captured = io.StringIO()
+                with contextlib.redirect_stdout(captured):
+                    rc = ship.main(["issue-01"])
+            self.assertEqual(rc, 1)
+            self.assertEqual(
+                captured.getvalue().strip(),
+                "Error: cannot write build/ship-status.md: "
+                "No space left on device",
+            )
         finally:
             os.chdir(old)
         self.assertEqual(
@@ -819,6 +888,164 @@ class ShipStatusCase(unittest.TestCase):
             report,
         )
         self.assertNotIn("2063 x 3132 pixels for 0.125", report)
+
+    def test_non_executable_helper_refuses_plainly(self):
+        helper = self.repo / "scripts" / "print_check.py"
+        helper.chmod(0o644)
+        self.addCleanup(lambda: helper.chmod(0o755))
+        for script in ("ship_status.py", "art_sizes.py"):
+            with self.subTest(script=script):
+                result = self.run_tool(script, "issue-01")
+                self.assert_one_error_line(
+                    result, "Error: scripts/print_check.py is not executable"
+                )
+
+    def test_symlinked_pack_and_input_paths_refuse_plainly(self):
+        outside = self.base / "outside-pack"
+        outside.mkdir()
+        outside_pages = self.base / "outside-pages"
+        outside_pages.mkdir()
+        marker = outside / "keep.txt"
+        marker.write_text("keep\n", encoding="utf-8")
+
+        build = self.repo / "build"
+        build.mkdir()
+        publish = build / "publish"
+        publish.symlink_to(outside, target_is_directory=True)
+        result = self.run_tool("ship_status.py", "issue-01")
+        self.assert_one_error_line(
+            result,
+            "Error: cannot write build/publish: path is a symlink; "
+            "refusing to write through it",
+        )
+        publish.unlink()
+
+        issue_pack = publish / "issue-01"
+        issue_pack.mkdir(parents=True)
+        note = issue_pack / "ship-note.txt"
+        note.symlink_to(outside / "ship-note.txt")
+        result = self.run_tool("ship_status.py", "issue-01")
+        self.assert_one_error_line(
+            result,
+            "Error: cannot write build/publish/issue-01/ship-note.txt: "
+            "path is a symlink; refusing to write through it",
+        )
+        self.assertFalse((outside / "ship-note.txt").exists())
+        self.assertEqual(
+            sorted(path.name for path in outside.iterdir()), ["keep.txt"]
+        )
+
+        page = self.repo / "pages" / "issue-01" / "page-01.png"
+        saved_page = page.read_bytes()
+        page.unlink()
+        page.symlink_to(outside_pages / "page-01.png")
+        try:
+            result = self.run_tool("ship_status.py", "issue-01")
+            self.assert_one_error_line(
+                result,
+                "Error: pages/issue-01/page-01.png: path is a symlink; "
+                "refusing to read outside the repo",
+            )
+        finally:
+            page.unlink()
+            page.write_bytes(saved_page)
+
+    def test_publish_pack_failure_reports_each_skipped_pack_step(self):
+        pack = self.repo / "scripts" / "publish_pack.py"
+        saved = pack.read_bytes()
+        pack.write_text("import sys\nsys.exit(1)\n", encoding="utf-8")
+        try:
+            result = self.run_tool("ship_status.py", "issue-01")
+            self.assertEqual(
+                result.returncode, 0, result.stdout + result.stderr
+            )
+            text = (self.repo / "build" / "ship-status.md").read_text(
+                encoding="utf-8"
+            )
+            lines = [line for line in text.splitlines() if line.strip()]
+            self.assertEqual(lines[0], "SHIP: issue-01 not ready")
+            self.assertNotIn("SHIP: issue-01 ready", text)
+            self.assertIn(
+                "issue-01: scripts/publish_pack.py exited 1", lines
+            )
+            self.assertIn(
+                "issue-01: scripts/build_epub.py was skipped because "
+                "scripts/publish_pack.py failed",
+                lines,
+            )
+            self.assertIn(
+                "issue-01: scripts/epub_access_check.py was skipped because "
+                "scripts/publish_pack.py failed",
+                lines,
+            )
+            self.assertIn(
+                "issue-01: scripts/build_reader.py was skipped because "
+                "scripts/publish_pack.py failed",
+                lines,
+            )
+        finally:
+            pack.write_bytes(saved)
+            pack.chmod(0o755)
+
+    def test_failed_pack_step_names_script_and_skips_dependents(self):
+        pack = self.repo / "scripts" / "publish_pack.py"
+        saved = pack.read_bytes()
+        pack.write_text(
+            "import sys\n"
+            "print('EPUB build: FAIL: build_epub failed')\n"
+            "print('PUBLISH: issue-01 not ready: build_epub failed')\n"
+            "sys.exit(1)\n",
+            encoding="utf-8",
+        )
+        try:
+            result = self.run_tool("ship_status.py", "issue-01")
+            self.assertEqual(
+                result.returncode, 0, result.stdout + result.stderr
+            )
+            text = (self.repo / "build" / "ship-status.md").read_text(
+                encoding="utf-8"
+            )
+            lines = [line for line in text.splitlines() if line.strip()]
+            self.assertEqual(lines[0], "SHIP: issue-01 not ready")
+            self.assertNotIn("SHIP: issue-01 ready", text)
+            self.assertTrue(
+                any(
+                    line.startswith("issue-01: scripts/build_epub.py failed:")
+                    for line in lines
+                ),
+                text,
+            )
+            self.assertIn(
+                "issue-01: scripts/epub_access_check.py was skipped "
+                "because scripts/build_epub.py failed",
+                lines,
+            )
+            self.assertIn(
+                "issue-01: scripts/build_reader.py was skipped because "
+                "scripts/build_epub.py failed",
+                lines,
+            )
+        finally:
+            pack.write_bytes(saved)
+            pack.chmod(0o755)
+
+    def test_stale_report_is_replaced_not_appended(self):
+        empty_repo = self.base / "stale-empty"
+        self.make_repo(empty_repo, with_issue=False)
+        build = empty_repo / "build"
+        build.mkdir()
+        report = build / "ship-status.md"
+        report.write_text(
+            "SHIP: issue-01 ready\nold blocker line\n", encoding="utf-8"
+        )
+        result = self.run_tool("ship_status.py", repo=empty_repo)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            report.read_text(encoding="utf-8"), "SHIP: no issues\n"
+        )
+        self.assertNotIn("old blocker line", report.read_text(encoding="utf-8"))
+        self.assertEqual([path.name for path in build.glob("*.tmp")], [])
+        self.assertFalse((build / "publish").exists())
 
     def test_wired_into_existing_15_checks(self):
         spec = importlib.util.spec_from_file_location(
