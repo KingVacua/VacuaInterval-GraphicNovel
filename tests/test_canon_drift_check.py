@@ -935,7 +935,7 @@ class TestCanonDriftCheck(DriftFixture):
         workflow = (
             REPO / ".github" / "workflows" / "canon-drift.yml"
         ).read_text(encoding="utf-8")
-        self.assertIn("group: canon-drift", workflow)
+        self.assertIn("group: canon-drift-${{ github.ref }}-${{ github.sha }}", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
         self.assertIn("timeout-minutes: 10", workflow)
         self.assertIn("--issue-action drift.txt", workflow)

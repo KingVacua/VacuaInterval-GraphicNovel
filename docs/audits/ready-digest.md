@@ -109,6 +109,10 @@ cron `52 9 * * 1` and also supports `workflow_dispatch`. It runs
 built-in token `${{ github.token }}` to open or update one issue titled
 `Book readiness` with the label `report`.
 
+Its workflow-level `concurrency:` group is
+`ready-digest-${{ github.ref }}-${{ github.sha }}` with
+`cancel-in-progress: false`, so two different commits do not share one queue.
+
 The workflow-level permission is `contents: read` only. The job adds
 `issues: write` beside `contents: read`, so the write scope sits on the job and
 not on the workflow. Before creating anything, the workflow searches all
