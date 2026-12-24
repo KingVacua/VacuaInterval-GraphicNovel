@@ -76,6 +76,8 @@ A clean repo prints `ok (0 files checked, 0 pointers found, 0 types not covered)
 and exits 0. The check runs inside the existing print check and book rehearsal,
 so the gate stays at 15 checks. See [docs/audits/lfs-check.md](docs/audits/lfs-check.md).
 
+Every book tool writes through one shared helper; see [docs/audits/write-safety.md](docs/audits/write-safety.md).
+
 ## Continuity check for names
 
 Run `python scripts/continuity_check.py` to read every

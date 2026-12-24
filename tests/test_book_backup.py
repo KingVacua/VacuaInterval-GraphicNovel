@@ -863,6 +863,7 @@ class TestBookBackup(unittest.TestCase):
                 "book_backup.py",
                 "book_restore.py",
                 "backup_roundtrip_check.py",
+                "safe_write.py",
             ):
                 shutil.copy2(REPO / "scripts" / name, repo / "scripts" / name)
             shutil.copy2(REPO / "roles.json", repo / "roles.json")

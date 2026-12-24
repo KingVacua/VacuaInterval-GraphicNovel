@@ -37,6 +37,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import page_proof  # noqa: E402
+import safe_write  # noqa: E402
 import panel_spec  # noqa: E402
 
 DEFAULT_ISSUE = "01"
@@ -336,15 +337,11 @@ def write_sheet(root, rel, content):
             raise SheetError(
                 f"{rel.as_posix()}: cannot write sheet: permission denied"
             )
-    temp_name = None
+    staged = None
     try:
-        fd, temp_name = tempfile.mkstemp(
-            prefix=".sheet.svg.", suffix=".tmp", dir=str(out_dir)
+        staged = safe_write.stage_text(
+            root, rel, content, newline="\n", preserve_mode=True
         )
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(content)
-            handle.flush()
-            os.fsync(handle.fileno())
         if panel_spec.has_symlink_component(root, rel) or out_path.is_symlink():
             raise SheetError(
                 f"{rel.as_posix()}: path is a symlink; refusing to write "
@@ -352,19 +349,19 @@ def write_sheet(root, rel, content):
             )
         if out_path.exists() and not out_path.is_file():
             raise SheetError(f"{rel.as_posix()}: not a regular file")
-        os.replace(temp_name, out_path)
-        temp_name = None
+        staged.commit()
+        staged = None
     except OSError as exc:
+        if staged is not None:
+            staged.discard()
         raise SheetError(
             f"{rel.as_posix()}: cannot write sheet: "
-            f"{exc.strerror or 'write failed'}"
+            f"{safe_write.legacy_reason(exc)}"
         ) from None
-    finally:
-        if temp_name is not None:
-            try:
-                os.unlink(temp_name)
-            except OSError:
-                pass
+    except BaseException:
+        if staged is not None:
+            staged.discard()
+        raise
 
 
 def build_sheet(root, raw_issue=DEFAULT_ISSUE):

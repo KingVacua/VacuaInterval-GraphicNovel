@@ -23,9 +23,6 @@ import json
 import math
 import os
 
-# Use fdatasync where available for temp file writes before an atomic replace.
-if hasattr(os, "fdatasync"):
-    os.fsync = os.fdatasync
 import re
 import stat
 import sys
@@ -39,6 +36,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import layout_sheet  # noqa: E402
+import safe_write  # noqa: E402
 
 PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
@@ -1400,32 +1398,24 @@ def write_sheet_outputs(root, outputs):
                 fail(f"cannot write {shown}: {exc.strerror or 'cannot stat'}")
             if (mode & 0o222) == 0:
                 fail(f"cannot write {shown}: folder is read-only")
-    temps = []
+    staged = []
     try:
         for path, text in outputs:
             path.parent.mkdir(parents=True, exist_ok=True)
-            fd, temp_name = tempfile.mkstemp(
-                prefix=f".{path.name}.", suffix=".tmp", dir=path.parent
+            item = safe_write.stage_text(
+                root, path, text, newline="\n", mode=0o644, preserve_mode=False
             )
-            temp_path = Path(temp_name)
-            temps.append((temp_path, path))
-            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-                handle.write(text)
-                handle.flush()
-                os.fdatasync(handle.fileno())
-            os.chmod(temp_path, 0o644)
-        for temp_path, path in temps:
-            os.replace(temp_path, path)
-        temps = []
+            staged.append((item, path))
+        for index, (item, _path) in enumerate(staged):
+            item.commit()
+            staged[index] = (None, _path)
     except OSError as exc:
-        for temp_path, _ in temps:
-            try:
-                temp_path.unlink()
-            except OSError:
-                pass
+        for item, _path in staged:
+            if item is not None:
+                item.discard()
         fail(
             "build/spec: cannot write layout sheet: "
-            f"{exc.strerror or 'write failed'}"
+            f"{safe_write.reason_of(exc)}"
         )
 
 

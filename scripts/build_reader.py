@@ -27,6 +27,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import safe_write  # noqa: E402
 from panel_spec import (  # noqa: E402
     has_symlink_component,
     is_unreadable_dir,
@@ -800,23 +801,9 @@ def write_output(root, output_path, data):
             raise PermissionError("folder is read-only")
     else:
         parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(
-        prefix=f".{output_path.name}.", suffix=".tmp", dir=str(parent)
+    safe_write.write_bytes(
+        root, output_path, data, mode=mode, preserve_mode=False
     )
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(data)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.chmod(tmp_name, mode)
-        os.replace(tmp_name, output_path)
-        tmp_name = None
-    finally:
-        if tmp_name is not None:
-            try:
-                os.unlink(tmp_name)
-            except OSError:
-                pass
 
 
 def main():

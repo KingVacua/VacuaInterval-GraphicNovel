@@ -198,6 +198,7 @@ class TestRuntimeTimeoutGuard(unittest.TestCase):
             "doc_truth_check.py",
             "panel_spec.py",
             "layout_sheet.py",
+            "safe_write.py",
             "timeout_guard.py",
         ):
             shutil.copy2(SCRIPTS / name, root / "scripts" / name)
@@ -343,7 +344,7 @@ class TestRuntimeTimeoutGuard(unittest.TestCase):
     def test_issue_ready_slow_checker_ends_as_unknown_in_budget(self):
         root = self.make_dir() / "issuerepo"
         (root / "scripts").mkdir(parents=True)
-        for name in ("issue_ready.py", "timeout_guard.py"):
+        for name in ("issue_ready.py", "safe_write.py", "timeout_guard.py"):
             shutil.copy2(SCRIPTS / name, root / "scripts" / name)
         (root / "scripts" / "issue_script_check.py").write_text(
             SLOW_HELPER, encoding="utf-8"

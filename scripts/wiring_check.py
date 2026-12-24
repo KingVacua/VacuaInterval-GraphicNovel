@@ -41,6 +41,8 @@ NON_CHECK_SCRIPTS = {
     "ready_digest.py",
     "lfs_check.py",
     "timeout_guard.py",
+    "safe_write.py",
+    "check_write_safety.py",
 }
 PATH_REF_RE = re.compile(r"(?:scripts|tests)/[A-Za-z0-9_./-]+\.py")
 MAX_SCRIPT_BYTES = panel_spec.MAX_TEXT_BYTES

@@ -33,6 +33,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import page_plan_check  # noqa: E402
 import panel_spec  # noqa: E402
 import print_check  # noqa: E402
+import safe_write  # noqa: E402
 import spread_check  # noqa: E402
 
 PDF_POINTS_PER_INCH = 72.0
@@ -797,43 +798,27 @@ def write_pdfs_atomic(root, jobs):
                     )
                 mode = stat.S_IMODE(target.stat().st_mode)
             try:
-                fd, tmp_name = tempfile.mkstemp(
-                    prefix=f".{rel.name}.",
-                    suffix=".tmp",
-                    dir=str(parent),
+                item = safe_write.stage_bytes(
+                    root, rel, data, mode=mode, preserve_mode=False
                 )
             except OSError as exc:
-                reason = exc.strerror or str(exc) or "cannot write"
+                reason = safe_write.reason_of(exc)
                 raise PdfBuildError(
                     f"cannot write {rel.as_posix()}: {reason}"
                 ) from None
-            staged.append((rel, tmp_name))
+            staged.append((rel, item))
+        for rel, item in list(staged):
             try:
-                with os.fdopen(fd, "wb") as handle:
-                    handle.write(data)
-                    handle.flush()
-                    os.fsync(handle.fileno())
-                os.chmod(tmp_name, mode)
+                item.commit()
             except OSError as exc:
-                reason = exc.strerror or str(exc) or "cannot write"
+                reason = safe_write.reason_of(exc)
                 raise PdfBuildError(
                     f"cannot write {rel.as_posix()}: {reason}"
                 ) from None
-        for rel, tmp_name in list(staged):
-            try:
-                os.replace(tmp_name, root / rel)
-            except OSError as exc:
-                reason = exc.strerror or str(exc) or "cannot write"
-                raise PdfBuildError(
-                    f"cannot write {rel.as_posix()}: {reason}"
-                ) from None
-            staged.remove((rel, tmp_name))
+            staged.remove((rel, item))
     finally:
-        for _rel, tmp_name in staged:
-            try:
-                os.unlink(tmp_name)
-            except OSError:
-                pass
+        for _rel, item in staged:
+            item.discard()
         for directory in reversed(created):
             try:
                 directory.rmdir()

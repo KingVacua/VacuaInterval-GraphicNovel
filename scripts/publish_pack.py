@@ -28,6 +28,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 import panel_spec  # noqa: E402
 import publish_check  # noqa: E402
+import safe_write  # noqa: E402
 
 MAX_PACK_BYTES = 400 * 1024 * 1024
 PACK_DIR_REL = Path("build") / "publish"
@@ -303,11 +304,9 @@ def collect_pack_entries(root, issue):
 
 
 def _write_file_bytes(path, data):
-    with open(path, "wb") as handle:
-        handle.write(data)
-        handle.flush()
-        os.fsync(handle.fileno())
-    os.chmod(path, 0o644)
+    safe_write.write_bytes(
+        path.parent, path, data, mode=0o644, preserve_mode=False
+    )
 
 
 def _copy_file(source, destination, limit=None, shown=""):
@@ -320,23 +319,31 @@ def _copy_file(source, destination, limit=None, shown=""):
             f"{shown}: file is too large: {source_size} bytes; cap is "
             f"{format_byte_cap(limit)}"
         )
-    written = 0
-    with open(source, "rb") as reader, open(destination, "wb") as writer:
-        while True:
-            chunk = reader.read(1024 * 1024)
-            if not chunk:
-                break
-            written += len(chunk)
-            if limit is not None and written > limit:
-                raise PackError(
-                    f"{shown}: file is too large: more than "
-                    f"{format_byte_cap(limit)}; cap is "
-                    f"{format_byte_cap(limit)}"
-                )
-            writer.write(chunk)
-        writer.flush()
-        os.fsync(writer.fileno())
-    os.chmod(destination, 0o644)
+
+    def copy_into(temp_path):
+        written = 0
+        with open(source, "rb") as reader, open(temp_path, "wb") as writer:
+            while True:
+                chunk = reader.read(1024 * 1024)
+                if not chunk:
+                    break
+                written += len(chunk)
+                if limit is not None and written > limit:
+                    raise PackError(
+                        f"{shown}: file is too large: more than "
+                        f"{format_byte_cap(limit)}; cap is "
+                        f"{format_byte_cap(limit)}"
+                    )
+                writer.write(chunk)
+            writer.flush()
+
+    safe_write.write_with(
+        destination.parent,
+        destination,
+        copy_into,
+        mode=0o644,
+        preserve_mode=False,
+    )
 
 
 def pack_issue(root, issue, max_bytes=MAX_PACK_BYTES):

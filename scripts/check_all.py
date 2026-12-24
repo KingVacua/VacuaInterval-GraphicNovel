@@ -47,6 +47,7 @@ EXTRA_RULES = {
             "--break",
             "publish",
         ],
+        [sys.executable, "scripts/check_write_safety.py"],
     ],
 }
 

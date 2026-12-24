@@ -34,6 +34,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import safe_write  # noqa: E402
+
 REQUIRED_SCRIPTS = (
     "panel_spec.py",
     "publish_check.py",
@@ -373,36 +375,15 @@ def check_file(root, rel):
 def write_text_atomic(root, rel, text):
     check_file(root, rel)
     path = root / rel
-    parent = path.parent
-    temp_path = None
     try:
-        parent.mkdir(parents=True, exist_ok=True)
-        handle = tempfile.NamedTemporaryFile(
-            mode="w",
-            encoding="utf-8",
-            dir=parent,
-            prefix=f".{path.name}.",
-            suffix=".tmp",
-            delete=False,
+        path.parent.mkdir(parents=True, exist_ok=True)
+        safe_write.write_text(
+            root, rel, text, mode=0o644, preserve_mode=False
         )
-        temp_path = Path(handle.name)
-        try:
-            handle.write(text)
-        finally:
-            handle.close()
-        os.chmod(temp_path, 0o644)
-        os.replace(temp_path, path)
-        temp_path = None
     except OSError as exc:
         raise Refusal(
-            f"cannot write {rel.as_posix()}: {exc.strerror or 'write failed'}"
+            f"cannot write {rel.as_posix()}: {safe_write.reason_of(exc)}"
         ) from None
-    finally:
-        if temp_path is not None:
-            try:
-                temp_path.unlink()
-            except OSError:
-                pass
 
 
 def check_script_file(root, script_name):
