@@ -236,9 +236,9 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
         )
 
     def prepare_passing_issue(self):
-        result = self.run_script("scripts/new_issue.py", "1")
+        result = self.run_script("scripts/new_issue.py", "issue-01")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("Created script/issue-01/script.md", result.stdout)
+        self.assertIn("NEW ISSUE: issue-01 ready: 2 files written", result.stdout)
         script = self.repo / "script" / "issue-01" / "script.md"
         script.write_text(FAKE_SCRIPT, encoding="utf-8")
         panels = self.repo / "panels" / "issue-01"

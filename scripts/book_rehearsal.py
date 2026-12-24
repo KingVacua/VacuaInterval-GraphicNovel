@@ -373,6 +373,25 @@ def fill_fixture_script(generated):
     return text
 
 
+def fixture_template(generated):
+    """Return the old issue template with no pages or placeholder paragraph."""
+    out = []
+    skip_pages = False
+    for line in generated.splitlines():
+        if skip_pages:
+            if line.strip() == "## Continuity checks":
+                skip_pages = False
+                out.append(line)
+            continue
+        if line.startswith("## Page "):
+            skip_pages = True
+            continue
+        if line.strip() == "One paragraph.":
+            continue
+        out.append(line)
+    return "\n".join(out).strip() + "\n"
+
+
 def configured_step_timeout(env=None):
     source = os.environ if env is None else env
     raw = source.get(STEP_TIMEOUT_ENV, "").strip()
@@ -534,7 +553,7 @@ def build_fixture(root, env):
     print_rules = read_json_file(print_rules_path)
 
     code, output = run_child(
-        root, env, ["scripts/new_issue.py", "1"], timeout=60
+        root, env, ["scripts/new_issue.py", ISSUE], timeout=60
     )
     if code != 0:
         raise RehearsalError(
@@ -546,8 +565,11 @@ def build_fixture(root, env):
         raise RehearsalError(
             "script/issue-01/script.md was not created from the template"
         )
-    generated = script_path.read_text(encoding="utf-8")
-    script_path.write_text(fill_fixture_script(generated), encoding="utf-8")
+    template_path = root / "script" / "_ISSUE_TEMPLATE.md"
+    generated = template_path.read_text(encoding="utf-8")
+    script_path.write_text(
+        fill_fixture_script(fixture_template(generated)), encoding="utf-8"
+    )
 
     lettering_path = root / "lettering" / f"{ISSUE}.md"
     lettering_path.write_text(

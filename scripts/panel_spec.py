@@ -230,6 +230,30 @@ def _parse_id(digits, maximum):
     return value, None
 
 
+NEW_ISSUE_HEADINGS = (
+    "## Logline",
+    "## Pages",
+    "## Panel beats",
+    "## Lettering notes",
+    "## Continuity",
+)
+
+
+def is_new_issue_blank(text):
+    """Return True for the empty five-heading new-issue template only."""
+    if text.startswith("# Issue") or "## Logline" not in text:
+        return False
+    headings = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if not stripped.startswith("#"):
+            return False
+        headings.append(stripped)
+    return headings == list(NEW_ISSUE_HEADINGS)
+
+
 def validate_script_text(path, text, check_page_count=False):
     """Return plain messages for malformed script headings and spec fields."""
     shown = path.as_posix()
@@ -240,6 +264,8 @@ def validate_script_text(path, text, check_page_count=False):
             f"{shown}: script has too many lines ({len(lines)}; "
             f"max {MAX_SCRIPT_LINES})"
         ]
+    if is_new_issue_blank(text):
+        return []
     title_line = next(
         (line for line in lines if re.match(r"^#\s+Issue\b", line)),
         None,

@@ -12,6 +12,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from panel_spec import (  # noqa: E402
     has_symlink_component,
+    is_new_issue_blank,
     is_unreadable_dir,
     is_within,
     safe_read_text,
@@ -52,6 +53,8 @@ def check_script(issue, path):
     text, error = read_script(path)
     if error:
         return [error]
+    if is_new_issue_blank(text):
+        return []
     shown = Path(path).as_posix()
     for label, pattern in REQUIRED_SECTIONS:
         if not pattern.search(text):
