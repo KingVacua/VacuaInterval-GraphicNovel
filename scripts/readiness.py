@@ -1195,7 +1195,7 @@ def build_blockers(
         )
     if not issues:
         blockers.append(
-            "No issue exists: run `python scripts/new_issue.py 1`, then fill "
+            "No issue exists: run `python scripts/new_issue.py issue-01`, then fill "
             "`script/issue-01/script.md` with `## Page N` and `### Panel N` entries."
         )
     else:

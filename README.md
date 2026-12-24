@@ -29,8 +29,7 @@ See [docs/PANEL-ART-SPEC.md](docs/PANEL-ART-SPEC.md) for the panel image sizes, 
 3. Everything lands through pull requests approved by the owner.
 4. If a story beat changes canon, open the change in the Canon repo first and note it in CANON-CHANGELOG.md.
 
-Start a new issue with `python scripts/new_issue.py <number>` (for example `python scripts/new_issue.py 1`).
-It creates `script/issue-01/script.md` from `_ISSUE_TEMPLATE.md` with empty fields and no pages yet.
+Start a new issue with `python scripts/new_issue.py issue-02`; it creates `script/issue-02/script.md` and `lettering/issue-02.md` through the shared safe writer, with empty writing sections and a commented lettering example. See [docs/audits/new-issue.md](docs/audits/new-issue.md).
 
 ## Layout sheet for writing
 

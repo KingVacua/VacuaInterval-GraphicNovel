@@ -266,7 +266,7 @@ class TestIssueStatus(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("No issues found.", result.stdout)
         self.assertIn(
-            "Next: run python3 scripts/new_issue.py 1 to start issue 1.",
+            "Next: run python3 scripts/new_issue.py issue-01 to start issue 1.",
             result.stdout,
         )
         self.assertFalse((root / "build").exists())

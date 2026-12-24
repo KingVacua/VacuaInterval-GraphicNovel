@@ -535,7 +535,7 @@ def print_status(status):
 def print_listing(statuses):
     if not statuses:
         print("No issues found.")
-        print("Next: run python3 scripts/new_issue.py 1 to start issue 1.")
+        print("Next: run python3 scripts/new_issue.py issue-01 to start issue 1.")
         return
     print(f"Issues: {len(statuses)}")
     for status in statuses:

@@ -1,11 +1,34 @@
 #!/usr/bin/env python3
-"""Create script/issue-NN/script.md from the issue template."""
+"""Create the script and lettering files for one new issue."""
 import re
 import sys
 from pathlib import Path
 
+from safe_write import SafeWriteError, reason_of, write_text
+
 ROOT = Path(".")
 MAX_FOLDER_BYTES = 255
+ISSUE_RE = re.compile(r"^issue-[0-9]+$")
+SCRIPT_TEMPLATE = """## Logline
+
+## Pages
+
+## Panel beats
+
+## Lettering notes
+
+## Continuity
+"""
+LETTERING_TEMPLATE = """# Lettering: {issue}
+
+<!-- Example row commented out until the script has pages and panels:
+<!-- ## Page 1 -->
+<!-- ### Panel 1 -->
+<!-- - Balloons: Placeholder line. -->
+<!-- - Captions: Placeholder caption. -->
+<!-- - SFX: Placeholder sound. -->
+-->
+"""
 
 
 def fail(message):
@@ -13,89 +36,87 @@ def fail(message):
     sys.exit(1)
 
 
-def build_script(template_text, label):
-    """Keep the template header and sections, with no pages or panels yet."""
-    out = []
-    skip_pages = False
-    for line in template_text.splitlines():
-        if skip_pages:
-            if line.strip() == "## Continuity checks":
-                skip_pages = False
-                out.append(line)
-            continue
-        if line.startswith("## Page "):
-            skip_pages = True
-            continue
-        if line.startswith("# Issue"):
-            out.append(f"# Issue {label}: Title")
-            continue
-        if re.match(r"^(Status|Page count|Canon references|Game tie-in)\b", line):
-            out.append(line.split(":", 1)[0] + ":")
-            continue
-        if line.strip() == "One paragraph.":
-            continue
-        out.append(line)
-    text = "\n".join(out)
-    text = re.sub(r"\n{3,}", "\n\n", text).rstrip() + "\n"
-    return text
+def usage():
+    print("Usage: python scripts/new_issue.py <issue-name>")
+
+
+def _remove_created(script_rel, lettering_rel, created_dirs):
+    for rel in (lettering_rel, script_rel):
+        path = ROOT / rel
+        try:
+            if path.is_symlink() or path.is_file():
+                path.unlink()
+        except OSError:
+            pass
+    for folder in created_dirs:
+        try:
+            if folder.is_dir() and not any(folder.iterdir()):
+                folder.rmdir()
+        except OSError:
+            pass
 
 
 def main():
     args = sys.argv[1:]
     if args in (["-h"], ["--help"]):
-        print("Usage: python scripts/new_issue.py <issue-number>")
+        usage()
         return
-    if not args:
-        fail("missing issue number")
-    if len(args) > 1:
-        fail(f"unexpected argument {args[1]!r}")
-    raw = args[0]
-    if not re.fullmatch(r"\d+", raw):
-        fail(f"issue number {raw!r} is not a whole number")
-    if len(f"issue-{raw}".encode("utf-8")) > MAX_FOLDER_BYTES:
-        fail("issue number is too long for a folder name")
-    number = int(raw)
-    if number < 1:
-        fail(f"issue number {raw!r} must be a whole number of 1 or more")
+    if len(args) != 1:
+        fail("issue name must look like issue-01")
+    issue = args[0]
+    if (
+        "\x00" in issue
+        or ".." in issue
+        or "/" in issue
+        or "\\" in issue
+        or not ISSUE_RE.fullmatch(issue)
+        or len(issue.encode("utf-8")) > MAX_FOLDER_BYTES
+    ):
+        fail("issue name must look like issue-01")
 
-    label = f"{number:02d}"
-    script_dir = ROOT / "script"
-    if not script_dir.is_dir():
-        fail("script/ folder is missing")
-    template = script_dir / "_ISSUE_TEMPLATE.md"
-    if not template.is_file():
-        fail("script/_ISSUE_TEMPLATE.md is missing")
-    target = script_dir / f"issue-{label}"
-    if target.exists() or target.is_symlink():
-        fail(f"script/issue-{label} already exists; refusing to overwrite")
+    script_rel = Path("script") / issue / "script.md"
+    lettering_rel = Path("lettering") / f"{issue}.md"
+    issue_dir = ROOT / "script" / issue
+    lettering_path = ROOT / lettering_rel
+    if issue_dir.exists() or issue_dir.is_symlink():
+        fail(f"script/{issue} already exists; refusing to overwrite")
+    if lettering_path.exists() or lettering_path.is_symlink():
+        fail(f"lettering/{issue}.md already exists; refusing to overwrite")
 
+    created_dirs = []
+    for rel in (script_rel, lettering_rel):
+        current = (ROOT / rel).parent
+        while current != ROOT and not current.exists():
+            if current not in created_dirs:
+                created_dirs.append(current)
+            current = current.parent
+    created_dirs.sort(key=lambda folder: len(folder.parts), reverse=True)
+    current_rel = script_rel
     try:
-        content = build_script(template.read_text(encoding="utf-8"), label)
-    except (OSError, UnicodeDecodeError) as exc:
-        fail(f"cannot read script/_ISSUE_TEMPLATE.md: {exc}")
+        write_text(
+            ROOT,
+            script_rel,
+            SCRIPT_TEMPLATE,
+            mode=0o644,
+            preserve_mode=False,
+            create_parents=True,
+        )
+        current_rel = lettering_rel
+        write_text(
+            ROOT,
+            lettering_rel,
+            LETTERING_TEMPLATE.format(issue=issue),
+            mode=0o644,
+            preserve_mode=False,
+            create_parents=True,
+        )
+    except (SafeWriteError, OSError) as exc:
+        _remove_created(script_rel, lettering_rel, created_dirs)
+        fail(f"cannot write {current_rel.as_posix()}: {reason_of(exc)}")
 
-    try:
-        target.mkdir()
-    except FileExistsError:
-        fail(f"script/issue-{label} already exists; refusing to overwrite")
-    except OSError as exc:
-        fail(f"cannot create script/issue-{label}: {exc}")
-    script_file = target / "script.md"
-    try:
-        with script_file.open("x", encoding="utf-8") as handle:
-            handle.write(content)
-    except FileExistsError:
-        fail(f"{script_file} already exists; refusing to overwrite")
-    except OSError as exc:
-        try:
-            if script_file.is_file() or script_file.is_symlink():
-                script_file.unlink()
-            target.rmdir()
-        except OSError:
-            pass
-        fail(f"cannot write {script_file}: {exc}")
-
-    print(f"Created script/issue-{label}/script.md")
+    print(f"Created {script_rel.as_posix()}")
+    print(f"Created {lettering_rel.as_posix()}")
+    print(f"NEW ISSUE: {issue} ready: 2 files written")
 
 
 if __name__ == "__main__":
