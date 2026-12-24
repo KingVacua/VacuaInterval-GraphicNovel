@@ -156,6 +156,247 @@ class TestSafeWrite(unittest.TestCase):
         self.assertIn("WRITE SAFETY: ok", result.stdout)
         self.assertIn("ship_status.py: uses shared safe_write helper", result.stdout)
 
+    def test_symlink_parent_folder_and_bad_path_attacks(self):
+        out = self.root / "out"
+        out.mkdir()
+        real = self.base / "real"
+        real.mkdir()
+        (out / "linkdir").symlink_to(real, target_is_directory=True)
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "out/linkdir/a.txt", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/linkdir/a.txt: path is a symlink; "
+            "refusing to write through it",
+        )
+        self.assertFalse((real / "a.txt").exists())
+
+        (out / "sub").mkdir()
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "out/sub", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/sub: path is not a regular file",
+        )
+        self.assertTrue((out / "sub").is_dir())
+
+        (out / "dangle").symlink_to(self.root / "missing")
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "out/dangle", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/dangle: path is a symlink; "
+            "refusing to write through it",
+        )
+        self.assertTrue((out / "dangle").is_symlink())
+
+        notes = out / "notes"
+        notes.write_text("old\n", encoding="utf-8")
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "out/../out/notes", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/../out/notes: path contains '..'",
+        )
+        self.assertEqual(notes.read_text(encoding="utf-8"), "old\n")
+
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "out/../../escape", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/../../escape: "
+            "path is outside the repository",
+        )
+        self.assertFalse((self.base / "escape").exists())
+
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write <empty>: path is empty",
+        )
+
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_text(self.root, "out/bad\x00name.txt", "new\n")
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/bad\\0name.txt: path contains a null byte",
+        )
+        self.assert_no_temps(out)
+
+    def test_full_disk_and_halfway_copy_keep_old_file_and_clean_temp(self):
+        folder = self.root / "out"
+        folder.mkdir()
+        target = folder / "data.txt"
+        target.write_text("old\n", encoding="utf-8")
+        for label, patcher in (
+            (
+                "fsync",
+                mock.patch.object(
+                    safe_write.os,
+                    "fsync",
+                    side_effect=OSError(28, "No space left on device"),
+                ),
+            ),
+            (
+                "replace",
+                mock.patch.object(
+                    safe_write.os,
+                    "replace",
+                    side_effect=OSError(28, "No space left on device"),
+                ),
+            ),
+        ):
+            with self.subTest(label=label):
+                with patcher:
+                    with self.assertRaises(
+                        safe_write.SafeWriteError
+                    ) as caught:
+                        safe_write.write_text(
+                            self.root, "out/data.txt", "new\n"
+                        )
+                self.assertEqual(
+                    str(caught.exception),
+                    "cannot write out/data.txt: No space left on device",
+                )
+                self.assertEqual(
+                    target.read_text(encoding="utf-8"), "old\n"
+                )
+                self.assert_no_temps(folder)
+
+        def failing_copy(temp_path):
+            with open(temp_path, "wb") as handle:
+                handle.write(b"partial")
+            raise RuntimeError("copy failed")
+
+        with self.assertRaises(safe_write.SafeWriteError) as caught:
+            safe_write.write_with(self.root, "out/data.txt", failing_copy)
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/data.txt: copy failed",
+        )
+        self.assertEqual(target.read_text(encoding="utf-8"), "old\n")
+        self.assert_no_temps(folder)
+
+    def test_byte_cap_refused_before_write_and_second_writer_wins(self):
+        folder = self.root / "out"
+        folder.mkdir()
+        with mock.patch.object(
+            safe_write,
+            "_new_temp",
+            side_effect=AssertionError("temp was created"),
+        ):
+            with self.assertRaises(safe_write.SafeWriteError) as caught:
+                safe_write.write_bytes(
+                    self.root,
+                    "out/big.bin",
+                    b"0123456789",
+                    max_bytes=9,
+                )
+        self.assertEqual(
+            str(caught.exception),
+            "cannot write out/big.bin: file is too large: 10 bytes; "
+            "cap is 9 bytes",
+        )
+        self.assertFalse((folder / "big.bin").exists())
+        self.assert_no_temps(folder)
+
+        target = folder / "winner.txt"
+        safe_write.write_text(self.root, "out/winner.txt", "first\n")
+        safe_write.write_text(self.root, "out/winner.txt", "second\n")
+        self.assertEqual(target.read_text(encoding="utf-8"), "second\n")
+        self.assert_no_temps(folder)
+
+    def test_existing_temp_regular_file_folder_and_symlink_refused(self):
+        for label, reason in (
+            ("regular", "temp path already exists"),
+            ("folder", "temp path is not a regular file"),
+            ("symlink", "temp path is a symlink; refusing to write through it"),
+        ):
+            with self.subTest(label=label):
+                folder = self.root / label
+                folder.mkdir()
+                target = folder / "data.txt"
+                target.write_text("old\n", encoding="utf-8")
+                temp = folder / ".data.txt.tmp"
+                if label == "regular":
+                    temp.write_text("keep\n", encoding="utf-8")
+                elif label == "folder":
+                    temp.mkdir()
+                else:
+                    outside = self.base / "outside-target.txt"
+                    outside.write_text("outside\n", encoding="utf-8")
+                    temp.symlink_to(outside)
+                with self.assertRaises(safe_write.SafeWriteError) as caught:
+                    safe_write.write_text(
+                        self.root, f"{label}/data.txt", "new\n"
+                    )
+                self.assertEqual(
+                    str(caught.exception),
+                    f"cannot write {label}/data.txt: {reason}",
+                )
+                self.assertEqual(
+                    target.read_text(encoding="utf-8"), "old\n"
+                )
+                self.assertEqual(
+                    sorted(path.name for path in folder.iterdir()),
+                    [".data.txt.tmp", "data.txt"],
+                )
+                if label == "regular":
+                    self.assertEqual(
+                        temp.read_text(encoding="utf-8"), "keep\n"
+                    )
+                elif label == "folder":
+                    self.assertTrue(temp.is_dir())
+                else:
+                    self.assertTrue(temp.is_symlink())
+                    self.assertEqual(
+                        outside.read_text(encoding="utf-8"), "outside\n"
+                    )
+
+    def test_scanner_catches_fake_writer_using_open_or_replace(self):
+        cases = (
+            (
+                "open",
+                "def save(path):\n"
+                "    with open(path, 'w') as handle:\n"
+                "        handle.write('x')\n",
+            ),
+            (
+                "replace",
+                "import os\n"
+                "def save(temp, path):\n"
+                "    os.replace(temp, path)\n",
+            ),
+        )
+        for label, code in cases:
+            with self.subTest(label=label):
+                with tempfile.TemporaryDirectory() as temp:
+                    root = Path(temp)
+                    (root / "scripts").mkdir()
+                    (root / "scripts" / "book_summary.py").write_text(
+                        code, encoding="utf-8"
+                    )
+                    result = subprocess.run(
+                        [sys.executable, str(SCRIPTS / "check_write_safety.py")],
+                        cwd=root,
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(
+                        result.returncode, 1, result.stdout + result.stderr
+                    )
+                    self.assertEqual(result.stderr, "")
+                    self.assertIn(
+                        "book_summary.py: writes its own way", result.stdout
+                    )
+                    self.assertIn(
+                        "WRITE SAFETY: scripts still write their own way: "
+                        "book_summary.py",
+                        result.stdout,
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

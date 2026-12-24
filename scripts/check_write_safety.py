@@ -9,11 +9,14 @@ sys.dont_write_bytecode = True
 HELPER_RE = re.compile(
     r"(?m)^\s*(?:import\s+safe_write\b|from\s+safe_write\s+import\b)"
 )
+OPEN_WRITE_RE = re.compile(
+    r"(?<!\.)\bopen\s*\([^)\n]*,\s*(?:mode\s*=\s*)?[\"'][rbtu]*[wax+][rbtu+]*[\"']"
+)
 WRITER_RE = re.compile(
     r"\b(?:os\.replace|os\.rename|tempfile\.NamedTemporaryFile|"
     r"tempfile\.mkstemp|os\.fsync|os\.fdatasync)\b"
 )
-SKIP = {"safe_write.py", "check_write_safety.py"}
+SKIP = {"safe_write.py", "check_write_safety.py", "check_all.py"}
 
 
 def usage():
@@ -54,7 +57,7 @@ def main(argv=None):
             print(f"Error: cannot read {path.name}: {exc}")
             return 1
         uses_helper = bool(HELPER_RE.search(text))
-        writes = bool(WRITER_RE.search(text))
+        writes = bool(WRITER_RE.search(text) or OPEN_WRITE_RE.search(text))
         if uses_helper:
             helper_scripts.append(path.name)
             print(f"{path.name}: uses shared safe_write helper")

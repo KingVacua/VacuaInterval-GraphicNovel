@@ -77,6 +77,7 @@ and exits 0. The check runs inside the existing print check and book rehearsal,
 so the gate stays at 15 checks. See [docs/audits/lfs-check.md](docs/audits/lfs-check.md).
 
 Every book tool writes through one shared helper; see [docs/audits/write-safety.md](docs/audits/write-safety.md).
+The helper's refusal cases and attack checks are in [docs/audits/write-safety-2.md](docs/audits/write-safety-2.md).
 
 ## Continuity check for names
 
