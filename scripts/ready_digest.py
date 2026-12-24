@@ -39,6 +39,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import safe_write  # noqa: E402
 from panel_spec import (  # noqa: E402
     has_symlink_component,
     is_unreadable_dir,
@@ -899,30 +900,21 @@ def validate_write_path(root, raw):
 def write_digest(root, rel, text):
     path = root / rel
     parent = path.parent
-    temp_name = None
     try:
         if not parent.exists():
             parent.mkdir(parents=True, exist_ok=True)
-        fd, temp_name = tempfile.mkstemp(
-            prefix=f".{path.name}.", suffix=".tmp", dir=str(parent)
+        safe_write.write_text(
+            root,
+            rel,
+            text,
+            newline="\n",
+            mode=0o644,
+            preserve_mode=False,
         )
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.chmod(temp_name, 0o644)
-        os.replace(temp_name, path)
-        temp_name = None
     except OSError as exc:
         raise DigestError(
-            f"cannot write {rel.as_posix()}: {exc.strerror or 'cannot write'}"
+            f"cannot write {rel.as_posix()}: {safe_write.reason_of(exc)}"
         ) from None
-    finally:
-        if temp_name is not None:
-            try:
-                os.unlink(temp_name)
-            except OSError:
-                pass
 
 
 def main(argv=None):

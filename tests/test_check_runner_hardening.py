@@ -53,6 +53,7 @@ RULE_SCRIPTS = (
     "lfs_check.py",
     "ship_status.py",
     "art_sizes.py",
+    "check_write_safety.py",
 )
 
 GOOD_SCRIPT = """# Issue 01: Placeholder

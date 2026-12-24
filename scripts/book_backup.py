@@ -16,6 +16,14 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import safe_write  # noqa: E402
+
 CONTENT_FOLDERS = ("script", "panels", "lettering", "story-bible")
 ROLES_FILE = "roles.json"
 MANIFEST_NAME = "manifest.json"
@@ -163,22 +171,20 @@ def main():
         files = collect_files(root)
         manifest_bytes, count, total = build_manifest(files)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        fd, temp_name = tempfile.mkstemp(
-            prefix=f".{out_path.name}.",
-            suffix=".tmp",
-            dir=str(out_path.parent),
-        )
-        os.close(fd)
-        temp_path = Path(temp_name)
-        try:
+
+        def write_archive(temp_path):
             if fmt == "zip":
                 write_zip(temp_path, files, manifest_bytes)
             else:
                 write_tar_gz(temp_path, files, manifest_bytes)
-            os.replace(temp_path, out_path)
-        except BaseException:
-            temp_path.unlink(missing_ok=True)
-            raise
+
+        safe_write.write_with(
+            out_path.parent,
+            out_path,
+            write_archive,
+            mode=0o600,
+            preserve_mode=False,
+        )
     except BackupError as exc:
         print(f"Error: {exc}")
         return 1

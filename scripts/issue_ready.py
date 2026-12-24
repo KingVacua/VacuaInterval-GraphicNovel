@@ -43,6 +43,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import canon_ref_check  # noqa: E402
+import safe_write  # noqa: E402
 from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 MAX_ARG_CHARS = 4096
@@ -442,7 +443,6 @@ def validate_report_path(root, raw):
 def write_report(root, rel, text):
     path = root / rel
     parent = path.parent
-    temp_name = None
     try:
         if path.exists():
             if not path.is_file():
@@ -450,9 +450,6 @@ def write_report(root, rel, text):
             info = path.stat()
             if (info.st_mode & 0o222) == 0:
                 raise PermissionError("permission denied")
-            mode = stat.S_IMODE(info.st_mode)
-        else:
-            mode = 0o644
         if parent.exists():
             if not parent.is_dir():
                 raise OSError("parent path is not a folder")
@@ -460,27 +457,14 @@ def write_report(root, rel, text):
                 raise PermissionError("permission denied")
         else:
             parent.mkdir(parents=True, exist_ok=True)
-        fd, temp_name = tempfile.mkstemp(
-            prefix=f".{path.name}.", suffix=".tmp", dir=str(parent)
+        safe_write.write_text(
+            root, rel, text, newline="\n", preserve_mode=True
         )
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fdatasync(handle.fileno())
-        os.chmod(temp_name, mode)
-        os.replace(temp_name, path)
-        temp_name = None
     except OSError as exc:
-        reason = exc.strerror or str(exc) or "cannot write"
+        reason = safe_write.reason_of(exc)
         raise Refusal(
             f"cannot write report {rel.as_posix()}: {plain_text(reason)}"
         ) from None
-    finally:
-        if temp_name is not None:
-            try:
-                os.unlink(temp_name)
-            except OSError:
-                pass
 
 
 def first_finding(lines):

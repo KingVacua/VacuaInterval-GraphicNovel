@@ -31,6 +31,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import safe_write  # noqa: E402
 from panel_spec import (  # noqa: E402
     has_symlink_component,
     is_unreadable_dir,
@@ -406,30 +407,20 @@ def write_baseline_atomic(root, payload):
             f"{BASELINE_SHOWN}: cannot read: "
             f"{exc.strerror or 'cannot read'}"
         ) from None
-    temp_path = None
     try:
-        fd, temp_name = tempfile.mkstemp(
-            prefix=".CANON-BASELINE.", suffix=".tmp", dir=str(docs)
+        safe_write.write_text(
+            root,
+            BASELINE_REL,
+            text,
+            newline="\n",
+            mode=mode,
+            preserve_mode=False,
         )
-        temp_path = Path(temp_name)
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.chmod(temp_path, mode)
-        os.replace(temp_path, target)
-        temp_path = None
     except OSError as exc:
         raise DriftError(
             f"{BASELINE_SHOWN}: cannot write: "
-            f"{exc.strerror or 'cannot write'}"
+            f"{safe_write.reason_of(exc)}"
         ) from None
-    finally:
-        if temp_path is not None:
-            try:
-                temp_path.unlink()
-            except OSError:
-                pass
 
 
 def issue_path_text(value, limit=MAX_ISSUE_PATH_CHARS):

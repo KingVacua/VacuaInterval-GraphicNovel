@@ -28,6 +28,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import book_summary  # noqa: E402
+import safe_write  # noqa: E402
 import check_all  # noqa: E402
 import readiness  # noqa: E402
 
@@ -839,8 +840,8 @@ def status_text(
     return "\n".join(lines) + "\n"
 
 
-def write_output(output, text):
-    """Write through a temp file and rename. Return True when content changed."""
+def write_output(output, text, root=None):
+    """Write through the shared helper. Return True when content changed."""
     encoded = text.encode("utf-8")
     if output.is_symlink():
         raise OSError("path is a symlink; refusing to write through it")
@@ -867,23 +868,10 @@ def write_output(output, text):
             raise PermissionError("folder is read-only")
     else:
         parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(
-        prefix=f".{output.name}.", suffix=".tmp", dir=str(parent)
+    base = Path.cwd() if root is None else root
+    safe_write.write_text(
+        base, output, text, mode=mode, preserve_mode=False
     )
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.chmod(tmp_name, mode)
-        os.replace(tmp_name, output)
-        tmp_name = None
-    finally:
-        if tmp_name is not None:
-            try:
-                os.unlink(tmp_name)
-            except OSError:
-                pass
     return True
 
 
@@ -972,7 +960,7 @@ def main():
         print(f"Error: cannot build status for {shown_output}: {reason[:300]}")
         return 1
     try:
-        changed = write_output(output, text)
+        changed = write_output(output, text, root=root)
     except (OSError, ValueError) as exc:
         if isinstance(exc, OSError):
             reason = exc.strerror or str(exc) or "cannot write"

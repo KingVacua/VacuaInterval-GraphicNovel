@@ -447,7 +447,7 @@ class BackupRoundtripCase(BaseCase):
         (repo / "scripts" / "backup_roundtrip_check.py").write_bytes(
             ROUNDTRIP.read_bytes()
         )
-        for name in ("book_backup.py", "book_restore.py"):
+        for name in ("book_backup.py", "book_restore.py", "safe_write.py"):
             (repo / "scripts" / name).write_bytes(
                 (REPO / "scripts" / name).read_bytes()
             )

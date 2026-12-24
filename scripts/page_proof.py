@@ -40,6 +40,7 @@ import layout_sheet  # noqa: E402
 import page_plan_check  # noqa: E402
 import panel_spec  # noqa: E402
 import print_check  # noqa: E402
+import safe_write  # noqa: E402
 
 DEFAULT_ISSUE = "issue-01"
 DEFAULT_OUTPUT = "proofs"
@@ -723,7 +724,7 @@ def write_svgs(root, rel, svgs):
             raise ProofError(f"{shown}: cannot replace: permission denied")
         if old_path.name not in expected:
             stale.append(old_path)
-    temps = []
+    staged = []
     try:
         for name, content in svgs:
             target = out_dir / name
@@ -736,53 +737,43 @@ def write_svgs(root, rel, svgs):
             if target.exists() and not target.is_file():
                 raise ProofError(f"{target_shown}: not a regular file")
             try:
-                fd, temp_name = tempfile.mkstemp(
-                    prefix=f".{name}.", suffix=".tmp", dir=str(out_dir)
+                item = safe_write.stage_text(
+                    root,
+                    rel / name,
+                    content,
+                    newline="\n",
+                    preserve_mode=True,
                 )
             except OSError as exc:
                 raise ProofError(
                     f"{target_shown}: cannot write proof: "
-                    f"{exc.strerror or 'write failed'}"
+                    f"{safe_write.legacy_reason(exc)}"
                 ) from None
-            temp_path = Path(temp_name)
-            temps.append((temp_path, target, target_shown))
-            try:
-                with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-                    handle.write(content)
-                    handle.flush()
-                    os.fsync(handle.fileno())
-            except OSError as exc:
-                raise ProofError(
-                    f"{target_shown}: cannot write proof: "
-                    f"{exc.strerror or 'write failed'}"
-                ) from None
+            staged.append((item, target, target_shown))
         if panel_spec.has_symlink_component(root, rel):
             raise ProofError(
                 f"{shown_dir}: path is a symlink; refusing to write "
                 "through it"
             )
-        for index in range(len(temps)):
-            temp_path, target, target_shown = temps[index]
+        for index in range(len(staged)):
+            item, target, target_shown = staged[index]
             if target.is_symlink():
                 raise ProofError(
                     f"{target_shown}: path is a symlink; refusing to "
                     "write through it"
                 )
             try:
-                os.replace(temp_path, target)
+                item.commit()
             except OSError as exc:
                 raise ProofError(
                     f"{target_shown}: cannot write proof: "
-                    f"{exc.strerror or 'write failed'}"
+                    f"{safe_write.legacy_reason(exc)}"
                 ) from None
-            temps[index] = (None, target, target_shown)
+            staged[index] = (None, target, target_shown)
     finally:
-        for temp_path, _target, _shown in temps:
-            if temp_path is not None:
-                try:
-                    temp_path.unlink()
-                except OSError:
-                    pass
+        for item, _target, _shown in staged:
+            if item is not None:
+                item.discard()
     for old_path in stale:
         shown = (rel / old_path.name).as_posix()
         if old_path.is_symlink():

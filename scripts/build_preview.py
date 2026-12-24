@@ -13,6 +13,14 @@ import sys
 import tempfile
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import safe_write  # noqa: E402
+
 BUILD_DIR = Path("build")
 PAGE_RE = re.compile(r"^##\s+Page\s+(\d+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+(\d+)\s*$")
@@ -301,23 +309,9 @@ def write_output(root, output_path, content):
             raise PermissionError("folder is read-only")
     else:
         parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(
-        prefix=f".{output_path.name}.", suffix=".tmp", dir=str(parent)
+    safe_write.write_text(
+        root, output_path, content, mode=mode, preserve_mode=False
     )
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(content)
-            handle.flush()
-            os.fdatasync(handle.fileno())
-        os.chmod(tmp_name, mode)
-        os.replace(tmp_name, output_path)
-        tmp_name = None
-    finally:
-        if tmp_name is not None:
-            try:
-                os.unlink(tmp_name)
-            except OSError:
-                pass
 
 
 def main():
@@ -417,7 +411,7 @@ def main():
         try:
             write_output(root, output_path, content)
         except OSError as exc:
-            fail(f"cannot write {output_path}: {exc}")
+            fail(f"cannot write {output_path}: {safe_write.reason_of(exc)}")
         print(f"Built build/{issue}.html")
     if failed:
         sys.exit(1)

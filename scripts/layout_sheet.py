@@ -21,6 +21,12 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import safe_write  # noqa: E402
+
 PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
 PAGE_LIKE_RE = re.compile(r"^##\s+Page(?![A-Za-z])")
@@ -932,23 +938,9 @@ def write_output(output_path, text):
             raise PermissionError("folder is read-only")
     else:
         parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(
-        prefix=f".{output_path.name}.", suffix=".tmp", dir=str(parent)
+    safe_write.write_text(
+        Path.cwd(), output_path, text, mode=mode, preserve_mode=False
     )
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(text)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.chmod(tmp_name, mode)
-        os.replace(tmp_name, output_path)
-        tmp_name = None
-    finally:
-        if tmp_name is not None:
-            try:
-                os.unlink(tmp_name)
-            except OSError:
-                pass
 
 
 def main():

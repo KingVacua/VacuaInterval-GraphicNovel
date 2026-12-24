@@ -34,6 +34,7 @@ import build_pdf  # noqa: E402
 import panel_spec  # noqa: E402
 import pdf_check  # noqa: E402
 import print_check  # noqa: E402
+import safe_write  # noqa: E402
 
 HANDOFF_DIR = Path("build") / "handoff"
 MAX_HANDOFF_BYTES = 300 * 1024 * 1024
@@ -425,35 +426,16 @@ def write_handoffs_atomic(root, jobs):
             for name in sorted(files):
                 file_rel = rel / name
                 data = files[name]
-                fd = None
-                tmp_file = None
                 try:
-                    fd, tmp_name = tempfile.mkstemp(
-                        prefix=f".{name}.",
-                        suffix=".tmp",
-                        dir=str(tmp_dir),
+                    safe_write.write_bytes(
+                        root,
+                        tmp_dir / name,
+                        data,
+                        mode=0o644,
+                        preserve_mode=False,
                     )
-                    tmp_file = Path(tmp_name)
-                    with os.fdopen(fd, "wb") as handle:
-                        fd = None
-                        handle.write(data)
-                        handle.flush()
-                        os.fsync(handle.fileno())
-                    os.chmod(tmp_name, 0o644)
-                    os.replace(tmp_name, tmp_dir / name)
-                    tmp_file = None
                 except OSError as exc:
-                    if fd is not None:
-                        try:
-                            os.close(fd)
-                        except OSError:
-                            pass
-                    if tmp_file is not None:
-                        try:
-                            tmp_file.unlink()
-                        except OSError:
-                            pass
-                    reason = exc.strerror or str(exc) or "cannot write"
+                    reason = safe_write.reason_of(exc)
                     raise HandoffError(
                         f"cannot write {file_rel.as_posix()}: {reason}"
                     ) from None
