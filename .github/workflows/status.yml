@@ -6,14 +6,6 @@ on:
   push:
     branches: [main]
   pull_request:
-    paths:
-      - 'script/**'
-      - 'issues/**'
-      - 'story-bible/**'
-      - 'panels/**'
-      - 'art/**'
-      - 'lettering/**'
-      - 'roles.json'
   workflow_dispatch:
 
 permissions: {}
