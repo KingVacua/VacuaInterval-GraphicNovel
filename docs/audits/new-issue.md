@@ -25,6 +25,9 @@ or changes page images and never overwrites existing files.
 - A write fault from the shared helper: one `Error:` line naming the file,
   with any new folder or first file removed.
 
+The status page in `docs/STATUS.md` names the `issue-01` command in its next
+steps.
+
 ## Example run
 
 ```text
