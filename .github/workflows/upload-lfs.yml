@@ -1,0 +1,30 @@
+name: upload-lfs
+on: push
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Upload panel LFS objects and restore pointers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git lfs install --local
+          for f in panels/issue-01/*.png; do
+            git lfs clean < "$f" > /dev/null
+          done
+          git add panels/issue-01
+          git show :panels/issue-01/issue-01_p01_inks.png | head -2
+          echo "lfs files: $(git lfs ls-files -l | wc -l)"
+          oids=$(git lfs ls-files -l | awk '{print $1}' | tr '\n' ' ')
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git lfs push origin --object-id $oids
+          git config user.name KingVacua
+          git config user.email powellmonty13@gmail.com
+          git commit -m "Use Git LFS pointers for issue 01 panels"
+          git push origin HEAD:c0-checks-and-issue-01
