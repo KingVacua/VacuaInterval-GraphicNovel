@@ -445,3 +445,5 @@ The content folders are empty: `script/` holds only a template and a README,
 narrative standard and its README. So a green check
 means the rules ran. It does not mean an issue script or art has passed review,
 because nothing has been written yet.
+
+Proof placeholder: `docs/proof-missing.md`.
