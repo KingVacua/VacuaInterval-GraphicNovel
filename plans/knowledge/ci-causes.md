@@ -136,3 +136,23 @@ script first and without stopping bytecode writes.
   snapshot the repo before and after and compare output under two
   `PYTHONHASHSEED` values. A real fault must still fail by name; never weaken
   a check or hide a broken input to make a case pass.
+
+## Cause: stale-run concurrency group keyed on the commit id cancelled nothing
+
+`ci.yml`, `pre-push-audit.yml` and `book-backup.yml` set
+`group: ${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}` with
+`cancel-in-progress: true`. Each new commit made a new group, so an old run for
+the same branch kept running after a new push and kept burning minutes. No test
+failed: P74 requires the commit id only when `cancel-in-progress` is true, and
+the old shape passed both P13 and P74.
+
+- Prevention rule: cancel stale pull request runs with
+  `group: ${{ github.workflow }}-${{ github.ref }}` and
+  `cancel-in-progress: ${{ github.event_name == 'pull_request' }}` on a
+  read-only job. Never put `github.sha` in the group together with
+  `cancel-in-progress: true`, and never cancel a required check on `main`.
+- Prevention rule: keep every job, step and required check unchanged when a
+  concurrency block changes, and never edit the shared workflow copies checked
+  by the canonical shared-files table (for example `alert-guard.yml`); leave
+  `status.yml` alone unless its task names it.
+
