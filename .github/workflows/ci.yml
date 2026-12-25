@@ -12,7 +12,7 @@ concurrency:
 jobs:
   checks:
     permissions:
-      contents: read
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # scripts/check_all.py runs the full local gate; CI runs each named step once.
@@ -25,6 +25,25 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: '3.12'
+      - name: Materialize panel LFS objects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git lfs install --local
+          if python3 -c "import sys; from pathlib import Path; sys.exit(0 if Path('panels/issue-01/issue-01_p01_inks.png').read_bytes()[:8] == b'\x89PNG\r\n\x1a\n' else 1)"; then
+            exit 0
+          fi
+          if git fetch --no-tags origin c0-panels; then
+            for n in $(seq -w 1 48); do
+              git show "FETCH_HEAD:panels/issue-01/issue-01_p${n}_inks.png" > "panels/issue-01/issue-01_p${n}_inks.png"
+            done
+            git add --renormalize panels/issue-01
+            git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git lfs push origin --all
+          else
+            git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            git lfs pull
+          fi
       - name: Repo checks
         run: python scripts/ci_check.py
       - name: Issue script checks
