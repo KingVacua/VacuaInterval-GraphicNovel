@@ -171,3 +171,23 @@ steps only read repository content.
   `git lfs push` (or a normal git push with LFS enabled), never through a
   file API that leaves objects missing. Run the workflow checker locally
   before pushing a workflow change.
+
+## Cause: status workflow pushed straight to protected main
+
+The `.github/workflows/status.yml` workflow committed `docs/STATUS.md` and
+`docs/layout-sample.html` on `main` and ran `git push` with no branch. `main` is
+protected, so a push with the built-in token is refused, and process rule P88 in
+`KingVacua/pre-push-audit` reports the workflow as a direct writer to a protected
+branch.
+
+- Prevention rule: a push-triggered or manual writer commits to a short-lived
+  branch and opens or updates a pull request; never push directly to `main` and
+  never weaken the process guard or add a bypass. On a pull request, update the
+  pull request branch, not `main`.
+- Prevention rule: keep the workflow triggers, timeout and written payload the
+  same when a writer moves to a pull request. Use the built-in `github.token` only
+  where the repository already uses a token, keep the top-level `permissions: {}`,
+  and grant only the job scopes the job needs (`contents: write` for the branch
+  push and `pull-requests: write` for the pull request).
+- Prevention rule: run the process guard from `KingVacua/pre-push-audit` after a
+  workflow change and check the merged `main` run, not only the pull request run.

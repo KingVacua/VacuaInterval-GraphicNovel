@@ -6,6 +6,14 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths:
+      - 'script/**'
+      - 'issues/**'
+      - 'story-bible/**'
+      - 'panels/**'
+      - 'art/**'
+      - 'lettering/**'
+      - 'roles.json'
   workflow_dispatch:
 
 permissions: {}
@@ -17,7 +25,8 @@ concurrency:
 jobs:
   status:
     permissions:
-      contents: write   # commit docs/STATUS.md and docs/layout-sample.html
+      contents: write       # commit docs/STATUS.md and docs/layout-sample.html to a branch
+      pull-requests: write  # open the status pull request
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,6 +34,7 @@ jobs:
         with:
           ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: '3.12'
@@ -35,7 +45,11 @@ jobs:
       - name: Write docs/layout-sample.html
         run: python scripts/layout_sheet.py --sample --output docs/layout-sample.html
       - name: Commit docs/STATUS.md and docs/layout-sample.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
+          set -Eeuo pipefail
           git config user.name "KingVacua"
           git config user.email "powellmonty13@gmail.com"
           git add docs/STATUS.md docs/layout-sample.html
@@ -43,5 +57,25 @@ jobs:
             echo "docs/STATUS.md and docs/layout-sample.html are up to date"
             exit 0
           fi
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            branch="$GITHUB_HEAD_REF"
+          else
+            branch="status-update-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+            git switch -c "$branch"
+          fi
           git commit -m "Update docs/STATUS.md and docs/layout-sample.html"
-          git push
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git push --quiet origin "HEAD:refs/heads/$branch"
+          git config --local --unset http.https://github.com/.extraheader
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            echo "Updated the pull request branch $branch."
+            exit 0
+          fi
+          if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number // empty')" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "Update docs/STATUS.md and docs/layout-sample.html" \
+              --body "Regenerated docs/STATUS.md and docs/layout-sample.html from the book and canon repositories."
+          else
+            echo "The status pull request for $branch is already open."
+          fi
