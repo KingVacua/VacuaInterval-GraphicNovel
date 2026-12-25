@@ -1186,6 +1186,72 @@ def spread_check_lines(root):
     return False, ["Error: spread check failed"]
 
 
+def body_check_lines(root):
+    """Run the body and pose check and return (ok, output_lines)."""
+    code, lines = _run_helper_module(
+        root, "body_check.py", [], "body_check"
+    )
+    if code is None:
+        return False, ["Error: scripts/body_check.py is missing"]
+    if code == 0:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("figures)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: body check failed: {lines[-1]}"]
+    return False, ["Error: body check failed"]
+
+
+def cinematic_check_lines(root):
+    """Run the cinematic check and return (ok, output_lines)."""
+    code, lines = _run_helper_module(
+        root, "cinematic_check.py", [], "cinematic_check"
+    )
+    if code is None:
+        return False, ["Error: scripts/cinematic_check.py is missing"]
+    if code == 0:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("0 problems)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: cinematic check failed: {lines[-1]}"]
+    return False, ["Error: cinematic check failed"]
+
+
+def scene_engine_lines(root):
+    """Run the scene engine and return (ok, output_lines)."""
+    code, lines = _run_helper_module(
+        root, "scene_engine.py", [], "scene_engine"
+    )
+    if code is None:
+        return False, ["Error: scripts/scene_engine.py is missing"]
+    if code == 0:
+        ok_lines = [
+            line
+            for line in lines
+            if line.startswith("ok (") and line.endswith("briefs)")
+        ]
+        return True, ok_lines[-1:]
+    errors = [line for line in lines if line.startswith("Error:")]
+    if errors:
+        return False, errors[:1]
+    if lines:
+        return False, [f"Error: scene engine failed: {lines[-1]}"]
+    return False, ["Error: scene engine failed"]
+
+
 def build_pdf_lines(root):
     """Run the PDF build and return (ok, output_lines)."""
     code, lines = _run_helper_module(root, "build_pdf.py", [], "build_pdf")
@@ -1380,6 +1446,19 @@ def main(argv=None):
                 return 1
             for line in spread_lines:
                 print(line)
+            helper_checks = (
+                (body_check_lines, "body check"),
+                (cinematic_check_lines, "cinematic check"),
+                (scene_engine_lines, "scene engine"),
+            )
+            for helper, _label in helper_checks:
+                ok, helper_lines = helper(root)
+                if not ok:
+                    for line in helper_lines:
+                        print(line)
+                    return 1
+                for line in helper_lines:
+                    print(line)
             build_ok, build_lines = build_pdf_lines(root)
             if not build_ok:
                 for line in build_lines:

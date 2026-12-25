@@ -10,6 +10,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import write_support  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 SHEET = REPO / "scripts" / "proof_sheet.py"
 PRINT_CHECK = REPO / "scripts" / "print_check.py"
@@ -29,7 +32,7 @@ TEST FIXTURE ONLY. Fake test text.
 ## Page 1
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action one.
 - Caption: TEST FIXTURE ONLY caption one.
 - Dialogue (CHARACTER):
@@ -38,7 +41,7 @@ TEST FIXTURE ONLY. Fake test text.
 
 ### Panel 2
 - Shape: half width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): TEST FIXTURE ONLY dialogue two.
@@ -48,7 +51,7 @@ TEST FIXTURE ONLY. Fake test text.
 ## Page 2
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action three.
 - Caption: TEST FIXTURE ONLY caption three.
 - Dialogue (CHARACTER):
@@ -107,7 +110,7 @@ def many_pages_script(page_count):
                 f"## Page {number}",
                 "### Panel 1",
                 "- Shape: full width",
-                "- Shot / framing: TEST FIXTURE ONLY.",
+                "- Shot / framing: wide close medium - TEST FIXTURE ONLY.",
                 "- Action: TEST FIXTURE ONLY fake action.",
                 "- Caption: TEST FIXTURE ONLY caption.",
                 "- Dialogue (CHARACTER):",
@@ -131,6 +134,7 @@ class TestProofSheet(unittest.TestCase):
         folder.mkdir(parents=True)
         self.script = folder / "script.md"
         self.script.write_text(CLEAN_SCRIPT, encoding="utf-8")
+        write_support(self.root, "issue-01", CLEAN_SCRIPT)
         self.guard = self.base / "guard"
         self.guard.mkdir()
         (self.guard / "sitecustomize.py").write_text(
@@ -196,7 +200,7 @@ class TestProofSheet(unittest.TestCase):
         self.assertEqual(result.stderr, "", text)
         self.assertEqual(
             result.stdout.strip(),
-            "ok (0 pages, 0 panels, 0 pages not ready)",
+            "ok (12 pages, 48 panels, 0 pages not ready)",
         )
         self.assertNotIn("network use is blocked", text)
         self.assertNotIn("Traceback", text)
@@ -205,12 +209,12 @@ class TestProofSheet(unittest.TestCase):
         content = sheet.read_text(encoding="utf-8")
         self.assertIn('class="proof-sheet"', content)
         self.assertIn("Issue: issue-01", content)
-        self.assertIn("Pages: 0", content)
-        self.assertIn("Panels: 0", content)
+        self.assertIn("Pages: 12", content)
+        self.assertIn("Panels: 48", content)
         self.assertIn(
-            "ok (0 pages, 0 panels, 0 pages not ready)", content
+            "ok (12 pages, 48 panels, 0 pages not ready)", content
         )
-        self.assertIn("No pages yet.", content)
+        self.assertNotIn("No pages yet.", content)
         self.assertEqual(
             sorted(path.name for path in sheet.parent.iterdir()),
             ["sheet.svg"],
@@ -369,6 +373,7 @@ class TestProofSheet(unittest.TestCase):
 
     def test_print_check_calls_proof_sheet_and_gate_stays_15(self):
         self.script.write_text(many_pages_script(4), encoding="utf-8")
+        write_support(self.root, "issue-01", many_pages_script(4))
         result = self.run_script(PRINT_CHECK, "--rules-only")
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)

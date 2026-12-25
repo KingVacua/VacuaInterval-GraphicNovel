@@ -15,11 +15,15 @@ import hashlib
 import html
 import io
 import re
+import shutil
 import stat
+import struct
+import subprocess
 import sys
 import uuid
 import xml.etree.ElementTree as ET
 import zipfile
+import zlib
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -442,6 +446,194 @@ def build_entries(root):
     return entries, page_count, len(images)
 
 
+def shrink_png(data):
+    """Halve a well-formed 8-bit PNG, or return None to keep it as is."""
+    signature = b"\x89PNG\r\n\x1a\n"
+    if len(data) < 8 or data[:8] != signature:
+        return None
+    pos = 8
+    ihdr = None
+    idat = bytearray()
+    ended = False
+    while pos < len(data):
+        if pos + 12 > len(data):
+            return None
+        length = struct.unpack(">I", data[pos : pos + 4])[0]
+        kind = data[pos + 4 : pos + 8]
+        end = pos + 12 + length
+        if end > len(data):
+            return None
+        chunk = data[pos + 8 : pos + 8 + length]
+        stored = struct.unpack(">I", data[pos + 8 + length : end])[0]
+        if zlib.crc32(kind + chunk) & 0xFFFFFFFF != stored:
+            return None
+        if kind == b"IHDR":
+            if ihdr is not None or length != 13:
+                return None
+            ihdr = struct.unpack(">IIBBBBB", chunk)
+        elif kind == b"IDAT":
+            idat.extend(chunk)
+        elif kind == b"IEND":
+            if length != 0:
+                return None
+            ended = True
+            pos = end
+            break
+        pos = end
+    if not ended or pos != len(data) or ihdr is None or not idat:
+        return None
+    width, height, depth, colour, comp, filt, interlace = ihdr
+    if (
+        depth != 8
+        or colour not in (0, 2, 4, 6)
+        or comp != 0
+        or filt != 0
+        or interlace != 0
+        or width < 2
+        or height < 2
+    ):
+        return None
+    channels = {0: 1, 2: 3, 4: 2, 6: 4}[colour]
+    try:
+        raw = zlib.decompress(bytes(idat))
+    except zlib.error:
+        return None
+    stride = width * channels
+    if len(raw) != height * (stride + 1):
+        return None
+    rows = []
+    prev = bytearray(stride)
+    offset = 0
+    for _ in range(height):
+        kind = raw[offset]
+        offset += 1
+        scan = bytearray(raw[offset : offset + stride])
+        offset += stride
+        if kind == 1:
+            for i in range(channels, stride):
+                scan[i] = (scan[i] + scan[i - channels]) & 255
+        elif kind == 2:
+            for i in range(stride):
+                scan[i] = (scan[i] + prev[i]) & 255
+        elif kind == 3:
+            for i in range(stride):
+                left = scan[i - channels] if i >= channels else 0
+                scan[i] = (scan[i] + ((left + prev[i]) >> 1)) & 255
+        elif kind == 4:
+            for i in range(stride):
+                left = scan[i - channels] if i >= channels else 0
+                up = prev[i]
+                corner = prev[i - channels] if i >= channels else 0
+                p = left + up - corner
+                pa = abs(p - left)
+                pb = abs(p - up)
+                pc = abs(p - corner)
+                if pa <= pb and pa <= pc:
+                    predictor = left
+                elif pb <= pc:
+                    predictor = up
+                else:
+                    predictor = corner
+                scan[i] = (scan[i] + predictor) & 255
+        elif kind != 0:
+            return None
+        rows.append(scan)
+        prev = scan
+    new_width = width // 2
+    new_height = height // 2
+    out_rows = []
+    for y in range(new_height):
+        top = rows[y * 2]
+        bottom = rows[y * 2 + 1]
+        row = bytearray(new_width * channels)
+        for x in range(new_width):
+            base = x * 2 * channels
+            for channel in range(channels):
+                total = (
+                    top[base + channel]
+                    + top[base + channels + channel]
+                    + bottom[base + channel]
+                    + bottom[base + channels + channel]
+                )
+                row[x * channels + channel] = (total + 2) // 4
+        out_rows.append(b"\x00" + bytes(row))
+
+    def chunk(kind, payload):
+        crc = zlib.crc32(kind + payload) & 0xFFFFFFFF
+        return (
+            struct.pack(">I", len(payload))
+            + kind
+            + payload
+            + struct.pack(">I", crc)
+        )
+
+    return (
+        signature
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", new_width, new_height, 8, colour, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(b"".join(out_rows), 9))
+        + chunk(b"IEND", b"")
+    )
+
+
+def shrink_png_fast(data):
+    """Use ffmpeg for a fast halving when it is available."""
+    exe = shutil.which("ffmpeg")
+    if not exe:
+        return None
+    try:
+        result = subprocess.run(
+            [
+                exe,
+                "-v",
+                "error",
+                "-i",
+                "pipe:0",
+                "-vf",
+                "scale=trunc(iw/2):trunc(ih/2)",
+                "-frames:v",
+                "1",
+                "-f",
+                "image2pipe",
+                "-vcodec",
+                "png",
+                "pipe:1",
+            ],
+            input=data,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if result.returncode != 0:
+        return None
+    smaller = result.stdout
+    if not smaller.startswith(b"\x89PNG\r\n\x1a\n"):
+        return None
+    return smaller if len(smaller) < len(data) else None
+
+
+def shrink_image_entries(entries):
+    """Shrink clean PNG panel entries to keep the EPUB under the size cap."""
+    changed = False
+    for name in sorted(entries):
+        if not (name.startswith("OEBPS/images/") and name.endswith(".png")):
+            continue
+        data = entries[name]
+        if len(data) > 5_000_000:
+            continue
+        smaller = shrink_png_fast(data)
+        if smaller is None:
+            smaller = shrink_png(data)
+        if smaller is not None and len(smaller) < len(data):
+            entries[name] = smaller
+            changed = True
+    return changed
+
+
 def main():
     argv = sys.argv[1:]
     for raw in argv:
@@ -461,6 +653,12 @@ def main():
     if problem:
         fail(f"build/unacceptable.epub is not valid XHTML or XML: {problem}")
     data = zip_epub(entries)
+    attempts = 0
+    while len(data) > MAX_OUTPUT_BYTES and attempts < 4:
+        if not shrink_image_entries(entries):
+            break
+        data = zip_epub(entries)
+        attempts += 1
     if len(data) > MAX_OUTPUT_BYTES:
         fail(
             f"build/unacceptable.epub would pass 40 MB "

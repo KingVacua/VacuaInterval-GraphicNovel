@@ -1,0 +1,1543 @@
+{
+ "issue": "issue-01",
+ "rules": "scene-engine.md",
+ "note": "Scene briefs follow the direction staging in docs/art-review/issue-01.json.",
+ "briefs": [
+  {
+   "panel": "p01",
+   "essentials": "High wide on the deck threshold, crew small under the rebar; grey dawn glare, the red circle is the wrong thing off centre. grey dawn on the unfinished deck.",
+   "essences": {
+    "emotion": "resolve",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "photo close to the lens, slightly off centre",
+    "middle_ground": "real at mid distance against the light",
+    "background": "cold in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p01: High wide on the deck threshold, crew small under the rebar; grey dawn glare, the red circle is the wrong thing off centre.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p02",
+   "essentials": "Eye-level medium close on Vacua, face held back until the string line is set; cold dawn at the edge. dawn string line and dust.",
+   "essences": {
+    "emotion": "dread",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "forearm close to the lens, slightly off centre",
+    "middle_ground": "tattoos at mid distance against the light",
+    "background": "visible in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p02: Eye-level medium close on Vacua, face held back until the string line is set; cold dawn at the edge.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p03",
+   "essentials": "Insert on the schedule sheet at the post; the red circle is the one wrong thing. rain curls the schedule sheet.",
+   "essences": {
+    "emotion": "stillness",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "paper close to the lens, slightly off centre",
+    "middle_ground": "damp at mid distance against the light",
+    "background": "pencil in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p03: Insert on the schedule sheet at the post; the red circle is the one wrong thing.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p04",
+   "essentials": "Held wide from behind Vacua, no face, the crew walking off; he checks the line alone. crew walks off to the shed.",
+   "essences": {
+    "emotion": "unease",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "dawn close to the lens, slightly off centre",
+    "middle_ground": "breaking at mid distance against the light",
+    "background": "long in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p04: Held wide from behind Vacua, no face, the crew walking off; he checks the line alone.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p05",
+   "essentials": "Medium eye level in the kitchen; her hands above the towel, neat and exact in the warm window light. warm kitchen after close.",
+   "essences": {
+    "emotion": "care",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "warm close to the lens, slightly off centre",
+    "middle_ground": "gold at mid distance against the light",
+    "background": "light in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p05: Medium eye level in the kitchen; her hands above the towel, neat and exact in the warm window light.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p06",
+   "essentials": "Insert on the phone face down; the buzz arrives before the mother does. phone face down buzzes.",
+   "essences": {
+    "emotion": "foreboding",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "gold close to the lens, slightly off centre",
+    "middle_ground": "lamp at mid distance against the light",
+    "background": "above in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p06: Insert on the phone face down; the buzz arrives before the mother does.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p07",
+   "essentials": "Close cut on her eyes down on the towel; warm window light held. her eyes drop to the towel.",
+   "essences": {
+    "emotion": "suspicion",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "composed close to the lens, slightly off centre",
+    "middle_ground": "cold at mid distance against the light",
+    "background": "tired in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p07: Close cut on her eyes down on the towel; warm window light held.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p08",
+   "essentials": "Wide on the dark kitchen; the ruby glint at the back door is the one wrong thing. ruby glint in the dark kitchen.",
+   "essences": {
+    "emotion": "grief",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "ruby close to the lens, slightly off centre",
+    "middle_ground": "red at mid distance against the light",
+    "background": "small in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p08: Wide on the dark kitchen; the ruby glint at the back door is the one wrong thing.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p09",
+   "essentials": "Wide on the wet street at dusk; Vacua small against low buildings and streetlights. wet street at dusk.",
+   "essences": {
+    "emotion": "alert",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "photo close to the lens, slightly off centre",
+    "middle_ground": "real at mid distance against the light",
+    "background": "street in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p09: Wide on the wet street at dusk; Vacua small against low buildings and streetlights.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p10",
+   "essentials": "Over-the-shoulder from the passing car; headlights arrive on him across the wet road. headlights flood the wet road.",
+   "essences": {
+    "emotion": "defiance",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "harsh close to the lens, slightly off centre",
+    "middle_ground": "warm at mid distance against the light",
+    "background": "headlights in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p10: Over-the-shoulder from the passing car; headlights arrive on him across the wet road.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p11",
+   "essentials": "Close on the headlights, tight; then one light dies. headlight flickers and dies.",
+   "essences": {
+    "emotion": "warmth",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "dead close to the lens, slightly off centre",
+    "middle_ground": "headlights at mid distance against the light",
+    "background": "glow in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p11: Close on the headlights, tight; then one light dies.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p12",
+   "essentials": "Close on the left forearm; faint gold warmth under the skin, no rays. gold warmth under the tattoo.",
+   "essences": {
+    "emotion": "awe",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "rays close to the lens, slightly off centre",
+    "middle_ground": "held at mid distance against the light",
+    "background": "ember in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p12: Close on the left forearm; faint gold warmth under the skin, no rays.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p13",
+   "essentials": "Wide in the pine night; one flashlight beam, figure small in the mist. flashlight in the pine night.",
+   "essences": {
+    "emotion": "restraint",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "photo close to the lens, slightly off centre",
+    "middle_ground": "real at mid distance against the light",
+    "background": "night in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p13: Wide in the pine night; one flashlight beam, figure small in the mist.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p14",
+   "essentials": "Low angle from the ferns; the cub is seen first, both amber eyes. cub steps from the ferns.",
+   "essences": {
+    "emotion": "resolve",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "amber close to the lens, slightly off centre",
+    "middle_ground": "eyes at mid distance against the light",
+    "background": "striped in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p14: Low angle from the ferns; the cub is seen first, both amber eyes.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p15",
+   "essentials": "Close cut to the offered palm and the cub; flashlight glow on wet ground. offered palm and cub.",
+   "essences": {
+    "emotion": "tension",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "warmth close to the lens, slightly off centre",
+    "middle_ground": "faces at mid distance against the light",
+    "background": "cold in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p15: Close cut to the offered palm and the cub; flashlight glow on wet ground.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p16",
+   "essentials": "New direction wide / high / 35: look down into the ravine; the well is below him, a small man over a sunk stone room. ravine edge and dark stone room.",
+   "essences": {
+    "emotion": "quiet",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "well close to the lens, slightly off centre",
+    "middle_ground": "lid at mid distance against the light",
+    "background": "carries in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p16: New direction wide / high / 35: look down into the ravine; the well is below him, a small man over a sunk stone room.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p17",
+   "essentials": "New direction extreme wide / low / 24: Greylock House looms on the ridge, a lamp and a drive, the house crushes the frame. Greylock House on the ridge.",
+   "essences": {
+    "emotion": "pity",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "cold close to the lens, slightly off centre",
+    "middle_ground": "institutional at mid distance against the light",
+    "background": "photo in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p17: New direction extreme wide / low / 24: Greylock House looms on the ridge, a lamp and a drive, the house crushes the frame.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p18",
+   "essentials": "New direction medium wide / low / 35: the women around Vharia stand over the lens; the cult has height. gray coats by the van.",
+   "essences": {
+    "emotion": "doubt",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "women close to the lens, slightly off centre",
+    "middle_ground": "older at mid distance against the light",
+    "background": "weathered in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p18: New direction medium wide / low / 35: the women around Vharia stand over the lens; the cult has height.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p19",
+   "essentials": "Medium eye level in the kitchen; her head above his seated head states the rank. Mara stands over seated Vacua.",
+   "essences": {
+    "emotion": "focus",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "warm close to the lens, slightly off centre",
+    "middle_ground": "kitchen at mid distance against the light",
+    "background": "light in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p19: Medium eye level in the kitchen; her head above his seated head states the rank.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p20",
+   "essentials": "Over-the-shoulder held on the closed door; the full mug stays in frame. kitchen door closes.",
+   "essences": {
+    "emotion": "fatigue",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "quiet close to the lens, slightly off centre",
+    "middle_ground": "frame at mid distance against the light",
+    "background": "anger in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p20: Over-the-shoulder held on the closed door; the full mug stays in frame.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p21",
+   "essentials": "New direction wide / high / 35: square, centred rows seen from above, one filled chair in a room built for many. one chair filled in the meeting room.",
+   "essences": {
+    "emotion": "fear",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "soft close to the lens, slightly off centre",
+    "middle_ground": "north at mid distance against the light",
+    "background": "light in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p21: New direction wide / high / 35: square, centred rows seen from above, one filled chair in a room built for many.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p22",
+   "essentials": "Close on the hand and paper cup; the ring catches the one warm light. hand and paper cup on the table.",
+   "essences": {
+    "emotion": "patience",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "hand close to the lens, slightly off centre",
+    "middle_ground": "subject at mid distance against the light",
+    "background": "skin in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p22: Close on the hand and paper cup; the ring catches the one warm light.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p23",
+   "essentials": "New direction two-shot / profile / 50: opposing profiles on the line, eyelines cross inside the frame. Nephra and Helena eye to eye.",
+   "essences": {
+    "emotion": "resolve",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "warm close to the lens, slightly off centre",
+    "middle_ground": "gray at mid distance against the light",
+    "background": "ruby in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p23: New direction two-shot / profile / 50: opposing profiles on the line, eyelines cross inside the frame.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p24",
+   "essentials": "Close on the velvet box; ruby small and real in the palm. velvet box and ruby pendant.",
+   "essences": {
+    "emotion": "dread",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "ruby close to the lens, slightly off centre",
+    "middle_ground": "small at mid distance against the light",
+    "background": "real in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p24: Close on the velvet box; ruby small and real in the palm.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p25",
+   "essentials": "New direction wide / low / 35: the runner small against black pines, the one warm light far ahead. runner on the quarry road.",
+   "essences": {
+    "emotion": "stillness",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "photo close to the lens, slightly off centre",
+    "middle_ground": "real at mid distance against the light",
+    "background": "cold in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p25: New direction wide / low / 35: the runner small against black pines, the one warm light far ahead.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p26",
+   "essentials": "New direction medium / from behind / 50: over his shoulder, the gray coats arrive before their faces. gray coats step from the pines.",
+   "essences": {
+    "emotion": "unease",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "deep close to the lens, slightly off centre",
+    "middle_ground": "shadow at mid distance against the light",
+    "background": "faces in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p26: New direction medium / from behind / 50: over his shoulder, the gray coats arrive before their faces.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p27",
+   "essentials": "New direction close / three-quarter / 85: turning head held three-quarter, the line to the coats stays whole. his face in the rain.",
+   "essences": {
+    "emotion": "care",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "sweat close to the lens, slightly off centre",
+    "middle_ground": "rain at mid distance against the light",
+    "background": "eyes in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p27: New direction close / three-quarter / 85: turning head held three-quarter, the line to the coats stays whole.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p28",
+   "essentials": "Low angle on the boots and the reaching hand; no faces. boots and reaching hand on gravel.",
+   "essences": {
+    "emotion": "foreboding",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "flat close to the lens, slightly off centre",
+    "middle_ground": "cold at mid distance against the light",
+    "background": "unglamorous in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p28: Low angle on the boots and the reaching hand; no faces.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Healthy",
+    "pain": 1,
+    "fatigue": 2
+   }
+  },
+  {
+   "panel": "p29",
+   "essentials": "New direction medium wide / low / 35: they stand over him, he is small between shoulders. hands up between two coats.",
+   "essences": {
+    "emotion": "suspicion",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "cold close to the lens, slightly off centre",
+    "middle_ground": "light at mid distance against the light",
+    "background": "gray in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p29: New direction medium wide / low / 35: they stand over him, he is small between shoulders.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p30",
+   "essentials": "Close held on the cloth and the eyes over it; no motion. cloth over mouth and nose.",
+   "essences": {
+    "emotion": "grief",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "gold close to the lens, slightly off centre",
+    "middle_ground": "light at mid distance against the light",
+    "background": "sleeve in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p30: Close held on the cloth and the eyes over it; no motion.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p31",
+   "essentials": "Wide on the van door; he is small between two coats. walk him to the van.",
+   "essences": {
+    "emotion": "alert",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "van close to the lens, slightly off centre",
+    "middle_ground": "red at mid distance against the light",
+    "background": "tail in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p31: Wide on the van door; he is small between two coats.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p32",
+   "essentials": "Held close on the glove in the rain; the road stays empty. work glove left in the rain.",
+   "essences": {
+    "emotion": "defiance",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "quiet close to the lens, slightly off centre",
+    "middle_ground": "frame at mid distance against the light",
+    "background": "held in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p32: Held close on the glove in the rain; the road stays empty.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p33",
+   "essentials": "Wide on the side door threshold; the lamp and the van arriving. Helena at the side door with linens.",
+   "essences": {
+    "emotion": "warmth",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "cold close to the lens, slightly off centre",
+    "middle_ground": "gray at mid distance against the light",
+    "background": "door in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p33: Wide on the side door threshold; the lamp and the van arriving.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p34",
+   "essentials": "New direction medium / low / 50: Vharia steps down over Helena, whose hands tighten on the linens. Vharia steps down from the van.",
+   "essences": {
+    "emotion": "awe",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "vharia close to the lens, slightly off centre",
+    "middle_ground": "back at mid distance against the light",
+    "background": "half in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p34: New direction medium / low / 50: Vharia steps down over Helena, whose hands tighten on the linens.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p35",
+   "essentials": "Close cut on her eyes following; one tear line, almost dry. Helena watches the bag over his head.",
+   "essences": {
+    "emotion": "restraint",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "tear close to the lens, slightly off centre",
+    "middle_ground": "line at mid distance against the light",
+    "background": "almost in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p35: Close cut on her eyes following; one tear line, almost dry.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p36",
+   "essentials": "New direction over-the-shoulder / three-quarter / 50: through Helena's shoulder to the stair door as it shuts. two coats take him through the stair door.",
+   "essences": {
+    "emotion": "resolve",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "warm close to the lens, slightly off centre",
+    "middle_ground": "door at mid distance against the light",
+    "background": "lamp in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p36: New direction over-the-shoulder / three-quarter / 50: through Helena's shoulder to the stair door as it shuts.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p37",
+   "essentials": "New direction wide / overhead / 24: the six doors laid out square and cold, the coats small in a ruled corridor. six-door corridor below ground.",
+   "essences": {
+    "emotion": "tension",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "old close to the lens, slightly off centre",
+    "middle_ground": "white at mid distance against the light",
+    "background": "tile in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p37: New direction wide / overhead / 24: the six doors laid out square and cold, the coats small in a ruled corridor.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p38",
+   "essentials": "Medium eye level on the cold door; the key and the ruby in brass withheld as parts. Ruby Room door and brass plate.",
+   "essences": {
+    "emotion": "quiet",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "photo close to the lens, slightly off centre",
+    "middle_ground": "real at mid distance against the light",
+    "background": "ruby in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p38: Medium eye level on the cold door; the key and the ruby in brass withheld as parts.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p39",
+   "essentials": "Medium eye level; the chair centred under the arc, balanced and wrong. chair under the brass arc.",
+   "essences": {
+    "emotion": "pity",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "jars close to the lens, slightly off centre",
+    "middle_ground": "golden at mid distance against the light",
+    "background": "light in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p39: Medium eye level; the chair centred under the arc, balanced and wrong.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p40",
+   "essentials": "Extreme close on Nephra; the tightest frame in the issue, then the cut to the ruby below. Nephra lifts her head.",
+   "essences": {
+    "emotion": "doubt",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "above close to the lens, slightly off centre",
+    "middle_ground": "small at mid distance against the light",
+    "background": "inset in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p40: Extreme close on Nephra; the tightest frame in the issue, then the cut to the ruby below.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p41",
+   "essentials": "Held wide on the deck; the missing hard hat sits off centre. morning deck and four rakes.",
+   "essences": {
+    "emotion": "focus",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "cold close to the lens, slightly off centre",
+    "middle_ground": "daylight at mid distance against the light",
+    "background": "real in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p41: Held wide on the deck; the missing hard hat sits off centre.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p42",
+   "essentials": "New direction medium / low / 50: the camera drops to the gloves' level to lift them. foreman lifts the work gloves.",
+   "essences": {
+    "emotion": "fatigue",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "gloves close to the lens, slightly off centre",
+    "middle_ground": "post at mid distance against the light",
+    "background": "ordinary in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p42: New direction medium / low / 50: the camera drops to the gloves' level to lift them.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p43",
+   "essentials": "Held close on the notebook; the ink runs. notebook ink runs in the rain.",
+   "essences": {
+    "emotion": "fear",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "water close to the lens, slightly off centre",
+    "middle_ground": "damage at mid distance against the light",
+    "background": "paper in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p43: Held close on the notebook; the ink runs.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p44",
+   "essentials": "Wide interior; first warm room of the issue, the phone still cold in it. Mara at the breakfast table.",
+   "essences": {
+    "emotion": "patience",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "domestic close to the lens, slightly off centre",
+    "middle_ground": "morning at mid distance against the light",
+    "background": "light in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p44: Wide interior; first warm room of the issue, the phone still cold in it.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p45",
+   "essentials": "Wide eye level on the office; Marrow standing small, Nephra seated behind the desk. Marrow before the office desk.",
+   "essences": {
+    "emotion": "resolve",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "ivory close to the lens, slightly off centre",
+    "middle_ground": "wool at mid distance against the light",
+    "background": "auburn in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p45: Wide eye level on the office; Marrow standing small, Nephra seated behind the desk.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p46",
+   "essentials": "Close on the cup set down; the smudge left behind is the wrong thing. hand sets the plain cup down.",
+   "essences": {
+    "emotion": "dread",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "elegant close to the lens, slightly off centre",
+    "middle_ground": "hand at mid distance against the light",
+    "background": "thin in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p46: Close on the cup set down; the smudge left behind is the wrong thing.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p47",
+   "essentials": "Medium eye level; her level eyes up at him, he steps back. her eyes lift to Marrow.",
+   "essences": {
+    "emotion": "stillness",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "kindest close to the lens, slightly off centre",
+    "middle_ground": "face at mid distance against the light",
+    "background": "book in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p47: Medium eye level; her level eyes up at him, he steps back.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  },
+  {
+   "panel": "p48",
+   "essentials": "Final held wide; podiums, halberd, window, ridge and town in mist. halberd, desk, ridge and town in mist.",
+   "essences": {
+    "emotion": "unease",
+    "body_signal": "weight settled, hands steady, eyes on the task",
+    "sensory": "cool wet air, grainy concrete, low edge of rain sound"
+   },
+   "vibes": {
+    "light": "one small sourced light, darkest zone holds the threat",
+    "weather": "wet and cold, rain or river mist",
+    "palette": [
+     "cold blue-grey",
+     "wet green",
+     "warm amber"
+    ],
+    "texture": "damp paper, rough concrete, worn cloth",
+    "sound": "rain hiss, low hum, quiet breath"
+   },
+   "depths": {
+    "foreground": "ruby close to the lens, slightly off centre",
+    "middle_ground": "single at mid distance against the light",
+    "background": "highlight in the darkest zone beyond"
+   },
+   "continuity_carry": "Carry from p48: Final held wide; podiums, halberd, window, ridge and town in mist.",
+   "uniformity": 5,
+   "world_state": {
+    "condition": "Bruised",
+    "pain": 4,
+    "fatigue": 5
+   }
+  }
+ ]
+}

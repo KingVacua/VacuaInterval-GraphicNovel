@@ -1,0 +1,1805 @@
+{
+ "issue": "issue-01",
+ "rules": "body-pose-rules.md",
+ "note": "One record per panel: the pose the body must hold. result is pass after the eye review looks at the panel against this record. Redrawn panels name what failed.",
+ "records": [
+  {
+   "panel": "p01",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "both feet on deck",
+     "joints": {
+      "elbow_flex_l": 25,
+      "elbow_flex_r": 25,
+      "spine_flex": 6
+     },
+     "hands": {
+      "right": "grip on string, thumb on top",
+      "left": "grip on string"
+     },
+     "contact": [
+      "feet on concrete",
+      "string in both hands"
+     ],
+     "gaze": "down the string line"
+    },
+    {
+     "who": "worker 1",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_r": 20
+     },
+     "hands": {
+      "right": "hand on rake",
+      "left": "hand at side"
+     },
+     "contact": [
+      "boots on concrete"
+     ],
+     "gaze": "toward the deck"
+    },
+    {
+     "who": "worker 2",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 20
+     },
+     "hands": {
+      "left": "hand on rake",
+      "right": "hand at side"
+     },
+     "contact": [
+      "boots on concrete"
+     ],
+     "gaze": "toward the deck"
+    },
+    {
+     "who": "worker 3",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_r": 20
+     },
+     "hands": {
+      "right": "hand on rake",
+      "left": "hand at side"
+     },
+     "contact": [
+      "boots on concrete"
+     ],
+     "gaze": "toward the deck"
+    },
+    {
+     "who": "worker 4",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 20
+     },
+     "hands": {
+      "left": "hand on rake",
+      "right": "hand at side"
+     },
+     "contact": [
+      "boots on concrete"
+     ],
+     "gaze": "toward the deck"
+    }
+   ],
+   "action": "stand",
+   "result": "pass",
+   "note": "four workers rake behind him, Vacua draws the string from a ground coil",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p02",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "neck_flex": 8,
+      "shoulder_flex_r": 70,
+      "elbow_flex_r": 95,
+      "shoulder_flex_l": 45,
+      "elbow_flex_l": 100
+     },
+     "hands": {
+      "right": "grip on string at eye height",
+      "left": "grip on string at chest"
+     },
+     "contact": [
+      "string runs in both hands"
+     ],
+     "gaze": "down the string"
+    },
+    {
+     "who": "foreman",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on deck"
+     ],
+     "gaze": "straight ahead"
+    }
+   ],
+   "action": "walk past",
+   "result": "pass",
+   "note": "the string crosses the cheek; the hands hold it, the eyes sight along it",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p03",
+   "figures": [
+    {
+     "who": "Vacua's hand",
+     "posture": "stand",
+     "support": "hand holds the sheet to the post",
+     "joints": {
+      "wrist_flex": 20
+     },
+     "hands": {
+      "right": "thumb on the corner, four fingers behind the paper"
+     },
+     "contact": [
+      "thumb on paper",
+      "paper against the post"
+     ],
+     "gaze": "n/a"
+    }
+   ],
+   "action": "pinch",
+   "result": "pass",
+   "note": "thumb and fingers pinch the damp sheet, thumb print reads true",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p04",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "crouch",
+     "support": "both feet, weight low",
+     "joints": {
+      "spine_flex": 40,
+      "knee_flex_l": 110,
+      "knee_flex_r": 110,
+      "elbow_flex_r": 90
+     },
+     "hands": {
+      "right": "grip on pencil",
+      "left": "holds the notebook open"
+     },
+     "contact": [
+      "pencil on notebook",
+      "boots on deck"
+     ],
+     "gaze": "down at the page"
+    },
+    {
+     "who": "crew",
+     "posture": "walk",
+     "support": "one foot down each",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on deck"
+     ],
+     "gaze": "toward the shed"
+    }
+   ],
+   "action": "crouch and write",
+   "result": "pass",
+   "note": "back view of the crouch, head, spine and heels read natural",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p05",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 90,
+      "elbow_flex_r": 90,
+      "spine_flex": 5
+     },
+     "hands": {
+      "right": "folds the towel corner",
+      "left": "holds the towel"
+     },
+     "contact": [
+      "hands on towel",
+      "feet on floor"
+     ],
+     "gaze": "down on the towel"
+    }
+   ],
+   "action": "fold",
+   "result": "pass",
+   "note": "both hands work the towel square, elbows at the ribs",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p06",
+   "figures": [],
+   "action": "buzz",
+   "result": "pass",
+   "note": "insert of the phone only, no body in frame",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p07",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "neck_flex": 25,
+      "spine_flex": 6
+     },
+     "hands": {
+      "right": "holds the towel",
+      "left": "holds the towel"
+     },
+     "contact": [
+      "hands on towel"
+     ],
+     "gaze": "down on the towel"
+    }
+   ],
+   "action": "keep folding",
+   "result": "pass",
+   "note": "head down, jaw set, neck bend within range",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p08",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet, half turned toward the door",
+     "joints": {
+      "spine_twist": 25,
+      "neck_turn": 40
+     },
+     "hands": {
+      "right": "holds the towel",
+      "left": "holds the towel"
+     },
+     "contact": [
+      "hands on towel",
+      "feet on floor"
+     ],
+     "gaze": "toward the ruby at the back door"
+    }
+   ],
+   "action": "pause",
+   "result": "pass",
+   "note": "towel held at the waist, shoulders turned toward the door",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p09",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "one boot down, the other trailing",
+     "joints": {
+      "spine_flex": 5,
+      "elbow_flex_r": 110
+     },
+     "hands": {
+      "right": "fist on the jacket strap at the shoulder",
+      "left": "at side, swinging"
+     },
+     "contact": [
+      "jacket over the right shoulder",
+      "boots in the gutter"
+     ],
+     "gaze": "ahead along the road"
+    }
+   ],
+   "action": "walk home",
+   "result": "pass",
+   "note": "jacket hangs from one raised hand on the shoulder, stride reads a walk",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p10",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "one foot down on the road",
+     "joints": {
+      "neck_turn": 50,
+      "spine_flex": 8
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boot on asphalt"
+     ],
+     "gaze": "toward the headlights"
+    }
+   ],
+   "action": "step off the curb",
+   "result": "pass",
+   "note": "over-the-shoulder, step off the curb, head turned to the light",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p11",
+   "figures": [],
+   "action": "the car rolls on",
+   "result": "pass",
+   "note": "headlights only, no body in frame",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p12",
+   "figures": [
+    {
+     "who": "Vacua's forearm",
+     "posture": "reach",
+     "support": "forearm held up",
+     "joints": {
+      "forearm_twist": 150,
+      "wrist_flex": 25,
+      "elbow_flex": 20
+     },
+     "hands": {
+      "left": "loose fist, thumb on the radial side, four fingers curled"
+     },
+     "contact": [
+      "tattoo on the forearm"
+     ],
+     "gaze": "on the forearm"
+    }
+   ],
+   "action": "turn the arm",
+   "result": "pass",
+   "note": "left forearm turned over, five digits in a loose fist, thumb at top",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p13",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "one foot down on the trail",
+     "joints": {
+      "spine_flex": 8,
+      "elbow_flex_r": 20,
+      "shoulder_flex_l": 15
+     },
+     "hands": {
+      "right": "grip on the flashlight, held low",
+      "left": "at side"
+     },
+     "contact": [
+      "flashlight in right hand",
+      "boots on the trail"
+     ],
+     "gaze": "ahead, low"
+    }
+   ],
+   "action": "walk the trail",
+   "result": "pass",
+   "note": "flashlight low in one hand, other arm swings, weight forward",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p14",
+   "figures": [
+    {
+     "who": "Rhoric",
+     "posture": "walk",
+     "support": "all four paws on the trail",
+     "joints": {
+      "knee_flex": 25
+     },
+     "hands": {
+      "right": "paws on the needles",
+      "left": "paws on the needles"
+     },
+     "contact": [
+      "paws on the trail"
+     ],
+     "gaze": "at Vacua"
+    }
+   ],
+   "action": "step out",
+   "result": "pass",
+   "note": "redrawn 22:05 CT: small cub on four paws, both eyes amber, no ruby; old panel failed for mismatched eyes",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p15",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "kneel",
+     "support": "one knee down, one boot planted",
+     "joints": {
+      "spine_flex": 35,
+      "shoulder_flex_r": 55,
+      "elbow_flex_r": 45
+     },
+     "hands": {
+      "right": "open palm cupped under the cub's brow",
+      "left": "braced on the wet ground"
+     },
+     "contact": [
+      "palm under the cub's brow",
+      "palm of the left hand on the ground"
+     ],
+     "gaze": "on the cub"
+    },
+    {
+     "who": "Rhoric",
+     "posture": "stand",
+     "support": "all four paws on the trail",
+     "joints": {
+      "knee_flex": 10
+     },
+     "hands": {
+      "right": "paws planted",
+      "left": "paws planted"
+     },
+     "contact": [
+      "paws on the trail",
+      "brow on his palm"
+     ],
+     "gaze": "at his hand"
+    }
+   ],
+   "action": "laugh",
+   "result": "pass",
+   "note": "redrawn 22:12 CT: cub cat-sized with brow in his palm, kneeling figure balanced on knee and boot",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p16",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "both feet on the trail",
+     "joints": {
+      "spine_flex": 8,
+      "elbow_flex_l": 100,
+      "elbow_flex_r": 100
+     },
+     "hands": {
+      "right": "forearm under the cub, at the chest",
+      "left": "forearm under the cub, at the chest"
+     },
+     "contact": [
+      "cub against the chest inside the open jacket",
+      "boots on the trail"
+     ],
+     "gaze": "down into the ravine"
+    },
+    {
+     "who": "Rhoric",
+     "posture": "carry",
+     "support": "held in his arms",
+     "joints": {
+      "knee_flex": 40
+     },
+     "hands": {
+      "right": "paws on the jacket front",
+      "left": "paws on the jacket front"
+     },
+     "contact": [
+      "body against his chest",
+      "paws on the jacket"
+     ],
+     "gaze": "out at the ravine"
+    }
+   ],
+   "action": "gather the cub",
+   "result": "pass",
+   "note": "redrawn 22:05 CT: cub held in front inside the open jacket, both arms bent and supporting it; old panel had the cub on his back",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p17",
+   "figures": [],
+   "action": "the van idles",
+   "result": "pass",
+   "note": "van and house only, no body in frame",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p18",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_r": 35,
+      "elbow_flex_l": 35
+     },
+     "hands": {
+      "right": "open hand at the waist, giving the word",
+      "left": "open hand at the waist"
+     },
+     "contact": [
+      "boots on wet gravel"
+     ],
+     "gaze": "over the women"
+    },
+    {
+     "who": "woman 1",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 15
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on gravel"
+     ],
+     "gaze": "on Vharia"
+    },
+    {
+     "who": "woman 2",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_r": 15
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on gravel"
+     ],
+     "gaze": "on Vharia"
+    },
+    {
+     "who": "woman 3",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 15
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on gravel"
+     ],
+     "gaze": "on Vharia"
+    },
+    {
+     "who": "woman 4",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_r": 15
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on gravel"
+     ],
+     "gaze": "on Vharia"
+    }
+   ],
+   "action": "hand out assignments",
+   "result": "pass",
+   "note": "four women in gray coats around her, hands quiet, weights on both feet",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p19",
+   "figures": [
+    {
+     "who": "Mara",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 110,
+      "elbow_flex_r": 100,
+      "spine_flex": 3
+     },
+     "hands": {
+      "right": "tucked under the left arm",
+      "left": "tucked under the right arm"
+     },
+     "contact": [
+      "arms crossed over the coat"
+     ],
+     "gaze": "down at Vacua"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "seat of the chair, feet on the floor",
+     "joints": {
+      "spine_flex": 10,
+      "elbow_flex_l": 85,
+      "elbow_flex_r": 85
+     },
+     "hands": {
+      "right": "around the mug",
+      "left": "around the mug"
+     },
+     "contact": [
+      "hands on the mug",
+      "thighs on the seat"
+     ],
+     "gaze": "down at the mug"
+    }
+   ],
+   "action": "argue",
+   "result": "pass",
+   "note": "her head stands above his seated head, arms crossed at the ribs, hands on the mug",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p20",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "seat of the chair, back to camera",
+     "joints": {
+      "spine_flex": 6
+     },
+     "hands": {
+      "right": "on the table edge",
+      "left": "on the table edge"
+     },
+     "contact": [
+      "forearms on the table",
+      "thighs on the seat"
+     ],
+     "gaze": "at the closing door"
+    }
+   ],
+   "action": "the door closes",
+   "result": "pass",
+   "note": "foreground back of head and shoulders, seated at the table, mug still full",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p21",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "sit",
+     "support": "folding chair, feet on floor",
+     "joints": {
+      "spine_flex": 8,
+      "elbow_flex_l": 95,
+      "elbow_flex_r": 95,
+      "knee_flex_l": 95,
+      "knee_flex_r": 95
+     },
+     "hands": {
+      "right": "resting in the left palm",
+      "left": "resting in the right palm"
+     },
+     "contact": [
+      "hands folded in her lap",
+      "thighs on the seat",
+      "heels on the floor"
+     ],
+     "gaze": "down, then up at Nephra"
+    },
+    {
+     "who": "Nephra",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 20,
+      "elbow_flex_r": 20
+     },
+     "hands": {
+      "right": "clasped in front",
+      "left": "clasped in front"
+     },
+     "contact": [
+      "hands clasped at the waist",
+      "feet on floor"
+     ],
+     "gaze": "down at Helena"
+    }
+   ],
+   "action": "first meeting",
+   "result": "pass",
+   "note": "seated head sits below the standing head; legs crossed at the knee read true",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p22",
+   "figures": [
+    {
+     "who": "Nephra's hand",
+     "posture": "reach",
+     "support": "wrist off the table edge",
+     "joints": {
+      "wrist_flex": 20,
+      "wrist_side": 10
+     },
+     "hands": {
+      "right": "fingers over the rim of the paper cup, thumb on the near side"
+     },
+     "contact": [
+      "fingertips on the cup rim"
+     ],
+     "gaze": "on the cup"
+    }
+   ],
+   "action": "slide the cup",
+   "result": "pass",
+   "note": "four fingers and thumb spread over the rim, thumb side correct",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p23",
+   "figures": [
+    {
+     "who": "Nephra",
+     "posture": "sit",
+     "support": "chair, both feet on floor",
+     "joints": {
+      "neck_flex": 4
+     },
+     "hands": {
+      "right": "resting on the table",
+      "left": "resting on the table"
+     },
+     "contact": [
+      "hands on the table"
+     ],
+     "gaze": "level at Helena"
+    },
+    {
+     "who": "Helena",
+     "posture": "sit",
+     "support": "chair, both feet on floor",
+     "joints": {
+      "neck_flex": 5,
+      "elbow_flex_r": 90
+     },
+     "hands": {
+      "right": "around the paper cup",
+      "left": "in her lap"
+     },
+     "contact": [
+      "fingers on the cup",
+      "cup on the table edge"
+     ],
+     "gaze": "up from the cup"
+    }
+   ],
+   "action": "two-shot",
+   "result": "pass",
+   "note": "two seated figures eye to eye, hands seen on cup and table",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p24",
+   "figures": [
+    {
+     "who": "Helena's hands",
+     "posture": "carry",
+     "support": "both hands at chest height",
+     "joints": {
+      "elbow_flex_l": 100,
+      "elbow_flex_r": 100,
+      "wrist_flex_l": 15,
+      "wrist_flex_r": 15
+     },
+     "hands": {
+      "right": "fingers under the open lid",
+      "left": "holds the velvet box from below, thumb at the rim"
+     },
+     "contact": [
+      "fingers on the velvet box",
+      "box in the left palm"
+     ],
+     "gaze": "on the pendant"
+    }
+   ],
+   "action": "lift the pendant",
+   "result": "pass",
+   "note": "two careful hands on the box, the pendant lifted by its chain",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p25",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "run",
+     "support": "one foot down, one airborne",
+     "joints": {
+      "spine_flex": 12,
+      "elbow_flex_l": 80,
+      "elbow_flex_r": 80
+     },
+     "hands": {
+      "right": "loose fist forward",
+      "left": "loose fist back"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "ahead on the road"
+    }
+   ],
+   "action": "run",
+   "result": "pass",
+   "note": "running stride natural, forward lean, arms bent",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p26",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "both feet, back to camera",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on the road"
+     ],
+     "gaze": "ahead at the pine edge"
+    },
+    {
+     "who": "woman 1",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "at Vacua"
+    },
+    {
+     "who": "woman 2",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "at Vacua"
+    },
+    {
+     "who": "woman 3",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "at Vacua"
+    }
+   ],
+   "action": "step out",
+   "result": "pass",
+   "note": "three coats step out of the pines and spread across the road",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p27",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "turn",
+     "support": "both feet",
+     "joints": {
+      "neck_turn": 60,
+      "spine_twist": 20
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "back over the shoulder"
+    }
+   ],
+   "action": "turn his head",
+   "result": "pass",
+   "note": "head turned within the neck limit, eyes wide, sweat on the brow",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p28",
+   "figures": [
+    {
+     "who": "coats",
+     "posture": "walk",
+     "support": "boots on the gravel",
+     "joints": {
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "hand reaching into the coat at the lapel",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on gravel",
+      "hand inside the coat"
+     ],
+     "gaze": "down at Vacua"
+    }
+   ],
+   "action": "move in",
+   "result": "pass",
+   "note": "boots planted on the gravel, the reaching hand enters the coat naturally",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p29",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "shoulder_flex_l": 95,
+      "shoulder_flex_r": 95,
+      "elbow_flex_l": 110,
+      "elbow_flex_r": 110,
+      "spine_flex": 12
+     },
+     "hands": {
+      "right": "open palm at shoulder height",
+      "left": "open palm at shoulder height"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "level, shaking"
+    },
+    {
+     "who": "woman 1",
+     "posture": "stand",
+     "support": "both feet, leaning in",
+     "joints": {
+      "elbow_flex_r": 60
+     },
+     "hands": {
+      "right": "grip on his right arm",
+      "left": "at her side"
+     },
+     "contact": [
+      "hand on his arm"
+     ],
+     "gaze": "at him"
+    },
+    {
+     "who": "woman 2",
+     "posture": "stand",
+     "support": "both feet, leaning in",
+     "joints": {
+      "elbow_flex_l": 60
+     },
+     "hands": {
+      "right": "at her side",
+      "left": "grip on his left arm"
+     },
+     "contact": [
+      "hand on his arm"
+     ],
+     "gaze": "at him"
+    }
+   ],
+   "action": "hands up",
+   "result": "pass",
+   "note": "hands on his arms carry weight, his shoulders up and elbows bent",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p30",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "neck_flex": 5
+     },
+     "hands": {
+      "right": "at side",
+      "left": "at side"
+     },
+     "contact": [
+      "cloth pressed to his face"
+     ],
+     "gaze": "over the cloth"
+    },
+    {
+     "who": "woman",
+     "posture": "reach",
+     "support": "behind him, arm across",
+     "joints": {
+      "shoulder_flex_r": 80,
+      "elbow_flex_r": 70
+     },
+     "hands": {
+      "right": "cloth pressed to his mouth and nose, fingers spread on the jaw",
+      "left": "on his shoulder, thumb over"
+     },
+     "contact": [
+      "cloth on his mouth",
+      "hand on his shoulder"
+     ],
+     "gaze": "at him"
+    }
+   ],
+   "action": "the cloth",
+   "result": "pass",
+   "note": "the hand spreads over the jaw, the arm reaches from behind without breaking",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p31",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "one foot down between them",
+     "joints": {
+      "spine_flex": 8
+     },
+     "hands": {
+      "right": "lowered, held at the wrist",
+      "left": "lowered, held at the wrist"
+     },
+     "contact": [
+      "boots on the gravel"
+     ],
+     "gaze": "down"
+    },
+    {
+     "who": "woman 1",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "elbow_flex_r": 45
+     },
+     "hands": {
+      "right": "grip on his right arm",
+      "left": "at side"
+     },
+     "contact": [
+      "hand on his arm"
+     ],
+     "gaze": "ahead at the van"
+    },
+    {
+     "who": "woman 2",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "elbow_flex_l": 45
+     },
+     "hands": {
+      "right": "at side",
+      "left": "grip on his left arm"
+     },
+     "contact": [
+      "hand on his arm"
+     ],
+     "gaze": "ahead at the van"
+    }
+   ],
+   "action": "walk him to the van",
+   "result": "pass",
+   "note": "two coats take him by the arms, one grip each, bodies upright",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p32",
+   "figures": [],
+   "action": "rain dots it",
+   "result": "pass",
+   "note": "the glove on the gravel only, no body in frame",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p33",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet in the doorway",
+     "joints": {
+      "elbow_flex_l": 100,
+      "elbow_flex_r": 100,
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "under the stack, forearm flat",
+      "left": "under the stack, forearm flat"
+     },
+     "contact": [
+      "linens stacked on both forearms",
+      "feet on the step"
+     ],
+     "gaze": "out at the van"
+    }
+   ],
+   "action": "stand at the door",
+   "result": "pass",
+   "note": "linen stack carried on both forearms against the chest",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p34",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "walk",
+     "support": "one foot down from the step",
+     "joints": {
+      "spine_flex": 6,
+      "elbow_flex_r": 15
+     },
+     "hands": {
+      "right": "at side, stained cuff",
+      "left": "at side"
+     },
+     "contact": [
+      "boot on the gravel"
+     ],
+     "gaze": "ahead"
+    },
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 100,
+      "elbow_flex_r": 100
+     },
+     "hands": {
+      "right": "tight on the linen stack",
+      "left": "tight on the linen stack"
+     },
+     "contact": [
+      "linens against her chest"
+     ],
+     "gaze": "at the van door"
+    }
+   ],
+   "action": "step out",
+   "result": "pass",
+   "note": "Vharia steps down mid-stride, Helena's fingers dig into the linens",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p35",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "neck_turn": 15,
+      "spine_twist": 8
+     },
+     "hands": {
+      "right": "on the linens",
+      "left": "on the linens"
+     },
+     "contact": [
+      "linens in her arms"
+     ],
+     "gaze": "follows him"
+    }
+   ],
+   "action": "do not move",
+   "result": "pass",
+   "note": "one tear line, eyes following, neck within the range",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p36",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet, back to camera",
+     "joints": {
+      "spine_flex": 3
+     },
+     "hands": {
+      "right": "on the linens",
+      "left": "on the linens"
+     },
+     "contact": [
+      "boots on the hall floor"
+     ],
+     "gaze": "at the stair door"
+    },
+    {
+     "who": "coat 1",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "elbow_flex_r": 50
+     },
+     "hands": {
+      "right": "grip on his arm",
+      "left": "at side"
+     },
+     "contact": [
+      "boots on the tile"
+     ],
+     "gaze": "at the door"
+    },
+    {
+     "who": "coat 2",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "elbow_flex_l": 50
+     },
+     "hands": {
+      "right": "at side",
+      "left": "grip on his arm"
+     },
+     "contact": [
+      "boots on the tile"
+     ],
+     "gaze": "at the door"
+    }
+   ],
+   "action": "the door shuts",
+   "result": "pass",
+   "note": "back view of Helena, two coats walk away at the far end",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p37",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "spine_flex": 10
+     },
+     "hands": {
+      "right": "lowered, held",
+      "left": "lowered, held"
+     },
+     "contact": [
+      "boots on the tile"
+     ],
+     "gaze": "down"
+    },
+    {
+     "who": "coat 1",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "elbow_flex_r": 45
+     },
+     "hands": {
+      "right": "grip on his arm",
+      "left": "at side"
+     },
+     "contact": [
+      "hand on his arm"
+     ],
+     "gaze": "ahead down the corridor"
+    },
+    {
+     "who": "coat 2",
+     "posture": "walk",
+     "support": "one foot down",
+     "joints": {
+      "elbow_flex_l": 45
+     },
+     "hands": {
+      "right": "at side",
+      "left": "grip on his arm"
+     },
+     "contact": [
+      "hand on his arm"
+     ],
+     "gaze": "ahead down the corridor"
+    }
+   ],
+   "action": "move him along",
+   "result": "pass",
+   "note": "three figures mid-walk down the tiled corridor, shadows ahead",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p38",
+   "figures": [
+    {
+     "who": "coat's hand",
+     "posture": "reach",
+     "support": "hand at the door plate",
+     "joints": {
+      "wrist_flex": 15
+     },
+     "hands": {
+      "right": "grip on the key, fingers wrapped, thumb on top"
+     },
+     "contact": [
+      "key in the lock",
+      "fingers on the key"
+     ],
+     "gaze": "on the lock"
+    }
+   ],
+   "action": "turn the key",
+   "result": "pass",
+   "note": "gloved hand wraps the key, four fingers and thumb read true",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p39",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "seat of the chair, back to camera, head upright",
+     "joints": {
+      "spine_flex": 6,
+      "elbow_flex_l": 85,
+      "elbow_flex_r": 85
+     },
+     "hands": {
+      "right": "on the right chair arm",
+      "left": "resting along the left chair arm"
+     },
+     "contact": [
+      "thighs on the seat",
+      "left forearm on the chair arm"
+     ],
+     "gaze": "down at the frame"
+    },
+    {
+     "who": "coat's hand",
+     "posture": "reach",
+     "support": "arm in from the left",
+     "joints": {
+      "elbow_flex_l": 70
+     },
+     "hands": {
+      "left": "fingers on the iron frame, thumb on top, setting it on his left forearm"
+     },
+     "contact": [
+      "frame on his left forearm",
+      "fingers on the frame"
+     ],
+     "gaze": "on the forearm"
+    }
+   ],
+   "action": "sit him down",
+   "result": "pass",
+   "note": "redrawn 22:20 CT: seated bald man upright in the chair, left forearm on the arm, a hand setting the iron frame on it; old panel hid the body and put the frame on the wrong arm",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p40",
+   "figures": [
+    {
+     "who": "Nephra",
+     "posture": "sit",
+     "support": "chair at her desk",
+     "joints": {
+      "neck_flex": 0,
+      "spine_flex": 0
+     },
+     "hands": {
+      "right": "on the desk",
+      "left": "on the desk"
+     },
+     "contact": [
+      "hands on the desk"
+     ],
+     "gaze": "open, upward"
+    }
+   ],
+   "action": "lift her head",
+   "result": "pass",
+   "note": "head lifting, eyes open, posture upright; inset has no body",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p41",
+   "figures": [
+    {
+     "who": "worker 1",
+     "posture": "stand",
+     "support": "both feet on the deck",
+     "joints": {
+      "elbow_flex_l": 60,
+      "elbow_flex_r": 60
+     },
+     "hands": {
+      "right": "grip on the rake shaft",
+      "left": "grip on the rake shaft"
+     },
+     "contact": [
+      "rake head on the deck",
+      "boots on the concrete"
+     ],
+     "gaze": "down the deck"
+    },
+    {
+     "who": "worker 2",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 60,
+      "elbow_flex_r": 60
+     },
+     "hands": {
+      "right": "grip on the rake shaft",
+      "left": "grip on the rake shaft"
+     },
+     "contact": [
+      "rake head on the deck",
+      "boots on the concrete"
+     ],
+     "gaze": "down the deck"
+    },
+    {
+     "who": "worker 3",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 60,
+      "elbow_flex_r": 60
+     },
+     "hands": {
+      "right": "grip on the rake shaft",
+      "left": "grip on the rake shaft"
+     },
+     "contact": [
+      "rake head on the deck",
+      "boots on the concrete"
+     ],
+     "gaze": "down the deck"
+    },
+    {
+     "who": "worker 4",
+     "posture": "stand",
+     "support": "both feet",
+     "joints": {
+      "elbow_flex_l": 60,
+      "elbow_flex_r": 60
+     },
+     "hands": {
+      "right": "grip on the rake shaft",
+      "left": "grip on the rake shaft"
+     },
+     "contact": [
+      "rake head on the deck",
+      "boots on the concrete"
+     ],
+     "gaze": "down the deck"
+    }
+   ],
+   "action": "count heads",
+   "result": "pass",
+   "note": "redrawn 22:05 CT: four men each hold their rake in both hands, the spare rake leans on the parapet and touches the deck; old panel floated a rake on its handle",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p42",
+   "figures": [
+    {
+     "who": "foreman's hand",
+     "posture": "reach",
+     "support": "arm from the right",
+     "joints": {
+      "elbow_flex_r": 60,
+      "wrist_flex_r": 10
+     },
+     "hands": {
+      "right": "holds the gloves by the fingers, thumb on top"
+     },
+     "contact": [
+      "gloves in his hand"
+     ],
+     "gaze": "on the gloves"
+    }
+   ],
+   "action": "pick them up",
+   "result": "pass",
+   "note": "hand lifts the gloves by the fingers, thumb side correct, worker with rake behind",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p43",
+   "figures": [],
+   "action": "the ink runs",
+   "result": "pass",
+   "note": "notebook on the wet concrete only, no body in frame",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p44",
+   "figures": [
+    {
+     "who": "Mara",
+     "posture": "sit",
+     "support": "chair at the table, feet under the table",
+     "joints": {
+      "spine_flex": 12,
+      "elbow_flex_r": 80,
+      "elbow_flex_l": 70
+     },
+     "hands": {
+      "right": "holds the fork over the plate",
+      "left": "at rest on the table edge"
+     },
+     "contact": [
+      "fork in her hand",
+      "thighs on the seat",
+      "feet on the floor"
+     ],
+     "gaze": "at the phone, then the plate"
+    }
+   ],
+   "action": "eat",
+   "result": "pass",
+   "note": "seated at the table, weight down, fork hand drawn with five digits",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p45",
+   "figures": [
+    {
+     "who": "Marrow",
+     "posture": "stand",
+     "support": "both feet before the desk",
+     "joints": {
+      "elbow_flex_l": 115,
+      "elbow_flex_r": 115,
+      "spine_flex": 4
+     },
+     "hands": {
+      "right": "holds the hat brim",
+      "left": "holds the hat brim"
+     },
+     "contact": [
+      "hat in both hands at the chest",
+      "boots on the floor"
+     ],
+     "gaze": "at Nephra"
+    },
+    {
+     "who": "Nephra",
+     "posture": "sit",
+     "support": "chair behind the desk",
+     "joints": {
+      "spine_flex": 3
+     },
+     "hands": {
+      "right": "on the desk",
+      "left": "on the desk"
+     },
+     "contact": [
+      "hands on the desk"
+     ],
+     "gaze": "down at the cup"
+    }
+   ],
+   "action": "stand before the desk",
+   "result": "pass",
+   "note": "standing Marrow with the hat in both hands, seated Nephra lower, scale between them true",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p46",
+   "figures": [
+    {
+     "who": "Nephra's hand",
+     "posture": "reach",
+     "support": "hand over the desk",
+     "joints": {
+      "wrist_flex": 18
+     },
+     "hands": {
+      "right": "sets the cup down, thumb on the near side, four fingers around the cup, ring on the ring finger"
+     },
+     "contact": [
+      "fingers on the cup",
+      "cup on the desk"
+     ],
+     "gaze": "down on the desk"
+    }
+   ],
+   "action": "set the cup down",
+   "result": "pass",
+   "note": "hand lowers the plain cup, five digits, thumb side correct",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p47",
+   "figures": [
+    {
+     "who": "Nephra",
+     "posture": "sit",
+     "support": "chair behind the desk",
+     "joints": {
+      "neck_flex": 2,
+      "spine_flex": 3
+     },
+     "hands": {
+      "right": "on the desk",
+      "left": "on the desk"
+     },
+     "contact": [
+      "hands on the desk"
+     ],
+     "gaze": "level at Marrow"
+    },
+    {
+     "who": "Marrow",
+     "posture": "turn",
+     "support": "half step back, both feet",
+     "joints": {
+      "spine_twist": 10
+     },
+     "hands": {
+      "right": "hat in hand",
+      "left": "hat in hand"
+     },
+     "contact": [
+      "hat in his hands",
+      "boots on the floor"
+     ],
+     "gaze": "at Nephra"
+    }
+   ],
+   "action": "lift her eyes",
+   "result": "pass",
+   "note": "she looks up from the desk, he shifts back half a step, hats and hands true",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  },
+  {
+   "panel": "p48",
+   "figures": [
+    {
+     "who": "Nephra",
+     "posture": "sit",
+     "support": "chair behind the desk",
+     "joints": {
+      "elbow_flex_l": 90,
+      "elbow_flex_r": 90
+     },
+     "hands": {
+      "right": "around the cup, fingertip on the rim",
+      "left": "around the cup"
+     },
+     "contact": [
+      "cup in both hands"
+     ],
+     "gaze": "at the cup"
+    }
+   ],
+   "action": "tap the rim",
+   "result": "pass",
+   "note": "cup held in both hands, fingertip taps the rim, the halberd stands in its rack behind her",
+   "reviewer": "Buffy",
+   "date": "2026-12-24"
+  }
+ ]
+}

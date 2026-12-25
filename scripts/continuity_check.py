@@ -47,6 +47,7 @@ SKIP_TOP_RE = re.compile(
     r"^(Status|Page count|Game tie-in)\b", re.IGNORECASE
 )
 CHECKLIST_RE = re.compile(r"^[-*]\s*\[[ xX]\]")
+FIGURES_RE = re.compile(r"^[-*]\s*\[[ xX]\]\s*Figures\s*:\s*(.*)$", re.I)
 INLINE_ROLE_RE = re.compile(
     r"(?<![A-Za-z0-9_'’\-])"
     r"([A-Z][\w'’\-]*(?:\s+[A-Z][\w'’\-]*){0,2})"
@@ -144,6 +145,7 @@ def norm_key(value):
 
 def clean_name(value):
     text = normalize_spaces(value).strip("`'\".,;:")
+    text = re.sub(r"['’]s$", "", text)
     return text
 
 
@@ -302,6 +304,33 @@ def parse_issue(rel, text):
     lower_tokens = []
     canon_keys = set()
     seen_names = set()
+    cast_keys = set()
+    for raw in text.splitlines():
+        stripped = raw.strip()
+        figures_match = FIGURES_RE.match(stripped)
+        if figures_match:
+            for part in re.split(r"\s*[,;]\s*", figures_match.group(1)):
+                for word in NAME_TOKEN_RE.findall(part):
+                    key = norm_key(word)
+                    if key and word.casefold() not in STOPWORDS:
+                        cast_keys.add(key)
+            continue
+        role_match = ROLE_FIELD_RE.match(raw)
+        if role_match:
+            for name, _role in parse_role_assignments(role_match.group(1)):
+                cast_keys.add(norm_key(name))
+            continue
+        entity_match = ENTITY_FIELD_RE.match(raw)
+        if entity_match:
+            for name, _role in parse_entity_entries(
+                entity_match.group(1), entity_match.group(2)
+            ):
+                cast_keys.add(norm_key(name))
+            continue
+        for match in INLINE_ROLE_RE.finditer(raw):
+            name = clean_name(match.group(1))
+            if valid_name(name):
+                cast_keys.add(norm_key(name))
 
     def add_name(spelling, line_no, pos=0, role=None):
         spelling = clean_name(spelling)
@@ -321,9 +350,11 @@ def parse_issue(rel, text):
             word = match.group(0).strip("'’\\-")
             if not word:
                 continue
-            tokens.append((word, start_pos + match.start(), match.end()))
+            tokens.append((word, start_pos + match.start(), start_pos + match.end()))
         run = []
         previous_end = None
+        at_sentence_start = True
+        sentence_has_lower = False
 
         def flush_run():
             if not run:
@@ -334,6 +365,13 @@ def parse_issue(rel, text):
 
         for word, pos, end in tokens:
             fold = word.casefold()
+            gap = ""
+            if previous_end is not None:
+                gap = value[previous_end - start_pos : pos - start_pos]
+            if any(mark in gap for mark in ".!?") and sentence_has_lower:
+                flush_run()
+                at_sentence_start = True
+                sentence_has_lower = False
             qualifies = (
                 len(word) >= 2
                 and word[0].isupper()
@@ -342,7 +380,10 @@ def parse_issue(rel, text):
             )
             if not qualifies:
                 flush_run()
-                previous_end = None
+                at_sentence_start = False
+                if any(char.islower() for char in word):
+                    sentence_has_lower = True
+                previous_end = end
                 if (
                     word[0].islower()
                     and len(word) >= 3
@@ -351,11 +392,19 @@ def parse_issue(rel, text):
                 ):
                     lower_tokens.append((word, line_no, pos))
                 continue
-            if previous_end is not None:
-                gap = value[previous_end:pos]
-                if gap.strip():
-                    flush_run()
+            if at_sentence_start and fold not in cast_keys:
+                flush_run()
+                at_sentence_start = False
+                if any(char.islower() for char in word):
+                    sentence_has_lower = True
+                previous_end = end
+                continue
+            if gap.strip() and not any(mark in gap for mark in ".!?"):
+                flush_run()
             run.append((word, pos))
+            at_sentence_start = False
+            if any(char.islower() for char in word):
+                sentence_has_lower = True
             previous_end = end
         flush_run()
 
@@ -400,6 +449,8 @@ def parse_issue(rel, text):
         dialogue_match = DIALOGUE_RE.match(raw)
         if dialogue_match:
             speaker = clean_name(dialogue_match.group(1))
+            if speaker.isupper():
+                speaker = speaker.title()
             if valid_name(speaker):
                 add_name(speaker, line_no, len(raw) - len(dialogue_match.group(2)), "speaker")
             value = dialogue_match.group(2)
@@ -423,6 +474,7 @@ def parse_issue(rel, text):
         "names": names,
         "lower": lower_tokens,
         "canon_keys": canon_keys,
+        "cast_keys": cast_keys,
     }
 
 
@@ -504,9 +556,19 @@ def analyze(issues):
         for spelling, line_no, pos, role in parsed_issue["names"]:
             add_occurrence(spelling, issue_index, line_no, pos, role)
     known_keys = {norm_key(spelling) for spelling in occurrences}
+    known_issues = {}
     for issue_index, parsed_issue in enumerate(parsed):
+        for spelling, _line_no, _pos, _role in parsed_issue["names"]:
+            key = norm_key(spelling)
+            if key:
+                known_issues.setdefault(key, set()).add(issue_index)
+    for issue_index, parsed_issue in enumerate(parsed):
+        cast_keys = parsed_issue["cast_keys"]
         for token, line_no, pos in parsed_issue["lower"]:
-            if norm_key(token) in known_keys:
+            key = norm_key(token)
+            if key not in known_keys:
+                continue
+            if key in cast_keys or known_issues.get(key, set()) - {issue_index}:
                 add_occurrence(token, issue_index, line_no, pos)
 
     issue_rels = [rel for rel, _ in issues]
