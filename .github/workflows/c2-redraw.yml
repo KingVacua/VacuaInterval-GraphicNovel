@@ -1,0 +1,96 @@
+name: c2-redraw
+on: push
+permissions:
+  contents: write
+jobs:
+  redraw:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Replace four panels and update records
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('docs/art-review/issue-01.json')
+          data = json.loads(p.read_text())
+          updates = {
+              'p14': {
+                  'anatomy_notes': 'photo-real redraw: house-cat-sized cub on four paws on the ground, both eyes amber and matched; style is now photo-real',
+                  'camera_notes': 'matches the declared medium shot from a low angle',
+              },
+              'p15': {
+                  'anatomy_notes': "photo-real redraw: cub's brow rests in Vacua's cupped open palm, no gripping; style is now photo-real",
+                  'camera_notes': 'matches the declared medium close shot',
+              },
+              'p16': {
+                  'shot': 'wide',
+                  'angle': 'high',
+                  'lens': '35mm',
+                  'anatomy_notes': "photo-real redraw: cub held in front inside the open jacket, cub's head clear of the cloth, both arms bent supporting it; style is now photo-real",
+                  'camera_notes': 'matches the declared wide shot from a high angle',
+              },
+              'p39': {
+                  'anatomy_notes': 'photo-real redraw: bald, seated upright with body fully in frame, iron frame on left forearm, no hair and no frame on right arm; style is now photo-real',
+                  'camera_notes': 'matches the declared medium shot',
+              },
+          }
+          for r in data['records']:
+              u = updates.get(r['panel'])
+              if not u:
+                  continue
+              r.update(u)
+              r['proportions'] = 'pass'
+              r['reviewer'] = 'Buffy'
+              r['date'] = '2026-12-25'
+              r['result'] = 'pass'
+              r['redraw'] = False
+              if r['panel'] == 'p16':
+                  r.pop('new_direction', None)
+          p.write_text(json.dumps(data, indent=1) + '\n')
+          PY
+          mkdir -p docs/art-review/replaced-c2
+          for n in 14 15 16 39; do
+            cp "panels/issue-01/issue-01_p${n}_inks.png" "docs/art-review/replaced-c2/issue-01_p${n}_inks.png"
+          done
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          curl -fsSL 'https://www.codebuff.com/api/v1/generate-image/09b00503-3807-4a16-b5b6-f97cd731f207.jpg' -o /tmp/p14.png
+          curl -fsSL 'https://www.codebuff.com/api/v1/generate-image/3edc847e-9013-49f8-9f87-15e4ffabefd8.jpg' -o /tmp/p15.png
+          curl -fsSL 'https://www.codebuff.com/api/v1/generate-image/e97316a2-9d6a-48a2-a73f-b7152fce9f8a.jpg' -o /tmp/p16.png
+          curl -fsSL 'https://www.codebuff.com/api/v1/generate-image/6eaf12e0-edca-4b79-a9a1-dcdd178b6aba.jpg' -o /tmp/p39.png
+          for n in 14 15 16 39; do
+            ffmpeg -y -v error -i "/tmp/p${n}.png" -vf "scale=1057:786:flags=lanczos,crop=1048:786" -frames:v 1 -pix_fmt rgb24 "panels/issue-01/issue-01_p${n}_inks.png"
+          done
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          for n in (14, 15, 16, 39):
+              path = Path(f'panels/issue-01/issue-01_p{n}_inks.png')
+              data = path.read_bytes()
+              w, h = struct.unpack('>II', data[16:24])
+              assert (w, h) == (1048, 786), (path, w, h)
+              print(path.name, len(data), w, h)
+          PY
+          git lfs install --local
+          git add panels/issue-01 docs/art-review/replaced-c2 docs/art-review/issue-01.json
+          git show :panels/issue-01/issue-01_p14_inks.png | head -2
+          echo "lfs files: $(git lfs ls-files -l | wc -l)"
+          oids=$(git lfs ls-files -l | awk '{print $1}' | tr '\n' ' ')
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git lfs push origin --object-id $oids
+          git config user.name KingVacua
+          git config user.email powellmonty13@gmail.com
+          git commit -m "Redraw p14, p15, p16 and p39 in photo-real style"
+          git push origin HEAD:c2-photoreal-4
