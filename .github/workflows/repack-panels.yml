@@ -1,0 +1,31 @@
+name: repack-panels
+on: push
+permissions:
+  contents: write
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Replace panel pointers with actual panel images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch --no-tags origin c0-panels
+          for n in $(seq -w 1 48); do
+            git show "FETCH_HEAD:panels/issue-01/issue-01_p${n}_inks.png" > "panels/issue-01/issue-01_p${n}_inks.png"
+          done
+          cp .gitattributes /tmp/gitattributes.bak
+          sed -i '/\*\.png[[:space:]]*filter=lfs/d' .gitattributes
+          git add panels/issue-01
+          cp /tmp/gitattributes.bak .gitattributes
+          git add .gitattributes
+          git diff --cached --stat | tail -5
+          git config user.name KingVacua
+          git config user.email powellmonty13@gmail.com
+          git commit -m "Store finished issue 01 panel images"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin HEAD:c0-checks-and-issue-01
