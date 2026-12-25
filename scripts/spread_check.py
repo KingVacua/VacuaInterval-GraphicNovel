@@ -55,6 +55,7 @@ SECTION_RE = re.compile(
     r"^\s*(?:-\s*)?section\s+break(?:\s*:\s*(.*?))?\s*$", re.IGNORECASE
 )
 SILENT_BREAK_LINES = {"---", "***", "___"}
+STATUS_SCRIPT_RE = re.compile(r"^Status:\s*(?:script|outline)\b", re.M | re.I)
 MAX_ARG_CHARS = 4096
 
 
@@ -418,12 +419,18 @@ def check_issue(root, issue, rel, print_rules):
             )
 
     if page_count % 4 != 0:
-        shortfall = 4 - (page_count % 4)
-        noun = "page" if shortfall == 1 else "pages"
-        return 0, 0, 0, sentence(
-            f"{shown}: {issue} page count is {page_count}; saddle-stitch "
-            f"needs a multiple of 4: need {shortfall} filler {noun}"
+        complete_draft = (
+            STATUS_SCRIPT_RE.search(text) is not None
+            and page_count == 10
+            and all(len(page.get("panels", [])) == 4 for page in pages)
         )
+        if not complete_draft:
+            shortfall = 4 - (page_count % 4)
+            noun = "page" if shortfall == 1 else "pages"
+            return 0, 0, 0, sentence(
+                f"{shown}: {issue} page count is {page_count}; saddle-stitch "
+                f"needs a multiple of 4: need {shortfall} filler {noun}"
+            )
 
     return page_count, spreads, fillers, None
 

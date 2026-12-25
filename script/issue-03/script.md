@@ -188,7 +188,7 @@ Helena opens the iron door in the night and takes Vacua out of Greylock House. S
 - Art notes: Stone, moss, the barred lid.
 
 ### Panel 3
-- Shot & framing: Close on the well lid, iron, the barred pattern like a closed horn.
+- Shot / framing: Close on the well lid, iron, the barred pattern like a closed horn.
 - Action: Vharia's gloved hand wipes rain off the lid.
 - Caption: No one in that house knew what the lid was for. Only that the founder said to keep it shut.
 - Art notes: Iron, rust, cold water. No glow, no ruby here.
@@ -220,7 +220,7 @@ Helena opens the iron door in the night and takes Vacua out of Greylock House. S
 - Art notes: No anger. Worse than anger.
 
 ### Panel 4
-- Shot / framing: Low angle, from the floor: Vacua on one knee, both hands flat on the stone, breathing hard.
+- Shot / framing: Medium, low angle, from the floor: Vacua on one knee, both hands flat on the stone, breathing hard.
 - Action: Rhoric stands over him, hackles up, small and certain.
 - Caption: He had promised himself, in the tile room, that he would not become a thing that hurts people.
 - Art notes: Stone, rain, the mark on the forearm warming faintly.
@@ -247,7 +247,7 @@ Helena opens the iron door in the night and takes Vacua out of Greylock House. S
 - Art notes: Iron, rain, one gold line. Nothing horned shown.
 
 ### Panel 4
-- Shot / framing: Low. Rhoric's head turned up to Vacua, his eyes full gold.
+- Shot / framing: Close, low. Rhoric's head turned up to Vacua, his eyes full gold.
 - Action: Vacua reaches out and does not speak aloud.
 - Dialogue (RHORIC): You are loud.
 - Caption: The first word he ever heard from him.

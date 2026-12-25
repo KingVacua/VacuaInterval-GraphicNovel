@@ -22,6 +22,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import panel_spec  # noqa: E402
+import art_check  # noqa: E402
 
 RULES_REL = Path("spec/body_rules.json")
 PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
@@ -32,6 +33,19 @@ TOKEN_RE = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 
 def clean(value):
     return " ".join(str(value or "").split())
+
+
+def is_unset(value):
+    text = clean(value)
+    return text.lower().startswith("unset:") and text.endswith("?")
+
+
+def issue_has_art(root, issue):
+    folder = root / "panels" / issue
+    if not folder.is_dir():
+        return False
+    images, _ = art_check.collect_art_files(folder, root)
+    return bool(images)
 
 
 def load_json(root, rel, errors):
@@ -113,7 +127,13 @@ def script_has_person(panel, rules):
         if label not in ("action", "art notes", "shot / framing"):
             continue
         for value in values:
-            value = re.sub(r"\bface\s+down\b", "", value, flags=re.I)
+            value = re.sub(
+                r"\b(?:face\s+down|(?:turned|turn|turns)\s+back)\b",
+                "",
+                value,
+                flags=re.I,
+            )
+            value = re.sub(r"\b\w+-back\b", "", value, flags=re.I)
             for raw in TOKEN_RE.findall(value):
                 if len(raw) > 1 and raw.isupper():
                     continue
@@ -156,7 +176,11 @@ def check_issue(root, issue, rules, errors):
     poses_rel = Path("poses") / f"{issue}.json"
     scenes_rel = Path("scenes") / f"{issue}.json"
     poses = load_json(root, poses_rel, errors)
-    scenes = load_json(root, scenes_rel, errors)
+    draft_no_art = not issue_has_art(root, issue)
+    if not (root / scenes_rel).exists() and draft_no_art:
+        scenes = {"briefs": []}
+    else:
+        scenes = load_json(root, scenes_rel, errors)
     if not isinstance(poses, dict) or not isinstance(scenes, dict):
         return 0, 0
     records = poses.get("records")
@@ -218,8 +242,12 @@ def check_issue(root, issue, rules, errors):
             errors.append(
                 f"Error: {panel_id}: has no body in frame but names a figure"
             )
-        brief = briefs.get(panel_id, {})
-        pain, fatigue = scene_state(brief)
+        brief = briefs.get(panel_id)
+        missing_state = brief is None
+        if missing_state:
+            pain = fatigue = None
+        else:
+            pain, fatigue = scene_state(brief)
         action = clean(record.get("action", "")).lower()
         action_words = set(TOKEN_RE.findall(action))
         heavy_action = bool(action_words & heavy_words)
@@ -231,9 +259,10 @@ def check_issue(root, issue, rules, errors):
             who = clean(figure.get("who", "?"))
             posture = figure.get("posture")
             if posture not in postures:
-                errors.append(
-                    f"Error: {panel_id} {who}: posture {posture!r} not in the list"
-                )
+                if not (draft_no_art and is_unset(posture)):
+                    errors.append(
+                        f"Error: {panel_id} {who}: posture {posture!r} not in the list"
+                    )
             if not clean(figure.get("support")):
                 errors.append(f"Error: {panel_id} {who}: no support named")
             hands = figure.get("hands")
@@ -255,6 +284,8 @@ def check_issue(root, issue, rules, errors):
                     )
                     continue
                 low, high = limit
+                if draft_no_art and is_unset(value):
+                    continue
                 if (
                     isinstance(value, bool)
                     or not isinstance(value, (int, float))
@@ -266,16 +297,27 @@ def check_issue(root, issue, rules, errors):
                     )
             if (
                 (posture in heavy_postures or heavy_action)
-                and (pain >= pain_limit or fatigue >= fatigue_limit)
+                and (
+                    missing_state
+                    or pain >= pain_limit
+                    or fatigue >= fatigue_limit
+                )
                 and not (
                     clean(record.get("story_reason"))
-                    or clean(brief.get("story_reason"))
+                    or (
+                        isinstance(brief, dict)
+                        and clean(brief.get("story_reason"))
+                    )
                 )
             ):
                 label = posture if posture in heavy_postures else action
+                if missing_state:
+                    state_text = "unknown scene state"
+                else:
+                    state_text = f"pain {pain} fatigue {fatigue}"
                 errors.append(
-                    f"Error: {panel_id} {who}: {label} with pain {pain} "
-                    f"fatigue {fatigue} and no story reason"
+                    f"Error: {panel_id} {who}: {label} with {state_text} "
+                    "and no story reason"
                 )
             held_text = " ".join(
                 clean(value) for value in hands.values()
@@ -286,6 +328,8 @@ def check_issue(root, issue, rules, errors):
             if not isinstance(contacts, list):
                 contacts = []
             for contact in contacts:
+                if draft_no_art and is_unset(contact):
+                    continue
                 words = {
                     word.lower()
                     for word in TOKEN_RE.findall(str(contact))
@@ -295,7 +339,9 @@ def check_issue(root, issue, rules, errors):
                         f"Error: {panel_id} {who}: contact {contact!r} "
                         "names nothing a hand or body part holds"
                     )
-        if record.get("result") != "pass":
+        if record.get("result") != "pass" and not (
+            draft_no_art and record.get("result") == "unset"
+        ):
             errors.append(
                 f"Error: {panel_id}: result is {record.get('result')!r}, not pass"
             )

@@ -32,7 +32,7 @@ Below Greylock House, Vacua is held and tested, and holds on to the memory of a 
 - Art notes: Small detail, worn skin, old chipped glaze.
 
 ### Panel 3
-- Shot / framing: Looking up at the ceiling from the cot. A low pipe, a hatch, a seam of light.
+- Shot / framing: Point of view, looking up at the ceiling from the cot. A low pipe, a hatch, a seam of light.
 - Action: The bulb dips. Somewhere a door closes.
 - SFX: thud
 - Art notes: Low angle, shadow over half the frame.
@@ -114,7 +114,7 @@ Below Greylock House, Vacua is held and tested, and holds on to the memory of a 
 - Art notes: Warm lamp light behind Vharia, cold gray background.
 
 ### Panel 4
-- Shot / framing: Looking down from the door at the van driving off with the crates.
+- Shot / framing: Wide, looking down from the door at the van driving off with the crates.
 - Action: Helena stands under the lamp with the pendant at her collar.
 - Caption: They trusted her with the weight. She had not yet asked what was in it.
 - Art notes: Night rain, red tail lights fading.
@@ -134,7 +134,7 @@ Below Greylock House, Vacua is held and tested, and holds on to the memory of a 
 - Art notes: Stone, moss, the lid's barred pattern like a horn, closed.
 
 ### Panel 3
-- Shot / framing: Low on the ferns. A tiger cub, small and wet, watching her.
+- Shot / framing: Close, low on the ferns. A tiger cub, small and wet, watching her.
 - Action: Rhoric sits still as a held breath among the fronds. No growl.
 - Caption: There should not have been tigers in that forest.
 - Art notes: Amber eyes, no red. This is her first sight of him.
@@ -179,7 +179,7 @@ Below Greylock House, Vacua is held and tested, and holds on to the memory of a 
 - Art notes: Green corridor, tile, the one warm line of light.
 
 ### Panel 2
-- Shot / framing: Inside the office from the doorway: plain, small, bare walls, no screens, a desk, one lamp.
+- Shot / framing: Wide, inside the office from the doorway: plain, small, bare walls, no screens, a desk, one lamp.
 - Action: The light comes from the floor. A rug is turned back from a narrow door.
 - Caption: Nephra had always said that a thing watched is a thing that cannot love her.
 - Art notes: Sparse room. One lamp, torn-back rug, dark stair door.
@@ -211,7 +211,7 @@ Below Greylock House, Vacua is held and tested, and holds on to the memory of a 
 - Art notes: Cold room, warm jars. Ruby in its iron frame, waiting.
 
 ### Panel 3
-- Shot / framing: Close on the chair. The restraints are padded, worn smooth at the wrists.
+- Shot / framing: Close on the chair. The restraints are padded, worn smooth at the cuffs.
 - Action: Nobody is in it. The padding is shaped by someone.
 - Caption: The leather had been mended twice.
 - Art notes: Detail: stitching, padded cuffs.
@@ -225,7 +225,7 @@ Below Greylock House, Vacua is held and tested, and holds on to the memory of a 
 ## Page 9
 
 ### Panel 1
-- Shot / framing: Close on the ledger page, readable: dates in a column, names. The last line reads: VACUA, no family name, no address.
+- Shot / framing: Extreme close on the ledger page, readable: dates in a column, names. The last line reads: VACUA, no family name, no address.
 - Action: Her fingertip stops on the line beside it.
 - Caption: No family name. No address. No member number.
 - Art notes: Ink, ruled lines, a tea-colored stain in one corner.

@@ -1,0 +1,1558 @@
+{
+ "issue": "issue-03",
+ "rules": "body-pose-rules.md",
+ "direction_version": 1,
+ "note": "Draft pose records from the script and series bible. Panels are not drawn yet; unset facts carry a one-line question for Jermont. result stays unset until art review.",
+ "records": [
+  {
+   "panel": "p01",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "walk",
+     "support": "stone and tile stair",
+     "joints": {},
+     "hands": {
+      "right": "key in fist",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "boots on stair",
+      "key in right hand"
+     ],
+     "gaze": "ahead down the corridor"
+    }
+   ],
+   "action": "descend with key",
+   "result": "unset",
+   "note": "Script: Helena comes down the stair with no lamp, a key in her fist.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p02",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "unset: what posture does Helena hold at the iron door?",
+     "support": "unset: what surface supports Helena?",
+     "joints": {},
+     "hands": {
+      "right": "key in lock, shaking",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "right hand on key",
+      "key in iron door"
+     ],
+     "gaze": "at the lock"
+    }
+   ],
+   "action": "turn key",
+   "result": "unset",
+   "note": "Script: close on iron door, brass plate and key; key goes in, her hand shakes and she lets it.",
+   "reviewer": "unset",
+   "date": "unset",
+   "story_reason": "Script action: The key goes in. Her hand shakes and she lets it."
+  },
+  {
+   "panel": "p03",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "walk",
+     "support": "feet on Ruby Room floor",
+     "joints": {},
+     "hands": {
+      "right": "carrying lantern",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "lantern in right hand",
+      "boots on floor"
+     ],
+     "gaze": "into the Ruby Room"
+    }
+   ],
+   "action": "set lantern down",
+   "result": "unset",
+   "note": "Script: door swings, Helena steps into dark Ruby Room; sets lantern on floor.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p04",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "chair",
+     "joints": {},
+     "hands": {
+      "right": "restrained at padded cuff",
+      "left": "restrained at padded cuff"
+     },
+     "contact": [
+      "seat in chair",
+      "wrists in padded cuffs"
+     ],
+     "gaze": "at Helena"
+    }
+   ],
+   "action": "lift head",
+   "result": "unset",
+   "note": "Script: close on Vacua on chair; his head comes up, he looks at her, does not speak.",
+   "reviewer": "unset",
+   "date": "unset",
+   "story_reason": "Script action: He looks at her. He does not speak."
+  },
+  {
+   "panel": "p05",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "lean",
+     "support": "feet on floor, bent to cuff",
+     "joints": {},
+     "hands": {
+      "right": "pulling strap free",
+      "left": "holding cuff"
+     },
+     "contact": [
+      "hands on wrist cuff",
+      "strap"
+     ],
+     "gaze": "at buckle"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "chair",
+     "joints": {},
+     "hands": {
+      "right": "restrained at other cuff",
+      "left": "wrist freed, hand flexing"
+     },
+     "contact": [
+      "seat in chair",
+      "left wrist in cuff"
+     ],
+     "gaze": "at Helena"
+    }
+   ],
+   "action": "free first wrist",
+   "result": "unset",
+   "note": "Script: Helena at wrist cuff pulls strap free, leather mark left on his skin.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p06",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "unset: what posture does Helena hold at the second cuff?",
+     "support": "unset: what surface supports Helena?",
+     "joints": {},
+     "hands": {
+      "right": "working buckle",
+      "left": "steadying cuff"
+     },
+     "contact": [
+      "hands on buckle"
+     ],
+     "gaze": "on buckle"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "chair",
+     "joints": {},
+     "hands": {
+      "right": "fingers flexing",
+      "left": "wrist at second cuff"
+     },
+     "contact": [
+      "left wrist in cuff"
+     ],
+     "gaze": "unset: is Vacua watching the buckle or her face?"
+    }
+   ],
+   "action": "work second cuff",
+   "result": "unset",
+   "note": "Script: close on two hands at second cuff; his fingers flex, her eyes on buckle.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p07",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet on floor",
+     "joints": {},
+     "hands": {
+      "right": "lifting iron frame",
+      "left": "lifting iron frame"
+     },
+     "contact": [
+      "iron frame in hands",
+      "boots on floor"
+     ],
+     "gaze": "at the iron frame"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "chair",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "forearm freed of frame"
+     },
+     "contact": [
+      "seat in chair",
+      "left forearm free of frame"
+     ],
+     "gaze": "at Helena"
+    }
+   ],
+   "action": "lift iron frame",
+   "result": "unset",
+   "note": "Script: Helena lifts iron frame off his forearm and stands it against wall; ruby dulls.",
+   "reviewer": "unset",
+   "date": "unset",
+   "story_reason": "Script action: The ruby in the frame goes dull as it leaves him."
+  },
+  {
+   "panel": "p08",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "unset: is Vacua rising from the chair or still seated?",
+     "support": "chair as he tries to stand",
+     "joints": {},
+     "hands": {
+      "right": "unset: is his right hand braced on the chair?",
+      "left": "unset: is his left hand braced on the chair?"
+     },
+     "contact": [
+      "seat or edge of chair"
+     ],
+     "gaze": "at Helena"
+    },
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet on floor",
+     "joints": {},
+     "hands": {
+      "right": "out, not touching him",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [],
+     "gaze": "at Vacua"
+    }
+   ],
+   "action": "try to stand",
+   "result": "unset",
+   "note": "Script: close on his face, hers half in frame; he tries to stand, she puts a hand out without touching.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p09",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "tile floor, one hand on wall",
+     "joints": {},
+     "hands": {
+      "right": "on wall",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "right palm on tile wall",
+      "boots on tile"
+     ],
+     "gaze": "ahead along corridor"
+    },
+    {
+     "who": "Helena",
+     "posture": "walk",
+     "support": "tile floor",
+     "joints": {},
+     "hands": {
+      "right": "lantern held low behind her",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "lantern in hand",
+      "boots on tile"
+     ],
+     "gaze": "ahead along corridor"
+    }
+   ],
+   "action": "move under bulb",
+   "result": "unset",
+   "note": "Script: corridor from above; Vacua walks one hand on tiles, Helena carries lantern low behind.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p10",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet on tile at corner",
+     "joints": {},
+     "hands": {
+      "right": "raised palm out to stop",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "boots on tile"
+     ],
+     "gaze": "at gray coat at far end"
+    },
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "feet on tile",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "boots on tile"
+     ],
+     "gaze": "at Helena"
+    },
+    {
+     "who": "gray coat",
+     "posture": "walk",
+     "support": "footsteps on tile",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat's right hand?",
+      "left": "unset: where is gray coat's left hand?"
+     },
+     "contact": [
+      "boots on tile"
+     ],
+     "gaze": "ahead, does not look down corridor"
+    }
+   ],
+   "action": "wait at corner",
+   "result": "unset",
+   "note": "Script: Helena at corner with hand up; gray coat passes at far end, does not look down corridor.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p11",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "unset: what posture does Helena hold while pulling Vacua through the door?",
+     "support": "unset: what surface supports Helena?",
+     "joints": {},
+     "hands": {
+      "right": "gripping Vacua's arm",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "right hand on Vacua's arm"
+     ],
+     "gaze": "unset: where is Helena looking?"
+    },
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "feet moving through service door",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "Helena's hand on his arm",
+      "boots on floor"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    }
+   ],
+   "action": "pull through door",
+   "result": "unset",
+   "note": "Script: close on Helena's hand on his arm; she pulls him through service door.",
+   "reviewer": "unset",
+   "date": "unset",
+   "story_reason": "Script action: She pulls him through a service door."
+  },
+  {
+   "panel": "p12",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "carry",
+     "support": "wet gravel by van",
+     "joints": {},
+     "hands": {
+      "right": "guiding Vacua",
+      "left": "hand on van door"
+     },
+     "contact": [
+      "hand on van door",
+      "Vacua's arm",
+      "boots on wet gravel"
+     ],
+     "gaze": "at van door"
+    },
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "wet gravel then van step",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "boots on gravel",
+      "body in van"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    }
+   ],
+   "action": "load van",
+   "result": "unset",
+   "note": "Script: side yard in rain; Helena gets Vacua into passenger side, closes door with heel of hand.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p13",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "carry",
+     "support": "wet step",
+     "joints": {},
+     "hands": {
+      "right": "shouldering door",
+      "left": "supporting Vacua"
+     },
+     "contact": [
+      "shoulder against door",
+      "Vacua's arm across shoulders",
+      "boots on wet step"
+     ],
+     "gaze": "at door"
+    },
+    {
+     "who": "Vacua",
+     "posture": "walk",
+     "support": "wet step, supported",
+     "joints": {},
+     "hands": {
+      "right": "arm across Helena's shoulders",
+      "left": "unset: where is Vacua's left arm?"
+     },
+     "contact": [
+      "arm across Helena's shoulders",
+      "boots on wet step"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    }
+   ],
+   "action": "shoulder door",
+   "result": "unset",
+   "note": "Script: Rennick's back door in rain; Helena shoulders door with Vacua's arm across her shoulders.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p14",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "carry",
+     "support": "kitchen floor",
+     "joints": {},
+     "hands": {
+      "right": "guiding Vacua to chair",
+      "left": "pulling blind"
+     },
+     "contact": [
+      "hands on Vacua's arm",
+      "hand on blind",
+      "boots on floor"
+     ],
+     "gaze": "at the chair then blind"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "chair nearest stove",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "seat in chair"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    }
+   ],
+   "action": "seat Vacua",
+   "result": "unset",
+   "note": "Script: Helena sets Vacua in chair nearest stove and pulls the blind; Thomas's chair stays empty.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p15",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "kneel",
+     "support": "knees on kitchen floor",
+     "joints": {},
+     "hands": {
+      "right": "towel wiping Vacua's forearm",
+      "left": "steadying basin"
+     },
+     "contact": [
+      "towel on Vacua's forearm",
+      "basin in hand",
+      "knees on floor"
+     ],
+     "gaze": "at his forearm"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "chair",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "sleeve pushed up, forearm in her hands"
+     },
+     "contact": [
+      "seat in chair",
+      "left forearm in Helena's hands"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    }
+   ],
+   "action": "wipe dust",
+   "result": "unset",
+   "note": "Script: Helena kneeling with basin and towel, wipes dust from his forearm; tattoo and nothing beneath.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p16",
+   "figures": [
+    {
+     "who": "Denise",
+     "posture": "stand",
+     "support": "feet in kitchen doorway",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Denise's right hand?",
+      "left": "unset: where is Denise's left hand?"
+     },
+     "contact": [
+      "boots on floor"
+     ],
+     "gaze": "at Vacua then Helena"
+    }
+   ],
+   "action": "watch from doorway",
+   "result": "unset",
+   "note": "Script: close on Denise in kitchen doorway, dressed, unafraid; looks at man at table, then daughter.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p17",
+   "figures": [
+    {
+     "who": "Miller",
+     "posture": "sit",
+     "support": "chair at end of table",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Miller's right hand?",
+      "left": "unset: where is Miller's left hand?"
+     },
+     "contact": [
+      "seat at table",
+      "stethoscope at neck"
+     ],
+     "gaze": "at Vacua's ribs then Helena"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "kitchen chair",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "seat in chair"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    },
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "floor by stove",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Helena's right hand?",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "boots on floor"
+     ],
+     "gaze": "unset: where is Helena looking?"
+    }
+   ],
+   "action": "look at ribs",
+   "result": "unset",
+   "note": "Script: kitchen at four in morning; Miller with stethoscope looks at Vacua's ribs, then Helena.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p18",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet at stove, back to room",
+     "joints": {},
+     "hands": {
+      "right": "spoon stirring pot",
+      "left": "steadying pot"
+     },
+     "contact": [
+      "spoon in right hand",
+      "pot at stove",
+      "boots on floor"
+     ],
+     "gaze": "down at pot, back to others"
+    }
+   ],
+   "action": "stir pot",
+   "result": "unset",
+   "note": "Script: Helena at stove, back to them; stirs a pot she does not need to stir.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p19",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "kitchen chair at table",
+     "joints": {},
+     "hands": {
+      "right": "around mug",
+      "left": "around mug"
+     },
+     "contact": [
+      "mug in hands",
+      "seat in chair"
+     ],
+     "gaze": "at mug, then toward door at the sound"
+    }
+   ],
+   "action": "hold mug",
+   "result": "unset",
+   "note": "Script: close on Vacua's hands around a mug; soft scrape then small weight against door.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p20",
+   "figures": [
+    {
+     "who": "Rhoric",
+     "posture": "stand",
+     "support": "threshold of doorway",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Rhoric's right hand?",
+      "left": "unset: where is Rhoric's left hand?"
+     },
+     "contact": [
+      "paws on threshold"
+     ],
+     "gaze": "at Vacua"
+    },
+    {
+     "who": "Vacua",
+     "posture": "turn",
+     "support": "feet on kitchen floor beside chair",
+     "joints": {},
+     "hands": {
+      "right": "mug down, then palm open",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "mug on table",
+      "right palm open toward Rhoric",
+      "boots on floor"
+     ],
+     "gaze": "at Rhoric"
+    }
+   ],
+   "action": "turn and offer hand",
+   "result": "unset",
+   "note": "Script: Rhoric wet in doorway; Vacua turns, sets mug down, holds out open hand.",
+   "reviewer": "unset",
+   "date": "unset",
+   "story_reason": "Script action: Vacua turns. He puts the mug down and holds out his hand, palm open."
+  },
+  {
+   "panel": "p21",
+   "figures": [
+    {
+     "who": "Rhoric",
+     "posture": "stand",
+     "support": "forepaws/paws on kitchen floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Rhoric's right hand?",
+      "left": "unset: where is Rhoric's left hand?"
+     },
+     "contact": [
+      "brow pressed into Vacua's knuckles",
+      "paws on floor"
+     ],
+     "gaze": "unset: are Rhoric's eyes open or closed?"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "kitchen chair",
+     "joints": {},
+     "hands": {
+      "right": "knuckles under Rhoric's brow",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "right knuckles at Rhoric's brow",
+      "seat in chair"
+     ],
+     "gaze": "eyes closed once"
+    }
+   ],
+   "action": "brow to knuckles",
+   "result": "unset",
+   "note": "Script: close low on Rhoric's brow pressed into Vacua's knuckles; Vacua closes his eyes once.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p22",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet at stove",
+     "joints": {},
+     "hands": {
+      "right": "on pot",
+      "left": "on pot"
+     },
+     "contact": [
+      "pot in both hands",
+      "boots on floor"
+     ],
+     "gaze": "at Rhoric and Vacua"
+    },
+    {
+     "who": "Vacua",
+     "posture": "sit",
+     "support": "kitchen chair",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "seat in chair"
+     ],
+     "gaze": "at Rhoric"
+    },
+    {
+     "who": "Rhoric",
+     "posture": "stand",
+     "support": "kitchen floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Rhoric's right hand?",
+      "left": "unset: where is Rhoric's left hand?"
+     },
+     "contact": [
+      "paws on floor"
+     ],
+     "gaze": "at Vacua"
+    }
+   ],
+   "action": "watch pair",
+   "result": "unset",
+   "note": "Script: two-shot of Helena watching from stove, both hands on pot; pair behind her, she has never seen Rhoric go to anyone.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p23",
+   "figures": [
+    {
+     "who": "Denise",
+     "posture": "stand",
+     "support": "feet at kitchen door, back turned",
+     "joints": {},
+     "hands": {
+      "right": "keys in hand",
+      "left": "unset: where is Denise's left hand?"
+     },
+     "contact": [
+      "keys in right hand",
+      "boots on floor"
+     ],
+     "gaze": "at door, back to others"
+    }
+   ],
+   "action": "stand at door",
+   "result": "unset",
+   "note": "Script: Denise with coat and keys, back to all; stops at door, does not turn around.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p24",
+   "figures": [],
+   "action": "reflection watches",
+   "result": "unset",
+   "note": "unset: does Helena's glass reflection need its own figure record once the panel is drawn? Script: black van passes lights off; Helena's reflection watches it go.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p25",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "walk",
+     "support": "wet trail",
+     "joints": {},
+     "hands": {
+      "right": "holding lamp",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "lamp in right hand",
+      "boots on wet trail"
+     ],
+     "gaze": "ahead at dwelling"
+    },
+    {
+     "who": "gray coat 1",
+     "posture": "walk",
+     "support": "wet trail",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 1's right hand?",
+      "left": "unset: where is gray coat 1's left hand?"
+     },
+     "contact": [
+      "boots on wet trail"
+     ],
+     "gaze": "ahead at dwelling"
+    },
+    {
+     "who": "gray coat 2",
+     "posture": "walk",
+     "support": "wet trail",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 2's right hand?",
+      "left": "unset: where is gray coat 2's left hand?"
+     },
+     "contact": [
+      "boots on wet trail"
+     ],
+     "gaze": "ahead at dwelling"
+    },
+    {
+     "who": "gray coat 3",
+     "posture": "walk",
+     "support": "wet trail",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 3's right hand?",
+      "left": "unset: where is gray coat 3's left hand?"
+     },
+     "contact": [
+      "boots on wet trail"
+     ],
+     "gaze": "ahead at dwelling"
+    },
+    {
+     "who": "gray coat 4",
+     "posture": "walk",
+     "support": "wet trail",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 4's right hand?",
+      "left": "unset: where is gray coat 4's left hand?"
+     },
+     "contact": [
+      "boots on wet trail"
+     ],
+     "gaze": "ahead at dwelling"
+    }
+   ],
+   "action": "descend ravine trail",
+   "result": "unset",
+   "note": "Script: Vharia comes down trail in rain with four coats and a lamp.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p26",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "crouch",
+     "support": "crouched on round room stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: is Vharia touching the blood or hovering over it?",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "boots on stone",
+      "crouch on stone floor"
+     ],
+     "gaze": "at blood on stone"
+    },
+    {
+     "who": "gray coat 1",
+     "posture": "stand",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "lamp held low",
+      "left": "unset: where is the coat's other hand?"
+     },
+     "contact": [
+      "lamp in hand",
+      "boots on stone"
+     ],
+     "gaze": "scanning the room"
+    },
+    {
+     "who": "gray coat 2",
+     "posture": "stand",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 2's right hand?",
+      "left": "unset: where is gray coat 2's left hand?"
+     },
+     "contact": [
+      "boots on stone"
+     ],
+     "gaze": "scanning the room"
+    }
+   ],
+   "action": "crouch by blood",
+   "result": "unset",
+   "note": "Script: round room, coats spread with lamps low; Vharia crouches by tacky blood on stone.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p27",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "unset: is Vharia crouched or kneeling at the well?",
+     "support": "unset: what surface supports Vharia?",
+     "joints": {},
+     "hands": {
+      "right": "gloved hand wiping rain off lid",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "right glove on iron lid"
+     ],
+     "gaze": "at well lid"
+    }
+   ],
+   "action": "wipe well lid",
+   "result": "unset",
+   "note": "Script: close on iron well lid; Vharia's gloved hand wipes rain off the barred pattern.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p28",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet on stone at room mouth",
+     "joints": {},
+     "hands": {
+      "right": "arm back to hold Vacua",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "right arm back against Vacua",
+      "boots on stone"
+     ],
+     "gaze": "at the coats"
+    },
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "feet on stone behind Helena",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "boots on stone",
+      "Helena's arm holding him"
+     ],
+     "gaze": "toward Vharia and coats"
+    },
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "stone at room mouth",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vharia's right hand?",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "boots on stone"
+     ],
+     "gaze": "at Helena"
+    },
+    {
+     "who": "gray coat 1",
+     "posture": "stand",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 1's right hand?",
+      "left": "unset: where is gray coat 1's left hand?"
+     },
+     "contact": [
+      "boots on stone"
+     ],
+     "gaze": "at Helena and Vacua"
+    },
+    {
+     "who": "gray coat 2",
+     "posture": "stand",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 2's right hand?",
+      "left": "unset: where is gray coat 2's left hand?"
+     },
+     "contact": [
+      "boots on stone"
+     ],
+     "gaze": "at Helena and Vacua"
+    }
+   ],
+   "action": "block the mouth",
+   "result": "unset",
+   "note": "Script: two shapes at room mouth backlit; Helena stands between Vacua and coats, one arm back to hold him.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p29",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "wet stone floor",
+     "joints": {},
+     "hands": {
+      "right": "held out palm up",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "boots on wet stone"
+     ],
+     "gaze": "at Helena"
+    }
+   ],
+   "action": "offer hand",
+   "result": "unset",
+   "note": "Script: Vharia in front, patient, unarmed, wet; holds one hand out palm up.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p30",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "unset: is Helena standing braced in the rain?",
+     "support": "unset: what surface supports Helena?",
+     "joints": {},
+     "hands": {
+      "right": "not in frame",
+      "left": "not in frame"
+     },
+     "contact": [],
+     "gaze": "at Vharia"
+    }
+   ],
+   "action": "refuse hand",
+   "result": "unset",
+   "note": "Script: close on Helena, jaw set, rain on lashes; does not take the hand, pendant wet at collar.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p31",
+   "figures": [
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "wet stone floor",
+     "joints": {},
+     "hands": {
+      "right": "lowering hand",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "boots on wet stone"
+     ],
+     "gaze": "at Helena"
+    },
+    {
+     "who": "gray coat 1",
+     "posture": "stand",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "holding padded strap",
+      "left": "holding padded strap"
+     },
+     "contact": [
+      "padded strap in hands",
+      "boots on stone"
+     ],
+     "gaze": "at Helena and Vacua"
+    },
+    {
+     "who": "gray coat 2",
+     "posture": "walk",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coat 2's right hand?",
+      "left": "unset: where is gray coat 2's left hand?"
+     },
+     "contact": [
+      "boots on stone"
+     ],
+     "gaze": "at Helena and Vacua"
+    }
+   ],
+   "action": "coats close in",
+   "result": "unset",
+   "note": "Script: Vharia's face changes, hand comes down; coats close behind her, one holding a padded strap.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p32",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "kneel",
+     "support": "one knee on wet stone",
+     "joints": {},
+     "hands": {
+      "right": "palm flat on stone",
+      "left": "palm flat on stone"
+     },
+     "contact": [
+      "right palm on stone",
+      "left palm on stone",
+      "right knee on stone"
+     ],
+     "gaze": "down at stone"
+    },
+    {
+     "who": "Rhoric",
+     "posture": "stand",
+     "support": "paws on wet stone over Vacua",
+     "joints": {},
+     "hands": {
+      "right": "forepaw planted",
+      "left": "forepaw planted"
+     },
+     "contact": [
+      "paws on wet stone"
+     ],
+     "gaze": "at the coats"
+    }
+   ],
+   "action": "kneel on stone",
+   "result": "unset",
+   "note": "Script: low angle from floor; Vacua on one knee with both palms flat, breathing hard; Rhoric stands over him, hackles up.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p33",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "unset: what posture is Vacua holding while his forearm is on the stone?",
+     "support": "unset: what surface supports Vacua?",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right arm?",
+      "left": "left forearm flat on wet stone"
+     },
+     "contact": [
+      "left forearm on wet stone"
+     ],
+     "gaze": "not in frame"
+    }
+   ],
+   "action": "gold leaves arm",
+   "result": "unset",
+   "note": "Script: extreme close on left forearm on wet stone; gold warmth goes out of arm into room, rain stops in air.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p34",
+   "figures": [
+    {
+     "who": "Vacua",
+     "posture": "kneel",
+     "support": "one knee on wet stone",
+     "joints": {},
+     "hands": {
+      "right": "unset: are his palms still flat on the stone?",
+      "left": "unset: are his palms still flat on the stone?"
+     },
+     "contact": [
+      "knee on wet stone"
+     ],
+     "gaze": "unset: where is Vacua looking as the wind rises?"
+    },
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet on wet stone near Vacua",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Helena's right hand?",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "boots on wet stone"
+     ],
+     "gaze": "unset: is Helena bracing or shielding her eyes?"
+    },
+    {
+     "who": "Rhoric",
+     "posture": "stand",
+     "support": "paws on wet stone near Vacua",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Rhoric's right hand?",
+      "left": "unset: where is Rhoric's left hand?"
+     },
+     "contact": [
+      "paws on wet stone"
+     ],
+     "gaze": "at the coats"
+    },
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "wet stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: is Vharia covering her ears or holding her lamp?",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "boots on wet stone"
+     ],
+     "gaze": "toward Vacua"
+    },
+    {
+     "who": "gray coat 1",
+     "posture": "lean",
+     "support": "feet on stone",
+     "joints": {},
+     "hands": {
+      "right": "covering ear",
+      "left": "covering ear"
+     },
+     "contact": [
+      "palms over ears",
+      "boots on stone"
+     ],
+     "gaze": "unset: are the coats' eyes open toward the room?"
+    },
+    {
+     "who": "gray coat 2",
+     "posture": "lean",
+     "support": "feet on stone",
+     "joints": {},
+     "hands": {
+      "right": "covering ear",
+      "left": "covering ear"
+     },
+     "contact": [
+      "palms over ears",
+      "boots on stone"
+     ],
+     "gaze": "unset: are the coats' eyes open toward the room?"
+    },
+    {
+     "who": "gray coat 3",
+     "posture": "lean",
+     "support": "feet on stone",
+     "joints": {},
+     "hands": {
+      "right": "covering ear",
+      "left": "covering ear"
+     },
+     "contact": [
+      "palms over ears",
+      "boots on stone"
+     ],
+     "gaze": "unset: are the coats' eyes open toward the room?"
+    },
+    {
+     "who": "gray coat 4",
+     "posture": "lean",
+     "support": "feet on stone",
+     "joints": {},
+     "hands": {
+      "right": "covering ear",
+      "left": "covering ear"
+     },
+     "contact": [
+      "palms over ears",
+      "boots on stone"
+     ],
+     "gaze": "unset: are the coats' eyes open toward the room?"
+    }
+   ],
+   "action": "wind stands up",
+   "result": "unset",
+   "note": "Script: wide round room; lamps die one by one, wind stands up, coats stagger back with hands to ears.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p35",
+   "figures": [],
+   "action": "well lid shivers",
+   "result": "unset",
+   "note": "Close on iron well lid; thin gold line crosses bars and goes dark; lid holds, something beneath moves.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p36",
+   "figures": [
+    {
+     "who": "Rhoric",
+     "posture": "unset: is Rhoric standing or sitting over Vacua?",
+     "support": "unset: what surface supports Rhoric?",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Rhoric's right hand?",
+      "left": "unset: where is Rhoric's left hand?"
+     },
+     "contact": [
+      "unset: what does Rhoric touch?"
+     ],
+     "gaze": "up at Vacua, eyes full gold"
+    },
+    {
+     "who": "Vacua",
+     "posture": "unset: is Vacua still on one knee or rising?",
+     "support": "unset: what surface supports Vacua?",
+     "joints": {},
+     "hands": {
+      "right": "reaching out toward Rhoric",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "unset: what does Vacua touch?"
+     ],
+     "gaze": "at Rhoric"
+    }
+   ],
+   "action": "reach to Rhoric",
+   "result": "unset",
+   "note": "Script: low close on Rhoric's head turned up, eyes full gold; Vacua reaches out and does not speak aloud.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p37",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "feet on wet stone",
+     "joints": {},
+     "hands": {
+      "right": "gripping Vacua's arm",
+      "left": "gripping Vacua's arm"
+     },
+     "contact": [
+      "hands on Vacua's arm",
+      "boots on wet stone"
+     ],
+     "gaze": "at Vacua"
+    },
+    {
+     "who": "Vacua",
+     "posture": "stand",
+     "support": "feet on wet stone, unsteady",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vacua's right hand?",
+      "left": "unset: where is Vacua's left hand?"
+     },
+     "contact": [
+      "Helena's hands on his arm",
+      "boots on wet stone"
+     ],
+     "gaze": "unset: where is Vacua looking?"
+    },
+    {
+     "who": "Vharia",
+     "posture": "kneel",
+     "support": "one knee on wet stone",
+     "joints": {},
+     "hands": {
+      "right": "unset: is Vharia holding the broken lamp?",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "knee on wet stone"
+     ],
+     "gaze": "toward Helena and Vacua"
+    },
+    {
+     "who": "gray coats",
+     "posture": "lie",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is gray coats's right hand?",
+      "left": "unset: where is gray coats's left hand?"
+     },
+     "contact": [
+      "body on stone floor"
+     ],
+     "gaze": "unset: are the coats' eyes open or closed?"
+    }
+   ],
+   "action": "pull Vacua up",
+   "result": "unset",
+   "note": "Script: coats on floor breathing, unhurt; Vharia on one knee with broken lamp; Helena pulls Vacua up by arm, he shakes.",
+   "reviewer": "unset",
+   "date": "unset",
+   "story_reason": "Script action: Helena pulls Vacua up by the arm. He is shaking."
+  },
+  {
+   "panel": "p38",
+   "figures": [
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "wet stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Helena's right hand?",
+      "left": "unset: where is Helena's left hand?"
+     },
+     "contact": [
+      "boots on wet stone"
+     ],
+     "gaze": "at Vharia"
+    },
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "wet stone floor",
+     "joints": {},
+     "hands": {
+      "right": "unset: where is Vharia's right hand?",
+      "left": "unset: where is Vharia's left hand?"
+     },
+     "contact": [
+      "boots on wet stone"
+     ],
+     "gaze": "at pendant then Helena"
+    }
+   ],
+   "action": "face to face",
+   "result": "unset",
+   "note": "Script: medium on Helena and Vharia face to face in rain; Vharia looks at pendant on Helena's collar, then at her.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p39",
+   "figures": [],
+   "action": "ridge at dawn",
+   "result": "unset",
+   "note": "High wide from ridge at dawn over Calder Falls; tiny figures and tiger on quarry road, no readable body pose at scale.",
+   "reviewer": "unset",
+   "date": "unset"
+  },
+  {
+   "panel": "p40",
+   "figures": [],
+   "action": "final held wide",
+   "result": "unset",
+   "note": "Final held wide on Greylock House far ridge with one lamp, inset halberd and cracked ruby; no figure in frame.",
+   "reviewer": "unset",
+   "date": "unset"
+  }
+ ]
+}
