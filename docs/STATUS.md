@@ -6,7 +6,7 @@ This page is written by `scripts/write_status.py`. Do not edit it by hand.
 Canon entries: 0 characters, 0 factions exist. None yet.
 
 ## Book
-Issues: 1 issue, 12 pages, 48 panels scripted.
+Issues: 3 issues, 32 pages, 128 panels scripted.
 
 ## Proposals
 - [AI workforce](proposals/AI-WORKFORCE.md): OPEN, waiting for Jermont.
