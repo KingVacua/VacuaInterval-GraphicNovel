@@ -9,6 +9,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import write_support  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 CHECK = REPO / "scripts" / "spread_check.py"
 PRINT_CHECK = REPO / "scripts" / "print_check.py"
@@ -55,7 +58,7 @@ def make_page(number, markers="", panels=1):
             [
                 f"### Panel {panel}",
                 "- Shape: full width",
-                "- Shot / framing: TEST FIXTURE ONLY.",
+                "- Shot / framing: wide close medium - TEST FIXTURE ONLY.",
                 "- Action: TEST FIXTURE ONLY fake action.",
                 "- Caption: TEST FIXTURE ONLY caption.",
                 "- Dialogue (CHARACTER):",
@@ -426,6 +429,9 @@ class TestSpreadCheck(unittest.TestCase):
                     make_page(4),
                 ]
             )
+        )
+        write_support(
+            self.root, "issue-01", self.script.read_text(encoding="utf-8")
         )
         result = subprocess.run(
             [sys.executable, str(PRINT_CHECK), "--rules-only"],

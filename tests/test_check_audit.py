@@ -20,6 +20,9 @@ import zipfile
 import zlib
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import write_support  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 CHILD_ENV = "CHECK_AUDIT_CHILD"
 E2E_CHILD_ENV = "FIRST_ISSUE_E2E_CHILD"
@@ -97,7 +100,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 
 ## Page 1
 ### Panel 1
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action one.
 - Caption: TEST FIXTURE ONLY fake caption.
 - Dialogue (CHARACTER):
@@ -105,7 +108,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Art notes: TEST FIXTURE ONLY fake art note.
 
 ### Panel 2
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): TEST FIXTURE ONLY fake dialogue line.
@@ -114,7 +117,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 
 ## Page 2
 ### Panel 1
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action three.
 - Caption:
 - Dialogue (CHARACTER):
@@ -122,7 +125,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Art notes: TEST FIXTURE ONLY fake art note.
 
 ### Panel 2
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action four.
 - Caption:
 - Dialogue (CHARACTER):
@@ -131,7 +134,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 
 ## Page 3
 ### Panel 1
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action five.
 - Caption:
 - Dialogue (CHARACTER):
@@ -139,7 +142,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Art notes: TEST FIXTURE ONLY fake art note.
 
 ### Panel 2
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action six.
 - Caption:
 - Dialogue (CHARACTER):
@@ -148,7 +151,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 
 ## Page 4
 ### Panel 1
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action seven.
 - Caption:
 - Dialogue (CHARACTER):
@@ -156,7 +159,7 @@ TEST FIXTURE ONLY. This is fake test text, not story text and not canon.
 - Art notes: TEST FIXTURE ONLY fake art note.
 
 ### Panel 2
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY fake shot.
 - Action: TEST FIXTURE ONLY fake action eight.
 - Caption:
 - Dialogue (CHARACTER):
@@ -228,6 +231,20 @@ class CheckAudit(unittest.TestCase):
                 ".git", "build", "__pycache__", "*.pyc"
             ),
         )
+        for rel in (
+            "script/issue-01",
+            "panels/issue-01",
+            "lettering/issue-01.md",
+            "poses/issue-01.json",
+            "scenes/issue-01.json",
+            "scenes/issue-01-prompts.md",
+            "docs/art-review/issue-01.json",
+        ):
+            path = self.repo / rel
+            if path.is_dir():
+                shutil.rmtree(path)
+            elif path.exists():
+                path.unlink()
         shutil.rmtree(self.repo / "tests")
         (self.repo / "tests").mkdir()
         (self.repo / "tests" / "test_check_audit.py").write_text(
@@ -266,6 +283,7 @@ class CheckAudit(unittest.TestCase):
         (self.repo / "lettering" / "issue-01.md").write_text(
             FAKE_LETTERING, encoding="utf-8"
         )
+        write_support(self.repo, "issue-01", FAKE_SCRIPT)
 
     def run_git(self, *args):
         subprocess.run(

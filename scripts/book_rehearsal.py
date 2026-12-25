@@ -54,6 +54,7 @@ REPO = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
+import panel_spec  # noqa: E402
 from book_rehearsal_cases import (
     BAD_CANON_REF,
     BASELINE_REL,
@@ -570,6 +571,100 @@ def build_fixture(root, env):
     script_path.write_text(
         fill_fixture_script(fixture_template(generated)), encoding="utf-8"
     )
+    script_text = script_path.read_text(encoding="utf-8")
+    specs = panel_spec.issue_panels_text(script_text)
+    shots = ("wide", "medium", "wide", "close", "wide")
+    lenses = ("35mm", "50mm", "35mm", "85mm", "35mm")
+    (root / "docs" / "art-review").mkdir(parents=True, exist_ok=True)
+    records = []
+    pose_records = []
+    briefs = []
+    for index, entry in enumerate(specs, start=1):
+        panel_id = f"p{index:02d}"
+        records.append(
+            {
+                "panel": panel_id,
+                "page": entry["page"],
+                "script_shot": "TEST FIXTURE ONLY fake shot.",
+                "shot": shots[index - 1],
+                "angle": "eye level",
+                "lens": lenses[index - 1],
+                "proportions": "pass",
+                "anatomy_notes": "TEST FIXTURE ONLY true.",
+                "camera_notes": "matches the declared shot.",
+                "reviewer": "Buffy",
+                "date": "2026-12-24",
+                "result": "pass",
+            }
+        )
+        figures = []
+        if index == 1:
+            figures = [
+                {
+                    "who": "Fixture Figure",
+                    "posture": "stand",
+                    "support": "both feet",
+                    "joints": {"knee_side_l": 0},
+                    "hands": {"right": "at side", "left": "at side"},
+                    "contact": ["hands at side"],
+                    "gaze": "ahead",
+                }
+            ]
+        pose_records.append(
+            {
+                "panel": panel_id,
+                "figures": figures,
+                "action": "stand" if index == 1 else "still",
+                "result": "pass",
+                "note": "TEST FIXTURE ONLY reviewed.",
+                "reviewer": "Buffy",
+                "date": "2026-12-24",
+            }
+        )
+        briefs.append(
+            {
+                "panel": panel_id,
+                "essentials": "TEST FIXTURE ONLY fake essentials.",
+                "essences": {
+                    "emotion": "resolve",
+                    "body_signal": "TEST FIXTURE ONLY steady.",
+                    "sensory": "TEST FIXTURE ONLY cool.",
+                },
+                "vibes": {
+                    "light": "one lamp",
+                    "weather": "rain",
+                    "palette": ["grey", "blue", "amber"],
+                    "texture": "wet concrete",
+                    "sound": "rain hiss",
+                },
+                "depths": {
+                    "foreground": "fixture foreground " + panel_id,
+                    "middle_ground": "fixture middle " + panel_id,
+                    "background": "fixture background " + panel_id,
+                },
+                "continuity_carry": "TEST FIXTURE ONLY carry.",
+                "uniformity": 5,
+                "world_state": {
+                    "condition": "Healthy",
+                    "pain": 0,
+                    "fatigue": 0,
+                },
+            }
+        )
+    (root / "docs" / "art-review" / f"{ISSUE}.json").write_text(
+        json.dumps({"issue": ISSUE, "records": records}, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    (root / "poses").mkdir(exist_ok=True)
+    (root / "poses" / f"{ISSUE}.json").write_text(
+        json.dumps({"issue": ISSUE, "records": pose_records}, indent=1) + "\n",
+        encoding="utf-8",
+    )
+    (root / "scenes").mkdir(exist_ok=True)
+    (root / "scenes" / f"{ISSUE}.json").write_text(
+        json.dumps({"issue": ISSUE, "briefs": briefs}, indent=1) + "\n",
+        encoding="utf-8",
+    )
 
     lettering_path = root / "lettering" / f"{ISSUE}.md"
     lettering_path.write_text(
@@ -589,8 +684,9 @@ def build_fixture(root, env):
         (pages_dir / f"page-{index:02d}.png").write_bytes(page_bytes)
     panels_dir = root / "panels" / ISSUE
     panels_dir.mkdir(parents=True)
-    panel_bytes = png_bytes(64, 64)
-    for index in (1, 2, 3, 4, 5):
+    for entry in specs:
+        index = entry["index"]
+        panel_bytes = png_bytes(entry["width"], entry["height"])
         (panels_dir / f"{ISSUE}_p{index:02d}_inks.png").write_bytes(panel_bytes)
     code, output = run_child(
         root, env, ["scripts/build_epub.py"], timeout=60
@@ -693,7 +789,7 @@ def break_continuity(root, _env, _canon_archive):
         raise RehearsalError(
             "cannot break the fixture continuity: summary is missing"
         )
-    patched = FIXTURE_SUMMARY + " TestAlpha waits. TestPilot (pilot) waits."
+    patched = "TEST FIXTURE ONLY. TestAlpha waits. TestPilot (pilot) waits."
     path.write_text(text.replace(FIXTURE_SUMMARY, patched, 1), encoding="utf-8")
     second = root / "script" / "issue-02"
     if second.exists():
@@ -722,6 +818,42 @@ def break_page_proof(root, _env, _canon_archive):
 
 def break_proof_sheet(root, env, canon_archive):
     break_page_proof(root, env, canon_archive)
+
+
+def break_body(root, _env, _canon_archive):
+    path = root / "poses" / f"{ISSUE}.json"
+    data = read_json_file(path)
+    records = data.get("records", [])
+    if not records or not records[0].get("figures"):
+        raise RehearsalError(
+            "cannot break the fixture body: p01 figure record is missing"
+        )
+    records[0]["figures"][0].setdefault("joints", {})["knee_side_l"] = 30
+    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def break_cinematic(root, _env, _canon_archive):
+    path = root / "docs" / "art-review" / f"{ISSUE}.json"
+    data = read_json_file(path)
+    records = [
+        record
+        for record in data.get("records", [])
+        if record.get("panel") != "p01"
+    ]
+    data["records"] = records
+    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+
+
+def break_scene(root, _env, _canon_archive):
+    path = root / "scenes" / f"{ISSUE}.json"
+    data = read_json_file(path)
+    briefs = data.get("briefs", [])
+    if not briefs:
+        raise RehearsalError(
+            "cannot break the fixture scene: p01 brief is missing"
+        )
+    briefs[0].setdefault("depths", {})["foreground"] = ""
+    path.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
 
 
 def break_spreads(root, _env, _canon_archive):
@@ -1301,6 +1433,29 @@ def run_proof_sheet_break(root, env):
     return 1
 
 
+def run_single_check_break(root, env, script_name, step_label, break_name):
+    code, text = run_child(root, env, [f"scripts/{script_name}"])
+    lines = clean_lines(text, root)
+    expected = BREAKS[break_name]["needle"]
+    if code != 0 and any(line == expected for line in lines):
+        print(f"FAIL {step_label}")
+        print(f"  {expected}")
+        print(f"CAUGHT: break '{break_name}' refused by {step_label}")
+        return 0
+    if code == 0:
+        print(f"PASS {step_label}")
+        print(f"Error: break '{break_name}' was not caught by {step_label}")
+        return 1
+    print(f"FAIL {step_label}")
+    for line in lines[:4]:
+        print(f"  {line}")
+    print(
+        f"Error: break '{break_name}' printed the wrong refusal for "
+        f"{step_label}"
+    )
+    return 1
+
+
 def run_spreads_break(root, env):
     break_spreads(root, env, root / ".rehearsal-canon.zip")
     code, text = run_child(root, env, ["scripts/spread_check.py"])
@@ -1520,6 +1675,21 @@ def run_rehearsal(break_name):
             return run_page_proof_break(root, env)
         if break_name == "proof-sheet":
             return run_proof_sheet_break(root, env)
+        if break_name == "body":
+            break_body(root, env, canon_archive)
+            return run_single_check_break(
+                root, env, "body_check.py", "body check", "body"
+            )
+        if break_name == "cinematic":
+            break_cinematic(root, env, canon_archive)
+            return run_single_check_break(
+                root, env, "cinematic_check.py", "cinematic check", "cinematic"
+            )
+        if break_name == "scene":
+            break_scene(root, env, canon_archive)
+            return run_single_check_break(
+                root, env, "scene_engine.py", "scene engine", "scene"
+            )
         if break_name == "spreads":
             return run_spreads_break(root, env)
         if break_name == "pdf":

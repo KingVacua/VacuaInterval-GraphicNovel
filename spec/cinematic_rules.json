@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "shots": [
+    "extreme wide",
+    "wide",
+    "medium wide",
+    "medium",
+    "medium close",
+    "close",
+    "extreme close",
+    "insert",
+    "two-shot",
+    "over-the-shoulder",
+    "point of view",
+    "silhouette"
+  ],
+  "angles": [
+    "eye level",
+    "low",
+    "high",
+    "overhead",
+    "dutch",
+    "profile",
+    "three-quarter",
+    "from behind"
+  ],
+  "lenses": ["24mm", "35mm", "50mm", "85mm", "100mm"],
+  "lens_fits_shot": {
+    "24mm": ["extreme wide", "wide", "medium wide"],
+    "35mm": ["extreme wide", "wide", "medium wide"],
+    "50mm": ["medium wide", "medium", "medium close", "insert", "two-shot", "over-the-shoulder", "point of view", "silhouette"],
+    "85mm": ["close", "extreme close"],
+    "100mm": ["insert"]
+  },
+  "wide_shots": ["extreme wide", "wide", "medium wide"],
+  "close_shots": ["close", "extreme close", "medium close", "insert", "over-the-shoulder"],
+  "max_same_shot_run": 3,
+  "rhythm_window": 6
+}

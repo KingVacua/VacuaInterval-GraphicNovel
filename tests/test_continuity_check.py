@@ -196,6 +196,35 @@ class TestContinuityCheck(unittest.TestCase):
             result.stdout.startswith("ok ("), result.stdout
         )
 
+    def test_ordinary_words_and_possessives_do_not_false_positive(self):
+        issues = {
+            "issue-01": script_text(
+                "TEST FIXTURE ONLY. Low light and low sound. "
+                "Like a cup. Photo-real, photo-real. Nephra's hand.",
+                ["- Role: Nephra = seer"],
+            )
+        }
+        root = self.make_repo(issues)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn("Error:", result.stdout)
+        self.assertNotIn("Warning:", result.stdout)
+        self.assertTrue(result.stdout.startswith("ok ("), result.stdout)
+
+    def test_real_two_spelling_name_still_fails(self):
+        issues = {
+            "issue-01": script_text("TEST FIXTURE ONLY. Vacua waits."),
+            "issue-02": script_text("TEST FIXTURE ONLY. Vacuaa waits."),
+        }
+        root = self.make_repo(issues)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(
+            "Error: Vacua also appears as Vacuaa in "
+            "script/issue-02/script.md:9. Pick one spelling.",
+            result.stdout,
+        )
+
     def test_empty_repo_prints_ok_line(self):
         for issues in (None, {}):
             with self.subTest(issues=issues):

@@ -98,6 +98,23 @@ def is_lfs_pointer(path):
         return False
 
 
+def is_index_lfs_pointer(root, rel):
+    """True when the staged blob is a Git LFS pointer, even if the worktree has the real file."""
+    try:
+        result = subprocess.run(
+            ["git", "cat-file", "-p", f":{rel.as_posix()}"],
+            cwd=root,
+            capture_output=True,
+            timeout=10,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return result.returncode == 0 and result.stdout.startswith(
+        b"version https://git-lfs"
+    )
+
+
 def check_roles(input_errors, errors):
     root = Path.cwd()
     rel = Path("roles.json")
@@ -254,6 +271,11 @@ def main():
             continue
         ext = rel.suffix.lower()
         lfs = is_lfs_pointer(path)
+        if not lfs and (
+            info.st_size > MAX_NON_LFS
+            or (ext in ART_EXT and info.st_size > 200_000)
+        ):
+            lfs = is_index_lfs_pointer(root, rel)
         if info.st_size > MAX_NON_LFS and not lfs:
             input_errors.append(f"{shown}: over 5 MB and not tracked by Git LFS")
             continue

@@ -10,6 +10,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import write_support  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 PROOF = REPO / "scripts" / "page_proof.py"
 PROOF_CHECK = REPO / "scripts" / "page_proof_check.py"
@@ -29,7 +32,7 @@ TEST FIXTURE ONLY. Fake test text.
 ## Page 1
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action one.
 - Caption: TEST FIXTURE ONLY caption one.
 - Dialogue (CHARACTER):
@@ -38,7 +41,7 @@ TEST FIXTURE ONLY. Fake test text.
 
 ### Panel 2
 - Shape: half width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): TEST FIXTURE ONLY dialogue two.
@@ -48,7 +51,7 @@ TEST FIXTURE ONLY. Fake test text.
 ## Page 2
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action three.
 - Caption: TEST FIXTURE ONLY caption three.
 - Dialogue (CHARACTER):
@@ -74,6 +77,7 @@ class TestPageProof(unittest.TestCase):
         folder.mkdir(parents=True)
         self.script = folder / "script.md"
         self.script.write_text(CLEAN_SCRIPT, encoding="utf-8")
+        write_support(self.root, "issue-01", CLEAN_SCRIPT)
 
     def env(self):
         env = os.environ.copy()
@@ -199,7 +203,7 @@ class TestPageProof(unittest.TestCase):
     def test_refuses_page_with_no_panels_naming_page_and_panel(self):
         broken = CLEAN_SCRIPT.replace(
             "## Page 2\n### Panel 1\n- Shape: full width\n"
-            "- Shot / framing: TEST FIXTURE ONLY.\n"
+            "- Shot / framing: wide close medium - TEST FIXTURE ONLY.\n"
             "- Action: TEST FIXTURE ONLY fake action three.\n"
             "- Caption: TEST FIXTURE ONLY caption three.\n"
             "- Dialogue (CHARACTER):\n- SFX:\n"
@@ -361,7 +365,7 @@ class TestPageProof(unittest.TestCase):
         extra_pages = """## Page 3
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action four.
 - Caption: TEST FIXTURE ONLY caption four.
 - Dialogue (CHARACTER):
@@ -371,7 +375,7 @@ class TestPageProof(unittest.TestCase):
 ## Page 4
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY.
+- Shot / framing: wide close medium - TEST FIXTURE ONLY.
 - Action: TEST FIXTURE ONLY fake action five.
 - Caption: TEST FIXTURE ONLY caption five.
 - Dialogue (CHARACTER):
@@ -384,6 +388,9 @@ class TestPageProof(unittest.TestCase):
                 "## Continuity checks", extra_pages + "## Continuity checks", 1
             ),
             encoding="utf-8",
+        )
+        write_support(
+            self.root, "issue-01", self.script.read_text(encoding="utf-8")
         )
         fixture = self.run_script(PRINT_CHECK, "--rules-only")
         fixture_text = fixture.stdout + fixture.stderr

@@ -86,6 +86,24 @@ BREAKS = {
         ),
         "text": "Page 1 Panel 2 has no size in the proof sheet",
     },
+    "body": {
+        "step": "body check",
+        "needle": (
+            "Error: p01 Fixture Figure: knee_side_l at 30 outside "
+            "0 to 0 degrees"
+        ),
+        "text": "a figure bends one knee sideways past the limit",
+    },
+    "cinematic": {
+        "step": "cinematic check",
+        "needle": "Error: p01: no review record",
+        "text": "one panel review record is dropped",
+    },
+    "scene": {
+        "step": "scene engine",
+        "needle": "Error: p01: depths.foreground is empty",
+        "text": "one scene brief has an empty layer",
+    },
     "spreads": {
         "step": "spread check",
         "needle": (
@@ -271,6 +289,10 @@ BREAK_ALIASES = {
     "canon-baseline": "unknown-canon-name",
     "baseline": "unknown-canon-name",
     "unknown-canon": "unknown-canon-name",
+    "body-check": "body",
+    "pose": "body",
+    "cinematic-check": "cinematic",
+    "scene-engine": "scene",
     "spread": "spreads",
     "spread-check": "spreads",
     "pdf-check": "pdf",
@@ -285,8 +307,8 @@ BREAK_ALIASES = {
 PAGE_ONE_FOUR = """## Page 1
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
-- Action: TEST FIXTURE ONLY fake action one.
+- Shot / framing: TEST FIXTURE ONLY wide fake shot.
+- Action: TEST FIXTURE ONLY fake action one hands.
 - Caption: {caption}
 - Dialogue (CHARACTER):
 - SFX:
@@ -294,7 +316,7 @@ PAGE_ONE_FOUR = """## Page 1
 
 ### Panel 2
 - Shape: half width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: TEST FIXTURE ONLY medium fake shot.
 - Action: TEST FIXTURE ONLY fake action two.
 - Caption:
 - Dialogue (CHARACTER): {line_two}
@@ -304,7 +326,7 @@ PAGE_ONE_FOUR = """## Page 1
 ## Page 2
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: TEST FIXTURE ONLY wide fake shot.
 - Action: TEST FIXTURE ONLY fake action three.
 - Caption:
 - Dialogue (CHARACTER): {line_three}
@@ -314,7 +336,7 @@ PAGE_ONE_FOUR = """## Page 1
 ## Page 3
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: TEST FIXTURE ONLY close fake shot.
 - Action: TEST FIXTURE ONLY fake action four.
 - Caption:
 - Dialogue (CHARACTER):
@@ -324,7 +346,7 @@ PAGE_ONE_FOUR = """## Page 1
 ## Page 4
 ### Panel 1
 - Shape: full width
-- Shot / framing: TEST FIXTURE ONLY fake shot.
+- Shot / framing: TEST FIXTURE ONLY wide fake shot.
 - Action: TEST FIXTURE ONLY fake action five.
 - Caption:
 - Dialogue (CHARACTER):
