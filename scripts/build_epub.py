@@ -224,17 +224,23 @@ def render_page(issue, issue_number, page, first_in_issue, language, images):
     for note in page["notes"]:
         out.append(f'<p class="page-note">{esc(note)}</p>')
     for panel in page["panels"]:
-        mime, suffix, _data = decode_image(panel)
-        image_number = panel["epub_index"]
-        image_name = f"images/panel-{image_number:03d}{suffix}"
-        images[image_number] = (mime, image_name, _data)
         out.append('<article class="panel">')
-        out.append("<figure>")
-        out.append(
-            f'<img src="{image_name}" '
-            f'alt="Page {number} Panel {panel["number"]} art" />'
-        )
-        out.append("</figure>")
+        if panel.get("image"):
+            mime, suffix, _data = decode_image(panel)
+            image_number = panel["epub_index"]
+            image_name = f"images/panel-{image_number:03d}{suffix}"
+            images[image_number] = (mime, image_name, _data)
+            out.append("<figure>")
+            out.append(
+                f'<img src="{image_name}" '
+                f'alt="Page {number} Panel {panel["number"]} art" />'
+            )
+            out.append("</figure>")
+        else:
+            out.append(
+                '<p class="page-note">Panel art missing: '
+                'draft issue, image not drawn yet.</p>'
+            )
         if panel["lines"]:
             out.append('<div class="panel-text">')
             for line in panel["lines"]:

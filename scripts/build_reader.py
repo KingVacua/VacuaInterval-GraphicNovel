@@ -27,6 +27,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import art_check  # noqa: E402
 import safe_write  # noqa: E402
 from panel_spec import (  # noqa: E402
     has_symlink_component,
@@ -291,11 +292,19 @@ def image_type(data):
     return None
 
 
-def find_panel_images(root, issue, panel_locations):
+def draft_issue_without_art(root, issue, text):
+    """True only for a script/outline draft with no art files at all."""
+    if re.search(r"^Status:\s*(?:script|outline)\b", text, re.M | re.I) is None:
+        return False
+    return not art_check.art_files(root / "panels" / issue)
+
+
+def find_panel_images(root, issue, panel_locations, allow_missing=False):
     """Return panel index -> embedded data URL, or exit on a bad image.
 
     Any image named for a scripted panel must be an allowed PNG or JPEG. A
-    missing image for any scripted panel is refused.
+    missing image for any scripted panel is refused unless allow_missing is
+    true for a draft issue with no drawn panels.
     """
     panel_numbers = sorted(panel_locations)
     panels_dir = root / "panels" / issue
@@ -311,6 +320,8 @@ def find_panel_images(root, issue, panel_locations):
             f"panels/{issue}: path is a symlink; refusing to read outside the repo"
         )
     if not panels_dir.exists() or not panels_dir.is_dir():
+        if allow_missing:
+            return images
         for number in sorted(panel_numbers):
             fail(
                 f"script/{issue}/script.md: {panel_locations[number]} "
@@ -387,7 +398,7 @@ def find_panel_images(root, issue, panel_locations):
     for number in sorted(panel_numbers):
         if number in bad:
             fail(bad[number])
-        if number not in images:
+        if number not in images and not allow_missing:
             fail(
                 f"script/{issue}/script.md: {panel_locations[number]} "
                 "is missing its image"
@@ -447,10 +458,13 @@ def collect_issues(root):
                 panel["lettering"] = lettering.get(
                     (page["number"], panel["number"])
                 )
-        image_map = find_panel_images(root, issue, panel_locations)
+        allow_missing = draft_issue_without_art(root, issue, text)
+        image_map = find_panel_images(
+            root, issue, panel_locations, allow_missing=allow_missing
+        )
         for page in pages:
             for panel in page["panels"]:
-                panel["image"] = image_map[panel["index"]]
+                panel["image"] = image_map.get(panel["index"])
         issues.append(
             {
                 "name": issue,
@@ -636,9 +650,12 @@ def shrink_reader_images(issues):
     for issue in issues:
         for page in issue["pages"]:
             for panel in page["panels"]:
+                image = panel.get("image")
+                if not image:
+                    continue
                 match = re.fullmatch(
                     r"data:(image/png);base64,([A-Za-z0-9+/=]+)",
-                    panel.get("image", ""),
+                    image,
                 )
                 if not match:
                     continue
@@ -722,14 +739,20 @@ def render_reader(issues):
                 out.append(f'<p class="page-note">{esc(note)}</p>')
             for panel in page["panels"]:
                 out.append('<article class="panel">')
-                out.append("<figure>")
-                out.append(
-                    f'<img src="{panel["image"]}" '
-                    f'alt="Page {number} Panel {panel["number"]} art" '
-                    'loading="lazy" decoding="async">'
-                )
-                image_count += 1
-                out.append("</figure>")
+                if panel.get("image"):
+                    out.append("<figure>")
+                    out.append(
+                        f'<img src="{panel["image"]}" '
+                        f'alt="Page {number} Panel {panel["number"]} art" '
+                        'loading="lazy" decoding="async">'
+                    )
+                    image_count += 1
+                    out.append("</figure>")
+                else:
+                    out.append(
+                        '<p class="page-note">Panel art missing: '
+                        'draft issue, image not drawn yet.</p>'
+                    )
                 if panel["lines"]:
                     out.append('<div class="panel-text">')
                     for line in panel["lines"]:
