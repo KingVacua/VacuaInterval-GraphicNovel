@@ -156,3 +156,18 @@ the old shape passed both P13 and P74.
   by the canonical shared-files table (for example `alert-guard.yml`); leave
   `status.yml` alone unless its task names it.
 
+## Cause: checks job asked for contents write only to seed LFS objects
+
+`ci.yml` gave the `checks` job `contents: write` and pushed panel art to LFS
+storage from the `c0-panels` branch on every run. All 48 panel objects were
+already in LFS storage, so the write scope was not needed. The workflow
+checker failed with P73 and P79: the job granted `contents: write` but its
+steps only read repository content.
+
+- Prevention rule: materialize LFS files with a read-only `git lfs pull`
+  after `git lfs install --local`, and keep `lfs: false` on checkout so the
+  step runs once. Never grant a write scope to a job that only reads content.
+- Prevention rule: upload new LFS objects when the branch is pushed with
+  `git lfs push` (or a normal git push with LFS enabled), never through a
+  file API that leaves objects missing. Run the workflow checker locally
+  before pushing a workflow change.
