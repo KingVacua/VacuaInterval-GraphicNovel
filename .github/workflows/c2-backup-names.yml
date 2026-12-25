@@ -1,0 +1,30 @@
+name: c2-backup-names
+on: push
+permissions:
+  contents: write
+jobs:
+  rename:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          lfs: true
+          persist-credentials: false
+      - name: Rename old ink backups and push
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for n in 14 15 16 39; do
+            cp "docs/art-review/replaced-c2/issue-01_p${n}_inks.png" "docs/art-review/replaced-c2/issue-01_p${n}_inks.png.bak"
+            git rm -q "docs/art-review/replaced-c2/issue-01_p${n}_inks.png"
+          done
+          git add docs/art-review/replaced-c2
+          git status --short
+          git config user.name KingVacua
+          git config user.email powellmonty13@gmail.com
+          git commit -m "Keep old ink archive files as .png.bak backups"
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push origin HEAD:c2-photoreal-4
