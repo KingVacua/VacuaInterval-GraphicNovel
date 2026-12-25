@@ -8,7 +8,7 @@ This page joins the pieces that already exist in Jermont's repos. It states no n
 
 Canon for the book is set in one place: `KingVacua/VacuaInterval/canon/BRAIN.md`. It is marked ACTIVE, owner Vacua, operator Apollyon. Everything else is either working material under it, or the shared-universe source that the book reads from.
 
-The living world is working material inside the book's own section. It is where the world, its people and their divine law are written down while they are still OPEN. It becomes canon only when a line is promoted to LOCKED by Jermont.
+The living world is working material inside the book's own section. It is where the world, its people and its divine law are written down while they are still OPEN. It becomes canon only when a line is promoted to LOCKED by Jermont.
 
 ## The sources, in order of authority
 
