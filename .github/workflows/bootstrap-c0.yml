@@ -21,10 +21,13 @@ jobs:
             sleep 2
           done
           base64 -d /tmp/payload.b64 > /tmp/payload.tar.xz
-          git lfs install --local
-          git config --local lfs.allowincompletepush true
           rm -f .github/workflows/bootstrap-c0.yml
           tar -xJf /tmp/payload.tar.xz -C .
+          git fetch --no-tags origin c0-panels
+          for n in $(seq -w 1 48); do
+            git show "FETCH_HEAD:panels/issue-01/issue-01_p${n}_inks.png" > "panels/issue-01/issue-01_p${n}_inks.png"
+          done
+          git lfs install --local
           git config user.name "Freebuff"
           git config user.email "noreply@freebuff.com"
           git add -A
