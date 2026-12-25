@@ -628,6 +628,33 @@ JAVASCRIPT = """
 """.strip()
 
 
+def shrink_reader_images(issues):
+    '''Halve clean PNG panel images so the single file stays under 20 MB.'''
+    import build_epub
+
+    changed = False
+    for issue in issues:
+        for page in issue["pages"]:
+            for panel in page["panels"]:
+                match = re.fullmatch(
+                    r"data:(image/png);base64,([A-Za-z0-9+/=]+)",
+                    panel.get("image", ""),
+                )
+                if not match:
+                    continue
+                data = base64.b64decode(match.group(2))
+                smaller = build_epub.shrink_png_fast(data)
+                if smaller is None:
+                    smaller = build_epub.shrink_png(data)
+                if smaller is not None and len(smaller) < len(data):
+                    panel["image"] = (
+                        "data:image/png;base64,"
+                        + base64.b64encode(smaller).decode("ascii")
+                    )
+                    changed = True
+    return changed
+
+
 def render_reader(issues):
     esc = lambda value: html.escape(str(value), quote=True)
     page_count = sum(len(issue["pages"]) for issue in issues)
@@ -823,6 +850,13 @@ def main():
     issues = collect_issues(root)
     rendered, page_count, image_count = render_reader(issues)
     data = rendered.encode("utf-8")
+    attempts = 0
+    while len(data) > MAX_OUTPUT_BYTES and attempts < 4:
+        if not shrink_reader_images(issues):
+            break
+        rendered, page_count, image_count = render_reader(issues)
+        data = rendered.encode("utf-8")
+        attempts += 1
     if len(data) > MAX_OUTPUT_BYTES:
         fail(
             f"build/reader.html would pass 20 MB "
