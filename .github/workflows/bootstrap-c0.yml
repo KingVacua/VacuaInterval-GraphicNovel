@@ -17,7 +17,19 @@ jobs:
         run: |
           set -euo pipefail
           for part in APJHVKUBM 9UTZ8ZBHS 27BWHWSEM H5KWJWQNL 6ASBWBDWG DN4CGUPG8; do
-            curl -fsSL --retry 5 --retry-delay 3 --connect-timeout 15 --max-time 60 "https://dpaste.com/${part}.txt" >> /tmp/payload.b64
+            ok=0
+            for attempt in 1 2 3 4 5 6; do
+              if curl -fsSL -A "Mozilla/5.0" --connect-timeout 15 --max-time 60 "https://dpaste.com/${part}.txt" -o /tmp/part.txt; then
+                cat /tmp/part.txt >> /tmp/payload.b64
+                ok=1
+                break
+              fi
+              sleep 5
+            done
+            if [ "$ok" != "1" ]; then
+              echo "could not fetch payload part ${part}"
+              exit 1
+            fi
             sleep 2
           done
           base64 -d /tmp/payload.b64 > /tmp/payload.tar.xz
