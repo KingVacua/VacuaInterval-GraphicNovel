@@ -6,13 +6,13 @@ This page joins the pieces that already exist in Jermont's repos. It states no n
 
 ## The short answer
 
-Canon for the book is set in one place: `canon/BRAIN.md` in `KingVacua/VacuaInterval`. It is marked ACTIVE, owner Vacua, operator Apollyon. Everything else is either working material under it, or the shared-universe source that the book reads from.
+Canon for the book is set in one place: `KingVacua/VacuaInterval/canon/BRAIN.md`. It is marked ACTIVE, owner Vacua, operator Apollyon. Everything else is either working material under it, or the shared-universe source that the book reads from.
 
 The living world is working material inside the book's own section. It is where the world, its people and its divine law are written down while they are still OPEN. It becomes canon only when a line is promoted to LOCKED by Jermont.
 
 ## The sources, in order of authority
 
-### 1. The canon master: `KingVacua/VacuaInterval` -> `canon/BRAIN.md`
+### 1. The canon master: `KingVacua/VacuaInterval` -> `KingVacua/VacuaInterval/canon/BRAIN.md`
 
 - "This is the one file. Every project uses it. Projects do not read each other."
 - The Law, among its ten rules: only Vacua sets LOCKED or RETIRED; Apollyon may propose; "Do not invent canon to fill a gap."
@@ -21,7 +21,7 @@ The living world is working material inside the book's own section. It is where 
 - Current state of the book's sections:
   - `BOOK-VACUA` (The Book of Vacua): SEALED, facts: none, 11 OPEN patches (BOOK-VACUA-0001 to 0011).
   - `BOOK-GRAPHIC` (the graphic novel): SEALED, facts: none, patches: none.
-- `canon/BOOK-VACUA-TRUSTED-INJECTIONS.md` is the operating rules for a session that works on the book. It is subordinate to BRAIN.md and is "not story canon".
+- `KingVacua/VacuaInterval/canon/BOOK-VACUA-TRUSTED-INJECTIONS.md` is the operating rules for a session that works on the book. It is subordinate to BRAIN.md and is "not story canon".
 
 ### 2. The living world and the working bible: `KingVacua/VacuaInterval` -> `projects/BOOK-VACUA/`
 
@@ -41,7 +41,7 @@ This repo serves both the graphic novel and the game.
 - `BOUNDARIES.md` sets who owns what, how a source tag works, and the change process. It says:
   - Canon owns character identity, factions, world rules, timeline and the visual style guide. The graphic novel reads them and owns issue scripts, pages, panels, lettering, arcs and pacing.
   - Every entry carries one scope tag: shared, book-only or game-only. Each may carry a Reveal line and an Alt-continuity line.
-  - When sources conflict, precedence runs: 1. LOCKED facts in canon/BRAIN.md, 2. approved entries in this repo, 3. published graphic novel pages, 4. shipped game content, 5. drafts in any repo. "The owner (Vacua) resolves disputes and records the outcome in CANON-CHANGELOG.md."
+  - When sources conflict, precedence runs: 1. LOCKED facts in KingVacua/VacuaInterval/canon/BRAIN.md, 2. approved entries in this repo, 3. published graphic novel pages, 4. shipped game content, 5. drafts in any repo. "The owner (Vacua) resolves disputes and records the outcome in CANON-CHANGELOG.md."
 - Canon index: https://github.com/KingVacua/VacuaInterval-Canon/blob/main/docs/CANON-INDEX.md lists every canon entry by type, with its status and summary.
 - `characters/_TEMPLATE.md` and `factions/README.md` define the fields; `CANON-CHANGELOG.md` records every change; `roles.json` lists who may change what. The content folders are empty today.
 - Since this week the repo also checks each entry: required fields, a unique `Canon ID` of the form CHR-NNN, scope, and a changelog line.
@@ -62,7 +62,7 @@ This repo serves both the graphic novel and the game.
 
 Jermont decided on 2026-12-16: BRAIN wins over canon.
 
-1. LOCKED facts in `canon/BRAIN.md` in `KingVacua/VacuaInterval` come first.
+1. LOCKED facts in `KingVacua/VacuaInterval/canon/BRAIN.md` come first.
 2. Approved entries in `KingVacua/VacuaInterval-Canon` come after BRAIN.md.
 3. When they disagree, the Canon entry is corrected to match BRAIN.md or marked, and the change is recorded in `CANON-CHANGELOG.md`.
 
