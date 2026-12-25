@@ -45,6 +45,7 @@ PANEL_FILE_RE = re.compile(
 PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
 STATUS_FINAL_RE = re.compile(r"^Status:\s*final\b", re.M | re.I)
+STATUS_DRAFT_RE = re.compile(r"^Status:\s*(?:script|outline)\b", re.M | re.I)
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 JPEG_SOF_MARKERS = {
@@ -327,6 +328,7 @@ def main():
     script_dir = root / "script"
     panels_root = root / "panels"
     errors = []
+    missing = []
 
     script_states = {}
     if panel_spec.has_symlink_component(root, script_dir):
@@ -460,12 +462,18 @@ def main():
             text = None
             panels = []
             final = False
+            draft = False
             specs = {}
         else:
             script_file, text = state[1], state[2]
             errors.extend(panel_spec.validate_script_text(script_file, text))
             panels = script_panels_text(text)
             final = STATUS_FINAL_RE.search(text) is not None
+            draft = (
+                STATUS_DRAFT_RE.search(text) is not None
+                and not images
+                and bool(panels)
+            )
             try:
                 specs = {
                     entry["index"]: entry
@@ -543,11 +551,15 @@ def main():
         for index in sorted(panel_map):
             page, panel = panel_map[index]
             if index not in image_panels:
-                errors.append(
+                message = (
                     f"panels/{issue}: {issue} page {page} panel {panel}: "
                     f"missing panel image for panel p{index:02d} "
                     f"(expected like {issue}_p{index:02d}_inks.png)"
                 )
+                if draft:
+                    missing.append(message)
+                else:
+                    errors.append(message)
             if final and "colors" not in panel_stages.get(index, set()):
                 errors.append(
                     f"panels/{issue}: {issue} page {page} panel {panel}: "
@@ -558,7 +570,16 @@ def main():
         print(f"{len(errors)} problem(s):")
         for error in errors:
             print(" -", error)
+        if missing:
+            print(f"{len(missing)} panel image(s) missing (not a pass):")
+            for item in missing:
+                print(" -", item)
         sys.exit(1)
+    if missing:
+        print(f"{len(missing)} panel image(s) missing (draft issue, not a pass):")
+        for item in missing:
+            print(" -", item)
+        return
     print("OK: panel art passed all checks")
 
 

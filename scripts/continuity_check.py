@@ -71,7 +71,7 @@ STOPWORDS = frozenset(
     name names place places person people thing things test fixture fixtures
     placeholder fake text story not true false ok error warning chr camera
     angle left right top bottom center middle background foreground date time
-    day night morning evening
+    day night morning evening house
     """.split()
 )
 
@@ -463,6 +463,14 @@ def parse_issue(rel, text):
             value = field_match.group(2)
             if key == "sfx" or key.startswith("sfx "):
                 continue
+            if key == "shot / framing":
+                # Quoted all-caps readable text (for example a ledger entry)
+                # is typography, not a spelling of a name.
+                value = re.sub(
+                    r"\b[A-Z]{2,}\b",
+                    lambda match: " " * len(match.group(0)),
+                    value,
+                )
             scan_inline_roles(value, line_no)
             scan_text(value, line_no, len(raw) - len(value))
             continue

@@ -186,20 +186,21 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
                 ".git", "build", "__pycache__", "*.pyc"
             ),
         )
-        for rel in (
-            "script/issue-01",
-            "panels/issue-01",
-            "lettering/issue-01.md",
-            "poses/issue-01.json",
-            "scenes/issue-01.json",
-            "scenes/issue-01-prompts.md",
-            "docs/art-review/issue-01.json",
-        ):
-            path = self.repo / rel
-            if path.is_dir():
-                shutil.rmtree(path)
-            elif path.exists():
-                path.unlink()
+        for issue in ("issue-01", "issue-02", "issue-03"):
+            for rel in (
+                f"script/{issue}",
+                f"panels/{issue}",
+                f"lettering/{issue}.md",
+                f"poses/{issue}.json",
+                f"scenes/{issue}.json",
+                f"scenes/{issue}-prompts.md",
+                f"docs/art-review/{issue}.json",
+            ):
+                path = self.repo / rel
+                if path.is_dir():
+                    shutil.rmtree(path)
+                elif path.exists():
+                    path.unlink()
         self.run_git("init", "-q")
         self.run_git("add", "-A")
         self.book_archive = self.base / "book.zip"

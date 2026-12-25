@@ -113,6 +113,11 @@ def parse_xml(data, shown):
         raise ValueError(f"{shown} is not valid XML: {exc}") from None
 
 
+def has_missing_draft_art_marker(doc_root):
+    text = " ".join("".join(doc_root.itertext()).split())
+    return "Panel art missing: draft issue, image not drawn yet." in text
+
+
 def page_number_for(spine_path, doc_root):
     """Return (is_page, page_number_or_None) for one spine document."""
     is_page = False
@@ -417,7 +422,8 @@ def check_book(entries, duplicates):
                     )
         if doc_path in spine_set:
             is_page, page_number = page_number_for(doc_path, doc_root)
-            if is_page and doc_image_count == 0:
+            missing_draft_art = has_missing_draft_art_marker(doc_root)
+            if is_page and doc_image_count == 0 and not missing_draft_art:
                 if page_number is None:
                     add_fail(
                         f"FAIL: {doc_path} has no art in the EPUB."

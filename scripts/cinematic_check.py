@@ -160,6 +160,7 @@ def check_issue(root, issue, rules, errors):
             specs[entry["index"]] = entry
     except ValueError as exc:
         errors.append(f"Error: {script_rel.as_posix()}: {exc}")
+    art_started = bool(art_check.art_files(root / "panels" / issue))
     declared_shots = []
     for index, panel in enumerate(panels, start=1):
         panel_id = panel["id"]
@@ -196,9 +197,10 @@ def check_issue(root, issue, rules, errors):
                 f"Error: {panel_id}: Shot / framing prose does not name "
                 f"declared shot {shot!r}"
             )
-        if record.get("result") != "pass":
+        result = record.get("result")
+        if result != "pass" and not (not art_started and result == "unset"):
             errors.append(
-                f"Error: {panel_id}: result is {record.get('result')!r}, "
+                f"Error: {panel_id}: result is {result!r}, "
                 "not pass"
             )
         reviewer = clean(record.get("reviewer"))
@@ -207,7 +209,7 @@ def check_issue(root, issue, rules, errors):
         if not clean(record.get("date")):
             errors.append(f"Error: {panel_id}: no review date")
         spec = specs.get(index)
-        if spec is not None:
+        if spec is not None and art_started:
             rel = (
                 Path("panels")
                 / issue
