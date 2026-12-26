@@ -131,9 +131,7 @@ def script_panels(root, script_file):
     text, error = panel_spec.safe_read_text(root, script_file)
     if error:
         raise ReviewError(error)
-    problems = panel_spec.validate_script_text(
-        script_file, text, check_page_count=True
-    )
+    problems = panel_spec.validate_script_text(script_file, text)
     if problems:
         raise ReviewError(problems[0])
     try:
