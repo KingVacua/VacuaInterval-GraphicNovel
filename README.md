@@ -74,7 +74,10 @@ prints one block per issue with each missing panel as
 line for the issue, and one `Total missing panels: N` line at the end. It exits
 0 even when panels are missing; a broken script, symlinked input or bad
 argument prints one plain `Error:` line and exits 1. The report helper is not a
-new gate check, so the gate stays at 15 checks.
+new gate check, so the gate stays at 15 checks. The fill-in list is
+[docs/art-review/missing-panels.md](docs/art-review/missing-panels.md). It lists
+every missing panel with issue, page, panel id, required size and an empty
+Status column. Tick Status as art lands.
 
 ## LFS check for art
 

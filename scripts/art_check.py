@@ -37,6 +37,12 @@ ART_EXT = {
     ".jpeg",
     ".ai",
     ".pdf",
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".heic",
+    ".svg",
+    ".webp",
 }
 IMAGE_EXT = {".png", ".jpg", ".jpeg"}
 PANEL_FILE_RE = re.compile(
