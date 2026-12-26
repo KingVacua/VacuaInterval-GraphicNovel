@@ -75,12 +75,18 @@ A panel counts as having art when a matching stage file exists under
 `panels/issue-NN/`. The report reads file names only, never writes a file and
 never prints story text. A present panel reports `Missing panels: 0`.
 
+The fill-in list is
+[docs/art-review/missing-panels.md](art-review/missing-panels.md). It lists
+every missing panel with issue, page, panel id, required size and an empty
+Status column. Tick Status as art lands.
+
 ## What the check says
 
 `scripts/art_check.py` checks the name, format, size and minimum size of each
 stage image, refuses duplicate stage images and symlinked inputs, and validates
-the script panel fields. A wrong size gives one line that names the panel and
-the size it needs:
+the script panel fields. It runs in the `Panel art checks` step of
+`.github/workflows/ci.yml` and in the `panel art` check of `scripts/check_all.py`.
+A wrong size gives one line that names the panel and the size it needs:
 
 ```text
 panels/issue-01/issue-01_p01_inks.png: issue-01 page 1 panel 1: image is 1600 x 1200 pixels, needs 1632 x 1224 pixels (panel p01)

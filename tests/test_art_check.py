@@ -154,6 +154,18 @@ class TestArtCheck(unittest.TestCase):
         self.assertIn("issue-01 page 1 panel 2", result.stdout)
         self.assertIn("missing panel image", result.stdout)
         self.assertIn("p02", result.stdout)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
+
+    def test_draft_issue_missing_images_reported_without_crash(self):
+        root = self.make_repo()
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("missing panel image", result.stdout)
+        self.assertIn("issue-01 page 1 panel 1", result.stdout)
+        self.assertIn("issue-01 page 2 panel 1", result.stdout)
+        self.assertIn("panel p01", result.stdout)
+        self.assertIn("panel p03", result.stdout)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
 
     def test_wrong_width_fails_and_names_needed_size(self):
         root = self.make_repo()
@@ -217,6 +229,17 @@ class TestArtCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("issue-01 page 1 panel 1", result.stdout)
         self.assertIn("must be a valid PNG or JPEG", result.stdout)
+
+    def test_gif_file_type_fails(self):
+        root = self.make_repo()
+        self.add_image(root, 1, ext="gif")
+        self.add_image(root, 2)
+        self.add_image(root, 3)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("issue-01 page 1 panel 1", result.stdout)
+        self.assertIn("must be a valid PNG or JPEG", result.stdout)
+        self.assertIn("not '.gif'", result.stdout)
 
     def test_extra_image_fails(self):
         root = self.make_repo()

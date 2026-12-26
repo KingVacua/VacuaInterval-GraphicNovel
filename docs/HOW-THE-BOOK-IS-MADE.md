@@ -106,7 +106,10 @@ List the panels that still have no art:
 panel by page, panel id and required pixel size, a `Missing panels: N` line for
 the issue, and one `Total missing panels: N` line. It reads the script panel
 order and the file names under `panels/<issue>/`, writes no file and prints no
-story text. See [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
+story text. The fill-in list at `docs/art-review/missing-panels.md` lists every
+missing panel with issue, page, panel id, required size and an empty Status
+column, so each one can be ticked off as art lands. See
+[docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
 
 Run the panel art and lettering checks:
 
