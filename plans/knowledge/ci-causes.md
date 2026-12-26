@@ -191,3 +191,22 @@ branch.
   push and `pull-requests: write` for the pull request).
 - Prevention rule: run the process guard from `KingVacua/pre-push-audit` after a
   workflow change and check the merged `main` run, not only the pull request run.
+
+## Cause: panel art list could drift from the art folder
+
+`docs/art-review/missing-panels.md` started as a hand-ticked fill-in list. Art
+arrives from outside the repo, so a hand-ticked Status column goes stale and no
+check notices. A wrong-size or wrong-format image would also look present if
+the list only checked that a file name existed.
+
+- Prevention rule: generate the panel art list from the scripts and the art
+  folder with `python scripts/art_review.py --write`, and never edit it by hand.
+  Each row gets `present` only when the image passes the size and format gate,
+  `bad size` or `bad format` when it fails, and `missing` when there is no file.
+- Prevention rule: keep a `--check` mode that rebuilds the list in memory and
+  exits 1 with a plain line when the committed file is out of date. Wire it into
+  the `Panel art checks` CI step and the `panel art` gate entry, and keep the
+  gate at 15 checks by using `EXTRA_RULES` in `scripts/check_all.py`.
+- Prevention rule: add a direct test for each status and for stale-list failure,
+  and refresh the generated list in temp-repo test fixtures before check_all
+  runs.

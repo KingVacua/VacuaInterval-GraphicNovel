@@ -68,16 +68,26 @@ so the gate stays at 15 checks.
 Run `python scripts/art_review.py` to print which scripted panels still have
 no art file and the required pixel size for each missing panel. It reads
 `script/issue-NN/script.md` and the file names under `panels/issue-NN/`; it
-never writes a file, never reads image content and never prints story text. It
-prints one block per issue with each missing panel as
-`Page 1 Panel 2 (panel p02): needs 1632 x 1224 pixels`, a `Missing panels: N`
-line for the issue, and one `Total missing panels: N` line at the end. It exits
-0 even when panels are missing; a broken script, symlinked input or bad
-argument prints one plain `Error:` line and exits 1. The report helper is not a
-new gate check, so the gate stays at 15 checks. The fill-in list is
-[docs/art-review/missing-panels.md](docs/art-review/missing-panels.md). It lists
-every missing panel with issue, page, panel id, required size and an empty
-Status column. Tick Status as art lands.
+never writes a file and never prints story text. It prints one block per issue
+with each missing panel as `Page 1 Panel 2 (panel p02): needs 1632 x 1224
+pixels`, a `Missing panels: N` line for the issue, and one `Total missing
+panels: N` line at the end. It exits 0 even when panels are missing; a broken
+script, symlinked input or bad argument prints one plain `Error:` line and
+exits 1.
+
+Run `python scripts/art_review.py --write` to regenerate
+[docs/art-review/missing-panels.md](docs/art-review/missing-panels.md) from the
+scripts and the art folder. Each panel row has issue, page, panel id, required
+size and Status: `present` when an image exists and passes the size and format
+gate, `bad size` or `bad format` when an image exists but fails the gate, and
+`missing` when there is no image file. The list ends with the missing panel
+count for each issue and the total. Do not edit the file by hand.
+
+Run `python scripts/art_review.py --check` to build the same list in memory and
+fail when the committed list is out of date. It runs in the `Panel art checks`
+step of `.github/workflows/ci.yml` and in the `panel art` gate entry of
+`scripts/check_all.py`, so the list cannot drift and the gate stays at 15
+checks.
 
 ## LFS check for art
 

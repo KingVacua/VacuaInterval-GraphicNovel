@@ -1,13 +1,38 @@
 """Tests for scripts/art_review.py, the missing panel art report."""
 
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 TOOL = REPO / "scripts" / "art_review.py"
+REPORT = Path("docs") / "art-review" / "missing-panels.md"
+
+
+def make_png(width, height):
+    def chunk(kind, data):
+        crc = zlib.crc32(kind + data) & 0xFFFFFFFF
+        return (
+            struct.pack(">I", len(data))
+            + kind
+            + data
+            + struct.pack(">I", crc)
+        )
+
+    raw = (b"\x00" + b"\x00" * width) * height
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
 
 
 def make_script(issue, pages):
@@ -76,14 +101,27 @@ class TestArtReview(unittest.TestCase):
         (folder / name).write_bytes(b"TEST FIXTURE ONLY")
 
     @staticmethod
-    def run_review(root):
+    def add_png(root, issue, panel_index, width, height, stage="inks"):
+        folder = root / "panels" / issue
+        folder.mkdir(parents=True, exist_ok=True)
+        name = f"{issue}_p{panel_index:02d}_{stage}.png"
+        (folder / name).write_bytes(make_png(width, height))
+
+    @staticmethod
+    def run_review(root, *args):
         return subprocess.run(
-            [sys.executable, str(TOOL)],
+            [sys.executable, str(TOOL), *args],
             cwd=root,
             capture_output=True,
             text=True,
             check=False,
         )
+
+    def write_report(self, root):
+        result = self.run_review(root, "--write")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+        return (root / REPORT).read_text(encoding="utf-8")
 
     def test_fully_present_issue_reports_zero_missing(self):
         root = self.make_repo()
@@ -175,6 +213,71 @@ class TestArtReview(unittest.TestCase):
             ],
         )
         self.assertEqual(lines[-1], "Total missing panels: 4")
+
+    def test_write_marks_present_panel_and_missing_counts(self):
+        root = self.make_repo()
+        self.add_issue(root, "issue-01", [2])
+        self.add_png(root, "issue-01", 1, 1632, 1224)
+        text = self.write_report(root)
+        self.assertIn(
+            "| issue-01 | 1 | p01 | 1632 x 1224 | present |", text
+        )
+        self.assertIn(
+            "| issue-01 | 1 | p02 | 1632 x 1224 | missing |", text
+        )
+        self.assertIn("\n| issue-01 | 1 |\n", text)
+        self.assertIn("\n| Total | 1 |\n", text)
+
+    def test_write_marks_wrong_size_as_bad_size(self):
+        root = self.make_repo()
+        self.add_issue(root, "issue-01", [2])
+        self.add_png(root, "issue-01", 1, 1600, 1200)
+        text = self.write_report(root)
+        self.assertIn(
+            "| issue-01 | 1 | p01 | 1632 x 1224 | bad size |", text
+        )
+        self.assertIn(
+            "| issue-01 | 1 | p02 | 1632 x 1224 | missing |", text
+        )
+
+    def test_write_marks_non_image_as_bad_format(self):
+        root = self.make_repo()
+        self.add_issue(root, "issue-01", [2])
+        self.add_art(root, "issue-01", 1, "inks")
+        text = self.write_report(root)
+        self.assertIn(
+            "| issue-01 | 1 | p01 | 1632 x 1224 | bad format |", text
+        )
+
+    def test_check_fails_when_committed_list_is_stale(self):
+        root = self.make_repo()
+        self.add_issue(root, "issue-01", [2])
+        self.write_report(root)
+        result = self.run_review(root, "--check")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("is up to date", result.stdout)
+        report = root / REPORT
+        report.write_text(
+            report.read_text(encoding="utf-8").replace(
+                "| issue-01 | 1 | p01 | 1632 x 1224 | missing |",
+                "| issue-01 | 1 | p01 | 1632 x 1224 | present |",
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_review(root, "--check")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("docs/art-review/missing-panels.md", result.stdout)
+        self.assertIn("is out of date", result.stdout)
+        self.assertNotIn("Traceback", result.stdout + result.stderr)
+
+    def test_check_fails_when_art_changes_after_write(self):
+        root = self.make_repo()
+        self.add_issue(root, "issue-01", [2])
+        self.write_report(root)
+        self.add_png(root, "issue-01", 1, 1632, 1224)
+        result = self.run_review(root, "--check")
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("is out of date", result.stdout)
 
 
 if __name__ == "__main__":

@@ -285,6 +285,15 @@ class CheckAudit(unittest.TestCase):
             FAKE_LETTERING, encoding="utf-8"
         )
         write_support(self.repo, "issue-01", FAKE_SCRIPT)
+        result = subprocess.run(
+            [sys.executable, "scripts/art_review.py", "--write"],
+            cwd=self.repo,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            raise AssertionError(result.stdout + result.stderr)
 
     def run_git(self, *args):
         subprocess.run(

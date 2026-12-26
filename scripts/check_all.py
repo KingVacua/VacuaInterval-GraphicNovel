@@ -35,6 +35,7 @@ EXTRA_RULES = {
         [sys.executable, "scripts/continuity_check.py"],
         [sys.executable, "scripts/ship_status.py"],
         [sys.executable, "scripts/art_sizes.py"],
+        [sys.executable, "scripts/art_review.py", "--check"],
         [
             sys.executable,
             "scripts/book_rehearsal.py",
