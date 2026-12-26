@@ -106,9 +106,16 @@ List the panels that still have no art:
 panel by page, panel id and required pixel size, a `Missing panels: N` line for
 the issue, and one `Total missing panels: N` line. It reads the script panel
 order and the file names under `panels/<issue>/`, writes no file and prints no
-story text. The fill-in list at `docs/art-review/missing-panels.md` lists every
-missing panel with issue, page, panel id, required size and an empty Status
-column, so each one can be ticked off as art lands. See
+story text.
+
+`python scripts/art_review.py --write` regenerates
+`docs/art-review/missing-panels.md` from the scripts and the art folder. Each
+panel row has issue, page, panel id, required size and Status: `present`,
+`bad size`, `bad format` or `missing`. The list ends with the missing panel
+count for each issue and the total. Do not edit the file by hand.
+`python scripts/art_review.py --check` fails when the committed list is out of
+date; it runs in the `Panel art checks` step of `.github/workflows/ci.yml` and
+in the `panel art` gate entry of `scripts/check_all.py`. See
 [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
 
 Run the panel art and lettering checks:

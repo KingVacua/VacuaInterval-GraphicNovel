@@ -75,10 +75,18 @@ A panel counts as having art when a matching stage file exists under
 `panels/issue-NN/`. The report reads file names only, never writes a file and
 never prints story text. A present panel reports `Missing panels: 0`.
 
-The fill-in list is
-[docs/art-review/missing-panels.md](art-review/missing-panels.md). It lists
-every missing panel with issue, page, panel id, required size and an empty
-Status column. Tick Status as art lands.
+The list is [docs/art-review/missing-panels.md](art-review/missing-panels.md).
+Run `python scripts/art_review.py --write` to regenerate it from the scripts and
+the art folder. Each panel row has issue, page, panel id, required size and
+Status: `present` when an image exists and passes the size and format gate,
+`bad size` or `bad format` when an image exists but fails the gate, and
+`missing` when there is no image file. The list ends with the missing panel
+count for each issue and the total. Do not edit it by hand.
+
+Run `python scripts/art_review.py --check` to fail when the committed list is
+out of date with the art folder. It runs in the `Panel art checks` step of
+`.github/workflows/ci.yml` and in the `panel art` gate entry of
+`scripts/check_all.py`.
 
 ## What the check says
 

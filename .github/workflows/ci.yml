@@ -38,7 +38,9 @@ jobs:
       - name: Lettering checks
         run: python scripts/lettering_check.py
       - name: Panel art checks
-        run: python scripts/art_check.py
+        run: |
+          python scripts/art_check.py
+          python scripts/art_review.py --check
       - name: Preview build
         run: python scripts/build_preview.py
       - name: Reader build

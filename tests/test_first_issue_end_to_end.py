@@ -268,6 +268,8 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
             FAKE_LETTERING, encoding="utf-8"
         )
         write_support(self.repo, "issue-01", FAKE_SCRIPT)
+        result = self.run_script("scripts/art_review.py", "--write")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.run_git("add", "-A")
 
     def assert_check_fails(self, result, *needles):
