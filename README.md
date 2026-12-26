@@ -63,6 +63,38 @@ Jermont changes only that JSON. `python scripts/print_check.py --rules-only`
 checks the rule files with no page images and runs inside the existing gate,
 so the gate stays at 15 checks.
 
+## Print preflight
+
+Run `python scripts/preflight.py` to check the whole book for print. It reads
+`spec/print_rules.json`, `spec/panel_rules.json`, the issue scripts, the
+lettering files and [docs/art-review/missing-panels.md](docs/art-review/missing-panels.md).
+It prints one table with one row per page and PASS, FAIL or UNARTED for each
+rule, plus a final count:
+
+- Page size: every page uses the trim size recorded once in
+  `spec/print_rules.json`, with the pixel size each page needs at 300 pixels
+  per inch.
+- Safe margins: no panel box, art box or lettering box sits inside the safe
+  margin on any edge.
+- Gutter: the inner margin must be at least the gutter width. No book file
+  records the gutter width, so the rule is listed as DECISION NEEDED at the
+  end of the report and is left out of PASS and FAIL.
+- Bleed: a panel that runs to the page edge extends past the trim line by the
+  bleed amount.
+- Panel boxes: every panel box is inside the printable area and no two panel
+  boxes overlap.
+- Lettering: each balloon and caption fits inside its panel box after the text
+  is laid out. The report lists the overflow in millimetres per panel, worst
+  first.
+- Missing art: cross-checks the missing panel art list. A page with no art is
+  UNARTED, never PASS.
+
+Every run writes [docs/preflight.md](docs/preflight.md) and the same data as
+JSON in [docs/preflight.json](docs/preflight.json). It exits 1 when a page
+breaks a rule or the input is missing. It runs in the `Print preflight` step
+of `.github/workflows/ci.yml` and in the `panel art` gate entry of
+`scripts/check_all.py`, so the gate stays at 15 checks.
+
 ## Missing art review
 
 Run `python scripts/art_review.py` to print which scripted panels still have
