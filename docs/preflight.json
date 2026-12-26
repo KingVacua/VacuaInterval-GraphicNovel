@@ -1,0 +1,6426 @@
+{
+  "generated_by": "scripts/preflight.py",
+  "report": "docs/preflight.md",
+  "numbers": "docs/preflight.json",
+  "sources": {
+    "print_rules": "spec/print_rules.json",
+    "panel_rules": "spec/panel_rules.json",
+    "missing_art": "docs/art-review/missing-panels.md",
+    "scripts": "script/issue-NN/script.md",
+    "lettering": "lettering/issue-NN.md"
+  },
+  "page_geometry": {
+    "trim_in": [
+      6.625,
+      10.187
+    ],
+    "trim_mm": [
+      168.275,
+      258.7498
+    ],
+    "page_size_mm": [
+      174.625,
+      265.0998
+    ],
+    "bleed_mm": 3.175,
+    "required_ppi": 300.0,
+    "required_pixels": [
+      1988,
+      3057
+    ],
+    "with_bleed_pixels": [
+      2063,
+      3132
+    ],
+    "safe_margin_mm": 3.005
+  },
+  "rules": [
+    "Page size",
+    "Safe margins",
+    "Gutter",
+    "Bleed",
+    "Panel boxes",
+    "Lettering",
+    "Missing art"
+  ],
+  "applied_rules": [
+    "Page size",
+    "Safe margins",
+    "Bleed",
+    "Panel boxes",
+    "Lettering",
+    "Missing art"
+  ],
+  "decision_needed": [
+    {
+      "rule": "Gutter",
+      "question": "What is the gutter (inner binding margin) width in millimetres for the bound book?",
+      "why": "No book file records a gutter width, so the inner margin cannot be compared with it. The rule is left out of PASS and FAIL."
+    }
+  ],
+  "pages": [
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "PASS"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": []
+      },
+      "result": "PASS"
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 1 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 2 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 3 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 4 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 5 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 6 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 7 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 8 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 9 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 10 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 1 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 2 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 3 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 4 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 5 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 6 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 7 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 8 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 9 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "statuses": {
+        "Page size": "PASS",
+        "Safe margins": "PASS",
+        "Gutter": "DECISION NEEDED",
+        "Bleed": "PASS",
+        "Panel boxes": "PASS",
+        "Lettering": "PASS",
+        "Missing art": "UNARTED"
+      },
+      "details": {
+        "Page size": [],
+        "Safe margins": [],
+        "Gutter": [],
+        "Bleed": [],
+        "Panel boxes": [],
+        "Lettering": [],
+        "Missing art": [
+          "Missing art: Page 10 has 4 of 4 panels with no art (UNARTED)."
+        ]
+      },
+      "result": "UNARTED"
+    }
+  ],
+  "page_details": [
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p01",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p02",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p03",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p04",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p01": "present",
+        "p02": "present",
+        "p03": "present",
+        "p04": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p05",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p06",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p07",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p08",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p05": "present",
+        "p06": "present",
+        "p07": "present",
+        "p08": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p09",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p10",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p11",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p12",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p09": "present",
+        "p10": "present",
+        "p11": "present",
+        "p12": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p13",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p14",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p15",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p16",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p13": "present",
+        "p14": "present",
+        "p15": "present",
+        "p16": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p17",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p18",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p19",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p20",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p17": "present",
+        "p18": "present",
+        "p19": "present",
+        "p20": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p21",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p22",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p23",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 8,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p24",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p21": "present",
+        "p22": "present",
+        "p23": "present",
+        "p24": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p25",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p26",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p27",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p28",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p25": "present",
+        "p26": "present",
+        "p27": "present",
+        "p28": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p29",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p30",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p31",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p32",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p29": "present",
+        "p30": "present",
+        "p31": "present",
+        "p32": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p33",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p34",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p35",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p36",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p33": "present",
+        "p34": "present",
+        "p35": "present",
+        "p36": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p37",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p38",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p39",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p40",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p37": "present",
+        "p38": "present",
+        "p39": "present",
+        "p40": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p41",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p42",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p43",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p44",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p41": "present",
+        "p42": "present",
+        "p43": "present",
+        "p44": "present"
+      }
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p45",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p46",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p47",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p48",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p45": "present",
+        "p46": "present",
+        "p47": "present",
+        "p48": "present"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p01",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p02",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p03",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p04",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p01": "missing",
+        "p02": "missing",
+        "p03": "missing",
+        "p04": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p05",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p06",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p07",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p08",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p05": "missing",
+        "p06": "missing",
+        "p07": "missing",
+        "p08": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p09",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p10",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p11",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p12",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p09": "missing",
+        "p10": "missing",
+        "p11": "missing",
+        "p12": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p13",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p14",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p15",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p16",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p13": "missing",
+        "p14": "missing",
+        "p15": "missing",
+        "p16": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p17",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 8,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p18",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p19",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p20",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p17": "missing",
+        "p18": "missing",
+        "p19": "missing",
+        "p20": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p21",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p22",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p23",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p24",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p21": "missing",
+        "p22": "missing",
+        "p23": "missing",
+        "p24": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p25",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p26",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p27",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p28",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p25": "missing",
+        "p26": "missing",
+        "p27": "missing",
+        "p28": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p29",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p30",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p31",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p32",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p29": "missing",
+        "p30": "missing",
+        "p31": "missing",
+        "p32": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p33",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p34",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p35",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p36",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p33": "missing",
+        "p34": "missing",
+        "p35": "missing",
+        "p36": "missing"
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p37",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p38",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p39",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p40",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p37": "missing",
+        "p38": "missing",
+        "p39": "missing",
+        "p40": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p01",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p02",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p03",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p04",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p01": "missing",
+        "p02": "missing",
+        "p03": "missing",
+        "p04": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p05",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p06",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p07",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p08",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p05": "missing",
+        "p06": "missing",
+        "p07": "missing",
+        "p08": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p09",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p10",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p11",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 0,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p12",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p09": "missing",
+        "p10": "missing",
+        "p11": "missing",
+        "p12": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p13",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p14",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p15",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p16",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p13": "missing",
+        "p14": "missing",
+        "p15": "missing",
+        "p16": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p17",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p18",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p19",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 1,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p20",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p17": "missing",
+        "p18": "missing",
+        "p19": "missing",
+        "p20": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p21",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p22",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p23",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 6,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p24",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p21": "missing",
+        "p22": "missing",
+        "p23": "missing",
+        "p24": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p25",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p26",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p27",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p28",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p25": "missing",
+        "p26": "missing",
+        "p27": "missing",
+        "p28": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p29",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p30",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p31",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p32",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p29": "missing",
+        "p30": "missing",
+        "p31": "missing",
+        "p32": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p33",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p34",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 3,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p35",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p36",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p33": "missing",
+        "p34": "missing",
+        "p35": "missing",
+        "p36": "missing"
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "trim_mm": [
+        168.275,
+        258.7498
+      ],
+      "page_size_mm": [
+        174.625,
+        265.0998
+      ],
+      "bleed_mm": 3.175,
+      "required_pixels": [
+        1988,
+        3057
+      ],
+      "with_bleed_pixels": [
+        2063,
+        3132
+      ],
+      "page_box": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 174.625,
+        "h": 265.1
+      },
+      "trim_box": {
+        "x": 3.175,
+        "y": 3.175,
+        "w": 168.275,
+        "h": 258.75
+      },
+      "safe_margin_mm": 3.005,
+      "panels": [
+        {
+          "panel": 1,
+          "panel_id": "p37",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 5,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 2,
+          "panel_id": "p38",
+          "shape": "third width",
+          "panel_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 62.71,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 61.02,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 4,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 3,
+          "panel_id": "p39",
+          "shape": "third width",
+          "panel_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 117.549,
+            "y": 7.87,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 115.859,
+            "y": 6.18,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 7,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        },
+        {
+          "panel": 4,
+          "panel_id": "p40",
+          "shape": "third width",
+          "panel_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "art_box": {
+            "x": 7.87,
+            "y": 135.367,
+            "w": 49.205,
+            "h": 121.863
+          },
+          "lettering_box": {
+            "x": 6.18,
+            "y": 133.677,
+            "w": 52.586,
+            "h": 125.243
+          },
+          "lines_needed": 2,
+          "lines_allowed": 8,
+          "overflow_mm": 0.0
+        }
+      ],
+      "art_statuses": {
+        "p37": "missing",
+        "p38": "missing",
+        "p39": "missing",
+        "p40": "missing"
+      }
+    }
+  ],
+  "lettering_overflows": [
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 1,
+      "panel_id": "p01",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 2,
+      "panel_id": "p02",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 3,
+      "panel_id": "p03",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 4,
+      "panel_id": "p04",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 1,
+      "panel_id": "p05",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 2,
+      "panel_id": "p06",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 3,
+      "panel_id": "p07",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 4,
+      "panel_id": "p08",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 1,
+      "panel_id": "p09",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 2,
+      "panel_id": "p10",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 3,
+      "panel_id": "p11",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 4,
+      "panel_id": "p12",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 1,
+      "panel_id": "p13",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 2,
+      "panel_id": "p14",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 3,
+      "panel_id": "p15",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 4,
+      "panel_id": "p16",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 1,
+      "panel_id": "p17",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 2,
+      "panel_id": "p18",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 3,
+      "panel_id": "p19",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 4,
+      "panel_id": "p20",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 1,
+      "panel_id": "p21",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 2,
+      "panel_id": "p22",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 3,
+      "panel_id": "p23",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 4,
+      "panel_id": "p24",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 1,
+      "panel_id": "p25",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 2,
+      "panel_id": "p26",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 3,
+      "panel_id": "p27",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 4,
+      "panel_id": "p28",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 1,
+      "panel_id": "p29",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 2,
+      "panel_id": "p30",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 3,
+      "panel_id": "p31",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 4,
+      "panel_id": "p32",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 1,
+      "panel_id": "p33",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 2,
+      "panel_id": "p34",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 3,
+      "panel_id": "p35",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 4,
+      "panel_id": "p36",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 1,
+      "panel_id": "p37",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 2,
+      "panel_id": "p38",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 3,
+      "panel_id": "p39",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 4,
+      "panel_id": "p40",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 1,
+      "panel_id": "p41",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 2,
+      "panel_id": "p42",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 3,
+      "panel_id": "p43",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 4,
+      "panel_id": "p44",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 1,
+      "panel_id": "p45",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 2,
+      "panel_id": "p46",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 3,
+      "panel_id": "p47",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 4,
+      "panel_id": "p48",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 1,
+      "panel_id": "p01",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 2,
+      "panel_id": "p02",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 3,
+      "panel_id": "p03",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 4,
+      "panel_id": "p04",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 1,
+      "panel_id": "p05",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 2,
+      "panel_id": "p06",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 3,
+      "panel_id": "p07",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 4,
+      "panel_id": "p08",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 1,
+      "panel_id": "p09",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 2,
+      "panel_id": "p10",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 3,
+      "panel_id": "p11",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 4,
+      "panel_id": "p12",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 1,
+      "panel_id": "p13",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 2,
+      "panel_id": "p14",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 3,
+      "panel_id": "p15",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 4,
+      "panel_id": "p16",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 1,
+      "panel_id": "p17",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 2,
+      "panel_id": "p18",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 3,
+      "panel_id": "p19",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 4,
+      "panel_id": "p20",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 1,
+      "panel_id": "p21",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 2,
+      "panel_id": "p22",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 3,
+      "panel_id": "p23",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 4,
+      "panel_id": "p24",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 1,
+      "panel_id": "p25",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 2,
+      "panel_id": "p26",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 3,
+      "panel_id": "p27",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 4,
+      "panel_id": "p28",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 1,
+      "panel_id": "p29",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 2,
+      "panel_id": "p30",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 3,
+      "panel_id": "p31",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 4,
+      "panel_id": "p32",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 1,
+      "panel_id": "p33",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 2,
+      "panel_id": "p34",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 3,
+      "panel_id": "p35",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 4,
+      "panel_id": "p36",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 1,
+      "panel_id": "p37",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 2,
+      "panel_id": "p38",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 3,
+      "panel_id": "p39",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 4,
+      "panel_id": "p40",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 1,
+      "panel_id": "p01",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 2,
+      "panel_id": "p02",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 3,
+      "panel_id": "p03",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 4,
+      "panel_id": "p04",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 1,
+      "panel_id": "p05",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 2,
+      "panel_id": "p06",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 3,
+      "panel_id": "p07",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 4,
+      "panel_id": "p08",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 1,
+      "panel_id": "p09",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 2,
+      "panel_id": "p10",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 3,
+      "panel_id": "p11",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 4,
+      "panel_id": "p12",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 1,
+      "panel_id": "p13",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 2,
+      "panel_id": "p14",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 3,
+      "panel_id": "p15",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 4,
+      "panel_id": "p16",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 1,
+      "panel_id": "p17",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 2,
+      "panel_id": "p18",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 3,
+      "panel_id": "p19",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 4,
+      "panel_id": "p20",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 1,
+      "panel_id": "p21",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 2,
+      "panel_id": "p22",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 3,
+      "panel_id": "p23",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 4,
+      "panel_id": "p24",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 1,
+      "panel_id": "p25",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 2,
+      "panel_id": "p26",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 3,
+      "panel_id": "p27",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 4,
+      "panel_id": "p28",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 1,
+      "panel_id": "p29",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 2,
+      "panel_id": "p30",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 3,
+      "panel_id": "p31",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 4,
+      "panel_id": "p32",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 1,
+      "panel_id": "p33",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 2,
+      "panel_id": "p34",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 3,
+      "panel_id": "p35",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 4,
+      "panel_id": "p36",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 1,
+      "panel_id": "p37",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 2,
+      "panel_id": "p38",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 3,
+      "panel_id": "p39",
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 4,
+      "panel_id": "p40",
+      "overflow_mm": 0.0
+    }
+  ],
+  "summary": {
+    "pages": 32,
+    "pass": 12,
+    "unarted": 20,
+    "fail": 0,
+    "failures_by_rule": {
+      "Page size": 0,
+      "Safe margins": 0,
+      "Bleed": 0,
+      "Panel boxes": 0,
+      "Lettering": 0,
+      "Missing art": 0
+    },
+    "decision_needed": 1
+  }
+}

@@ -54,6 +54,7 @@ RULE_SCRIPTS = (
     "ship_status.py",
     "art_sizes.py",
     "art_review.py",
+    "preflight.py",
     "check_write_safety.py",
 )
 
