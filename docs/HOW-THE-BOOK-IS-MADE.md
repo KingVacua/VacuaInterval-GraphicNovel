@@ -100,6 +100,14 @@ prints plain lines naming the file or field. Bad arguments print one plain
 `Error:` line and exit 1 with no usage dump; a sole `--help` or `-h` prints
 usage.
 
+List the panels that still have no art:
+
+`python scripts/art_review.py` prints one block per issue with each missing
+panel by page, panel id and required pixel size, a `Missing panels: N` line for
+the issue, and one `Total missing panels: N` line. It reads the script panel
+order and the file names under `panels/<issue>/`, writes no file and prints no
+story text. See [docs/PANEL-ART-SPEC.md](PANEL-ART-SPEC.md).
+
 Run the panel art and lettering checks:
 
 `python scripts/art_check.py` checks that every scripted panel has an image at
