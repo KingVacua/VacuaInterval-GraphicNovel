@@ -63,6 +63,19 @@ Jermont changes only that JSON. `python scripts/print_check.py --rules-only`
 checks the rule files with no page images and runs inside the existing gate,
 so the gate stays at 15 checks.
 
+## Missing art review
+
+Run `python scripts/art_review.py` to print which scripted panels still have
+no art file and the required pixel size for each missing panel. It reads
+`script/issue-NN/script.md` and the file names under `panels/issue-NN/`; it
+never writes a file, never reads image content and never prints story text. It
+prints one block per issue with each missing panel as
+`Page 1 Panel 2 (panel p02): needs 1632 x 1224 pixels`, a `Missing panels: N`
+line for the issue, and one `Total missing panels: N` line at the end. It exits
+0 even when panels are missing; a broken script, symlinked input or bad
+argument prints one plain `Error:` line and exits 1. The report helper is not a
+new gate check, so the gate stays at 15 checks.
+
 ## LFS check for art
 
 Run `python scripts/lfs_check.py` to catch a Git LFS page or panel file that

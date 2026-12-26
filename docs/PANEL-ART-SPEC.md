@@ -51,6 +51,30 @@ Every image must be a valid PNG or JPEG, at least 1000 x 750 pixels, and the siz
 Page 1 Panel 1 (panel p01): 1632 x 1224 pixels
 ```
 
+## Which panels have no art
+
+Run this from the repo root:
+
+```text
+python scripts/art_review.py
+```
+
+It prints one block per issue. Each missing panel shows its page, panel id and
+required pixel size, for example:
+
+```text
+Art review: missing panels
+Issue 02 (issue-02)
+  Page 1 Panel 1 (panel p01): needs 1048 x 786 pixels
+  Missing panels: 1
+
+Total missing panels: 1
+```
+
+A panel counts as having art when a matching stage file exists under
+`panels/issue-NN/`. The report reads file names only, never writes a file and
+never prints story text. A present panel reports `Missing panels: 0`.
+
 ## What the check says
 
 `scripts/art_check.py` checks the name, format, size and minimum size of each
