@@ -11,10 +11,15 @@ out of date.
 
 ## Summary
 
-| Issue | Missing panels | Ready panels | Waiting panels |
-| --- | --- | --- | --- |
-| issue-02 | 40 | 40 | 0 |
-| issue-03 | 40 | 36 | 4 |
+| Issue | Missing panels | Ready panels | Drawn panels | Waiting on Jermont |
+| --- | --- | --- | --- | --- |
+| issue-02 | 40 | 40 | 0 | 0 |
+| issue-03 | 40 | 36 | 0 | 4 |
+
+## Progress
+
+- issue-02 missing 40 ready 40 drawn 0 waiting 0
+- issue-03 missing 40 ready 36 drawn 0 waiting 4
 
 ## Ready panels
 
@@ -27,6 +32,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p01_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 35mm
@@ -82,6 +88,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p02_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: high
 - Lens: 85mm
@@ -137,6 +144,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p03_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: point of view
 - Angle: low
 - Lens: 50mm
@@ -190,6 +198,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p04_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: three-quarter
 - Lens: 85mm
@@ -243,6 +252,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p05_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -298,6 +308,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p06_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -354,6 +365,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p07_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: three-quarter
 - Lens: 85mm
@@ -409,6 +421,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p08_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -464,6 +477,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p09_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -519,6 +533,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p10_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -574,6 +589,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p11_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -629,6 +645,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p12_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 35mm
@@ -684,6 +701,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p13_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 24mm
@@ -740,6 +758,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p14_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -795,6 +814,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p15_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -850,6 +870,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p16_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 35mm
@@ -905,6 +926,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p17_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 24mm
@@ -961,6 +983,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p18_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -1016,6 +1039,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p19_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -1071,6 +1095,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p20_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: three-quarter
 - Lens: 85mm
@@ -1126,6 +1151,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p21_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -1182,6 +1208,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p22_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -1237,6 +1264,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p23_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: two-shot
 - Angle: eye level
 - Lens: 50mm
@@ -1292,6 +1320,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p24_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -1347,6 +1376,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p25_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -1403,6 +1433,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p26_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 35mm
@@ -1457,6 +1488,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p27_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: high
 - Lens: 85mm
@@ -1512,6 +1544,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p28_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 24mm
@@ -1568,6 +1601,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p29_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: three-quarter
 - Lens: 50mm
@@ -1623,6 +1657,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p30_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -1676,6 +1711,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p31_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -1729,6 +1765,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p32_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: high
 - Lens: 85mm
@@ -1787,6 +1824,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p33_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: extreme close
 - Angle: high
 - Lens: 85mm
@@ -1842,6 +1880,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p34_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -1897,6 +1936,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p35_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -1952,6 +1992,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p36_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: overhead
 - Lens: 35mm
@@ -2007,6 +2048,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-02_p37_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -2063,6 +2105,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-02_p38_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -2118,6 +2161,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-02_p39_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -2173,6 +2217,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-02_p40_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: from behind
 - Lens: 35mm
@@ -2229,6 +2274,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p01_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 35mm
@@ -2285,6 +2331,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p02_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -2340,6 +2387,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p03_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -2395,6 +2443,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p04_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: three-quarter
 - Lens: 85mm
@@ -2450,6 +2499,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p05_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -2505,6 +2555,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p07_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -2560,6 +2611,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p08_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -2616,6 +2668,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p09_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: overhead
 - Lens: 24mm
@@ -2672,6 +2725,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p10_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -2727,6 +2781,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p11_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -2782,6 +2837,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p12_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -2838,6 +2894,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p13_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -2894,6 +2951,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p14_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -2950,6 +3008,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p15_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -3006,6 +3065,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p16_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -3061,6 +3121,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p17_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -3116,6 +3177,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p18_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: from behind
 - Lens: 50mm
@@ -3171,6 +3233,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p19_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -3226,6 +3289,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p20_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -3282,6 +3346,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p22_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: two-shot
 - Angle: eye level
 - Lens: 50mm
@@ -3338,6 +3403,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p23_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -3393,6 +3459,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p24_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -3446,6 +3513,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p25_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 24mm
@@ -3502,6 +3570,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p26_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -3557,6 +3626,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p27_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: high
 - Lens: 85mm
@@ -3612,6 +3682,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p28_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: overhead
 - Lens: 35mm
@@ -3668,6 +3739,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p29_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -3724,6 +3796,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p30_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: three-quarter
 - Lens: 85mm
@@ -3779,6 +3852,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p31_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -3834,6 +3908,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p32_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: low
 - Lens: 50mm
@@ -3889,6 +3964,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p33_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: extreme close
 - Angle: low
 - Lens: 85mm
@@ -3945,6 +4021,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p35_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: high
 - Lens: 85mm
@@ -3998,6 +4075,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p37_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 35mm
@@ -4053,6 +4131,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p38_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: medium
 - Angle: eye level
 - Lens: 50mm
@@ -4109,6 +4188,7 @@ out of date.
 - Panel number: 3
 - Image file: issue-03_p39_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: high
 - Lens: 24mm
@@ -4163,6 +4243,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p40_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -4207,6 +4288,12 @@ out of date.
   - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
     fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
 
+
+## Drawn panels
+
+No drawn panels.
+
+
 ## Waiting on Jermont decision
 
 ### issue-03 page 2 panel p06
@@ -4219,6 +4306,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p06_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: eye level
 - Lens: 85mm
@@ -4275,6 +4363,7 @@ out of date.
 - Panel number: 1
 - Image file: issue-03_p21_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm
@@ -4331,6 +4420,7 @@ out of date.
 - Panel number: 2
 - Image file: issue-03_p34_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: wide
 - Angle: eye level
 - Lens: 35mm
@@ -4388,6 +4478,7 @@ out of date.
 - Panel number: 4
 - Image file: issue-03_p36_inks.png
 - Panel box: 1048 x 786 pixels
+- Drawn: no
 - Shot: close
 - Angle: low
 - Lens: 85mm

@@ -8,11 +8,13 @@ Usage:
 
 The default run writes docs/art-review/draw-queue.json and
 docs/art-review/draw-queue.md through scripts/safe_write.py. Each record has
-one missing panel image with its issue, page, panel id, required pixel size,
-scene brief, shot, angle, lens and the photo-real look rule from the series
-bible. Four decisions still with Jermont are marked waiting and stay out of
-the ready list. --check builds the same reports in memory and exits 1 when the
-committed reports are missing, stale or carry a wrong panel size.
+one panel with its issue, page, panel id, required pixel size, scene brief,
+shot, angle, lens and the photo-real look rule from the series bible, plus the
+drawn state and actual image width and height when the image exists. Four
+decisions still with Jermont are marked waiting and stay out of the ready list.
+The report gives missing, ready, drawn and waiting counts per issue from the
+files on disk. --check prints one plain line per issue and exits 1 when a rule
+is broken or a committed report is missing, stale or has a wrong panel size.
 """
 import json
 import os
@@ -26,6 +28,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import art_check  # noqa: E402
 import art_review  # noqa: E402
 import page_proof  # noqa: E402
 import panel_spec  # noqa: E402
@@ -326,6 +329,168 @@ def build_queue(root):
         os.chdir(old_cwd)
 
 
+def display_path(root, path):
+    try:
+        return Path(os.path.relpath(str(path), str(root))).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
+def estimate_page(index, entries):
+    counts = {}
+    for entry in entries:
+        counts[entry["page"]] = counts.get(entry["page"], 0) + 1
+    per_page = max(counts.values()) if counts else 1
+    return max(1, (index - 1) // per_page + 1)
+
+
+def scan_issue_images(root, issue, entries, first_label):
+    """Return panel index -> image paths, refusing bad names and symlinks."""
+    entries_by_index = {entry["index"]: entry for entry in entries}
+    panel_rel = Path("panels") / issue
+    panel_dir = root / panel_rel
+    if panel_spec.has_symlink_component(root, panel_rel):
+        raise QueueError(
+            f"{first_label}: {panel_rel.as_posix()}: path is a symlink; "
+            "refusing to read outside the repo"
+        )
+    if not panel_dir.exists():
+        return {}
+    if not panel_dir.is_dir():
+        raise QueueError(f"{first_label}: {panel_rel.as_posix()}: not a folder")
+    if panel_spec.is_unreadable_dir(panel_dir):
+        raise QueueError(
+            f"{first_label}: {panel_rel.as_posix()}: cannot read folder: "
+            "permission denied"
+        )
+    files = {}
+
+    def page_for(index):
+        entry = entries_by_index.get(index)
+        if entry is not None:
+            return entry["page"]
+        return estimate_page(index, entries)
+
+    def scan(folder):
+        if panel_spec.is_unreadable_dir(folder):
+            shown = display_path(root, folder)
+            raise QueueError(
+                f"{first_label}: {shown}: cannot read folder: permission denied"
+            )
+        try:
+            children = sorted(folder.iterdir(), key=lambda item: item.name)
+        except OSError as exc:
+            shown = display_path(root, folder)
+            raise QueueError(
+                f"{first_label}: {shown}: cannot read folder: "
+                f"{exc.strerror or exc}"
+            ) from None
+        for path in children:
+            if path.name.startswith(".") or path.name.lower() == "readme.md":
+                continue
+            shown = display_path(root, path)
+            if path.is_symlink():
+                match = art_check.PANEL_FILE_RE.match(path.name)
+                if match and f"issue-{match.group(1)}" == issue:
+                    index = int(match.group(2))
+                    panel_id = f"p{index:02d}"
+                    raise QueueError(
+                        f"{label(issue, page_for(index), panel_id)}: image "
+                        f"file {shown} is a symlink; refusing to read outside "
+                        "the repo"
+                    )
+                raise QueueError(
+                    f"{first_label}: {shown}: path is a symlink; refusing to "
+                    "read outside the repo"
+                )
+            if path.is_dir():
+                scan(path)
+                continue
+            if not path.is_file():
+                continue
+            if path.suffix.lower() not in art_check.ART_EXT:
+                continue
+            match = art_check.PANEL_FILE_RE.match(path.name)
+            if not match or f"issue-{match.group(1)}" != issue:
+                raise QueueError(
+                    f"{issue} page unknown panel {path.name}: drawn image "
+                    f"{shown} has no queue record"
+                )
+            index = int(match.group(2))
+            if index not in entries_by_index:
+                panel_id = f"p{index:02d}"
+                raise QueueError(
+                    f"{label(issue, page_for(index), panel_id)}: drawn "
+                    f"image {shown} has no queue record"
+                )
+            files.setdefault(index, []).append(path)
+
+    scan(panel_dir)
+    return files
+
+
+def draw_files(root, issue, page, panel_id, paths, width, height):
+    record_label = label(issue, page, panel_id)
+    checked = []
+    for path in sorted(paths, key=lambda item: item.name):
+        shown = display_path(root, path)
+        size, reason = art_check.inspect_image(root, path)
+        if size is None:
+            raise QueueError(f"{record_label}: image file {shown}: {reason}")
+        actual_w, actual_h = size
+        if actual_w != width or actual_h != height:
+            raise QueueError(
+                f"{record_label}: drawn image {shown} is {actual_w} x "
+                f"{actual_h} pixels, does not match the declared box size "
+                f"{width} x {height}"
+            )
+        try:
+            data = path.read_bytes()
+        except OSError as exc:
+            raise QueueError(
+                f"{record_label}: image file {shown}: cannot read: "
+                f"{exc.strerror or exc}"
+            ) from None
+        checked.append((shown, actual_w, actual_h, data))
+    if len(checked) > 1:
+        first_data = checked[0][3]
+        if any(item[3] != first_data for item in checked[1:]):
+            names = ", ".join(item[0] for item in checked)
+            raise QueueError(
+                f"{record_label}: same panel has two image files that "
+                f"differ: {names}"
+            )
+    chosen = checked[0]
+    return {
+        "drawn": True,
+        "drawn_width": chosen[1],
+        "drawn_height": chosen[2],
+        "actual_width": chosen[1],
+        "actual_height": chosen[2],
+        "drawn_file": chosen[0],
+    }
+
+
+def progress_line(row):
+    return (
+        f"{row['issue']} missing {row['missing']} ready {row['ready']} "
+        f"drawn {row['drawn']} waiting {row['waiting']}"
+    )
+
+
+def missing_fields(review):
+    missing = []
+    for key in ("shot", "angle", "lens"):
+        value = review.get(key)
+        if (
+            not isinstance(value, str)
+            or not value.strip()
+            or value.strip().lower() == "unset"
+        ):
+            missing.append(key)
+    return missing
+
+
 def _build_queue(root):
     look = load_look_rule(root)
     try:
@@ -334,6 +499,7 @@ def _build_queue(root):
         raise QueueError(str(exc)) from None
     issue_rows = []
     ready = []
+    drawn = []
     waiting = []
     for issue in QUEUE_ISSUES:
         script_file = issues.get(issue)
@@ -341,29 +507,25 @@ def _build_queue(root):
             continue
         try:
             entries = art_review.script_panels(root, script_file)
-            statuses = art_review.panel_statuses(root, issue, entries)
         except art_review.ReviewError as exc:
             raise QueueError(str(exc)) from None
-        missing = [
-            entry
-            for entry in entries
-            if statuses.get(entry["index"]) == art_review.STATUS_MISSING
-        ]
-        if not missing:
-            issue_rows.append(
-                {
-                    "issue": issue,
-                    "missing": 0,
-                    "ready": 0,
-                    "waiting": 0,
-                }
-            )
+        if not entries:
             continue
-        entries_by_id = {
-            panel_id_for(entry): entry for entry in entries
-        }
-        first = missing[0]
-        first_label = label(issue, first["page"], panel_id_for(first))
+        entries_by_id = {panel_id_for(entry): entry for entry in entries}
+        first_entry = entries[0]
+        first_entry_label = label(
+            issue, first_entry["page"], panel_id_for(first_entry)
+        )
+        images_by_index = scan_issue_images(
+            root, issue, entries, first_entry_label
+        )
+        missing_entries = [
+            entry for entry in entries if entry["index"] not in images_by_index
+        ]
+        first_missing = missing_entries[0] if missing_entries else first_entry
+        first_label = label(
+            issue, first_missing["page"], panel_id_for(first_missing)
+        )
         scene_rel, briefs = issue_brief_index(root, issue, first_label)
         review_rel, records = review_index(root, issue, first_label)
         briefs_by_id = index_briefs(
@@ -374,11 +536,14 @@ def _build_queue(root):
         )
         sizes = proof_sizes(root, issue, first_label)
         ready_count = 0
+        drawn_count = 0
         waiting_count = 0
-        for entry in missing:
+        for entry in entries:
             panel_id = panel_id_for(entry)
             page = entry["page"]
             record_label = label(issue, page, panel_id)
+            paths = images_by_index.get(entry["index"], [])
+            is_drawn = bool(paths)
             brief = briefs_by_id.get(panel_id)
             if brief is None:
                 raise QueueError(
@@ -387,27 +552,35 @@ def _build_queue(root):
             scene = clean_brief(brief, scene_rel, record_label)
             review = reviews_by_id.get(panel_id)
             if review is None:
+                if is_drawn:
+                    raise QueueError(
+                        f"{record_label}: drawn panel review record is "
+                        "missing its shot, angle or lens in "
+                        f"{review_rel.as_posix()}"
+                    )
                 raise QueueError(
                     f"{record_label}: no shot or lens in {review_rel.as_posix()}"
+                )
+            missing_review = missing_fields(review)
+            if missing_review:
+                if is_drawn:
+                    raise QueueError(
+                        f"{record_label}: drawn panel review record is "
+                        "missing its shot, angle or lens "
+                        f"({', '.join(missing_review)}) in "
+                        f"{review_rel.as_posix()}"
+                    )
+                if "shot" in missing_review or "lens" in missing_review:
+                    raise QueueError(
+                        f"{record_label}: no shot or lens in "
+                        f"{review_rel.as_posix()}"
+                    )
+                raise QueueError(
+                    f"{record_label}: no angle in {review_rel.as_posix()}"
                 )
             shot = review.get("shot")
             lens = review.get("lens")
             angle = review.get("angle")
-            shot_ok = isinstance(shot, str) and shot.strip() and shot.strip().lower() != "unset"
-            lens_ok = isinstance(lens, str) and lens.strip() and lens.strip().lower() != "unset"
-            if not shot_ok or not lens_ok:
-                raise QueueError(
-                    f"{record_label}: no shot or lens in "
-                    f"{review_rel.as_posix()}"
-                )
-            if (
-                not isinstance(angle, str)
-                or not angle.strip()
-                or angle.strip().lower() == "unset"
-            ):
-                raise QueueError(
-                    f"{record_label}: no angle in {review_rel.as_posix()}"
-                )
             proof = sizes.get((page, entry["panel"]))
             width = entry["width"]
             height = entry["height"]
@@ -422,7 +595,28 @@ def _build_queue(root):
                     f"{record_label}: panel size {width} x {height} does not "
                     f"match the panel box {box_w} x {box_h}"
                 )
+            state = {
+                "drawn": False,
+                "drawn_width": None,
+                "drawn_height": None,
+                "actual_width": None,
+                "actual_height": None,
+                "drawn_file": None,
+            }
+            if is_drawn:
+                state = draw_files(
+                    root, issue, page, panel_id, paths, width, height
+                )
             is_waiting = (issue, panel_id) in WAITING
+            if is_waiting:
+                status = "waiting"
+                waiting_on = "Jermont decision"
+            elif is_drawn:
+                status = "drawn"
+                waiting_on = None
+            else:
+                status = "ready"
+                waiting_on = None
             record = {
                 "issue": issue,
                 "page": page,
@@ -431,8 +625,14 @@ def _build_queue(root):
                 "image_file": f"{issue}_p{entry['index']:02d}_inks.png",
                 "width": width,
                 "height": height,
-                "status": "waiting" if is_waiting else "ready",
-                "waiting_on": "Jermont decision" if is_waiting else None,
+                "status": status,
+                "waiting_on": waiting_on,
+                "drawn": state["drawn"],
+                "drawn_width": state["drawn_width"],
+                "drawn_height": state["drawn_height"],
+                "actual_width": state["actual_width"],
+                "actual_height": state["actual_height"],
+                "drawn_file": state["drawn_file"],
                 "shot": shot.strip(),
                 "angle": angle.strip(),
                 "lens": lens.strip(),
@@ -442,14 +642,18 @@ def _build_queue(root):
             if is_waiting:
                 waiting.append(record)
                 waiting_count += 1
+            elif is_drawn:
+                drawn.append(record)
+                drawn_count += 1
             else:
                 ready.append(record)
                 ready_count += 1
         issue_rows.append(
             {
                 "issue": issue,
-                "missing": len(missing),
+                "missing": len(entries) - drawn_count,
                 "ready": ready_count,
+                "drawn": drawn_count,
                 "waiting": waiting_count,
             }
         )
@@ -457,16 +661,15 @@ def _build_queue(root):
         "generated_by": "scripts/art_queue.py",
         "issues": issue_rows,
         "ready": ready,
+        "drawn": drawn,
         "waiting": waiting,
     }
-    summary_parts = [
-        f"{row['issue']} ready {row['ready']} waiting {row['waiting']}"
-        for row in issue_rows
-    ]
+    summary_parts = [progress_line(row) for row in issue_rows]
     summary = "OK: " + "; ".join(summary_parts) if summary_parts else "OK: no issues"
     first_label = None
-    if ready or waiting:
-        first_record = (ready + waiting)[0]
+    all_records = ready + drawn + waiting
+    if all_records:
+        first_record = all_records[0]
         first_label = label(
             first_record["issue"], first_record["page"], first_record["panel"]
         )
@@ -519,6 +722,16 @@ def md_record(lines, record):
         "Panel box",
         f"{record['width']} x {record['height']} pixels",
     )
+    if record["drawn"]:
+        md_field(lines, "Drawn", "yes")
+        md_field(
+            lines,
+            "Drawn size",
+            f"{record['drawn_width']} x {record['drawn_height']} pixels",
+        )
+        md_field(lines, "Drawn file", record["drawn_file"])
+    else:
+        md_field(lines, "Drawn", "no")
     md_field(lines, "Shot", record["shot"])
     md_field(lines, "Angle", record["angle"])
     md_field(lines, "Lens", record["lens"])
@@ -568,20 +781,31 @@ def render_markdown(data):
         "",
         "## Summary",
         "",
-        "| Issue | Missing panels | Ready panels | Waiting panels |",
-        "| --- | --- | --- | --- |",
+        "| Issue | Missing panels | Ready panels | Drawn panels | "
+        "Waiting on Jermont |",
+        "| --- | --- | --- | --- | --- |",
     ]
     for row in data["issues"]:
         lines.append(
             f"| {row['issue']} | {row['missing']} | {row['ready']} | "
-            f"{row['waiting']} |"
+            f"{row['drawn']} | {row['waiting']} |"
         )
+    lines.extend(["", "## Progress", ""])
+    if not data["issues"]:
+        lines.extend(["No issues in the queue.", ""])
+    for row in data["issues"]:
+        lines.append(f"- {progress_line(row)}")
     lines.extend(["", "## Ready panels", ""])
     if not data["ready"]:
         lines.extend(["No ready panels.", ""])
     for record in data["ready"]:
         md_record(lines, record)
-    lines.extend(["## Waiting on Jermont decision", ""])
+    lines.extend(["", "## Drawn panels", ""])
+    if not data["drawn"]:
+        lines.extend(["No drawn panels.", ""])
+    for record in data["drawn"]:
+        md_record(lines, record)
+    lines.extend(["", "## Waiting on Jermont decision", ""])
     if not data["waiting"]:
         lines.extend(["No waiting panels.", ""])
     for record in data["waiting"]:
@@ -617,11 +841,11 @@ def check_size_mismatch(root, expected, json_text, first_label):
     if not isinstance(actual, dict):
         return
     expected_by_key = {}
-    for record in expected["ready"] + expected["waiting"]:
+    for record in expected["ready"] + expected["drawn"] + expected["waiting"]:
         expected_by_key[
             (record["issue"], record["page"], record["panel"])
         ] = record
-    for group in ("ready", "waiting"):
+    for group in ("ready", "drawn", "waiting"):
         records = actual.get(group)
         if not isinstance(records, list):
             continue
@@ -681,9 +905,10 @@ def check_reports(root, expected, first_label):
             f"{prefix}{MD_REL.as_posix()} is out of date; run "
             "python scripts/art_queue.py"
         )
-    print(
-        f"OK: {JSON_REL.as_posix()} and {MD_REL.as_posix()} are up to date"
-    )
+    if not expected["issues"]:
+        print("OK: no issues")
+    for row in expected["issues"]:
+        print(progress_line(row))
 
 
 def main(argv=None):
