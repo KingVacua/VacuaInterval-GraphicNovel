@@ -116,7 +116,8 @@ preflight.
 
 The allowed font sizes, the minimum size and the step are PLACEHOLDER numbers
 for Jermont in `spec/lettering_fit.json`. Replace those numbers to change the
-rules; no code change is needed.
+rules; no code change is needed. The adversarial attack list and exact refusal
+lines are in [docs/audits/lettering-hardening.md](docs/audits/lettering-hardening.md).
 
 ## Missing art review
 
