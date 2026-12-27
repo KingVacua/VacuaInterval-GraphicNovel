@@ -77,7 +77,7 @@ change.
 
 ## Tests
 
-`tests/test_art_queue.py` runs the tool under the shared socket guard and
+The art queue test module runs the tool under the shared socket guard and
 covers the full counts, the four waiting panels, the record
 fields, the series bible look rule, `--check` stale and size refusal, missing
 scene brief, missing shot or lens, duplicate panel id, missing or unreadable
