@@ -145,6 +145,13 @@ step of `.github/workflows/ci.yml` and in the `panel art` gate entry of
 `scripts/check_all.py`, so the list cannot drift and the gate stays at 15
 checks.
 
+Run `python3 scripts/art_queue.py` to write the draw-ready queue for the missing
+panels in issues 02 and 03 at [docs/art-review/draw-queue.json](docs/art-review/draw-queue.json)
+and [docs/art-review/draw-queue.md](docs/art-review/draw-queue.md), with one
+record per missing panel and four decisions marked waiting for Jermont. It runs
+inside the `panel art` gate entry through `--check`, so the gate stays at 15
+checks. See [docs/audits/art-queue.md](docs/audits/art-queue.md).
+
 ## LFS check for art
 
 Run `python scripts/lfs_check.py` to catch a Git LFS page or panel file that
