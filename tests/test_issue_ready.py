@@ -11,6 +11,9 @@ import zipfile
 from pathlib import Path
 import shutil
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import run_python_script  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 
 CLEAN_SCRIPT = """# Issue 01: TEST FIXTURE ONLY - NOT STORY TEXT
@@ -174,14 +177,11 @@ class TestIssueReady(unittest.TestCase):
         env["CANON_ARCHIVE_URL"] = archive.as_uri()
         if env_extra:
             env.update(env_extra)
-        return subprocess.run(
-            [sys.executable, str(root / "scripts" / "issue_ready.py"), *args],
-            cwd=root,
+        return run_python_script(
+            root / "scripts" / "issue_ready.py",
+            root,
+            args=args,
             env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=timeout,
         )
 
     @staticmethod

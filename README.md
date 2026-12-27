@@ -495,7 +495,7 @@ timeout hardening audit: the gaps found, the shared nested deadline guard and
 the slow-helper checks. See
 [docs/audits/test-runtime-4.md](docs/audits/test-runtime-4.md) for the B83
 two-core runtime audit: before and after timings, the hot spots fixed and the
-shared in-process test helpers.
+shared in-process test helpers. See [docs/audits/test-runtime-5.md](docs/audits/test-runtime-5.md) for the C14 two-core runtime pass: profile log, hot spots fixed and before/after seconds.
 
 See [docs/CROSS-CHECK.md](docs/CROSS-CHECK.md) for the audit table: every check
 in `scripts/check_all.py` and the break it catches.

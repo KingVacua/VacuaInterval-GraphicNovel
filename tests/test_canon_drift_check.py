@@ -164,15 +164,19 @@ class DriftFixture(unittest.TestCase):
             env.update(env_extra)
         if seed is not None:
             env["PYTHONHASHSEED"] = seed
-        return subprocess.run(
-            [sys.executable, str(DRIFT), *args],
-            cwd=cwd or self.root,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=timeout,
-        )
+            return subprocess.run(
+                [sys.executable, str(DRIFT), *args],
+                cwd=cwd or self.root,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=timeout,
+            )
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from test_issue_support import run_python_script
+
+        return run_python_script(DRIFT, cwd or self.root, args=args, env=env)
 
     def make_fake_gh(self):
         bin_dir = self.base / "bin"
@@ -195,20 +199,14 @@ class DriftFixture(unittest.TestCase):
         env["FAKE_GH_STATE"] = str(state)
         env["FAKE_GH_LOG"] = str(log)
         env["PYTHONDONTWRITEBYTECODE"] = "1"
-        result = subprocess.run(
-            [
-                sys.executable,
-                str(DRIFT),
-                "--issue-action",
-                "drift.txt",
-                str(code),
-            ],
-            cwd=self.root,
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from test_issue_support import run_python_script
+
+        result = run_python_script(
+            DRIFT,
+            self.root,
+            args=("--issue-action", "drift.txt", str(code)),
             env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=15,
         )
         return result, state, log
 

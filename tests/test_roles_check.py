@@ -8,6 +8,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import run_python_script  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 CHECK = REPO / "scripts" / "roles_check.py"
 
@@ -63,13 +66,12 @@ class TestRolesCheck(unittest.TestCase):
             run_env.pop(key, None)
         if env:
             run_env.update(env)
-        return subprocess.run(
-            [sys.executable, str(CHECK), "--actor", actor, *files],
-            cwd=root,
+        run_env["PYTHONDONTWRITEBYTECODE"] = "1"
+        return run_python_script(
+            CHECK,
+            root,
+            args=("--actor", actor, *files),
             env=run_env,
-            capture_output=True,
-            text=True,
-            check=False,
         )
 
     def test_writer_script_change_passes(self):

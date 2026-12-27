@@ -13,7 +13,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_issue_support import write_support  # noqa: E402
+from test_issue_support import run_python_script, write_support  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 CHILD_ENV = "FIRST_ISSUE_E2E_CHILD"
@@ -244,13 +244,14 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
         return env
 
     def run_script(self, *args, env=None):
-        return subprocess.run(
-            [sys.executable, *args],
-            cwd=self.repo,
-            env=env or self.env(),
-            capture_output=True,
-            text=True,
-            check=False,
+        script = self.repo / args[0]
+        run_env = env or self.env()
+        run_env["PYTHONDONTWRITEBYTECODE"] = "1"
+        return run_python_script(
+            script,
+            self.repo,
+            args=tuple(args[1:]),
+            env=run_env,
         )
 
     def prepare_passing_issue(self):

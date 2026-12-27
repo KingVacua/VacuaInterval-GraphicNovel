@@ -5,6 +5,7 @@ check_all.py fails and names that check as the only failed check. It also
 checks that each check fails loudly when its input is missing or invalid.
 """
 
+import atexit
 import concurrent.futures
 import importlib.util
 import json
@@ -214,19 +215,25 @@ def write_zip(path, prefix, files):
 
 
 class CheckAudit(unittest.TestCase):
-    def setUp(self):
-        if (
-            os.environ.get(CHILD_ENV) == "1"
-            or os.environ.get(E2E_CHILD_ENV) == "1"
-        ):
-            self.skipTest("nested audit run")
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.base = Path(temp.name)
-        self.repo = self.base / "repo"
+    _template_holder = None
+    _template_lock = __import__("threading").Lock()
+
+    @classmethod
+    def _template_repo(cls):
+        with cls._template_lock:
+            if cls._template_holder is not None:
+                return cls._template_holder / "repo"
+            cls._template_holder = cls._build_template_repo()
+            return cls._template_holder / "repo"
+
+    @classmethod
+    def _build_template_repo(cls):
+        holder = Path(tempfile.mkdtemp(prefix="check-audit-template-"))
+        atexit.register(shutil.rmtree, holder, ignore_errors=True)
+        repo = holder / "repo"
         shutil.copytree(
             REPO,
-            self.repo,
+            repo,
             ignore=shutil.ignore_patterns(
                 ".git", "build", "__pycache__", "*.pyc"
             ),
@@ -241,16 +248,64 @@ class CheckAudit(unittest.TestCase):
                 f"scenes/{issue}-prompts.md",
                 f"docs/art-review/{issue}.json",
             ):
-                path = self.repo / rel
+                path = repo / rel
                 if path.is_dir():
                     shutil.rmtree(path)
                 elif path.exists():
                     path.unlink()
-        shutil.rmtree(self.repo / "tests")
-        (self.repo / "tests").mkdir()
-        (self.repo / "tests" / "test_check_audit.py").write_text(
+        shutil.rmtree(repo / "tests")
+        (repo / "tests").mkdir()
+        (repo / "tests" / "test_check_audit.py").write_text(
             CLEAN_TEST, encoding="utf-8"
         )
+        issue_dir = repo / "script" / "issue-01"
+        issue_dir.mkdir()
+        (issue_dir / "script.md").write_text(FAKE_SCRIPT, encoding="utf-8")
+        panels = repo / "panels" / "issue-01"
+        panels.mkdir(parents=True)
+        png = make_png(1632, 1224)
+        for index in range(1, 9):
+            (panels / f"issue-01_p{index:02d}_inks.png").write_bytes(png)
+        (repo / "lettering" / "issue-01.md").write_text(
+            FAKE_LETTERING, encoding="utf-8"
+        )
+        write_support(repo, "issue-01", FAKE_SCRIPT)
+        result = subprocess.run(
+            [sys.executable, "scripts/art_review.py", "--write"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            raise AssertionError(result.stdout + result.stderr)
+        subprocess.run(
+            ["git", "init", "-q"],
+            cwd=repo,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        subprocess.run(
+            ["git", "add", "-A"],
+            cwd=repo,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        return holder
+
+    def setUp(self):
+        if (
+            os.environ.get(CHILD_ENV) == "1"
+            or os.environ.get(E2E_CHILD_ENV) == "1"
+        ):
+            self.skipTest("nested audit run")
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.base = Path(temp.name)
+        self.repo = self.base / "repo"
+        shutil.copytree(self._template_repo(), self.repo)
         self.book_archive = self.base / "book.zip"
         self.canon_archive = self.base / "canon.zip"
         self.book_files = {
@@ -264,8 +319,6 @@ class CheckAudit(unittest.TestCase):
         )
         self.canon_files["roles.json"] = json.dumps(CANON_ROLES)
         self.write_archives()
-        self.run_git("init", "-q")
-        self.make_fake_issue()
         self.run_git("add", "-A")
 
     def write_archives(self):
@@ -632,12 +685,35 @@ class CheckAudit(unittest.TestCase):
         }
         names = [name for name, _ in load_check_names()]
         self.assertEqual(sorted(cases), sorted(names))
+        single = getattr(self, "_single_missing", None)
+        if single is not None:
+            needle, env_extra = cases[single]()
+            self._single_missing_result = (
+                self.run_check(single, **env_extra),
+                needle,
+            )
+            return
+
+        def run_one(name):
+            case = CheckAudit("test_missing_input_fails_loudly")
+            case.setUp()
+            try:
+                case._single_missing = name
+                case.test_missing_input_fails_loudly()
+                return name, case._single_missing_result
+            finally:
+                case.doCleanups()
+
+        try:
+            available = len(os.sched_getaffinity(0))
+        except AttributeError:
+            available = os.cpu_count() or 2
+        workers = min(len(names), max(2, available))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            results = dict(pool.map(run_one, names))
         for name in names:
             with self.subTest(check=name):
-                self.doCleanups()
-                self.setUp()
-                needle, env_extra = cases[name]()
-                result = self.run_check(name, **env_extra)
+                result, needle = results[name]
                 text = result.stdout + result.stderr
                 self.assertNotEqual(result.returncode, 0, text)
                 self.assertIn(needle, text)

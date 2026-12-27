@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Run every check and all tests in a fixed order. Exit 1 if any fails."""
 import ast
+import io
 import json
 import os
+import runpy
 import shutil
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import traceback
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -17,6 +21,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from panel_spec import has_symlink_component, safe_read_text  # noqa: E402
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 RULE_TIMEOUT = 900
 MAX_OUTPUT_BYTES = 1_000_000
@@ -261,6 +266,156 @@ def print_failure(name, exit_code, finding_lines):
             print(f"  {part}")
 
 
+class _RuleTimeout(Exception):
+    pass
+
+
+class _ProcResult:
+    def __init__(self, returncode, stdout, stderr):
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+
+
+def _in_process_rule(root, command):
+    if len(command) < 2 or command[0] != sys.executable:
+        return None
+    script_arg = command[1]
+    if not isinstance(script_arg, str) or not script_arg.endswith(".py"):
+        return None
+    rel = Path(script_arg)
+    if rel.is_absolute() or ".." in rel.parts:
+        return None
+    script = Path(root) / rel
+    if not script.is_file():
+        return None
+    return script, list(command[2:])
+
+
+def _purge_other_script_modules(script_dir):
+    names = {path.stem for path in script_dir.glob("*.py")}
+    for name in list(sys.modules):
+        if name not in names:
+            continue
+        module = sys.modules.get(name)
+        filename = getattr(module, "__file__", None)
+        if not filename:
+            continue
+        try:
+            path = Path(filename).resolve()
+        except (OSError, RuntimeError):
+            continue
+        if path.parent != script_dir:
+            sys.modules.pop(name, None)
+
+
+def _run_rule_in_process(root, script, args, timeout, label):
+    if threading.current_thread() is not threading.main_thread():
+        raise TimeoutUnavailable("time limit needs the main thread")
+    script_dir = script.resolve().parent
+    _purge_other_script_modules(script_dir)
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_env = os.environ.copy()
+    old_stdout, old_stderr = sys.stdout, sys.stderr
+    out_file = tempfile.TemporaryFile()
+    err_file = tempfile.TemporaryFile()
+    saved_out_fd = os.dup(1)
+    saved_err_fd = os.dup(2)
+    out = io.TextIOWrapper(
+        io.FileIO(1, "w", closefd=False),
+        encoding="utf-8",
+        errors="replace",
+        write_through=True,
+    )
+    err = io.TextIOWrapper(
+        io.FileIO(2, "w", closefd=False),
+        encoding="utf-8",
+        errors="replace",
+        write_through=True,
+    )
+    code = 0
+    limit = None
+    unavailable = None
+    try:
+        os.chdir(str(root))
+        sys.argv = [str(script.relative_to(Path(root))), *args]
+        sys.path.insert(0, str(script_dir))
+        sys.dont_write_bytecode = True
+        os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+        os.environ.pop("CHECK_ALL_RULE_TIMEOUT", None)
+        os.environ.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
+        os.environ.pop(SKIP_TESTS_ENV, None)
+        try:
+            try:
+                old_stdout.flush()
+                old_stderr.flush()
+            except (OSError, ValueError):
+                pass
+            os.dup2(out_file.fileno(), 1)
+            os.dup2(err_file.fileno(), 2)
+            sys.stdout, sys.stderr = out, err
+            with time_limit(timeout, label) as limit:
+                try:
+                    runpy.run_path(str(script), run_name="__main__")
+                except SystemExit as exc:
+                    value = exc.code
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        print(value, file=err)
+                        code = 1
+                except BaseException as exc:
+                    if getattr(exc, "guard", None) is limit:
+                        raise
+                    traceback.print_exc(file=err)
+                    code = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
+        finally:
+            try:
+                out.flush()
+                err.flush()
+            except (OSError, ValueError):
+                pass
+            sys.stdout, sys.stderr = old_stdout, old_stderr
+            try:
+                os.dup2(saved_out_fd, 1)
+                os.dup2(saved_err_fd, 2)
+            except OSError:
+                pass
+            try:
+                out.detach().close()
+                err.detach().close()
+            except (OSError, ValueError):
+                pass
+        out_file.seek(0)
+        err_file.seek(0)
+        raw_out = out_file.read()
+        raw_err = err_file.read()
+    finally:
+        os.chdir(old_cwd)
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        os.environ.clear()
+        os.environ.update(old_env)
+        for fd in (saved_out_fd, saved_err_fd):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        out_file.close()
+        err_file.close()
+    if unavailable is not None:
+        raise TimeoutUnavailable(unavailable)
+    if limit is not None and limit.expired:
+        raise _RuleTimeout()
+    return _ProcResult(code, raw_out, raw_err)
+
+
 def run_rule(root, name, command, timeout, announce=True):
     problem = script_problem(root, command)
     if problem is not None:
@@ -271,26 +426,50 @@ def run_rule(root, name, command, timeout, announce=True):
     env.pop("CHECK_ALL_RULE_TIMEOUT", None)
     env.pop("DOC_TRUTH_COMMAND_TIMEOUT", None)
     env.pop(SKIP_TESTS_ENV, None)
-    try:
-        result = subprocess.run(
-            command,
-            cwd=root,
-            env=env,
-            capture_output=True,
-            check=False,
-            timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        print_failure(
-            name,
-            124,
-            [f"Error: {name}: rule timed out (timeout) after {timeout:g} seconds"],
-        )
-        return False
-    except OSError as exc:
-        reason = (exc.strerror or "cannot run").replace("\n", " ")
-        print_failure(name, 1, [f"Error: {name}: rule could not run: {reason}"])
-        return False
+    in_process = _in_process_rule(root, command)
+    if in_process is not None:
+        script, args = in_process
+        try:
+            result = _run_rule_in_process(
+                root,
+                script,
+                args,
+                timeout,
+                f"{name} timed out after {timeout:g} seconds",
+            )
+        except _RuleTimeout:
+            print_failure(
+                name,
+                124,
+                [
+                    f"Error: {name}: rule timed out (timeout) "
+                    f"after {timeout:g} seconds"
+                ],
+            )
+            return False
+        except TimeoutUnavailable:
+            in_process = None
+    if in_process is None:
+        try:
+            result = subprocess.run(
+                command,
+                cwd=root,
+                env=env,
+                capture_output=True,
+                check=False,
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired:
+            print_failure(
+                name,
+                124,
+                [f"Error: {name}: rule timed out (timeout) after {timeout:g} seconds"],
+            )
+            return False
+        except OSError as exc:
+            reason = (exc.strerror or "cannot run").replace("\n", " ")
+            print_failure(name, 1, [f"Error: {name}: rule could not run: {reason}"])
+            return False
     raw_stdout = result.stdout or b""
     raw_stderr = result.stderr or b""
     text_out = decode_clean(raw_stdout)

@@ -20,12 +20,16 @@ number needed. When the repository has no issues the report is one line:
 It writes only under build/, follows no symlinks and changes no book, gate,
 script, canon or art file.
 """
+import io
 import os
 import re
+import runpy
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import traceback
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -35,6 +39,7 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 import safe_write  # noqa: E402
+from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
 
 REQUIRED_SCRIPTS = (
     "panel_spec.py",
@@ -628,11 +633,154 @@ def discover_issue_names(root):
     return sorted(names, key=issue_sort_key)
 
 
+class _ToolResult:
+    def __init__(self, returncode, stdout, stderr):
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+
+
+class _ToolTimeout(Exception):
+    pass
+
+
+def _purge_other_script_modules(script_dir):
+    names = {path.stem for path in script_dir.glob("*.py")}
+    for name in list(sys.modules):
+        if name not in names:
+            continue
+        module = sys.modules.get(name)
+        filename = getattr(module, "__file__", None)
+        if not filename:
+            continue
+        try:
+            path = Path(filename).resolve()
+        except (OSError, RuntimeError):
+            continue
+        if path.parent != script_dir:
+            sys.modules.pop(name, None)
+
+
+def _run_tool_in_process(root, script_rel, args, timeout):
+    if threading.current_thread() is not threading.main_thread():
+        raise TimeoutUnavailable("time limit needs the main thread")
+    script = Path(root) / "scripts" / script_rel
+    script_dir = script.resolve().parent
+    _purge_other_script_modules(script_dir)
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_stdout, old_stderr = sys.stdout, sys.stderr
+    old_env = os.environ.copy()
+    out_file = tempfile.TemporaryFile()
+    err_file = tempfile.TemporaryFile()
+    saved_out_fd = os.dup(1)
+    saved_err_fd = os.dup(2)
+    out = io.TextIOWrapper(
+        io.FileIO(1, "w", closefd=False),
+        encoding="utf-8",
+        errors="replace",
+        write_through=True,
+    )
+    err = io.TextIOWrapper(
+        io.FileIO(2, "w", closefd=False),
+        encoding="utf-8",
+        errors="replace",
+        write_through=True,
+    )
+    code = 0
+    limit = None
+    unavailable = None
+    try:
+        os.chdir(str(root))
+        sys.argv = [f"scripts/{script_rel}", *args]
+        sys.path.insert(0, str(script_dir))
+        sys.dont_write_bytecode = True
+        os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+        try:
+            try:
+                old_stdout.flush()
+                old_stderr.flush()
+            except (OSError, ValueError):
+                pass
+            os.dup2(out_file.fileno(), 1)
+            os.dup2(err_file.fileno(), 2)
+            sys.stdout, sys.stderr = out, err
+            with time_limit(timeout, f"scripts/{script_rel} timed out") as limit:
+                try:
+                    runpy.run_path(str(script), run_name="__main__")
+                except SystemExit as exc:
+                    value = exc.code
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        print(value, file=err)
+                        code = 1
+                except BaseException as exc:
+                    if getattr(exc, "guard", None) is limit:
+                        raise
+                    traceback.print_exc(file=err)
+                    code = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
+        finally:
+            try:
+                out.flush()
+                err.flush()
+            except (OSError, ValueError):
+                pass
+            sys.stdout, sys.stderr = old_stdout, old_stderr
+            try:
+                os.dup2(saved_out_fd, 1)
+                os.dup2(saved_err_fd, 2)
+            except OSError:
+                pass
+            try:
+                out.detach().close()
+                err.detach().close()
+            except (OSError, ValueError):
+                pass
+        out_file.seek(0)
+        err_file.seek(0)
+        raw_out = out_file.read()
+        raw_err = err_file.read()
+    finally:
+        os.chdir(old_cwd)
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        os.environ.clear()
+        os.environ.update(old_env)
+        for fd in (saved_out_fd, saved_err_fd):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        out_file.close()
+        err_file.close()
+    if unavailable is not None:
+        raise TimeoutUnavailable(unavailable)
+    if limit is not None and limit.expired:
+        raise _ToolTimeout()
+    return _ToolResult(
+        code,
+        raw_out.decode("utf-8", errors="replace"),
+        raw_err.decode("utf-8", errors="replace"),
+    )
+
+
 def run_tool(root, script, args, timeout=180):
     check_script_file(root, script)
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     command = [sys.executable, str(root / "scripts" / script), *args]
+    try:
+        return _run_tool_in_process(root, script, args, timeout)
+    except _ToolTimeout:
+        return None
+    except TimeoutUnavailable:
+        pass
     try:
         return subprocess.run(
             command,
