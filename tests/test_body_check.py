@@ -160,6 +160,19 @@ class TestBodyCheck(unittest.TestCase):
         self.assertEqual(bad.returncode, 1, bad.stdout + bad.stderr)
         self.assertTrue(bad.stdout.startswith("Error: "), bad.stdout)
 
+    def test_drawn_panel_needs_pass_while_undrawn_panel_stays_draft(self):
+        record = pose_record()
+        record["result"] = "unset"
+        root = self.make_repo(record)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        panels = root / "panels" / "issue-01"
+        panels.mkdir(parents=True)
+        (panels / "issue-01_p01_inks.png").write_bytes(b"placeholder")
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("Error: p01: result is 'unset', not pass", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

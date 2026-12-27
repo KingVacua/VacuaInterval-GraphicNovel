@@ -48,6 +48,21 @@ def issue_has_art(root, issue):
     return bool(images)
 
 
+def drawn_panel_ids(root, issue):
+    folder = root / "panels" / issue
+    if not folder.is_dir() or folder.is_symlink():
+        return set()
+    images, _ = art_check.collect_art_files(folder, root)
+    prefix = f"{issue}_p"
+    drawn = set()
+    for path in images:
+        if path.name.startswith(prefix):
+            number = path.name[len(prefix):].split("_", 1)[0]
+            if number.isdigit():
+                drawn.add(f"p{int(number):02d}")
+    return drawn
+
+
 def load_json(root, rel, errors):
     text, error = panel_spec.safe_read_text(root, Path(rel))
     if error:
@@ -177,6 +192,7 @@ def check_issue(root, issue, rules, errors):
     scenes_rel = Path("scenes") / f"{issue}.json"
     poses = load_json(root, poses_rel, errors)
     draft_no_art = not issue_has_art(root, issue)
+    drawn_panels = drawn_panel_ids(root, issue)
     if not (root / scenes_rel).exists() and draft_no_art:
         scenes = {"briefs": []}
     else:
@@ -226,6 +242,7 @@ def check_issue(root, issue, rules, errors):
     figures_total = 0
     for panel in panels:
         panel_id = panel["id"]
+        panel_draft = panel_id not in drawn_panels
         record = record_by_panel.get(panel_id)
         if record is None:
             continue
@@ -259,7 +276,7 @@ def check_issue(root, issue, rules, errors):
             who = clean(figure.get("who", "?"))
             posture = figure.get("posture")
             if posture not in postures:
-                if not (draft_no_art and is_unset(posture)):
+                if not (panel_draft and is_unset(posture)):
                     errors.append(
                         f"Error: {panel_id} {who}: posture {posture!r} not in the list"
                     )
@@ -284,7 +301,7 @@ def check_issue(root, issue, rules, errors):
                     )
                     continue
                 low, high = limit
-                if draft_no_art and is_unset(value):
+                if panel_draft and is_unset(value):
                     continue
                 if (
                     isinstance(value, bool)
@@ -328,7 +345,7 @@ def check_issue(root, issue, rules, errors):
             if not isinstance(contacts, list):
                 contacts = []
             for contact in contacts:
-                if draft_no_art and is_unset(contact):
+                if panel_draft and is_unset(contact):
                     continue
                 words = {
                     word.lower()
@@ -340,7 +357,7 @@ def check_issue(root, issue, rules, errors):
                         "names nothing a hand or body part holds"
                     )
         if record.get("result") != "pass" and not (
-            draft_no_art and record.get("result") == "unset"
+            panel_draft and record.get("result") == "unset"
         ):
             errors.append(
                 f"Error: {panel_id}: result is {record.get('result')!r}, not pass"

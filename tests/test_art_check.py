@@ -1,5 +1,6 @@
 """Tests for scripts/art_check.py, the panel art check."""
 
+import json
 import struct
 import subprocess
 import sys
@@ -288,6 +289,35 @@ class TestArtCheck(unittest.TestCase):
         self.add_image(root, 3, "colors")
         result = self.run_check(root)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_partly_drawn_issue_allows_missing_unreviewed_panel(self):
+        root = self.make_repo()
+        self.add_image(root, 1)
+        self.add_image(root, 3)
+        review_dir = root / "docs" / "art-review"
+        review_dir.mkdir(parents=True)
+        review = review_dir / "issue-01.json"
+        records = [
+            {"panel": "p01", "result": "pass"},
+            {"panel": "p02", "result": "unset"},
+            {"panel": "p03", "result": "pass"},
+        ]
+        review.write_text(
+            json.dumps({"issue": "issue-01", "records": records}),
+            encoding="utf-8",
+        )
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("missing panel image", result.stdout)
+        self.assertIn("p02", result.stdout)
+        records[1]["result"] = "pass"
+        review.write_text(
+            json.dumps({"issue": "issue-01", "records": records}),
+            encoding="utf-8",
+        )
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("missing panel image", result.stdout)
 
 
 if __name__ == "__main__":

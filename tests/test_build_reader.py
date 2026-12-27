@@ -2,6 +2,7 @@
 
 import base64
 import html.parser
+import json
 import re
 import struct
 import subprocess
@@ -632,6 +633,50 @@ class TestBuildReader(unittest.TestCase):
         result = self.run_reader(root)
         self.assert_plain_refusal(result, root, "missing")
         self.assertIn("page 2 panel 1", result.stdout)
+
+    def test_partly_drawn_issue_allows_missing_unreviewed_panel(self):
+        root = self.make_temp()
+        self.write_issue(
+            root,
+            "issue-01",
+            "Issue 01: Part Art",
+            ["PAGE_ONE", "PAGE_TWO"],
+            image_panels=[1],
+        )
+        review_dir = root / "docs" / "art-review"
+        review_dir.mkdir(parents=True)
+        review = review_dir / "issue-01.json"
+        review.write_text(
+            json.dumps(
+                {
+                    "issue": "issue-01",
+                    "records": [
+                        {"panel": "p01", "result": "pass"},
+                        {"panel": "p02", "result": "unset"},
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_reader(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        text = (root / "build" / "reader.html").read_text(encoding="utf-8")
+        self.assertIn("Panel art missing", text)
+        (root / "build" / "reader.html").unlink()
+        review.write_text(
+            json.dumps(
+                {
+                    "issue": "issue-01",
+                    "records": [
+                        {"panel": "p01", "result": "pass"},
+                        {"panel": "p02", "result": "pass"},
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        result = self.run_reader(root)
+        self.assert_plain_refusal(result, root, "missing")
 
     def test_empty_page_file_is_refused_plainly(self):
         root = self.make_temp()

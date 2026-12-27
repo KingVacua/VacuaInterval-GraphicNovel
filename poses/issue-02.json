@@ -24,10 +24,10 @@
     }
    ],
    "action": "sit on cot",
-   "result": "unset",
+   "result": "pass",
    "note": "Script: Vacua sits on cot, forearms on knees, wrists still red.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "Buffy",
+   "date": "2026-12-27",
    "fact_reasons": {
     "figures[0].gaze": "Art choice: script 02 p01 fixes only the seated pose and red wrists; eyes down at the tile floor are the plain resting line."
    }
@@ -51,10 +51,10 @@
     }
    ],
    "action": "count tiles",
-   "result": "unset",
+   "result": "pass",
    "note": "Script: finger moves along grout line; body outside close frame is not stated.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "Buffy",
+   "date": "2026-12-27",
    "fact_reasons": {
     "figures[0].posture": "Script 02 p01: \"Vacua sits on the cot\"; p02 counts tiles under the cot, so he reaches from the seat.",
     "figures[0].support": "Script 02 p01: \"sits on the cot\"; Body-pose-rules §3.6: seated figure thighs on seat, feet on floor.",
@@ -65,10 +65,10 @@
    "panel": "p03",
    "figures": [],
    "action": "ceiling view",
-   "result": "unset",
+   "result": "pass",
    "note": "Ceiling, pipe, hatch and light seam; no body in frame.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "Buffy",
+   "date": "2026-12-27"
   },
   {
    "panel": "p04",

@@ -1,9 +1,10 @@
-# Art Queue Audit: C15 Draw-Ready Pack and C16 Live Progress
+# Art Queue Audit: C15 Draw-Ready Pack, C16 Live Progress and C17 First Drawn Panels
 
 C15 makes the missing panel work in issues 02 and 03 one draw-ready pack.
 C16 makes the queue honest as panels get drawn: each record reports drawn
 state, the report shows live per-issue progress, and broken image facts are
-refused. `scripts/art_queue.py` reads the scripts, art folders, scene briefs,
+refused. C17 adds the first three drawn issue-02 panels, so the queue reports
+them from the image files on disk. `scripts/art_queue.py` reads the scripts, art folders, scene briefs,
 art review records and series bible, then writes:
 
 - `docs/art-review/draw-queue.json`
@@ -11,10 +12,10 @@ art review records and series bible, then writes:
 
 The default run prints one plain line with the progress counts per issue:
 
-`OK: issue-02 missing 40 ready 40 drawn 0 waiting 0; issue-03 missing 40 ready 36 drawn 0 waiting 4`
+`OK: issue-02 missing 37 ready 37 drawn 3 waiting 0; issue-03 missing 40 ready 36 drawn 0 waiting 4`
 
 All 80 panels in issues 02 and 03 need **1048 x 786 pixels**. On the current
-tree the pack has **40 ready and 0 drawn in issue-02**, and **36 ready, 0 drawn
+tree the pack has **37 ready and 3 drawn in issue-02**, and **36 ready, 0 drawn
 and 4 waiting in issue-03**. It changes no story, canon, script, existing
 panel or art taste.
 
@@ -63,8 +64,8 @@ marked `waiting on Jermont's decision`, and the decision is left open:
 - issue-03 page 9 panel p34
 - issue-03 page 9 panel p36
 
-All other panels are ready to draw: issue-02 has 40 ready and 0 waiting;
-issue-03 has 36 ready and 4 waiting on Jermont.
+All other panels are ready to draw: issue-02 has 37 ready, 3 drawn and
+0 waiting; issue-03 has 36 ready and 4 waiting on Jermont.
 
 ## Refusals
 
@@ -90,7 +91,7 @@ page and panel. It never prints a traceback and never leaves a partial report.
 `python3 scripts/art_queue.py --check` builds the queue from the files on disk
 and prints one plain progress line per issue, for example:
 
-`issue-02 missing 40 ready 40 drawn 0 waiting 0`
+`issue-02 missing 37 ready 37 drawn 3 waiting 0`
 
 It exits 0 on a clean tree and exits 1 only when a rule above is broken or a
 committed report is missing, stale, symlinked or carries a wrong panel size.

@@ -216,7 +216,7 @@ class TestBuildEpub(unittest.TestCase):
             source = REPO / name
             if source.is_file():
                 shutil.copy2(source, root / name)
-        for folder in ("script", "panels", "lettering"):
+        for folder in ("script", "panels", "lettering", "docs/art-review"):
             source = REPO / folder
             if source.is_dir():
                 shutil.copytree(
