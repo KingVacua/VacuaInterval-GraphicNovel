@@ -35,6 +35,7 @@ SCRIPT_NAMES = (
     "ship_status.py",
     "art_sizes.py",
     "art_review.py",
+    "art_queue.py",
     "preflight.py",
     "check_write_safety.py",
 )
