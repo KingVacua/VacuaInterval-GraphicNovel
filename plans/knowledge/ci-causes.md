@@ -214,7 +214,7 @@ Cause (K-155): `scripts/art_check.py`, `scripts/body_check.py`, `scripts/cinemat
 
 Evidence: `python scripts/art_check.py` reported 37 missing images as problems, `body_check.py` and `cinematic_check.py` failed every unreviewed panel once art started, and `build_reader.py` refused the missing issue-02 page 1 panel 4 image.
 
-Fixed by: The checks now follow each drawn panel. Each drawn panel must pass its art and body review with a reviewer and date. An undrawn panel stays draft, with an unset review result allowed. `tests/test_art_check.py`, `tests/test_body_check.py`, `tests/test_cinematic_check.py` and `tests/test_build_reader.py` cover the partial issue case and the drawn panel that still fails when unset.
+Fixed by: The checks now follow each drawn panel. Each drawn panel must pass its art and body review with a reviewer and date. An undrawn panel stays draft, with an unset review result allowed. The art, body, cinematic and reader test files cover the partial issue case and the drawn panel that still fails when unset.
 
 Did not work: No separate failed attempt was recorded; the new checks and tests in Prevention closed the gap.
 
