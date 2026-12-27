@@ -1,0 +1,4790 @@
+{
+  "generated_by": "scripts/preflight.py",
+  "report": "docs/lettering.md",
+  "rules": {
+    "source": "spec/lettering_fit.json",
+    "status": "PLACEHOLDER",
+    "owner": "Jermont",
+    "note": "PLACEHOLDER values for Jermont: the allowed font size list, the minimum size and the step. Replace these numbers when you set the lettering rules.",
+    "placeholder_fields": [
+      "allowed_font_sizes_pt",
+      "minimum_font_size_pt",
+      "step_pt"
+    ],
+    "allowed_font_sizes_pt": [
+      12,
+      11,
+      10,
+      9
+    ],
+    "minimum_font_size_pt": 9,
+    "step_pt": 1
+  },
+  "summary": {
+    "panels": 128,
+    "fit": 128,
+    "shrunk": 0,
+    "cannot_fit": 0
+  },
+  "findings": [],
+  "panels": [
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 1,
+      "panel_id": "p01",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Calder Falls, October. Five forty in the morning."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Calder Falls,",
+        "October. Five",
+        "forty in the",
+        "morning."
+      ],
+      "line_breaks": [
+        [
+          13,
+          27,
+          40,
+          49
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 49,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 2,
+      "panel_id": "p02",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "FOREMAN: Pour at seven. Rake it right. VACUA: It's raked right."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "FOREMAN: Pour",
+        "at seven. Rake",
+        "it right.",
+        "VACUA: It's",
+        "raked right."
+      ],
+      "line_breaks": [
+        [
+          13,
+          28,
+          38,
+          50,
+          63
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 63,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 3,
+      "panel_id": "p03",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He is the only one who carries a red pen."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He is the only",
+        "one who carries",
+        "a red pen."
+      ],
+      "line_breaks": [
+        [
+          14,
+          30,
+          41
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 41,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 1,
+      "panel": 4,
+      "panel_id": "p04",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Nobody looks back to check the line. He checks the line."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Nobody looks",
+        "back to check",
+        "the line. He",
+        "checks the",
+        "line."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          39,
+          50,
+          56
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 56,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 1,
+      "panel_id": "p05",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Rennick's. After close."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Rennick's.",
+        "After close."
+      ],
+      "line_breaks": [
+        [
+          10,
+          23
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 3,
+      "characters": 23,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 2,
+      "panel_id": "p06",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "SFX",
+          "text": "bzzz"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "bzzz"
+      ],
+      "line_breaks": [
+        [
+          4
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 1,
+      "characters": 4,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 3,
+      "panel_id": "p07",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "HELENA, thought: Keep it neat."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "HELENA,",
+        "thought: Keep",
+        "it neat."
+      ],
+      "line_breaks": [
+        [
+          7,
+          21,
+          30
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 5,
+      "characters": 30,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 2,
+      "panel": 4,
+      "panel_id": "p08",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The back room was her father's. The lamp was not always lit."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The back room",
+        "was her",
+        "father's. The",
+        "lamp was not",
+        "always lit."
+      ],
+      "line_breaks": [
+        [
+          13,
+          21,
+          35,
+          48,
+          60
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 60,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 1,
+      "panel_id": "p09",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Dusk. Rain on the road."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Dusk. Rain on",
+        "the road."
+      ],
+      "line_breaks": [
+        [
+          13,
+          23
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 5,
+      "characters": 23,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 2,
+      "panel_id": "p10",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 3,
+      "panel_id": "p11",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VACUA, thought: Nothing is wrong yet."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VACUA, thought:",
+        "Nothing is",
+        "wrong yet."
+      ],
+      "line_breaks": [
+        [
+          15,
+          26,
+          37
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 37,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 3,
+      "panel": 4,
+      "panel_id": "p12",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Warmth. Like holding a cup too hot to set down."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Warmth. Like",
+        "holding a cup",
+        "too hot to set",
+        "down."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          41,
+          47
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 47,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 1,
+      "panel_id": "p13",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The woods above the quarry road."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The woods above",
+        "the quarry",
+        "road."
+      ],
+      "line_breaks": [
+        [
+          15,
+          26,
+          32
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 32,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 2,
+      "panel_id": "p14",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "SFX",
+          "text": "hff"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "hff"
+      ],
+      "line_breaks": [
+        [
+          3
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 1,
+      "characters": 3,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 3,
+      "panel_id": "p15",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VACUA: Where did you come from?"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VACUA: Where",
+        "did you come",
+        "from?"
+      ],
+      "line_breaks": [
+        [
+          12,
+          25,
+          31
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 31,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 4,
+      "panel": 4,
+      "panel_id": "p16",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He names him Rhoric. He does not know why he was not afraid."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He names him",
+        "Rhoric. He does",
+        "not know why he",
+        "was not afraid."
+      ],
+      "line_breaks": [
+        [
+          12,
+          28,
+          44,
+          60
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 13,
+      "characters": 60,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 1,
+      "panel_id": "p17",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Greylock House. Four miles up from town."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Greylock House.",
+        "Four miles up",
+        "from town."
+      ],
+      "line_breaks": [
+        [
+          15,
+          29,
+          40
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 40,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 2,
+      "panel_id": "p18",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Front door, halls, back stair. Eyes up. Nothing in writing."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: Front",
+        "door, halls,",
+        "back stair.",
+        "Eyes up.",
+        "Nothing in",
+        "writing."
+      ],
+      "line_breaks": [
+        [
+          13,
+          26,
+          38,
+          47,
+          58,
+          67
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 67,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 3,
+      "panel_id": "p19",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "MARA: You're never here. When you are, you're somewhere else."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "MARA: You're",
+        "never here.",
+        "When you are,",
+        "you're",
+        "somewhere else."
+      ],
+      "line_breaks": [
+        [
+          12,
+          24,
+          38,
+          45,
+          61
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 61,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 5,
+      "panel": 4,
+      "panel_id": "p20",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He trains at night because it is the one hour no one can take."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He trains at",
+        "night because",
+        "it is the one",
+        "hour no one can",
+        "take."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          40,
+          56,
+          62
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 14,
+      "characters": 62,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 1,
+      "panel_id": "p21",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The first meeting."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The first",
+        "meeting."
+      ],
+      "line_breaks": [
+        [
+          9,
+          18
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 3,
+      "characters": 18,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 2,
+      "panel_id": "p22",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "NEPHRA: Drink. You have done the hardest part. You came."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "NEPHRA: Drink.",
+        "You have done",
+        "the hardest",
+        "part. You came."
+      ],
+      "line_breaks": [
+        [
+          14,
+          28,
+          40,
+          56
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 56,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 3,
+      "panel_id": "p23",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "NEPHRA: I understand why you want an answer. That does not make your question mine to resolve."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "NEPHRA: I",
+        "understand why",
+        "you want an",
+        "answer. That",
+        "does not make",
+        "your question",
+        "mine to",
+        "resolve."
+      ],
+      "line_breaks": [
+        [
+          9,
+          24,
+          36,
+          49,
+          63,
+          77,
+          85,
+          94
+        ]
+      ],
+      "line_count": 8,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 17,
+      "characters": 94,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 6,
+      "panel": 4,
+      "panel_id": "p24",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Assignment one was small. The pendant was not."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Assignment one",
+        "was small. The",
+        "pendant was",
+        "not."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          41,
+          46
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 46,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 1,
+      "panel_id": "p25",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Night."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Night."
+      ],
+      "line_breaks": [
+        [
+          6
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 1,
+      "characters": 6,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 2,
+      "panel_id": "p26",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 3,
+      "panel_id": "p27",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VACUA: I don't have anything."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VACUA: I don't",
+        "have anything."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 5,
+      "characters": 29,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 7,
+      "panel": 4,
+      "panel_id": "p28",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He will not fight back. Not tonight."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He will not",
+        "fight back. Not",
+        "tonight."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          36
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 36,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 1,
+      "panel_id": "p29",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Easy. You are not in trouble. You are wanted."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: Easy.",
+        "You are not in",
+        "trouble. You",
+        "are wanted."
+      ],
+      "line_breaks": [
+        [
+          13,
+          28,
+          41,
+          53
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 53,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 2,
+      "panel_id": "p30",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The warmth under his tattoo flares once, small, under the cloth."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The warmth",
+        "under his",
+        "tattoo flares",
+        "once, small,",
+        "under the",
+        "cloth."
+      ],
+      "line_breaks": [
+        [
+          10,
+          20,
+          34,
+          47,
+          57,
+          64
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 64,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 3,
+      "panel_id": "p31",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "SFX",
+          "text": "clack"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "clack"
+      ],
+      "line_breaks": [
+        [
+          5
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 1,
+      "characters": 5,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 8,
+      "panel": 4,
+      "panel_id": "p32",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The road goes on. He doesn't."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The road goes",
+        "on. He doesn't."
+      ],
+      "line_breaks": [
+        [
+          13,
+          29
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 29,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 1,
+      "panel_id": "p33",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The call had said nothing worth writing down."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The call had",
+        "said nothing",
+        "worth writing",
+        "down."
+      ],
+      "line_breaks": [
+        [
+          12,
+          25,
+          39,
+          45
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 45,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 2,
+      "panel_id": "p34",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Not your business. Go up."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: Not",
+        "your business.",
+        "Go up."
+      ],
+      "line_breaks": [
+        [
+          11,
+          26,
+          33
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 33,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 3,
+      "panel_id": "p35",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She looks anyway."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She looks",
+        "anyway."
+      ],
+      "line_breaks": [
+        [
+          9,
+          17
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 3,
+      "characters": 17,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 9,
+      "panel": 4,
+      "panel_id": "p36",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Then the floor under her feet was quiet."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Then the floor",
+        "under her feet",
+        "was quiet."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          40
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 40,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 1,
+      "panel_id": "p37",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Beneath the house."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Beneath the",
+        "house."
+      ],
+      "line_breaks": [
+        [
+          11,
+          18
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 3,
+      "characters": 18,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 2,
+      "panel_id": "p38",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 3,
+      "panel_id": "p39",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The instruments do not look made. They look kept."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The instruments",
+        "do not look",
+        "made. They look",
+        "kept."
+      ],
+      "line_breaks": [
+        [
+          15,
+          27,
+          43,
+          49
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 49,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 10,
+      "panel": 4,
+      "panel_id": "p40",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She had felt nothing like it in forty years."
+        },
+        {
+          "field": "SFX",
+          "text": "whum"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She had felt",
+        "nothing like it",
+        "in forty years.",
+        "whum"
+      ],
+      "line_breaks": [
+        [
+          12,
+          28,
+          44
+        ],
+        [
+          4
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 48,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 1,
+      "panel_id": "p41",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "They poured at seven. Nobody asked where the man with the string was."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "They poured at",
+        "seven. Nobody",
+        "asked where the",
+        "man with the",
+        "string was."
+      ],
+      "line_breaks": [
+        [
+          14,
+          28,
+          44,
+          57,
+          69
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 13,
+      "characters": 69,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 2,
+      "panel_id": "p42",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "FOREMAN: Somebody tell him he's late."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "FOREMAN:",
+        "Somebody tell",
+        "him he's late."
+      ],
+      "line_breaks": [
+        [
+          8,
+          22,
+          37
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 37,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 3,
+      "panel_id": "p43",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The schedule was still correct. The line was still raked right."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The schedule",
+        "was still",
+        "correct. The",
+        "line was still",
+        "raked right."
+      ],
+      "line_breaks": [
+        [
+          12,
+          22,
+          35,
+          50,
+          63
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 63,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 11,
+      "panel": 4,
+      "panel_id": "p44",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The phone rang twice that week. Then it stopped."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The phone rang",
+        "twice that",
+        "week. Then it",
+        "stopped."
+      ],
+      "line_breaks": [
+        [
+          14,
+          25,
+          39,
+          48
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 48,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 1,
+      "panel_id": "p45",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "MARROW: The reading was not the usual kind."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "MARROW: The",
+        "reading was not",
+        "the usual kind."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          43
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 43,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 2,
+      "panel_id": "p46",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "NEPHRA: Of course it wasn't. We have been feeding on the ordinary for forty years."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "NEPHRA: Of",
+        "course it",
+        "wasn't. We have",
+        "been feeding on",
+        "the ordinary",
+        "for forty",
+        "years."
+      ],
+      "line_breaks": [
+        [
+          10,
+          20,
+          36,
+          52,
+          65,
+          75,
+          82
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 82,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 3,
+      "panel_id": "p47",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "NEPHRA: Keep him comfortable. Do not let anyone take more than a measure until I say."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "NEPHRA: Keep",
+        "him",
+        "comfortable. Do",
+        "not let anyone",
+        "take more than",
+        "a measure until",
+        "I say."
+      ],
+      "line_breaks": [
+        [
+          12,
+          16,
+          32,
+          47,
+          62,
+          78,
+          85
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 16,
+      "characters": 85,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-01",
+      "page": 12,
+      "panel": 4,
+      "panel_id": "p48",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She did not call it a gift. She called it a return."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She did not",
+        "call it a gift.",
+        "She called it a",
+        "return."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          43,
+          51
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 51,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 1,
+      "panel_id": "p01",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "There was no window. There was a bulb."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "There was no",
+        "window. There",
+        "was a bulb."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          38
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 38,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 2,
+      "panel_id": "p02",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He counted them every day. Twice, when he lost count."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He counted them",
+        "every day.",
+        "Twice, when he",
+        "lost count."
+      ],
+      "line_breaks": [
+        [
+          15,
+          26,
+          41,
+          53
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 53,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 3,
+      "panel_id": "p03",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "SFX",
+          "text": "thud"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "thud"
+      ],
+      "line_breaks": [
+        [
+          4
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 1,
+      "characters": 4,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 1,
+      "panel": 4,
+      "panel_id": "p04",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He kept the cub's head in his mind. The shape of it. The weight."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He kept the",
+        "cub's head in",
+        "his mind. The",
+        "shape of it.",
+        "The weight."
+      ],
+      "line_breaks": [
+        [
+          11,
+          25,
+          39,
+          52,
+          64
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 14,
+      "characters": 64,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 1,
+      "panel_id": "p05",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "They asked nothing of him. They only asked him to sit."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "They asked",
+        "nothing of him.",
+        "They only asked",
+        "him to sit."
+      ],
+      "line_breaks": [
+        [
+          10,
+          26,
+          42,
+          54
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 54,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 2,
+      "panel_id": "p06",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 3,
+      "panel_id": "p07",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "MARROW: It feels like being warm. Try not to hold your breath."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "MARROW: It",
+        "feels like",
+        "being warm. Try",
+        "not to hold",
+        "your breath."
+      ],
+      "line_breaks": [
+        [
+          10,
+          21,
+          37,
+          49,
+          62
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 62,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 2,
+      "panel": 4,
+      "panel_id": "p08",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "They took a little. It grew back. They took a little more."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "They took a",
+        "little. It grew",
+        "back. They took",
+        "a little more."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          43,
+          58
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 58,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 1,
+      "panel_id": "p09",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Three months after her first meeting."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Three months",
+        "after her first",
+        "meeting."
+      ],
+      "line_breaks": [
+        [
+          12,
+          28,
+          37
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 37,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 2,
+      "panel_id": "p10",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Blank because it isn't written. You will be told."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: Blank",
+        "because it",
+        "isn't written.",
+        "You will be",
+        "told."
+      ],
+      "line_breaks": [
+        [
+          13,
+          24,
+          39,
+          51,
+          57
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 57,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 3,
+      "panel_id": "p11",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Remember your father or forget him. Either way, be useful."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA:",
+        "Remember your",
+        "father or",
+        "forget him.",
+        "Either way, be",
+        "useful."
+      ],
+      "line_breaks": [
+        [
+          7,
+          21,
+          31,
+          43,
+          58,
+          66
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 66,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 3,
+      "panel": 4,
+      "panel_id": "p12",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She had learned that goodness alone could not protect anyone."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She had learned",
+        "that goodness",
+        "alone could not",
+        "protect anyone."
+      ],
+      "line_breaks": [
+        [
+          15,
+          29,
+          45,
+          61
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 61,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 1,
+      "panel_id": "p13",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The work they gave her was heavy. She was good at heavy."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The work they",
+        "gave her was",
+        "heavy. She was",
+        "good at heavy."
+      ],
+      "line_breaks": [
+        [
+          13,
+          26,
+          41,
+          56
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 56,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 2,
+      "panel_id": "p14",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 3,
+      "panel_id": "p15",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Site. Night shift. Don't ask."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: Site.",
+        "Night shift.",
+        "Don't ask."
+      ],
+      "line_breaks": [
+        [
+          13,
+          26,
+          37
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 37,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 4,
+      "panel": 4,
+      "panel_id": "p16",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "They trusted her with the weight. She had not yet asked what was in it."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "They trusted",
+        "her with the",
+        "weight. She had",
+        "not yet asked",
+        "what was in it."
+      ],
+      "line_breaks": [
+        [
+          12,
+          25,
+          41,
+          55,
+          71
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 71,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 1,
+      "panel_id": "p17",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The assignment was recovery. Weapons, remains, anything the police would not think to look for."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The assignment",
+        "was recovery.",
+        "Weapons,",
+        "remains,",
+        "anything the",
+        "police would",
+        "not think to",
+        "look for."
+      ],
+      "line_breaks": [
+        [
+          14,
+          28,
+          37,
+          46,
+          59,
+          72,
+          85,
+          95
+        ]
+      ],
+      "line_count": 8,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 95,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 2,
+      "panel_id": "p18",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: It's stone. Get moving."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: It's",
+        "stone. Get",
+        "moving."
+      ],
+      "line_breaks": [
+        [
+          12,
+          23,
+          31
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 5,
+      "characters": 31,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 3,
+      "panel_id": "p19",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "There should not have been tigers in that forest."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "There should",
+        "not have been",
+        "tigers in that",
+        "forest."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          41,
+          49
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 49,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": 4,
+      "panel_id": "p20",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 1,
+      "panel_id": "p21",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She did not take him to the house. She took him to her father's kitchen."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She did not",
+        "take him to the",
+        "house. She took",
+        "him to her",
+        "father's",
+        "kitchen."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          43,
+          54,
+          63,
+          72
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 72,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 2,
+      "panel_id": "p22",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "SFX",
+          "text": "fwup"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "fwup"
+      ],
+      "line_breaks": [
+        [
+          4
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 1,
+      "characters": 4,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 3,
+      "panel_id": "p23",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "DENISE: You will tell me this is not what it looks like."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "DENISE: You",
+        "will tell me",
+        "this is not",
+        "what it looks",
+        "like."
+      ],
+      "line_breaks": [
+        [
+          11,
+          24,
+          36,
+          50,
+          56
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 56,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": 4,
+      "panel_id": "p24",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "No one said a word about it. That was Rennick's way."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "No one said a",
+        "word about it.",
+        "That was",
+        "Rennick's way."
+      ],
+      "line_breaks": [
+        [
+          13,
+          28,
+          37,
+          52
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 52,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 1,
+      "panel_id": "p25",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The founder had gone to the city for three days. The lamp in her office was still lit."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The founder had",
+        "gone to the",
+        "city for three",
+        "days. The lamp",
+        "in her office",
+        "was still lit."
+      ],
+      "line_breaks": [
+        [
+          15,
+          27,
+          42,
+          57,
+          71,
+          86
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 18,
+      "characters": 86,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 2,
+      "panel_id": "p26",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Nephra had always said that a thing watched is a thing that cannot love her."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Nephra had",
+        "always said",
+        "that a thing",
+        "watched is a",
+        "thing that",
+        "cannot love",
+        "her."
+      ],
+      "line_breaks": [
+        [
+          10,
+          22,
+          35,
+          48,
+          59,
+          71,
+          76
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 76,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 3,
+      "panel_id": "p27",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The steps were worn in the middle. Much older than the house above."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The steps were",
+        "worn in the",
+        "middle. Much",
+        "older than the",
+        "house above."
+      ],
+      "line_breaks": [
+        [
+          14,
+          26,
+          39,
+          54,
+          67
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 13,
+      "characters": 67,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 7,
+      "panel": 4,
+      "panel_id": "p28",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Six doors. She counted them before she could stop herself."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Six doors. She",
+        "counted them",
+        "before she",
+        "could stop",
+        "herself."
+      ],
+      "line_breaks": [
+        [
+          14,
+          27,
+          38,
+          49,
+          58
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 58,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 1,
+      "panel_id": "p29",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The glass was thick. The room beyond it was small and clean."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The glass was",
+        "thick. The room",
+        "beyond it was",
+        "small and",
+        "clean."
+      ],
+      "line_breaks": [
+        [
+          13,
+          29,
+          43,
+          53,
+          60
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 60,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 2,
+      "panel_id": "p30",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "It looked like a canning shelf. It looked like her grandmother's cellar."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "It looked like",
+        "a canning",
+        "shelf. It",
+        "looked like her",
+        "grandmother's",
+        "cellar."
+      ],
+      "line_breaks": [
+        [
+          14,
+          24,
+          34,
+          50,
+          64,
+          72
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 72,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 3,
+      "panel_id": "p31",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The leather had been mended twice."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The leather had",
+        "been mended",
+        "twice."
+      ],
+      "line_breaks": [
+        [
+          15,
+          27,
+          34
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 34,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 8,
+      "panel": 4,
+      "panel_id": "p32",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The list was long. Most of the names she knew. One she did not."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The list was",
+        "long. Most of",
+        "the names she",
+        "knew. One she",
+        "did not."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          40,
+          54,
+          63
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 14,
+      "characters": 63,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 1,
+      "panel_id": "p33",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "No family name. No address. No member number."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "No family name.",
+        "No address. No",
+        "member number."
+      ],
+      "line_breaks": [
+        [
+          15,
+          30,
+          45
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 45,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 2,
+      "panel_id": "p34",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "HELENA, thought: He was not one of us."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "HELENA,",
+        "thought: He was",
+        "not one of us."
+      ],
+      "line_breaks": [
+        [
+          7,
+          23,
+          38
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 38,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 3,
+      "panel_id": "p35",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She had been given it for being useful."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She had been",
+        "given it for",
+        "being useful."
+      ],
+      "line_breaks": [
+        [
+          12,
+          25,
+          39
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 39,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 9,
+      "panel": 4,
+      "panel_id": "p36",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She did not take the ledger. Not yet."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She did not",
+        "take the",
+        "ledger. Not",
+        "yet."
+      ],
+      "line_breaks": [
+        [
+          11,
+          20,
+          32,
+          37
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 37,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 1,
+      "panel_id": "p37",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "That night she slept with her boots on."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "That night she",
+        "slept with her",
+        "boots on."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          39
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 39,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 2,
+      "panel_id": "p38",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "It was warm. It was still warm."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "It was warm. It",
+        "was still warm."
+      ],
+      "line_breaks": [
+        [
+          15,
+          31
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 31,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 3,
+      "panel_id": "p39",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Vharia had called the work heavy. It would be heavier now."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Vharia had",
+        "called the work",
+        "heavy. It would",
+        "be heavier now."
+      ],
+      "line_breaks": [
+        [
+          10,
+          26,
+          42,
+          58
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 58,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-02",
+      "page": 10,
+      "panel": 4,
+      "panel_id": "p40",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She would be useful one more time."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She would be",
+        "useful one more",
+        "time."
+      ],
+      "line_breaks": [
+        [
+          12,
+          28,
+          34
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 34,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 1,
+      "panel_id": "p01",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She had spent four nights deciding. This was the fifth."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She had spent",
+        "four nights",
+        "deciding. This",
+        "was the fifth."
+      ],
+      "line_breaks": [
+        [
+          13,
+          25,
+          40,
+          55
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 55,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 2,
+      "panel_id": "p02",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Nephra had said trust is a door you hold open. She had said it kindly."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Nephra had said",
+        "trust is a door",
+        "you hold open.",
+        "She had said it",
+        "kindly."
+      ],
+      "line_breaks": [
+        [
+          15,
+          31,
+          46,
+          62,
+          70
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 70,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 3,
+      "panel_id": "p03",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 1,
+      "panel": 4,
+      "panel_id": "p04",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He had stopped asking them to explain."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He had stopped",
+        "asking them to",
+        "explain."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          38
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 38,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 1,
+      "panel_id": "p05",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "HELENA: I am not one of them. Not tonight."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "HELENA: I am",
+        "not one of",
+        "them. Not",
+        "tonight."
+      ],
+      "line_breaks": [
+        [
+          12,
+          23,
+          33,
+          42
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 42,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 2,
+      "panel_id": "p06",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She had never freed anything before."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She had never",
+        "freed anything",
+        "before."
+      ],
+      "line_breaks": [
+        [
+          13,
+          28,
+          36
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 36,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 3,
+      "panel_id": "p07",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The instruments did not look made. They looked kept. She kept them there."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The instruments",
+        "did not look",
+        "made. They",
+        "looked kept.",
+        "She kept them",
+        "there."
+      ],
+      "line_breaks": [
+        [
+          15,
+          28,
+          39,
+          52,
+          66,
+          73
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 13,
+      "characters": 73,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 2,
+      "panel": 4,
+      "panel_id": "p08",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VACUA: Where are we? HELENA: A place I know the way out of. Can you walk?"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VACUA: Where",
+        "are we? HELENA:",
+        "A place I know",
+        "the way out of.",
+        "Can you walk?"
+      ],
+      "line_breaks": [
+        [
+          12,
+          28,
+          43,
+          59,
+          73
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 16,
+      "characters": 73,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 1,
+      "panel_id": "p09",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Three flights, two doors, one hallway that was watched after midnight."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Three flights,",
+        "two doors, one",
+        "hallway that",
+        "was watched",
+        "after midnight."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          42,
+          54,
+          70
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 70,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 2,
+      "panel_id": "p10",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The house had gotten comfortable. That was luck, and she knew it."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The house had",
+        "gotten",
+        "comfortable.",
+        "That was luck,",
+        "and she knew",
+        "it."
+      ],
+      "line_breaks": [
+        [
+          13,
+          20,
+          33,
+          48,
+          61,
+          65
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 65,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 3,
+      "panel_id": "p11",
+      "shape": "third width",
+      "authored_fields": [],
+      "font_size_pt": 12,
+      "lines": [],
+      "line_breaks": [],
+      "line_count": 0,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 0,
+      "characters": 0,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": 4,
+      "panel_id": "p12",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "It was not her van. She would apologize later."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "It was not her",
+        "van. She would",
+        "apologize",
+        "later."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          39,
+          46
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 46,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 1,
+      "panel_id": "p13",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Her father's kitchen."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Her father's",
+        "kitchen."
+      ],
+      "line_breaks": [
+        [
+          12,
+          21
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 3,
+      "characters": 21,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 2,
+      "panel_id": "p14",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The chair at the end stayed empty. The rest of the room had to work."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The chair at",
+        "the end stayed",
+        "empty. The rest",
+        "of the room had",
+        "to work."
+      ],
+      "line_breaks": [
+        [
+          12,
+          27,
+          43,
+          59,
+          68
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 15,
+      "characters": 68,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 3,
+      "panel_id": "p15",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VACUA: It's gone cold. HELENA: What is?"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VACUA: It's",
+        "gone cold.",
+        "HELENA: What",
+        "is?"
+      ],
+      "line_breaks": [
+        [
+          11,
+          22,
+          35,
+          39
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 39,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": 4,
+      "panel_id": "p16",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "DENISE: Boil water. Get the good scissors. Then we talk."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "DENISE: Boil",
+        "water. Get the",
+        "good scissors.",
+        "Then we talk."
+      ],
+      "line_breaks": [
+        [
+          12,
+          27,
+          42,
+          56
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 56,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 1,
+      "panel_id": "p17",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "MILLER: I'm not asking. But I'm going to ask."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "MILLER: I'm not",
+        "asking. But I'm",
+        "going to ask."
+      ],
+      "line_breaks": [
+        [
+          15,
+          31,
+          45
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 45,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 2,
+      "panel_id": "p18",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "HELENA: Animal rescue. It got complicated."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "HELENA: Animal",
+        "rescue. It got",
+        "complicated."
+      ],
+      "line_breaks": [
+        [
+          14,
+          29,
+          42
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 6,
+      "characters": 42,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 3,
+      "panel_id": "p19",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "SFX",
+          "text": "tsk tsk"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "tsk tsk"
+      ],
+      "line_breaks": [
+        [
+          7
+        ]
+      ],
+      "line_count": 1,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 2,
+      "characters": 7,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 5,
+      "panel": 4,
+      "panel_id": "p20",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Months for him. The cub had kept another calendar."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Months for him.",
+        "The cub had",
+        "kept another",
+        "calendar."
+      ],
+      "line_breaks": [
+        [
+          15,
+          27,
+          40,
+          50
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 50,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 1,
+      "panel_id": "p21",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He had named him on a wet trail in a forest where tigers do not live."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He had named",
+        "him on a wet",
+        "trail in a",
+        "forest where",
+        "tigers do not",
+        "live."
+      ],
+      "line_breaks": [
+        [
+          12,
+          25,
+          36,
+          49,
+          63,
+          69
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 16,
+      "characters": 69,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 2,
+      "panel_id": "p22",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "HELENA: He wouldn't let me touch him. Not once."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "HELENA: He",
+        "wouldn't let me",
+        "touch him. Not",
+        "once."
+      ],
+      "line_breaks": [
+        [
+          10,
+          26,
+          41,
+          47
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 9,
+      "characters": 47,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 3,
+      "panel_id": "p23",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "DENISE: Anything comes to this door, it comes through me first."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "DENISE:",
+        "Anything comes",
+        "to this door,",
+        "it comes",
+        "through me",
+        "first."
+      ],
+      "line_breaks": [
+        [
+          7,
+          22,
+          36,
+          45,
+          56,
+          63
+        ]
+      ],
+      "line_count": 6,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 63,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 6,
+      "panel": 4,
+      "panel_id": "p24",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "They would look at Rennick's. They always looked at what she loved."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "They would look",
+        "at Rennick's.",
+        "They always",
+        "looked at what",
+        "she loved."
+      ],
+      "line_breaks": [
+        [
+          15,
+          29,
+          41,
+          56,
+          67
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 67,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 1,
+      "panel_id": "p25",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Someone had walked a shared path in the wrong clothes."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Someone had",
+        "walked a shared",
+        "path in the",
+        "wrong clothes."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          39,
+          54
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 10,
+      "characters": 54,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 2,
+      "panel_id": "p26",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: He was here. Someone helped him here, and helped him out."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: He was",
+        "here. Someone",
+        "helped him",
+        "here, and",
+        "helped him out."
+      ],
+      "line_breaks": [
+        [
+          14,
+          28,
+          39,
+          49,
+          65
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 65,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 3,
+      "panel_id": "p27",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "No one in that house knew what the lid was for. Only that the founder said to keep it shut."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "No one in that",
+        "house knew what",
+        "the lid was",
+        "for. Only that",
+        "the founder",
+        "said to keep it",
+        "shut."
+      ],
+      "line_breaks": [
+        [
+          14,
+          30,
+          42,
+          57,
+          69,
+          85,
+          91
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 20,
+      "characters": 91,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 7,
+      "panel": 4,
+      "panel_id": "p28",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "She had brought him here because no one else knew the way."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "She had brought",
+        "him here",
+        "because no one",
+        "else knew the",
+        "way."
+      ],
+      "line_breaks": [
+        [
+          15,
+          24,
+          39,
+          53,
+          58
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 58,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 1,
+      "panel_id": "p29",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: You were the best thing I found in ten years. Come home."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: You",
+        "were the best",
+        "thing I found",
+        "in ten years.",
+        "Come home."
+      ],
+      "line_breaks": [
+        [
+          11,
+          25,
+          39,
+          53,
+          64
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 13,
+      "characters": 64,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 2,
+      "panel_id": "p30",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "HELENA: I know what you keep down there."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "HELENA: I know",
+        "what you keep",
+        "down there."
+      ],
+      "line_breaks": [
+        [
+          14,
+          28,
+          40
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 8,
+      "characters": 40,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 3,
+      "panel_id": "p31",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: Then you know why it works."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: Then",
+        "you know why it",
+        "works."
+      ],
+      "line_breaks": [
+        [
+          12,
+          28,
+          35
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 35,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 8,
+      "panel": 4,
+      "panel_id": "p32",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "He had promised himself, in the tile room, that he would not become a thing that hurts people."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "He had promised",
+        "himself, in the",
+        "tile room, that",
+        "he would not",
+        "become a thing",
+        "that hurts",
+        "people."
+      ],
+      "line_breaks": [
+        [
+          15,
+          31,
+          47,
+          60,
+          75,
+          86,
+          94
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 18,
+      "characters": 94,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 1,
+      "panel_id": "p33",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "It came up through the stone like heat through a floor."
+        },
+        {
+          "field": "SFX",
+          "text": "not a sound, a pressure"
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "It came up",
+        "through the",
+        "stone like heat",
+        "through a",
+        "floor.",
+        "not a sound, a",
+        "pressure"
+      ],
+      "line_breaks": [
+        [
+          10,
+          22,
+          38,
+          48,
+          55
+        ],
+        [
+          14,
+          23
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 16,
+      "characters": 78,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 2,
+      "panel_id": "p34",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The wind did not need the door."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The wind did",
+        "not need the",
+        "door."
+      ],
+      "line_breaks": [
+        [
+          12,
+          25,
+          31
+        ]
+      ],
+      "line_count": 3,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 7,
+      "characters": 31,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 3,
+      "panel_id": "p35",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "There was a thing under the lid, and it had noticed him."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "There was a",
+        "thing under the",
+        "lid, and it had",
+        "noticed him."
+      ],
+      "line_breaks": [
+        [
+          11,
+          27,
+          43,
+          56
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 56,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 9,
+      "panel": 4,
+      "panel_id": "p36",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "RHORIC: You are loud."
+        },
+        {
+          "field": "Captions",
+          "text": "The first word he ever heard from him."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "RHORIC: You are",
+        "loud.",
+        "The first word",
+        "he ever heard",
+        "from him."
+      ],
+      "line_breaks": [
+        [
+          15,
+          21
+        ],
+        [
+          14,
+          28,
+          38
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 59,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 1,
+      "panel_id": "p37",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "Nobody was dead. He had been careful, and it had cost him."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "Nobody was",
+        "dead. He had",
+        "been careful,",
+        "and it had cost",
+        "him."
+      ],
+      "line_breaks": [
+        [
+          10,
+          23,
+          37,
+          53,
+          58
+        ]
+      ],
+      "line_count": 5,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 12,
+      "characters": 58,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 2,
+      "panel_id": "p38",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Balloons",
+          "text": "VHARIA: She'll want that back. HELENA: She can come and ask."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "VHARIA: She'll",
+        "want that back.",
+        "HELENA: She can",
+        "come and ask."
+      ],
+      "line_breaks": [
+        [
+          14,
+          30,
+          46,
+          60
+        ]
+      ],
+      "line_count": 4,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 11,
+      "characters": 60,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 3,
+      "panel_id": "p39",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "The town was small from up here. It had never looked like a place that could hold any of this."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "The town was",
+        "small from up",
+        "here. It had",
+        "never looked",
+        "like a place",
+        "that could hold",
+        "any of this."
+      ],
+      "line_breaks": [
+        [
+          12,
+          26,
+          39,
+          52,
+          65,
+          81,
+          94
+        ]
+      ],
+      "line_count": 7,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 20,
+      "characters": 94,
+      "overflow_mm": 0.0
+    },
+    {
+      "issue": "issue-03",
+      "page": 10,
+      "panel": 4,
+      "panel_id": "p40",
+      "shape": "third width",
+      "authored_fields": [
+        {
+          "field": "Captions",
+          "text": "End of issue three."
+        }
+      ],
+      "font_size_pt": 12,
+      "lines": [
+        "End of issue",
+        "three."
+      ],
+      "line_breaks": [
+        [
+          12,
+          19
+        ]
+      ],
+      "line_count": 2,
+      "lines_allowed": 8,
+      "characters_per_line": 15,
+      "shrunk": false,
+      "fits": true,
+      "status": "fit",
+      "smallest_font_size_pt": null,
+      "words": 4,
+      "characters": 19,
+      "overflow_mm": 0.0
+    }
+  ]
+}

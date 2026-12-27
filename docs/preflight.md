@@ -9,7 +9,9 @@ Safe margin: 3.005 mm on each side.
 
 Rules: Page size, Safe margins, Bleed, Panel boxes, Lettering and
 Missing art. Gutter is DECISION NEEDED and is left out of PASS and
-FAIL.
+FAIL. Lettering runs the fit pass first: it shrinks and re-wraps in
+small steps and fails only when a panel cannot fit at the minimum
+allowed size.
 
 ## Page table
 
@@ -58,6 +60,17 @@ FAIL.
 | Panel boxes | 0 |
 | Lettering | 0 |
 | Missing art | 0 |
+
+## Lettering fit
+
+Rules: `spec/lettering_fit.json` (status: PLACEHOLDER, owner: Jermont).
+Allowed font sizes: 12, 11, 10, 9 pt (PLACEHOLDER).
+Minimum font size: 9 pt (PLACEHOLDER).
+Step: 1 pt (PLACEHOLDER).
+
+Panels checked: 128; fit first time: 128; shrunk: 0; cannot fit: 0
+
+See `docs/lettering.md` and `docs/lettering.json`.
 
 ## Lettering overflow (worst first)
 

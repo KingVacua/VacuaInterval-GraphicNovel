@@ -83,9 +83,12 @@ rule, plus a final count:
   bleed amount.
 - Panel boxes: every panel box is inside the printable area and no two panel
   boxes overlap.
-- Lettering: each balloon and caption fits inside its panel box after the text
-  is laid out. The report lists the overflow in millimetres per panel, worst
-  first.
+- Lettering: the fit pass shrinks and re-wraps each balloon and caption in
+  small steps until it fits its panel box, then records the font size, the
+  lines and whether the text was shrunk. A panel that still does not fit at
+  the minimum size fails with its panel id, its word and character count and
+  the smallest size it would need. The report also lists the overflow in
+  millimetres per panel, worst first.
 - Missing art: cross-checks the missing panel art list. A page with no art is
   UNARTED, never PASS.
 
@@ -94,6 +97,26 @@ JSON in [docs/preflight.json](docs/preflight.json). It exits 1 when a page
 breaks a rule or the input is missing. It runs in the `Print preflight` step
 of `.github/workflows/ci.yml` and in the `panel art` gate entry of
 `scripts/check_all.py`, so the gate stays at 15 checks.
+
+## Lettering fit
+
+Run `python scripts/preflight.py` (or `python scripts/lettering_fit.py`) to
+make every panel fit its lettering. The pass reads each panel's text box and
+the page size, tries the largest allowed font size first, and steps down the
+allowed list until the words wrap inside the panel. It never cuts or rewrites
+a word and never changes a line of dialogue. The chosen font size, the wrapped
+lines, the line break positions and whether the text was shrunk are written as
+computed fields in [docs/lettering.json](docs/lettering.json), next to the
+authored panel fields, which are kept as they are. The findings are in
+[docs/lettering.md](docs/lettering.md): every shrunk panel and every panel that
+could not fit, most severe first. A panel that cannot fit after the last
+allowed step is listed with its panel id, how much text it holds and the
+smallest size it would need, and it fails the `Lettering` rule in the print
+preflight.
+
+The allowed font sizes, the minimum size and the step are PLACEHOLDER numbers
+for Jermont in `spec/lettering_fit.json`. Replace those numbers to change the
+rules; no code change is needed.
 
 ## Missing art review
 

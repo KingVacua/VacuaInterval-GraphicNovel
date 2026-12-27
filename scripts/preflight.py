@@ -23,9 +23,12 @@ Rules:
                  by the bleed amount.
   Panel boxes    every panel box is inside the printable area and no two panel
                  boxes overlap.
-  Lettering      every balloon and caption box fits inside its panel box after
-                 the text is laid out; overflow is reported in millimetres per
-                 panel, worst first.
+  Lettering      the fit pass shrinks and re-wraps every balloon and caption
+                 so it fits its panel box, then records the chosen font size,
+                 the lines and whether the text was shrunk. A panel that still
+                 does not fit at the minimum allowed size fails with its panel
+                 id, how much text it holds and the smallest size it needs.
+                 Overflow is also reported in millimetres, worst first.
   Missing art    cross-checks docs/art-review/missing-panels.md; a page with no
                  art is UNARTED, never PASS.
 
@@ -47,6 +50,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import art_review  # noqa: E402
 import layout_sheet  # noqa: E402
 import lettering_check  # noqa: E402
+import lettering_fit  # noqa: E402
 import page_proof  # noqa: E402
 import panel_spec  # noqa: E402
 import print_check  # noqa: E402
@@ -54,6 +58,8 @@ import safe_write  # noqa: E402
 
 REPORT_REL = Path("docs/preflight.md")
 NUMBERS_REL = Path("docs/preflight.json")
+LETTERING_REPORT_REL = lettering_fit.REPORT_REL
+LETTERING_DATA_REL = lettering_fit.DATA_REL
 MISSING_ART_REL = Path("docs/art-review/missing-panels.md")
 PRINT_RULES_REL = "spec/print_rules.json"
 PANEL_RULES_REL = "spec/panel_rules.json"
@@ -411,14 +417,40 @@ def check_panel_boxes(page):
 
 
 def check_lettering(page):
-    """Every balloon and caption box fits inside its panel box."""
+    """Every balloon and caption fits its panel box after the fit pass."""
     errors = []
     for panel in page.get("panels", []):
+        label = panel_label(page, panel)
         overflow = panel.get("overflow_mm")
-        if not isinstance(overflow, (int, float)) or isinstance(overflow, bool):
+        has_overflow = (
+            isinstance(overflow, (int, float))
+            and not isinstance(overflow, bool)
+            and float(overflow) > TOL_MM
+        )
+        if panel.get("fits") is False:
+            size = panel.get("font_size_pt", "?")
+            smallest = panel.get("smallest_font_size_pt")
+            if smallest is None:
+                need = "no font size fits a word this long"
+            else:
+                need = (
+                    f"smallest size it would need: "
+                    f"{lettering_fit.fmt_num(smallest)} pt"
+                )
+            words = panel.get("words", 0)
+            characters = panel.get("characters", 0)
+            extra = ""
+            if has_overflow:
+                extra = (
+                    f"; overflow {float(overflow):.2f} mm past its panel box"
+                )
+            errors.append(
+                f"{RULE_LETTERING}: {label} lettering cannot fit its panel "
+                f"box at the {lettering_fit.fmt_num(size)} pt minimum "
+                f"({words} words, {characters} characters; {need}){extra}."
+            )
             continue
-        if float(overflow) > TOL_MM:
-            label = panel_label(page, panel)
+        if has_overflow:
             errors.append(
                 f"{RULE_LETTERING}: {label} lettering overflows its panel "
                 f"box by {float(overflow):.2f} mm."
@@ -530,7 +562,7 @@ def load_missing_art(root):
 
 
 def load_lettering_fields(root, issue):
-    """Return {(page, panel): [balloon or caption text]} without printing it."""
+    """Return {(page, panel): [authored field]} without printing any text."""
     rel = Path("lettering") / f"{issue}.md"
     path = root / rel
     if panel_spec.has_symlink_component(root, rel):
@@ -569,7 +601,9 @@ def load_lettering_fields(root, issue):
         label = field_match.group(1).strip().lower()
         value = field_match.group(2).strip()
         if label in lettering_check.FIT_LABELS and value:
-            fields.setdefault((page, panel), []).append(value)
+            fields.setdefault((page, panel), []).append(
+                {"label": field_match.group(1).strip(), "text": value}
+            )
     return fields
 
 
@@ -644,6 +678,10 @@ def build_data(root):
     except page_proof.ProofError as exc:
         raise PreflightError(str(exc)) from None
     missing_statuses = load_missing_art(root)
+    try:
+        fit_rules = lettering_fit.load_fit_rules(root)
+    except lettering_fit.FitError as exc:
+        raise PreflightError(str(exc)) from None
 
     trim_w_in = float(print_rules["trim"]["width"]["in"])
     trim_h_in = float(print_rules["trim"]["height"]["in"])
@@ -680,6 +718,7 @@ def build_data(root):
 
     pages = []
     panel_overflows = []
+    fit_panels = []
     for issue, _script_file in issues:
         try:
             _shown, _plan, proof_pages, _pr, _pan = page_proof.build_model(
@@ -702,19 +741,15 @@ def build_data(root):
                 )
                 box = boxes[(page_number, panel_number)]
                 shape = proof_panel["shape"]
-                characters, lines = panel_spec.shape_lettering_box(
-                    panel_rules, shape
+                entries = fields.get((page_number, panel_number), [])
+                fit = lettering_fit.fit_panel(
+                    entries,
+                    shape,
+                    panel_rules,
+                    fit_rules,
+                    box["panel_box"],
                 )
-                values = fields.get((page_number, panel_number), [])
-                needed_lines = 0
-                for value in values:
-                    needed_lines += lettering_check.wrapped_line_count(
-                        value.split(), characters
-                    )
-                overflow_lines = max(0, needed_lines - lines)
-                height = float(box["panel_box"]["h"])
-                line_mm = height / lines if lines else 0.0
-                overflow_mm = round_mm(overflow_lines * line_mm)
+                overflow_mm = fit["overflow_mm"]
                 panels.append(
                     {
                         "panel": panel_number,
@@ -723,8 +758,47 @@ def build_data(root):
                         "panel_box": box["panel_box"],
                         "art_box": box["art_box"],
                         "lettering_box": box["panel_box"],
-                        "lines_needed": needed_lines,
-                        "lines_allowed": lines,
+                        "font_size_pt": fit["font_size_pt"],
+                        "lines": fit["line_count"],
+                        "line_count": fit["line_count"],
+                        "line_breaks": fit["line_breaks"],
+                        "shrunk": fit["shrunk"],
+                        "fits": fit["fits"],
+                        "fit_status": fit["status"],
+                        "smallest_font_size_pt": fit["smallest_font_size_pt"],
+                        "words": fit["words"],
+                        "characters": fit["characters"],
+                        "lines_needed": fit["line_count"],
+                        "lines_allowed": fit["lines_allowed"],
+                        "overflow_mm": overflow_mm,
+                    }
+                )
+                fit_panels.append(
+                    {
+                        "issue": issue,
+                        "page": page_number,
+                        "panel": panel_number,
+                        "panel_id": panel_id,
+                        "shape": shape,
+                        "authored_fields": [
+                            {
+                                "field": entry["label"],
+                                "text": entry["text"],
+                            }
+                            for entry in entries
+                        ],
+                        "font_size_pt": fit["font_size_pt"],
+                        "lines": fit["lines"],
+                        "line_breaks": fit["line_breaks"],
+                        "line_count": fit["line_count"],
+                        "lines_allowed": fit["lines_allowed"],
+                        "characters_per_line": fit["characters_per_line"],
+                        "shrunk": fit["shrunk"],
+                        "fits": fit["fits"],
+                        "status": fit["status"],
+                        "smallest_font_size_pt": fit["smallest_font_size_pt"],
+                        "words": fit["words"],
+                        "characters": fit["characters"],
                         "overflow_mm": overflow_mm,
                     }
                 )
@@ -785,7 +859,25 @@ def build_data(root):
         "failures_by_rule": failures_by_rule,
         "decision_needed": len(DECISION_NEEDED),
     }
-    return {
+    fit_summary = lettering_fit.summarize(fit_panels)
+    fit_findings = lettering_fit.build_findings(fit_panels)
+    fit_rules_data = lettering_fit.rules_summary(fit_rules)
+    lettering_report = {
+        "generated_by": "scripts/preflight.py",
+        "report": LETTERING_REPORT_REL.as_posix(),
+        "rules": fit_rules_data,
+        "summary": fit_summary,
+        "findings": fit_findings,
+    }
+    lettering_data = {
+        "generated_by": "scripts/preflight.py",
+        "report": LETTERING_REPORT_REL.as_posix(),
+        "rules": fit_rules_data,
+        "summary": fit_summary,
+        "findings": fit_findings,
+        "panels": fit_panels,
+    }
+    data = {
         "generated_by": "scripts/preflight.py",
         "report": REPORT_REL.as_posix(),
         "numbers": NUMBERS_REL.as_posix(),
@@ -812,8 +904,17 @@ def build_data(root):
         "pages": rows,
         "page_details": pages,
         "lettering_overflows": panel_overflows,
+        "lettering_fit": {
+            "report": LETTERING_REPORT_REL.as_posix(),
+            "data": LETTERING_DATA_REL.as_posix(),
+            "rules": fit_rules_data,
+            "summary": fit_summary,
+            "findings": fit_findings,
+            "panels": lettering_fit.preflight_view(fit_panels),
+        },
         "summary": summary,
     }
+    return data, lettering_report, lettering_data
 
 
 def render_table(data):
@@ -860,7 +961,9 @@ def render_markdown(data):
         "",
         "Rules: Page size, Safe margins, Bleed, Panel boxes, Lettering and",
         "Missing art. Gutter is DECISION NEEDED and is left out of PASS and",
-        "FAIL.",
+        "FAIL. Lettering runs the fit pass first: it shrinks and re-wraps in",
+        "small steps and fails only when a panel cannot fit at the minimum",
+        "allowed size.",
         "",
         "## Page table",
         "",
@@ -879,8 +982,33 @@ def render_markdown(data):
         lines.append(
             f"| {rule} | {data['summary']['failures_by_rule'][rule]} |"
         )
+    fit = data["lettering_fit"]
+    fit_rules = fit["rules"]
+    fit_summary = fit["summary"]
     lines.extend(
         [
+            "",
+            "## Lettering fit",
+            "",
+            "Rules: "
+            f"`{fit_rules['source']}` (status: {fit_rules['status']}, "
+            f"owner: {fit_rules['owner'] or 'unset'}).",
+            "Allowed font sizes: "
+            f"{lettering_fit.short_values(fit_rules['allowed_font_sizes_pt'])} pt "
+            "(PLACEHOLDER).",
+            "Minimum font size: "
+            f"{lettering_fit.fmt_num(fit_rules['minimum_font_size_pt'])} pt "
+            "(PLACEHOLDER).",
+            "Step: "
+            f"{lettering_fit.fmt_num(fit_rules['step_pt'])} pt (PLACEHOLDER).",
+            "",
+            f"Panels checked: {fit_summary['panels']}; fit first time: "
+            f"{fit_summary['fit']}; shrunk: {fit_summary['shrunk']}; "
+            f"cannot fit: {fit_summary['cannot_fit']}",
+            "",
+            "See "
+            f"`{LETTERING_REPORT_REL.as_posix()}` and "
+            f"`{LETTERING_DATA_REL.as_posix()}`.",
             "",
             "## Lettering overflow (worst first)",
             "",
@@ -915,6 +1043,7 @@ def render_markdown(data):
 
 
 def write_text(root, rel, text):
+    """Write one generated text file through the shared safe writer."""
     shown = rel.as_posix()
     if panel_spec.has_symlink_component(root, rel):
         raise PreflightError(
@@ -956,6 +1085,19 @@ def parse_args(argv):
     )
 
 
+def run_fit_pass(root):
+    """Run the lettering fit pass and write docs/lettering.md and .json."""
+    data, lettering_report, lettering_data = build_data(root)
+    markdown = lettering_fit.render_report(lettering_report)
+    numbers = json.dumps(lettering_data, indent=2, ensure_ascii=True) + "\n"
+    write_text(root, LETTERING_REPORT_REL, markdown)
+    write_text(root, LETTERING_DATA_REL, numbers)
+    return {
+        "summary": lettering_report["summary"],
+        "findings": lettering_report["findings"],
+    }
+
+
 def main(argv=None):
     args = sys.argv[1:] if argv is None else list(argv)
     try:
@@ -964,18 +1106,32 @@ def main(argv=None):
             print_usage()
             return 0
         root = Path.cwd()
-        data = build_data(root)
+        data, lettering_report, lettering_data = build_data(root)
         markdown = render_markdown(data)
         numbers = json.dumps(data, indent=2, ensure_ascii=True) + "\n"
+        fit_markdown = lettering_fit.render_report(lettering_report)
+        fit_numbers = (
+            json.dumps(lettering_data, indent=2, ensure_ascii=True) + "\n"
+        )
         write_text(root, REPORT_REL, markdown)
         write_text(root, NUMBERS_REL, numbers)
+        write_text(root, LETTERING_REPORT_REL, fit_markdown)
+        write_text(root, LETTERING_DATA_REL, fit_numbers)
         print("Print preflight: one row per page")
         print("\n".join(render_table(data)))
         print(final_count_line(data))
+        fit_summary = lettering_report["summary"]
+        print(
+            f"Lettering fit: panels {fit_summary['panels']}; fit first time "
+            f"{fit_summary['fit']}; shrunk {fit_summary['shrunk']}; cannot "
+            f"fit {fit_summary['cannot_fit']}"
+        )
         for item in data["decision_needed"]:
             print(f"DECISION NEEDED ({item['rule']}): {item['question']}")
         print(f"Wrote {REPORT_REL.as_posix()}")
         print(f"Wrote {NUMBERS_REL.as_posix()}")
+        print(f"Wrote {LETTERING_REPORT_REL.as_posix()}")
+        print(f"Wrote {LETTERING_DATA_REL.as_posix()}")
         return 1 if data["summary"]["fail"] else 0
     except PreflightError as exc:
         print(f"Error: {exc}")
