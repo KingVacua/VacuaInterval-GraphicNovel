@@ -744,21 +744,42 @@ def run_checks(root, include_tests):
             commands = check_commands_for(copy_root)
         except (OSError, ValueError):
             return [], ["checks"]
+        try:
+            timeout = check_all.rule_timeout()
+        except ValueError:
+            timeout = float(check_all.RULE_TIMEOUT)
         for name, command in commands:
             if name == "tests":
                 continue
-            try:
-                result = subprocess.run(
-                    command,
-                    cwd=copy_root,
-                    env=env,
-                    capture_output=True,
-                    text=True,
-                    check=False,
-                )
-                ok = result.returncode == 0
-            except OSError:
-                ok = False
+            in_process = check_all._in_process_rule(copy_root, command)
+            if in_process is not None:
+                script, args = in_process
+                try:
+                    result = check_all._run_rule_in_process(
+                        copy_root,
+                        script,
+                        args,
+                        timeout,
+                        f"{name} timed out after {timeout:g} seconds",
+                    )
+                    ok = result.returncode == 0
+                except check_all._RuleTimeout:
+                    ok = False
+                except check_all.TimeoutUnavailable:
+                    in_process = None
+            if in_process is None:
+                try:
+                    result = subprocess.run(
+                        command,
+                        cwd=copy_root,
+                        env=env,
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    ok = result.returncode == 0
+                except OSError:
+                    ok = False
             if ok:
                 passing.append(name)
             else:

@@ -1,0 +1,41 @@
+C14 profile run, before changes
+Command: taskset -c 0,1 python3 -m pytest --durations=30 -q
+Result: 782 passed, 1 skipped, 925 subtests passed in 1148.37s (0:19:08)
+Exit status: 0
+
+Slowest 30 durations:
+148.70s call  tests/test_check_audit.py::CheckAudit::test_each_check_fails_on_its_own_break
+23.72s call   tests/test_first_issue_end_to_end.py::TestFirstIssueEndToEnd::test_walkthrough_passes_on_empty_copy
+22.81s call   tests/test_book_rehearsal.py::TestBookRehearsal::test_each_break_is_caught_by_its_own_step
+20.86s call   tests/test_check_audit.py::CheckAudit::test_clean_fake_issue_passes_every_check
+20.41s call   tests/test_check_audit.py::CheckAudit::test_missing_input_fails_loudly
+20.08s call   tests/test_status_summary.py::TestWriteStatusHardening::test_messy_tree_problems_stability_repeat_and_isolated_writes
+19.09s call   tests/test_ready_digest.py::TestReadyDigest::test_pages_short_and_missing_canon_name_are_carried_into_table
+14.07s call   tests/test_build_epub.py::TestBuildEpub::test_current_pages_build_a_valid_epub_from_repo_source
+13.14s call   tests/test_book_rehearsal.py::TestBookRehearsal::test_clean_issue_passes_every_step_and_removes_temp_folder
+12.63s call   tests/test_readiness_canon_hardening.py::TestCanonRefHardening::test_broken_and_hostile_archives_fail_plainly
+12.43s call   tests/test_ship_status.py::ShipStatusCase::test_ready_issue_reports_ready_and_writes_art_sizes
+10.71s call   tests/test_status_backup_hardening.py::WriteStatusCase::test_bad_arguments_and_status_paths_fail_plainly_without_writes
+9.40s call    tests/test_publish_hardening.py::PublishHardeningCase::test_failed_run_keeps_earlier_good_folder_unchanged
+9.35s call    tests/test_write_status.py::TestWriteStatus::test_write_failure_exits_1
+9.30s call    tests/test_book_rehearsal.py::TestBookRehearsal::test_break_not_caught_exits_nonzero
+9.12s call    tests/test_readiness_canon_hardening.py::TestReadinessHardening::test_bad_book_roles_json_fails_plainly
+8.35s call    tests/test_issue_ready.py::TestIssueReady::test_canon_name_missing_from_baseline_is_not_ready
+8.29s call    tests/test_write_status.py::TestWriteStatus::test_check_failure_is_listed_with_its_name
+8.06s call    tests/test_write_status.py::TestWriteStatus::test_empty_book_writes_zeros_and_three_next_steps
+7.99s call    tests/test_ship_status.py::ShipStatusCase::test_not_ready_lists_every_blocker_with_file_and_number
+7.87s call    tests/test_readiness_canon_hardening.py::TestReadinessHardening::test_canon_roles_and_entry_faults_fail_and_name_the_entry
+7.78s call    tests/test_ready_digest.py::TestReadyDigest::test_summary_picks_later_missing_item_as_closest
+7.66s call    tests/test_ship_status.py::ShipStatusCase::test_size_numbers_match_print_check_and_page_proof
+7.45s call    tests/test_ship_status.py::ShipStatusCase::test_failed_pack_step_names_script_and_skips_dependents
+7.40s call    tests/test_write_status.py::TestWriteStatus::test_one_fake_issue_reports_counts
+7.22s call    tests/test_panel_layout_wiring_hardening.py::TestBadScriptInputs::test_corrupt_headings_and_sizes_fail_plainly
+7.10s call    tests/test_check_runner_hardening.py::TestCheckAllHardening::test_crashing_timeout_garbage_and_silent_nonzero_rules_are_plain
+7.01s call    tests/test_ship_status.py::ShipStatusCase::test_bad_or_malformed_rules_refuse_with_file_and_value
+6.95s call    tests/test_publish_hardening.py::PublishHardeningCase::test_not_ready_lists_every_blocker_then_one_final_line
+6.78s call    tests/test_publish_hardening.py::PublishHardeningCase::test_ready_and_empty_exit_codes_are_unchanged
+
+C14 after changes
+Command: taskset -c 0,1 python3 -B -m unittest discover -s tests
+Result: Ran 783 tests in 619.091s, OK (skipped=1)
+Exit status: 0

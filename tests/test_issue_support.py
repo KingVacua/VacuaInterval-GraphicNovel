@@ -10,6 +10,137 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import panel_spec  # noqa: E402
 
+
+def _install_script_code_cache():
+    """Reuse compiled code for copied scripts across temp fixtures in this process."""
+    builtins_module = __import__("builtins")
+    if getattr(builtins_module, "_vacua_test_code_cache", None) is not None:
+        return
+    import importlib.abc
+    import importlib.util
+
+    state = {"cache": {}}
+    builtins_module._vacua_test_code_cache = state
+
+    class _Loader(importlib.abc.Loader):
+        def __init__(self, path, rel):
+            self.path = path
+            self.rel = rel
+
+        def create_module(self, spec):
+            return None
+
+        def exec_module(self, module):
+            data = self.path.read_bytes()
+            key = (self.rel, data)
+            code = state["cache"].get(key)
+            if code is None:
+                code = compile(data, self.rel, "exec")
+                state["cache"][key] = code
+            module.__file__ = str(self.path)
+            exec(code, module.__dict__)
+
+    class _Finder(importlib.abc.MetaPathFinder):
+        def find_spec(self, fullname, path=None, target=None):
+            if "." in fullname or path is not None:
+                return None
+            for entry in sys.path:
+                if not entry:
+                    continue
+                folder = Path(entry)
+                if folder.name != "scripts":
+                    continue
+                candidate = folder / f"{fullname}.py"
+                if not candidate.is_file():
+                    continue
+                loader = _Loader(candidate, f"scripts/{fullname}.py")
+                return importlib.util.spec_from_loader(
+                    fullname, loader, origin=str(candidate)
+                )
+            return None
+
+    sys.meta_path.insert(0, _Finder())
+
+
+_install_script_code_cache()
+
+
+class ScriptResult:
+    def __init__(self, args, returncode, stdout, stderr):
+        self.args = args
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+
+
+def run_python_script(script, cwd, args=(), env=None):
+    """Run a real script with the cwd, argv, env and output a child would see."""
+    import contextlib
+    import io
+    import os
+    import runpy
+    import traceback
+
+    script = Path(script)
+    out = io.StringIO()
+    err = io.StringIO()
+    code = 0
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    old_dont_write = sys.dont_write_bytecode
+    old_env = os.environ.copy()
+
+    def purge_scripts_modules():
+        for name, module in list(sys.modules.items()):
+            filename = getattr(module, "__file__", None)
+            if not filename:
+                continue
+            try:
+                parent = Path(filename).resolve().parent
+            except (OSError, RuntimeError):
+                continue
+            if parent.name == "scripts":
+                sys.modules.pop(name, None)
+
+    purge_scripts_modules()
+    try:
+        if env is not None:
+            os.environ.clear()
+            os.environ.update(env)
+        os.chdir(str(cwd))
+        sys.argv = [str(script), *args]
+        sys.path.insert(0, str(script.resolve().parent))
+        sys.dont_write_bytecode = True
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                runpy.run_path(str(script), run_name="__main__")
+            except SystemExit as exc:
+                if exc.code is None:
+                    code = 0
+                elif isinstance(exc.code, int):
+                    code = exc.code
+                else:
+                    err.write(f"{exc.code}\n")
+                    code = 1
+            except BaseException:
+                traceback.print_exc(file=err)
+                code = 1
+    finally:
+        purge_scripts_modules()
+        os.environ.clear()
+        os.environ.update(old_env)
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        sys.dont_write_bytecode = old_dont_write
+        try:
+            os.chdir(old_cwd)
+        except OSError:
+            pass
+    return ScriptResult(
+        [str(script), *args], code, out.getvalue(), err.getvalue()
+    )
+
 PAGE_RE = re.compile(r"^##\s+Page\s+([0-9]+)\s*$")
 PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
 FIELD_RE = re.compile(r"^-\s*([^:]+):(.*)$")

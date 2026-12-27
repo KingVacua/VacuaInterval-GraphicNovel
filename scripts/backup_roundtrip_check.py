@@ -4,17 +4,59 @@
 Reports PASS or the first gap. It never writes into the real book folders.
 """
 import argparse
+import io
 import os
+import runpy
 import shutil
+import signal
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
+import traceback
+from contextlib import contextmanager
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+try:
+    from timeout_guard import TimeoutUnavailable, time_limit  # noqa: E402
+except ImportError:
+    class TimeoutUnavailable(Exception):
+        """The process cannot enforce a wall-clock time limit."""
+
+    class _LocalTimeout(BaseException):
+        pass
+
+    class _LocalGuard:
+        expired = False
+
+    @contextmanager
+    def time_limit(seconds, message=None):
+        if threading.current_thread() is not threading.main_thread():
+            raise TimeoutUnavailable("time limit needs the main thread")
+        guard = _LocalGuard()
+
+        def handler(_signum, _frame):
+            guard.expired = True
+            raise _LocalTimeout()
+
+        old = signal.signal(signal.SIGALRM, handler)
+        signal.setitimer(signal.ITIMER_REAL, float(seconds))
+        try:
+            yield guard
+        except BaseException as exc:
+            if not isinstance(exc, _LocalTimeout):
+                raise
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, old)
+
 REPO = SCRIPT_DIR.parent
 CONTENT_FOLDERS = ("script", "panels", "lettering", "story-bible")
 SKIP_NAMES = {
@@ -297,10 +339,155 @@ def hide_paths(text, hide):
     return plain_line(cleaned)
 
 
+def _run_child_in_process(script, args, cwd, timeout, message):
+    if threading.current_thread() is not threading.main_thread():
+        raise TimeoutUnavailable("time limit needs the main thread")
+    script = Path(script)
+    if not script.is_file():
+        raise RoundtripError(
+            f"{script.name} could not run: file not found"
+        )
+    child_dir = script.resolve().parent
+    old_cwd = os.getcwd()
+    old_argv = sys.argv
+    old_path = list(sys.path)
+    out_file = tempfile.TemporaryFile()
+    err_file = tempfile.TemporaryFile()
+    saved_out_fd = os.dup(1)
+    saved_err_fd = os.dup(2)
+    saved_stdout, saved_stderr = sys.stdout, sys.stderr
+    out = io.TextIOWrapper(
+        io.FileIO(1, "w", closefd=False),
+        encoding="utf-8",
+        errors="replace",
+        write_through=True,
+    )
+    err = io.TextIOWrapper(
+        io.FileIO(2, "w", closefd=False),
+        encoding="utf-8",
+        errors="replace",
+        write_through=True,
+    )
+    code = 0
+    limit = None
+    unavailable = None
+    try:
+        os.chdir(cwd)
+        sys.argv = [str(script), *args]
+        sys.path.insert(0, str(child_dir))
+        sys.path.insert(0, str(Path(cwd)))
+        sys.modules.pop("safe_write", None)
+        for name in ("book_backup", "book_restore"):
+            sys.modules.pop(name, None)
+        try:
+            try:
+                saved_stdout.flush()
+                saved_stderr.flush()
+            except (OSError, ValueError):
+                pass
+            os.dup2(out_file.fileno(), 1)
+            os.dup2(err_file.fileno(), 2)
+            sys.stdout, sys.stderr = out, err
+            with time_limit(timeout, message) as limit:
+                try:
+                    runpy.run_path(str(script), run_name="__main__")
+                except SystemExit as exc:
+                    value = exc.code
+                    if value is None:
+                        code = 0
+                    elif isinstance(value, int):
+                        code = value
+                    else:
+                        print(value, file=err)
+                        code = 1
+                except BaseException:
+                    traceback.print_exc(file=err)
+                    code = 1
+        except TimeoutUnavailable as exc:
+            unavailable = str(exc)
+        finally:
+            try:
+                out.flush()
+                err.flush()
+            except (OSError, ValueError):
+                pass
+            sys.stdout, sys.stderr = saved_stdout, saved_stderr
+            try:
+                os.dup2(saved_out_fd, 1)
+                os.dup2(saved_err_fd, 2)
+            except OSError:
+                pass
+            try:
+                out.detach().close()
+                err.detach().close()
+            except (OSError, ValueError):
+                pass
+        out_file.seek(0)
+        err_file.seek(0)
+        raw_out = out_file.read()
+        raw_err = err_file.read()
+    finally:
+        os.chdir(old_cwd)
+        sys.argv = old_argv
+        sys.path[:] = old_path
+        for fd in (saved_out_fd, saved_err_fd):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        out_file.close()
+        err_file.close()
+    if unavailable is not None:
+        raise TimeoutUnavailable(unavailable)
+    if limit is not None and limit.expired:
+        raise RoundtripError(message) from None
+    return code, raw_out, raw_err
+
+
 def run_child(command, cwd, label, timeout, hide=()):
     env = os.environ.copy()
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env.pop("BACKUP_ROUNDTRIP_TIMEOUT", None)
+    script = Path(command[1]) if len(command) > 1 else None
+    if script is not None and script.suffix == ".py":
+        try:
+            code, raw_out, raw_err = _run_child_in_process(
+                script,
+                list(command[2:]),
+                cwd,
+                timeout,
+                f"{label} timed out after {timeout:g} seconds",
+            )
+            cleaned = clean_child_output(raw_out, raw_err)
+            if cleaned is None:
+                raise RoundtripError(f"{label} printed garbage output")
+            text, lines = cleaned
+            if "Traceback (most recent call last)" in text or any(
+                line.strip().startswith("Traceback") for line in lines
+            ):
+                raise RoundtripError(f"{label} failed: script crashed")
+            if any(line.strip().startswith('File "') for line in lines) and any(
+                "Error" in line for line in lines
+            ):
+                raise RoundtripError(f"{label} failed: script crashed")
+            if code == 0:
+                return
+            if not lines:
+                raise RoundtripError(
+                    f"{label} failed with exit {code} and no output"
+                )
+            first = hide_paths(lines[0], hide)
+            if len(first) > 300:
+                first = first[:300] + " ..."
+            if not first:
+                raise RoundtripError(
+                    f"{label} failed with exit {code} and no output"
+                )
+            raise RoundtripError(
+                f"{label} failed with exit {code}: {first}"
+            )
+        except TimeoutUnavailable:
+            pass
     try:
         result = subprocess.run(
             command,

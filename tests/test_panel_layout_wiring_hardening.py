@@ -8,6 +8,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import run_python_script  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 PANEL_SPEC = REPO / "scripts" / "panel_spec.py"
 LAYOUT_SHEET = REPO / "scripts" / "layout_sheet.py"
@@ -39,14 +42,15 @@ class BaseCase(unittest.TestCase):
         env["PYTHONDONTWRITEBYTECODE"] = "1"
         if seed is not None:
             env["PYTHONHASHSEED"] = str(seed)
-        return subprocess.run(
-            [sys.executable, str(script), *args],
-            cwd=cwd,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+            return subprocess.run(
+                [sys.executable, str(script), *args],
+                cwd=cwd,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        return run_python_script(script, cwd, args=args, env=env)
 
     def assert_plain_one_line(self, result, root, name=None):
         combined = result.stdout + result.stderr

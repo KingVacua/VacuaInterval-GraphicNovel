@@ -14,6 +14,9 @@ import unittest
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_issue_support import run_python_script  # noqa: E402
+
 REPO = Path(__file__).resolve().parents[1]
 SCRIPTS = REPO / "scripts"
 WIRING = SCRIPTS / "wiring_check.py"
@@ -197,14 +200,16 @@ class FixtureCase(unittest.TestCase):
             env.update(env_extra)
         if seed is not None:
             env["PYTHONHASHSEED"] = str(seed)
-        return subprocess.run(
-            [sys.executable, str(script), *args],
-            cwd=cwd,
-            env=env,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
+            return subprocess.run(
+                [sys.executable, str(script), *args],
+                cwd=cwd,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        return run_python_script(script, cwd, args=args, env=env)
 
     def assert_plain_failure(self, result, names, label="output"):
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
