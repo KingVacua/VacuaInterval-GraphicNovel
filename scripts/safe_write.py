@@ -436,6 +436,26 @@ def write_with(root, target, writer, **kwargs):
     return staged.target
 
 
+def write_text_many(root, items, **kwargs):
+    """Stage every (target, text) first, then replace all targets.
+
+    If any target fails to stage, no target is replaced and every staged temp
+    file is removed, so the old files stay in place.
+    """
+    staged = []
+    try:
+        for target, text in items:
+            staged.append(stage_text(root, target, text, **kwargs))
+        for staged_item in staged:
+            staged_item.commit()
+    except BaseException:
+        for staged_item in staged:
+            if staged_item.temp_path is not None:
+                staged_item.discard()
+        raise
+    return [staged_item.target for staged_item in staged]
+
+
 # Common aliases for callers and tests.
 atomic_write_text = write_text
 atomic_write_bytes = write_bytes

@@ -45,6 +45,8 @@ STATUS_SHRUNK = "shrunk"
 STATUS_CANNOT_FIT = "cannot fit"
 TOL = 1e-9
 MAX_SEARCH_STEPS = 1000
+MAX_FONT_SIZE_PT = 1000.0
+MAX_TEXT_CHARS = 10000
 
 
 class FitError(Exception):
@@ -70,6 +72,36 @@ def is_number(value):
     )
 
 
+def has_control(value):
+    return any(ord(char) < 32 or ord(char) == 127 for char in value)
+
+
+def has_surrogate(value):
+    return any(0xD800 <= ord(char) <= 0xDFFF for char in value)
+
+
+def value_note(value):
+    return panel_spec._short_json_value(value, 40)
+
+
+def check_rule_text(shown, field, value, allow_empty=False):
+    if not isinstance(value, str):
+        raise FitError(
+            f"{shown}: {field} must be text (got {value_note(value)})"
+        )
+    if not allow_empty and not value.strip():
+        raise FitError(f"{shown}: {field} must be non-empty text")
+    if has_control(value):
+        raise FitError(
+            f"{shown}: {field} contains control characters"
+        )
+    if has_surrogate(value):
+        raise FitError(
+            f"{shown}: {field} contains a lone surrogate"
+        )
+    return value
+
+
 def load_fit_rules(root):
     """Return the validated lettering fit rules, or raise FitError."""
     shown = FIT_RULES_REL.as_posix()
@@ -85,32 +117,56 @@ def load_fit_rules(root):
     except ValueError as exc:
         raise FitError(f"{shown}: invalid JSON: {exc}") from None
     if not isinstance(data, dict):
-        raise FitError(f"{shown}: must be a JSON object")
+        raise FitError(
+            f"{shown}: must be a JSON object (got {value_note(data)})"
+        )
     allowed = data.get("allowed_font_sizes_pt")
-    if (
-        not isinstance(allowed, list)
-        or not allowed
-        or not all(is_number(size) for size in allowed)
-    ):
+    if not isinstance(allowed, list) or not allowed:
         raise FitError(
             f"{shown}: allowed_font_sizes_pt must be a non-empty list of "
-            "positive numbers"
+            f"positive numbers (got {value_note(allowed)})"
         )
+    for value in allowed:
+        if not is_number(value):
+            raise FitError(
+                f"{shown}: allowed_font_sizes_pt value {value_note(value)} "
+                "must be a positive number"
+            )
+        if float(value) > MAX_FONT_SIZE_PT:
+            raise FitError(
+                f"{shown}: allowed_font_sizes_pt value {fmt_num(value)} is "
+                f"too large (max {fmt_num(MAX_FONT_SIZE_PT)}) (got "
+                f"{value_note(value)})"
+            )
     allowed = [float(size) for size in allowed]
     for index in range(len(allowed) - 1):
         if allowed[index] <= allowed[index + 1] + TOL:
             raise FitError(
                 f"{shown}: allowed_font_sizes_pt must be largest first with "
-                "no duplicates"
+                f"no duplicates (got {value_note(data.get('allowed_font_sizes_pt'))})"
             )
     minimum = data.get("minimum_font_size_pt")
     if not is_number(minimum):
         raise FitError(
-            f"{shown}: minimum_font_size_pt must be a positive number"
+            f"{shown}: minimum_font_size_pt must be a positive number "
+            f"(got {value_note(minimum)})"
+        )
+    if float(minimum) > MAX_FONT_SIZE_PT:
+        raise FitError(
+            f"{shown}: minimum_font_size_pt {fmt_num(minimum)} is too large "
+            f"(max {fmt_num(MAX_FONT_SIZE_PT)}) (got {value_note(minimum)})"
         )
     step = data.get("step_pt")
     if not is_number(step):
-        raise FitError(f"{shown}: step_pt must be a positive number")
+        raise FitError(
+            f"{shown}: step_pt must be a positive number "
+            f"(got {value_note(step)})"
+        )
+    if float(step) > MAX_FONT_SIZE_PT:
+        raise FitError(
+            f"{shown}: step_pt {fmt_num(step)} is too large "
+            f"(max {fmt_num(MAX_FONT_SIZE_PT)}) (got {value_note(step)})"
+        )
     minimum = float(minimum)
     step = float(step)
     if abs(minimum - allowed[-1]) > TOL:
@@ -123,30 +179,27 @@ def load_fit_rules(root):
         if gap < step - TOL:
             raise FitError(
                 f"{shown}: allowed_font_sizes_pt steps are smaller than "
-                f"step_pt ({fmt_num(step)})"
+                f"step_pt ({fmt_num(step)}) (got {value_note(data.get('allowed_font_sizes_pt'))})"
             )
         multiples = gap / step
         if abs(multiples - round(multiples)) > 1e-6:
             raise FitError(
                 f"{shown}: allowed_font_sizes_pt steps must be multiples of "
-                f"step_pt ({fmt_num(step)})"
+                f"step_pt ({fmt_num(step)}) (got {value_note(data.get('allowed_font_sizes_pt'))})"
             )
-    status = data.get("status", "")
-    if not isinstance(status, str) or not status.strip():
-        raise FitError(f"{shown}: status must be non-empty text")
-    owner = data.get("owner", "")
-    if not isinstance(owner, str):
-        raise FitError(f"{shown}: owner must be text")
+    status = check_rule_text(shown, "status", data.get("status", ""))
+    owner = check_rule_text(shown, "owner", data.get("owner", ""), allow_empty=True)
     placeholder_fields = data.get("placeholder_fields", [])
     if not isinstance(placeholder_fields, list) or not all(
         isinstance(item, str) for item in placeholder_fields
     ):
         raise FitError(
-            f"{shown}: placeholder_fields must be a list of field names"
+            f"{shown}: placeholder_fields must be a list of field names "
+            f"(got {value_note(placeholder_fields)})"
         )
-    note = data.get("note", "")
-    if not isinstance(note, str):
-        raise FitError(f"{shown}: note must be text")
+    for item in placeholder_fields:
+        check_rule_text(shown, "placeholder_fields item", item, allow_empty=True)
+    note = check_rule_text(shown, "note", data.get("note", ""), allow_empty=True)
     return {
         "version": data.get("version", 1),
         "status": status.strip(),
@@ -295,6 +348,64 @@ def evaluate_size(
     }
 
 
+def validate_entries(entries, prefix=""):
+    """Return checked entries or raise FitError with one plain line."""
+    if not isinstance(entries, (list, tuple)):
+        raise FitError(
+            f"{prefix}panel entries must be a list "
+            f"(got {value_note(entries)})"
+        )
+    checked = []
+    for index, entry in enumerate(entries, start=1):
+        if not isinstance(entry, dict):
+            raise FitError(
+                f"{prefix}panel entry {index} is not an object "
+                f"(got {value_note(entry)})"
+            )
+        label = entry.get("label")
+        if not isinstance(label, str) or not label.strip():
+            raise FitError(
+                f"{prefix}panel entry {index} label must be non-empty text "
+                f"(got {value_note(label)})"
+            )
+        if has_control(label):
+            raise FitError(
+                f"{prefix}panel entry {index} label contains control "
+                "characters"
+            )
+        if has_surrogate(label):
+            raise FitError(
+                f"{prefix}panel entry {index} label contains a lone surrogate"
+            )
+        if "text" not in entry:
+            raise FitError(
+                f"{prefix}panel entry {index} text is missing"
+            )
+        text = entry.get("text")
+        if not isinstance(text, str):
+            raise FitError(
+                f"{prefix}panel entry {index} text must be text "
+                f"(got {value_note(text)})"
+            )
+        if not text.strip():
+            raise FitError(f"{prefix}panel text is empty")
+        if has_control(text):
+            raise FitError(
+                f"{prefix}panel text contains control characters"
+            )
+        if has_surrogate(text):
+            raise FitError(
+                f"{prefix}panel text contains a lone surrogate"
+            )
+        if len(text) > MAX_TEXT_CHARS:
+            raise FitError(
+                f"{prefix}panel text is too long ({len(text)} characters; "
+                f"max {MAX_TEXT_CHARS})"
+            )
+        checked.append({"label": label.strip(), "text": text})
+    return checked
+
+
 def overflow_mm_for(overflow_lines, box, lines_allowed):
     if overflow_lines <= 0 or not isinstance(box, dict) or lines_allowed <= 0:
         return 0.0
@@ -302,11 +413,36 @@ def overflow_mm_for(overflow_lines, box, lines_allowed):
     return round(overflow_lines * height / float(lines_allowed), 3)
 
 
-def fit_panel(entries, shape, panel_rules, fit_rules, box=None):
+def fit_panel(entries, shape, panel_rules, fit_rules, box=None, context=None):
     """Fit one panel's lettering. Return the computed fit fields.
 
     entries is a list of {"label": ..., "text": ...} maps in authored order.
     """
+    prefix = f"{context}: " if context else ""
+    entries = validate_entries(entries, prefix)
+    if not isinstance(panel_rules, dict):
+        raise FitError(
+            f"{prefix}panel rules must be an object "
+            f"(got {value_note(panel_rules)})"
+        )
+    shapes = panel_rules.get("allowed_shapes")
+    if not isinstance(shapes, dict) or shape not in shapes:
+        raise FitError(
+            f"{prefix}panel shape {value_note(shape)} is not in "
+            "spec/panel_rules.json"
+        )
+    if box is not None:
+        if not isinstance(box, dict):
+            raise FitError(
+                f"{prefix}panel text box must be an object "
+                f"(got {value_note(box)})"
+            )
+        if not is_number(box.get("w")) or not is_number(box.get("h")):
+            raise FitError(
+                f"{prefix}panel text box must have a positive size "
+                f"(got width {value_note(box.get('w'))}, height "
+                f"{value_note(box.get('h'))})"
+            )
     allowed = fit_rules["allowed_font_sizes_pt"]
     minimum = float(fit_rules["minimum_font_size_pt"])
     step = float(fit_rules["step_pt"])

@@ -561,9 +561,50 @@ def load_missing_art(root):
     return statuses
 
 
+def check_lettering_folder(root):
+    folder_rel = Path("lettering")
+    folder = root / folder_rel
+    shown = folder_rel.as_posix()
+    if panel_spec.has_symlink_component(root, folder_rel):
+        raise PreflightError(
+            f"{shown}: folder is a symlink; refusing to read outside the repo"
+        )
+    if not folder.exists():
+        return False
+    if not folder.is_dir():
+        raise PreflightError(f"{shown}: not a folder")
+    if panel_spec.is_unreadable_dir(folder):
+        raise PreflightError(
+            f"{shown}: cannot read folder: permission denied"
+        )
+    return True
+
+
+def check_panel_folder(root, issue):
+    """Refuse an unreadable or symlinked panel folder for one issue."""
+    rel = Path("panels") / issue
+    shown = rel.as_posix()
+    if panel_spec.has_symlink_component(root, rel):
+        raise PreflightError(
+            f"{shown}: path is a symlink; refusing to read outside the repo"
+        )
+    folder = root / rel
+    if not folder.exists():
+        return
+    if not folder.is_dir():
+        raise PreflightError(f"{shown}: not a folder")
+    if panel_spec.is_unreadable_dir(folder):
+        raise PreflightError(
+            f"{shown}: cannot read folder: permission denied"
+        )
+
+
 def load_lettering_fields(root, issue):
     """Return {(page, panel): [authored field]} without printing any text."""
+    lettering_ok = check_lettering_folder(root)
     rel = Path("lettering") / f"{issue}.md"
+    if not lettering_ok:
+        return {}
     path = root / rel
     if panel_spec.has_symlink_component(root, rel):
         raise PreflightError(
@@ -578,6 +619,7 @@ def load_lettering_fields(root, issue):
     if error:
         raise PreflightError(error)
     fields = {}
+    seen = set()
     page = None
     panel = None
     for line in text.splitlines():
@@ -589,6 +631,14 @@ def load_lettering_fields(root, issue):
         panel_match = lettering_check.PANEL_RE.match(line)
         if panel_match:
             panel = int(panel_match.group(1))
+            key = (page, panel)
+            if page is not None and key in seen:
+                raise PreflightError(
+                    f"{rel.as_posix()}: {issue} page {page} panel {panel}: "
+                    "duplicate lettering panel id"
+                )
+            if page is not None:
+                seen.add(key)
             continue
         if line.startswith("#"):
             panel = None
@@ -720,6 +770,7 @@ def build_data(root):
     panel_overflows = []
     fit_panels = []
     for issue, _script_file in issues:
+        check_panel_folder(root, issue)
         try:
             _shown, _plan, proof_pages, _pr, _pan = page_proof.build_model(
                 root, issue
@@ -742,13 +793,23 @@ def build_data(root):
                 box = boxes[(page_number, panel_number)]
                 shape = proof_panel["shape"]
                 entries = fields.get((page_number, panel_number), [])
-                fit = lettering_fit.fit_panel(
-                    entries,
-                    shape,
-                    panel_rules,
-                    fit_rules,
-                    box["panel_box"],
+                context = (
+                    f"{issue} page {page_number} panel {panel_number} "
+                    f"(panel {panel_id})"
                 )
+                try:
+                    fit = lettering_fit.fit_panel(
+                        entries,
+                        shape,
+                        panel_rules,
+                        fit_rules,
+                        box["panel_box"],
+                        context=context,
+                    )
+                except lettering_fit.FitError as exc:
+                    raise PreflightError(
+                        f"lettering/{issue}.md: {exc}"
+                    ) from None
                 overflow_mm = fit["overflow_mm"]
                 panels.append(
                     {
@@ -1042,26 +1103,33 @@ def render_markdown(data):
     return "\n".join(lines)
 
 
-def write_text(root, rel, text):
-    """Write one generated text file through the shared safe writer."""
-    shown = rel.as_posix()
-    if panel_spec.has_symlink_component(root, rel):
-        raise PreflightError(
-            f"cannot write {shown}: path is a symlink; refusing to write "
-            "through it"
-        )
+def write_texts(root, items):
+    """Write generated text files together, or leave all old files in place."""
+    shown_items = []
+    for rel, text in items:
+        shown = rel.as_posix()
+        if panel_spec.has_symlink_component(root, rel):
+            raise PreflightError(
+                f"cannot write {shown}: path is a symlink; refusing to write "
+                "through it"
+            )
+        shown_items.append((shown, rel, text))
     try:
-        safe_write.write_text(
+        safe_write.write_text_many(
             root,
-            rel,
-            text,
+            [(rel, text) for _shown, rel, text in shown_items],
             mode=0o644,
             preserve_mode=False,
             create_parents=True,
         )
     except OSError as exc:
+        target = shown_items[0][0] if shown_items else "output"
+        for shown, _rel, _text in shown_items:
+            if shown in str(exc):
+                target = shown
+                break
         raise PreflightError(
-            f"cannot write {shown}: {safe_write.reason_of(exc)}"
+            f"cannot write {target}: {safe_write.reason_of(exc)}"
         ) from None
 
 
@@ -1090,8 +1158,13 @@ def run_fit_pass(root):
     data, lettering_report, lettering_data = build_data(root)
     markdown = lettering_fit.render_report(lettering_report)
     numbers = json.dumps(lettering_data, indent=2, ensure_ascii=True) + "\n"
-    write_text(root, LETTERING_REPORT_REL, markdown)
-    write_text(root, LETTERING_DATA_REL, numbers)
+    write_texts(
+        root,
+        [
+            (LETTERING_REPORT_REL, markdown),
+            (LETTERING_DATA_REL, numbers),
+        ],
+    )
     return {
         "summary": lettering_report["summary"],
         "findings": lettering_report["findings"],
@@ -1113,10 +1186,15 @@ def main(argv=None):
         fit_numbers = (
             json.dumps(lettering_data, indent=2, ensure_ascii=True) + "\n"
         )
-        write_text(root, REPORT_REL, markdown)
-        write_text(root, NUMBERS_REL, numbers)
-        write_text(root, LETTERING_REPORT_REL, fit_markdown)
-        write_text(root, LETTERING_DATA_REL, fit_numbers)
+        write_texts(
+            root,
+            [
+                (LETTERING_REPORT_REL, fit_markdown),
+                (LETTERING_DATA_REL, fit_numbers),
+                (REPORT_REL, markdown),
+                (NUMBERS_REL, numbers),
+            ],
+        )
         print("Print preflight: one row per page")
         print("\n".join(render_table(data)))
         print(final_count_line(data))
