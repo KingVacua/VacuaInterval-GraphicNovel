@@ -304,8 +304,18 @@ def find_panel_images(root, issue, panel_locations, allow_missing=False):
 
     Any image named for a scripted panel must be an allowed PNG or JPEG. A
     missing image for any scripted panel is refused unless allow_missing is
-    true for a draft issue with no drawn panels.
+    true for a draft issue with no drawn panels or names the panel numbers
+    whose art review record is still result unset.
     """
+    if allow_missing is True:
+        def missing_ok(number):
+            return True
+    elif allow_missing:
+        def missing_ok(number):
+            return number in allow_missing
+    else:
+        def missing_ok(number):
+            return False
     panel_numbers = sorted(panel_locations)
     panels_dir = root / "panels" / issue
     images = {}
@@ -320,13 +330,14 @@ def find_panel_images(root, issue, panel_locations, allow_missing=False):
             f"panels/{issue}: path is a symlink; refusing to read outside the repo"
         )
     if not panels_dir.exists() or not panels_dir.is_dir():
-        if allow_missing:
+        if all(missing_ok(number) for number in panel_numbers):
             return images
         for number in sorted(panel_numbers):
-            fail(
-                f"script/{issue}/script.md: {panel_locations[number]} "
-                "is missing its image"
-            )
+            if not missing_ok(number):
+                fail(
+                    f"script/{issue}/script.md: {panel_locations[number]} "
+                    "is missing its image"
+                )
         return images
     if not is_within(root, panels_dir):
         fail(f"panels/{issue}: path is outside the repository")
@@ -398,7 +409,7 @@ def find_panel_images(root, issue, panel_locations, allow_missing=False):
     for number in sorted(panel_numbers):
         if number in bad:
             fail(bad[number])
-        if number not in images and not allow_missing:
+        if number not in images and not missing_ok(number):
             fail(
                 f"script/{issue}/script.md: {panel_locations[number]} "
                 "is missing its image"
@@ -458,7 +469,14 @@ def collect_issues(root):
                 panel["lettering"] = lettering.get(
                     (page["number"], panel["number"])
                 )
-        allow_missing = draft_issue_without_art(root, issue, text)
+        if draft_issue_without_art(root, issue, text):
+            allow_missing = True
+        else:
+            unreviewed = art_check.unreviewed_panels(root, issue)
+            allow_missing = {
+                number for number in panel_locations
+                if f"p{number:02d}" in unreviewed
+            }
         image_map = find_panel_images(
             root, issue, panel_locations, allow_missing=allow_missing
         )
