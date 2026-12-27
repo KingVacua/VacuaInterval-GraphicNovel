@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "status": "PLACEHOLDER",
+  "owner": "Jermont",
+  "note": "PLACEHOLDER values for Jermont: the allowed font size list, the minimum size and the step. Replace these numbers when you set the lettering rules.",
+  "placeholder_fields": [
+    "allowed_font_sizes_pt",
+    "minimum_font_size_pt",
+    "step_pt"
+  ],
+  "allowed_font_sizes_pt": [12, 11, 10, 9],
+  "minimum_font_size_pt": 9,
+  "step_pt": 1
+}

@@ -893,6 +893,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              13,
+              27,
+              40,
+              49
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 49,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -919,6 +936,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              13,
+              28,
+              38,
+              50,
+              63
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 63,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -945,6 +980,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              14,
+              30,
+              41
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 41,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -971,6 +1022,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              26,
+              39,
+              50,
+              56
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 56,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1039,6 +1108,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              10,
+              23
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 3,
+          "characters": 23,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1065,6 +1149,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              4
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 1,
+          "characters": 4,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1091,6 +1189,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              7,
+              21,
+              30
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 5,
+          "characters": 30,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1117,6 +1231,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              13,
+              21,
+              35,
+              48,
+              60
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 60,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1185,6 +1317,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              13,
+              23
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 5,
+          "characters": 23,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1211,6 +1358,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1237,6 +1394,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              15,
+              26,
+              37
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 37,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1263,6 +1436,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              26,
+              41,
+              47
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 47,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1331,6 +1521,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              15,
+              26,
+              32
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 32,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1357,6 +1563,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              3
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 1,
+          "characters": 3,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1383,6 +1603,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              25,
+              31
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 31,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1409,6 +1645,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              28,
+              44,
+              60
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 13,
+          "characters": 60,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1477,6 +1730,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              15,
+              29,
+              40
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 40,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1503,6 +1772,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              13,
+              26,
+              38,
+              47,
+              58,
+              67
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 67,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1529,6 +1817,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              24,
+              38,
+              45,
+              61
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 61,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1555,6 +1861,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              26,
+              40,
+              56,
+              62
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 14,
+          "characters": 62,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1623,6 +1947,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              9,
+              18
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 3,
+          "characters": 18,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1649,6 +1988,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              14,
+              28,
+              40,
+              56
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 56,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1675,6 +2031,27 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 8,
+          "line_count": 8,
+          "line_breaks": [
+            [
+              9,
+              24,
+              36,
+              49,
+              63,
+              77,
+              85,
+              94
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 17,
+          "characters": 94,
           "lines_needed": 8,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1701,6 +2078,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              14,
+              29,
+              41,
+              46
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 46,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1769,6 +2163,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              6
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 1,
+          "characters": 6,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1795,6 +2203,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1821,6 +2239,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              14,
+              29
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 5,
+          "characters": 29,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1847,6 +2280,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              11,
+              27,
+              36
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 36,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1915,6 +2364,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              13,
+              28,
+              41,
+              53
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 53,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1941,6 +2407,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              10,
+              20,
+              34,
+              47,
+              57,
+              64
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 64,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1967,6 +2452,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              5
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 1,
+          "characters": 5,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -1993,6 +2492,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              13,
+              29
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 29,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2061,6 +2575,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              25,
+              39,
+              45
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 45,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2087,6 +2618,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              11,
+              26,
+              33
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 33,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2113,6 +2660,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              9,
+              17
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 3,
+          "characters": 17,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2139,6 +2701,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              14,
+              29,
+              40
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 40,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2207,6 +2785,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              11,
+              18
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 3,
+          "characters": 18,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2233,6 +2826,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2259,6 +2862,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              15,
+              27,
+              43,
+              49
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 49,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2285,6 +2905,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              28,
+              44
+            ],
+            [
+              4
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 48,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2353,6 +2992,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              14,
+              28,
+              44,
+              57,
+              69
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 13,
+          "characters": 69,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2379,6 +3036,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              8,
+              22,
+              37
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 37,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2405,6 +3078,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              22,
+              35,
+              50,
+              63
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 63,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2431,6 +3122,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              14,
+              25,
+              39,
+              48
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 48,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2499,6 +3207,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              11,
+              27,
+              43
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 43,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2525,6 +3249,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              10,
+              20,
+              36,
+              52,
+              65,
+              75,
+              82
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 82,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2551,6 +3295,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              12,
+              16,
+              32,
+              47,
+              62,
+              78,
+              85
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 16,
+          "characters": 85,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2577,6 +3341,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              11,
+              27,
+              43,
+              51
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 51,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2645,6 +3426,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              26,
+              38
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 38,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2671,6 +3468,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              15,
+              26,
+              41,
+              53
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 53,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2697,6 +3511,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              4
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 1,
+          "characters": 4,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2723,6 +3551,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              11,
+              25,
+              39,
+              52,
+              64
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 14,
+          "characters": 64,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2791,6 +3637,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              10,
+              26,
+              42,
+              54
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 54,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2817,6 +3680,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2843,6 +3716,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              10,
+              21,
+              37,
+              49,
+              62
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 62,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2869,6 +3760,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              11,
+              27,
+              43,
+              58
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 58,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2937,6 +3845,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              28,
+              37
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 37,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2963,6 +3887,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              13,
+              24,
+              39,
+              51,
+              57
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 57,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -2989,6 +3931,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              7,
+              21,
+              31,
+              43,
+              58,
+              66
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 66,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3015,6 +3976,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              15,
+              29,
+              45,
+              61
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 61,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3083,6 +4061,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              13,
+              26,
+              41,
+              56
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 56,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3109,6 +4104,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3135,6 +4140,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              13,
+              26,
+              37
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 37,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3161,6 +4182,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              25,
+              41,
+              55,
+              71
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 71,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3229,6 +4268,27 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 8,
+          "line_count": 8,
+          "line_breaks": [
+            [
+              14,
+              28,
+              37,
+              46,
+              59,
+              72,
+              85,
+              95
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 95,
           "lines_needed": 8,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3255,6 +4315,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              23,
+              31
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 5,
+          "characters": 31,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3281,6 +4357,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              26,
+              41,
+              49
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 49,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3307,6 +4400,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3375,6 +4478,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              11,
+              27,
+              43,
+              54,
+              63,
+              72
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 72,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3401,6 +4523,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              4
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 1,
+          "characters": 4,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3427,6 +4563,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              11,
+              24,
+              36,
+              50,
+              56
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 56,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3453,6 +4607,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              13,
+              28,
+              37,
+              52
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 52,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3521,6 +4692,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              15,
+              27,
+              42,
+              57,
+              71,
+              86
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 18,
+          "characters": 86,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3547,6 +4737,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              10,
+              22,
+              35,
+              48,
+              59,
+              71,
+              76
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 76,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3573,6 +4783,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              14,
+              26,
+              39,
+              54,
+              67
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 13,
+          "characters": 67,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3599,6 +4827,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              14,
+              27,
+              38,
+              49,
+              58
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 58,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3667,6 +4913,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              13,
+              29,
+              43,
+              53,
+              60
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 60,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3693,6 +4957,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              14,
+              24,
+              34,
+              50,
+              64,
+              72
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 72,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3719,6 +5002,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              15,
+              27,
+              34
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 34,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3745,6 +5044,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              26,
+              40,
+              54,
+              63
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 14,
+          "characters": 63,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3813,6 +5130,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              15,
+              30,
+              45
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 45,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3839,6 +5172,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              7,
+              23,
+              38
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 38,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3865,6 +5214,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              25,
+              39
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 39,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3891,6 +5256,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              11,
+              20,
+              32,
+              37
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 37,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3959,6 +5341,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              14,
+              29,
+              39
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 39,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -3985,6 +5383,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              15,
+              31
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 31,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4011,6 +5424,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              10,
+              26,
+              42,
+              58
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 58,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4037,6 +5467,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              28,
+              34
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 34,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4105,6 +5551,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              13,
+              25,
+              40,
+              55
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 55,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4131,6 +5594,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              15,
+              31,
+              46,
+              62,
+              70
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 70,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4157,6 +5638,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4183,6 +5674,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              14,
+              29,
+              38
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 38,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4251,6 +5758,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              23,
+              33,
+              42
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 42,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4277,6 +5801,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              13,
+              28,
+              36
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 36,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4303,6 +5843,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              15,
+              28,
+              39,
+              52,
+              66,
+              73
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 13,
+          "characters": 73,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4329,6 +5888,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              28,
+              43,
+              59,
+              73
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 16,
+          "characters": 73,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4397,6 +5974,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              14,
+              29,
+              42,
+              54,
+              70
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 70,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4423,6 +6018,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              13,
+              20,
+              33,
+              48,
+              61,
+              65
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 65,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4449,6 +6063,16 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 0,
+          "line_count": 0,
+          "line_breaks": [],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 0,
+          "characters": 0,
           "lines_needed": 0,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4475,6 +6099,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              14,
+              29,
+              39,
+              46
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 46,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4543,6 +6184,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              12,
+              21
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 3,
+          "characters": 21,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4569,6 +6225,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              12,
+              27,
+              43,
+              59,
+              68
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 15,
+          "characters": 68,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4595,6 +6269,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              11,
+              22,
+              35,
+              39
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 39,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4621,6 +6312,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              12,
+              27,
+              42,
+              56
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 56,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4689,6 +6397,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              15,
+              31,
+              45
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 45,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4715,6 +6439,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              14,
+              29,
+              42
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 6,
+          "characters": 42,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4741,6 +6481,20 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 1,
+          "line_count": 1,
+          "line_breaks": [
+            [
+              7
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 2,
+          "characters": 7,
           "lines_needed": 1,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4767,6 +6521,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              15,
+              27,
+              40,
+              50
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 50,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4835,6 +6606,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              12,
+              25,
+              36,
+              49,
+              63,
+              69
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 16,
+          "characters": 69,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4861,6 +6651,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              10,
+              26,
+              41,
+              47
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 9,
+          "characters": 47,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4887,6 +6694,25 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 6,
+          "line_count": 6,
+          "line_breaks": [
+            [
+              7,
+              22,
+              36,
+              45,
+              56,
+              63
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 63,
           "lines_needed": 6,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4913,6 +6739,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              15,
+              29,
+              41,
+              56,
+              67
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 67,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -4981,6 +6825,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              11,
+              27,
+              39,
+              54
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 10,
+          "characters": 54,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5007,6 +6868,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              14,
+              28,
+              39,
+              49,
+              65
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 65,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5033,6 +6912,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              14,
+              30,
+              42,
+              57,
+              69,
+              85,
+              91
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 20,
+          "characters": 91,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5059,6 +6958,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              15,
+              24,
+              39,
+              53,
+              58
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 58,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5127,6 +7044,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              11,
+              25,
+              39,
+              53,
+              64
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 13,
+          "characters": 64,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5153,6 +7088,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              14,
+              28,
+              40
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 8,
+          "characters": 40,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5179,6 +7130,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              28,
+              35
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 35,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5205,6 +7172,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              15,
+              31,
+              47,
+              60,
+              75,
+              86,
+              94
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 18,
+          "characters": 94,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5273,6 +7260,28 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              10,
+              22,
+              38,
+              48,
+              55
+            ],
+            [
+              14,
+              23
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 16,
+          "characters": 78,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5299,6 +7308,22 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 3,
+          "line_count": 3,
+          "line_breaks": [
+            [
+              12,
+              25,
+              31
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 7,
+          "characters": 31,
           "lines_needed": 3,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5325,6 +7350,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              11,
+              27,
+              43,
+              56
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 56,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5351,6 +7393,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              15,
+              21
+            ],
+            [
+              14,
+              28,
+              38
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 59,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5419,6 +7481,24 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 5,
+          "line_count": 5,
+          "line_breaks": [
+            [
+              10,
+              23,
+              37,
+              53,
+              58
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 12,
+          "characters": 58,
           "lines_needed": 5,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5445,6 +7525,23 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 4,
+          "line_count": 4,
+          "line_breaks": [
+            [
+              14,
+              30,
+              46,
+              60
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 11,
+          "characters": 60,
           "lines_needed": 4,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5471,6 +7568,26 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 7,
+          "line_count": 7,
+          "line_breaks": [
+            [
+              12,
+              26,
+              39,
+              52,
+              65,
+              81,
+              94
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 20,
+          "characters": 94,
           "lines_needed": 7,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -5497,6 +7614,21 @@
             "w": 52.586,
             "h": 125.243
           },
+          "font_size_pt": 12,
+          "lines": 2,
+          "line_count": 2,
+          "line_breaks": [
+            [
+              12,
+              19
+            ]
+          ],
+          "shrunk": false,
+          "fits": true,
+          "fit_status": "fit",
+          "smallest_font_size_pt": null,
+          "words": 4,
+          "characters": 19,
           "lines_needed": 2,
           "lines_allowed": 8,
           "overflow_mm": 0.0
@@ -6408,6 +8540,3194 @@
       "overflow_mm": 0.0
     }
   ],
+  "lettering_fit": {
+    "report": "docs/lettering.md",
+    "data": "docs/lettering.json",
+    "rules": {
+      "source": "spec/lettering_fit.json",
+      "status": "PLACEHOLDER",
+      "owner": "Jermont",
+      "note": "PLACEHOLDER values for Jermont: the allowed font size list, the minimum size and the step. Replace these numbers when you set the lettering rules.",
+      "placeholder_fields": [
+        "allowed_font_sizes_pt",
+        "minimum_font_size_pt",
+        "step_pt"
+      ],
+      "allowed_font_sizes_pt": [
+        12,
+        11,
+        10,
+        9
+      ],
+      "minimum_font_size_pt": 9,
+      "step_pt": 1
+    },
+    "summary": {
+      "panels": 128,
+      "fit": 128,
+      "shrunk": 0,
+      "cannot_fit": 0
+    },
+    "findings": [],
+    "panels": [
+      {
+        "issue": "issue-01",
+        "page": 1,
+        "panel": 1,
+        "panel_id": "p01",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            13,
+            27,
+            40,
+            49
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 49,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 1,
+        "panel": 2,
+        "panel_id": "p02",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            13,
+            28,
+            38,
+            50,
+            63
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 63,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 1,
+        "panel": 3,
+        "panel_id": "p03",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            14,
+            30,
+            41
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 41,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 1,
+        "panel": 4,
+        "panel_id": "p04",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            26,
+            39,
+            50,
+            56
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 56,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 2,
+        "panel": 1,
+        "panel_id": "p05",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            10,
+            23
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 3,
+        "characters": 23,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 2,
+        "panel": 2,
+        "panel_id": "p06",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            4
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 1,
+        "characters": 4,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 2,
+        "panel": 3,
+        "panel_id": "p07",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            7,
+            21,
+            30
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 5,
+        "characters": 30,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 2,
+        "panel": 4,
+        "panel_id": "p08",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            13,
+            21,
+            35,
+            48,
+            60
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 60,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 3,
+        "panel": 1,
+        "panel_id": "p09",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            13,
+            23
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 5,
+        "characters": 23,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 3,
+        "panel": 2,
+        "panel_id": "p10",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 3,
+        "panel": 3,
+        "panel_id": "p11",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            15,
+            26,
+            37
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 37,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 3,
+        "panel": 4,
+        "panel_id": "p12",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            26,
+            41,
+            47
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 47,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 4,
+        "panel": 1,
+        "panel_id": "p13",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            15,
+            26,
+            32
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 32,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 4,
+        "panel": 2,
+        "panel_id": "p14",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            3
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 1,
+        "characters": 3,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 4,
+        "panel": 3,
+        "panel_id": "p15",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            25,
+            31
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 31,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 4,
+        "panel": 4,
+        "panel_id": "p16",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            28,
+            44,
+            60
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 13,
+        "characters": 60,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 5,
+        "panel": 1,
+        "panel_id": "p17",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            15,
+            29,
+            40
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 40,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 5,
+        "panel": 2,
+        "panel_id": "p18",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            13,
+            26,
+            38,
+            47,
+            58,
+            67
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 67,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 5,
+        "panel": 3,
+        "panel_id": "p19",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            24,
+            38,
+            45,
+            61
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 61,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 5,
+        "panel": 4,
+        "panel_id": "p20",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            26,
+            40,
+            56,
+            62
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 14,
+        "characters": 62,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 6,
+        "panel": 1,
+        "panel_id": "p21",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            9,
+            18
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 3,
+        "characters": 18,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 6,
+        "panel": 2,
+        "panel_id": "p22",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            14,
+            28,
+            40,
+            56
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 56,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 6,
+        "panel": 3,
+        "panel_id": "p23",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 8,
+        "line_count": 8,
+        "line_breaks": [
+          [
+            9,
+            24,
+            36,
+            49,
+            63,
+            77,
+            85,
+            94
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 17,
+        "characters": 94,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 6,
+        "panel": 4,
+        "panel_id": "p24",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            14,
+            29,
+            41,
+            46
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 46,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 7,
+        "panel": 1,
+        "panel_id": "p25",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            6
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 1,
+        "characters": 6,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 7,
+        "panel": 2,
+        "panel_id": "p26",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 7,
+        "panel": 3,
+        "panel_id": "p27",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            14,
+            29
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 5,
+        "characters": 29,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 7,
+        "panel": 4,
+        "panel_id": "p28",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            11,
+            27,
+            36
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 36,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 8,
+        "panel": 1,
+        "panel_id": "p29",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            13,
+            28,
+            41,
+            53
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 53,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 8,
+        "panel": 2,
+        "panel_id": "p30",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            10,
+            20,
+            34,
+            47,
+            57,
+            64
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 64,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 8,
+        "panel": 3,
+        "panel_id": "p31",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            5
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 1,
+        "characters": 5,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 8,
+        "panel": 4,
+        "panel_id": "p32",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            13,
+            29
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 29,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 9,
+        "panel": 1,
+        "panel_id": "p33",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            25,
+            39,
+            45
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 45,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 9,
+        "panel": 2,
+        "panel_id": "p34",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            11,
+            26,
+            33
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 33,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 9,
+        "panel": 3,
+        "panel_id": "p35",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            9,
+            17
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 3,
+        "characters": 17,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 9,
+        "panel": 4,
+        "panel_id": "p36",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            14,
+            29,
+            40
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 40,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 10,
+        "panel": 1,
+        "panel_id": "p37",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            11,
+            18
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 3,
+        "characters": 18,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 10,
+        "panel": 2,
+        "panel_id": "p38",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 10,
+        "panel": 3,
+        "panel_id": "p39",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            15,
+            27,
+            43,
+            49
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 49,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 10,
+        "panel": 4,
+        "panel_id": "p40",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            28,
+            44
+          ],
+          [
+            4
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 48,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 11,
+        "panel": 1,
+        "panel_id": "p41",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            14,
+            28,
+            44,
+            57,
+            69
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 13,
+        "characters": 69,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 11,
+        "panel": 2,
+        "panel_id": "p42",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            8,
+            22,
+            37
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 37,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 11,
+        "panel": 3,
+        "panel_id": "p43",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            22,
+            35,
+            50,
+            63
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 63,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 11,
+        "panel": 4,
+        "panel_id": "p44",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            14,
+            25,
+            39,
+            48
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 48,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 12,
+        "panel": 1,
+        "panel_id": "p45",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            11,
+            27,
+            43
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 43,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 12,
+        "panel": 2,
+        "panel_id": "p46",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            10,
+            20,
+            36,
+            52,
+            65,
+            75,
+            82
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 82,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 12,
+        "panel": 3,
+        "panel_id": "p47",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            12,
+            16,
+            32,
+            47,
+            62,
+            78,
+            85
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 16,
+        "characters": 85,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-01",
+        "page": 12,
+        "panel": 4,
+        "panel_id": "p48",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            11,
+            27,
+            43,
+            51
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 51,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 1,
+        "panel": 1,
+        "panel_id": "p01",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            26,
+            38
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 38,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 1,
+        "panel": 2,
+        "panel_id": "p02",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            15,
+            26,
+            41,
+            53
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 53,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 1,
+        "panel": 3,
+        "panel_id": "p03",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            4
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 1,
+        "characters": 4,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 1,
+        "panel": 4,
+        "panel_id": "p04",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            11,
+            25,
+            39,
+            52,
+            64
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 14,
+        "characters": 64,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 2,
+        "panel": 1,
+        "panel_id": "p05",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            10,
+            26,
+            42,
+            54
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 54,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 2,
+        "panel": 2,
+        "panel_id": "p06",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 2,
+        "panel": 3,
+        "panel_id": "p07",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            10,
+            21,
+            37,
+            49,
+            62
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 62,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 2,
+        "panel": 4,
+        "panel_id": "p08",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            11,
+            27,
+            43,
+            58
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 58,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 3,
+        "panel": 1,
+        "panel_id": "p09",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            28,
+            37
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 37,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 3,
+        "panel": 2,
+        "panel_id": "p10",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            13,
+            24,
+            39,
+            51,
+            57
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 57,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 3,
+        "panel": 3,
+        "panel_id": "p11",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            7,
+            21,
+            31,
+            43,
+            58,
+            66
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 66,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 3,
+        "panel": 4,
+        "panel_id": "p12",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            15,
+            29,
+            45,
+            61
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 61,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 4,
+        "panel": 1,
+        "panel_id": "p13",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            13,
+            26,
+            41,
+            56
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 56,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 4,
+        "panel": 2,
+        "panel_id": "p14",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 4,
+        "panel": 3,
+        "panel_id": "p15",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            13,
+            26,
+            37
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 37,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 4,
+        "panel": 4,
+        "panel_id": "p16",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            25,
+            41,
+            55,
+            71
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 71,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 5,
+        "panel": 1,
+        "panel_id": "p17",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 8,
+        "line_count": 8,
+        "line_breaks": [
+          [
+            14,
+            28,
+            37,
+            46,
+            59,
+            72,
+            85,
+            95
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 95,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 5,
+        "panel": 2,
+        "panel_id": "p18",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            23,
+            31
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 5,
+        "characters": 31,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 5,
+        "panel": 3,
+        "panel_id": "p19",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            26,
+            41,
+            49
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 49,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 5,
+        "panel": 4,
+        "panel_id": "p20",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 6,
+        "panel": 1,
+        "panel_id": "p21",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            11,
+            27,
+            43,
+            54,
+            63,
+            72
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 72,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 6,
+        "panel": 2,
+        "panel_id": "p22",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            4
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 1,
+        "characters": 4,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 6,
+        "panel": 3,
+        "panel_id": "p23",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            11,
+            24,
+            36,
+            50,
+            56
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 56,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 6,
+        "panel": 4,
+        "panel_id": "p24",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            13,
+            28,
+            37,
+            52
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 52,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 7,
+        "panel": 1,
+        "panel_id": "p25",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            15,
+            27,
+            42,
+            57,
+            71,
+            86
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 18,
+        "characters": 86,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 7,
+        "panel": 2,
+        "panel_id": "p26",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            10,
+            22,
+            35,
+            48,
+            59,
+            71,
+            76
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 76,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 7,
+        "panel": 3,
+        "panel_id": "p27",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            14,
+            26,
+            39,
+            54,
+            67
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 13,
+        "characters": 67,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 7,
+        "panel": 4,
+        "panel_id": "p28",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            14,
+            27,
+            38,
+            49,
+            58
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 58,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 8,
+        "panel": 1,
+        "panel_id": "p29",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            13,
+            29,
+            43,
+            53,
+            60
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 60,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 8,
+        "panel": 2,
+        "panel_id": "p30",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            14,
+            24,
+            34,
+            50,
+            64,
+            72
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 72,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 8,
+        "panel": 3,
+        "panel_id": "p31",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            15,
+            27,
+            34
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 34,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 8,
+        "panel": 4,
+        "panel_id": "p32",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            26,
+            40,
+            54,
+            63
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 14,
+        "characters": 63,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 9,
+        "panel": 1,
+        "panel_id": "p33",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            15,
+            30,
+            45
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 45,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 9,
+        "panel": 2,
+        "panel_id": "p34",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            7,
+            23,
+            38
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 38,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 9,
+        "panel": 3,
+        "panel_id": "p35",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            25,
+            39
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 39,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 9,
+        "panel": 4,
+        "panel_id": "p36",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            11,
+            20,
+            32,
+            37
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 37,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 10,
+        "panel": 1,
+        "panel_id": "p37",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            14,
+            29,
+            39
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 39,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 10,
+        "panel": 2,
+        "panel_id": "p38",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            15,
+            31
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 31,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 10,
+        "panel": 3,
+        "panel_id": "p39",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            10,
+            26,
+            42,
+            58
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 58,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-02",
+        "page": 10,
+        "panel": 4,
+        "panel_id": "p40",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            28,
+            34
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 34,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 1,
+        "panel": 1,
+        "panel_id": "p01",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            13,
+            25,
+            40,
+            55
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 55,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 1,
+        "panel": 2,
+        "panel_id": "p02",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            15,
+            31,
+            46,
+            62,
+            70
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 70,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 1,
+        "panel": 3,
+        "panel_id": "p03",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 1,
+        "panel": 4,
+        "panel_id": "p04",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            14,
+            29,
+            38
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 38,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 2,
+        "panel": 1,
+        "panel_id": "p05",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            23,
+            33,
+            42
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 42,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 2,
+        "panel": 2,
+        "panel_id": "p06",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            13,
+            28,
+            36
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 36,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 2,
+        "panel": 3,
+        "panel_id": "p07",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            15,
+            28,
+            39,
+            52,
+            66,
+            73
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 13,
+        "characters": 73,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 2,
+        "panel": 4,
+        "panel_id": "p08",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            28,
+            43,
+            59,
+            73
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 16,
+        "characters": 73,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 3,
+        "panel": 1,
+        "panel_id": "p09",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            14,
+            29,
+            42,
+            54,
+            70
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 70,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 3,
+        "panel": 2,
+        "panel_id": "p10",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            13,
+            20,
+            33,
+            48,
+            61,
+            65
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 65,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 3,
+        "panel": 3,
+        "panel_id": "p11",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 0,
+        "line_count": 0,
+        "line_breaks": [],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 0,
+        "characters": 0,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 3,
+        "panel": 4,
+        "panel_id": "p12",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            14,
+            29,
+            39,
+            46
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 46,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 4,
+        "panel": 1,
+        "panel_id": "p13",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            12,
+            21
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 3,
+        "characters": 21,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 4,
+        "panel": 2,
+        "panel_id": "p14",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            12,
+            27,
+            43,
+            59,
+            68
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 15,
+        "characters": 68,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 4,
+        "panel": 3,
+        "panel_id": "p15",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            11,
+            22,
+            35,
+            39
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 39,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 4,
+        "panel": 4,
+        "panel_id": "p16",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            12,
+            27,
+            42,
+            56
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 56,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 5,
+        "panel": 1,
+        "panel_id": "p17",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            15,
+            31,
+            45
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 45,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 5,
+        "panel": 2,
+        "panel_id": "p18",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            14,
+            29,
+            42
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 6,
+        "characters": 42,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 5,
+        "panel": 3,
+        "panel_id": "p19",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 1,
+        "line_count": 1,
+        "line_breaks": [
+          [
+            7
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 2,
+        "characters": 7,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 5,
+        "panel": 4,
+        "panel_id": "p20",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            15,
+            27,
+            40,
+            50
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 50,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 6,
+        "panel": 1,
+        "panel_id": "p21",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            12,
+            25,
+            36,
+            49,
+            63,
+            69
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 16,
+        "characters": 69,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 6,
+        "panel": 2,
+        "panel_id": "p22",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            10,
+            26,
+            41,
+            47
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 9,
+        "characters": 47,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 6,
+        "panel": 3,
+        "panel_id": "p23",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 6,
+        "line_count": 6,
+        "line_breaks": [
+          [
+            7,
+            22,
+            36,
+            45,
+            56,
+            63
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 63,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 6,
+        "panel": 4,
+        "panel_id": "p24",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            15,
+            29,
+            41,
+            56,
+            67
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 67,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 7,
+        "panel": 1,
+        "panel_id": "p25",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            11,
+            27,
+            39,
+            54
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 10,
+        "characters": 54,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 7,
+        "panel": 2,
+        "panel_id": "p26",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            14,
+            28,
+            39,
+            49,
+            65
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 65,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 7,
+        "panel": 3,
+        "panel_id": "p27",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            14,
+            30,
+            42,
+            57,
+            69,
+            85,
+            91
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 20,
+        "characters": 91,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 7,
+        "panel": 4,
+        "panel_id": "p28",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            15,
+            24,
+            39,
+            53,
+            58
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 58,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 8,
+        "panel": 1,
+        "panel_id": "p29",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            11,
+            25,
+            39,
+            53,
+            64
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 13,
+        "characters": 64,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 8,
+        "panel": 2,
+        "panel_id": "p30",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            14,
+            28,
+            40
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 8,
+        "characters": 40,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 8,
+        "panel": 3,
+        "panel_id": "p31",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            28,
+            35
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 35,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 8,
+        "panel": 4,
+        "panel_id": "p32",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            15,
+            31,
+            47,
+            60,
+            75,
+            86,
+            94
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 18,
+        "characters": 94,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 9,
+        "panel": 1,
+        "panel_id": "p33",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            10,
+            22,
+            38,
+            48,
+            55
+          ],
+          [
+            14,
+            23
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 16,
+        "characters": 78,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 9,
+        "panel": 2,
+        "panel_id": "p34",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 3,
+        "line_count": 3,
+        "line_breaks": [
+          [
+            12,
+            25,
+            31
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 7,
+        "characters": 31,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 9,
+        "panel": 3,
+        "panel_id": "p35",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            11,
+            27,
+            43,
+            56
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 56,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 9,
+        "panel": 4,
+        "panel_id": "p36",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            15,
+            21
+          ],
+          [
+            14,
+            28,
+            38
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 59,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 10,
+        "panel": 1,
+        "panel_id": "p37",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 5,
+        "line_count": 5,
+        "line_breaks": [
+          [
+            10,
+            23,
+            37,
+            53,
+            58
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 12,
+        "characters": 58,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 10,
+        "panel": 2,
+        "panel_id": "p38",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 4,
+        "line_count": 4,
+        "line_breaks": [
+          [
+            14,
+            30,
+            46,
+            60
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 11,
+        "characters": 60,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 10,
+        "panel": 3,
+        "panel_id": "p39",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 7,
+        "line_count": 7,
+        "line_breaks": [
+          [
+            12,
+            26,
+            39,
+            52,
+            65,
+            81,
+            94
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 20,
+        "characters": 94,
+        "overflow_mm": 0.0
+      },
+      {
+        "issue": "issue-03",
+        "page": 10,
+        "panel": 4,
+        "panel_id": "p40",
+        "shape": "third width",
+        "font_size_pt": 12,
+        "lines": 2,
+        "line_count": 2,
+        "line_breaks": [
+          [
+            12,
+            19
+          ]
+        ],
+        "shrunk": false,
+        "fits": true,
+        "status": "fit",
+        "smallest_font_size_pt": null,
+        "words": 4,
+        "characters": 19,
+        "overflow_mm": 0.0
+      }
+    ]
+  },
   "summary": {
     "pages": 32,
     "pass": 12,

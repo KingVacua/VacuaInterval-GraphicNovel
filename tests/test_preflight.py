@@ -246,7 +246,11 @@ class TestPreflightReport(unittest.TestCase):
         root = Path(temp.name)
         for folder in ("script/issue-01", "spec", "lettering"):
             (root / folder).mkdir(parents=True)
-        for name in ("panel_rules.json", "print_rules.json"):
+        for name in (
+            "panel_rules.json",
+            "print_rules.json",
+            "lettering_fit.json",
+        ):
             (root / "spec" / name).write_bytes(
                 (REPO / "spec" / name).read_bytes()
             )
