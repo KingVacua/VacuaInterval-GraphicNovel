@@ -4,10 +4,12 @@ import importlib.util
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from unittest import mock
 
@@ -112,6 +114,28 @@ def make_scene(issue):
     return {"issue": issue, "rules": "scene-engine.md", "briefs": briefs}
 
 
+def make_png(width, height, value=0):
+    def chunk(kind, data):
+        return (
+            struct.pack(">I", len(data))
+            + kind
+            + data
+            + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+        )
+
+    row = b"\x00" + bytes([value]) * width
+    raw = row * height
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(
+            b"IHDR",
+            struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0),
+        )
+        + chunk(b"IDAT", zlib.compress(raw))
+        + chunk(b"IEND", b"")
+    )
+
+
 def make_review(issue):
     records = []
     for index in range(1, 41):
@@ -194,6 +218,23 @@ class TestArtQueue(unittest.TestCase):
         self.assertEqual(result.stderr, "")
         return result
 
+    def add_image(
+        self,
+        issue,
+        index,
+        stage="inks",
+        width=1048,
+        height=786,
+        value=0,
+        name=None,
+    ):
+        panels = self.repo / "panels" / issue
+        panels.mkdir(parents=True, exist_ok=True)
+        filename = name or f"{issue}_p{index:02d}_{stage}.png"
+        path = panels / filename
+        path.write_bytes(make_png(width, height, value))
+        return path
+
     def assert_plain_refusal(self, result, *needles):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 1, text)
@@ -205,17 +246,33 @@ class TestArtQueue(unittest.TestCase):
         result = self.write_queue()
         self.assertEqual(
             result.stdout.splitlines(),
-            ["OK: issue-02 ready 40 waiting 0; issue-03 ready 36 waiting 4"],
+            [
+                "OK: issue-02 missing 40 ready 40 drawn 0 waiting 0; "
+                "issue-03 missing 40 ready 36 drawn 0 waiting 4"
+            ],
         )
         data = json.loads((self.repo / JSON_REL).read_text(encoding="utf-8"))
         self.assertEqual(
             data["issues"],
             [
-                {"issue": "issue-02", "missing": 40, "ready": 40, "waiting": 0},
-                {"issue": "issue-03", "missing": 40, "ready": 36, "waiting": 4},
+                {
+                    "issue": "issue-02",
+                    "missing": 40,
+                    "ready": 40,
+                    "drawn": 0,
+                    "waiting": 0,
+                },
+                {
+                    "issue": "issue-03",
+                    "missing": 40,
+                    "ready": 36,
+                    "drawn": 0,
+                    "waiting": 4,
+                },
             ],
         )
         self.assertEqual(len(data["ready"]), 76)
+        self.assertEqual(data["drawn"], [])
         self.assertEqual(len(data["waiting"]), 4)
         self.assertEqual(
             {(r["issue"], r["panel"]) for r in data["waiting"]}, WAITING
@@ -229,6 +286,12 @@ class TestArtQueue(unittest.TestCase):
         for record in data["ready"] + data["waiting"]:
             self.assertEqual(record["width"], 1048)
             self.assertEqual(record["height"], 786)
+            self.assertIs(record["drawn"], False)
+            self.assertIsNone(record["drawn_width"])
+            self.assertIsNone(record["drawn_height"])
+            self.assertIsNone(record["actual_width"])
+            self.assertIsNone(record["actual_height"])
+            self.assertIsNone(record["drawn_file"])
             self.assertEqual(record["shot"], "wide")
             self.assertEqual(record["angle"], "high")
             self.assertEqual(record["lens"], "35mm")
@@ -260,6 +323,10 @@ class TestArtQueue(unittest.TestCase):
         self.assertIn("### issue-03 page 2 panel p06", waiting_part)
         self.assertNotIn("### issue-03 page 2 panel p06", ready_part)
         self.assertIn("- Status: waiting on Jermont's decision", waiting_part)
+        self.assertIn("- issue-02 missing 40 ready 40 drawn 0 waiting 0", md)
+        self.assertIn("- issue-03 missing 40 ready 36 drawn 0 waiting 4", md)
+        self.assertIn("No drawn panels.", md)
+        self.assertIn("- Drawn: no", md)
         self.assertIn("1048 x 786 pixels", md)
         self.assertIn("The Unacceptable graphic novel is photo-realistic, always", md)
         self.assertNotIn("TEST FIXTURE ONLY", result.stdout)
@@ -274,7 +341,13 @@ class TestArtQueue(unittest.TestCase):
         self.write_queue()
         result = self.run_tool("--check")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("are up to date", result.stdout)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                "issue-02 missing 40 ready 40 drawn 0 waiting 0",
+                "issue-03 missing 40 ready 36 drawn 0 waiting 4",
+            ],
+        )
         json_path = self.repo / JSON_REL
         original_json = json_path.read_text(encoding="utf-8")
         data = json.loads(original_json)
@@ -415,6 +488,144 @@ class TestArtQueue(unittest.TestCase):
         self.assertIn("issue-02 page 1 panel p01", message)
         self.assertIn("does not match the panel box", message)
         self.assertIn("999", message)
+
+    def test_drawn_image_rules_refuse_wrong_size_and_no_queue_record(self):
+        wrong = self.add_image("issue-02", 1, width=100, height=100)
+        result = self.run_tool()
+        self.assert_plain_refusal(
+            result,
+            "issue-02 page 1 panel p01",
+            "drawn image",
+            "does not match the declared box size",
+            "1048 x 786",
+        )
+        wrong.unlink()
+        extra = self.add_image("issue-02", 41)
+        result = self.run_tool()
+        self.assert_plain_refusal(
+            result,
+            "issue-02 page 11 panel p41",
+            "has no queue record",
+            "issue-02_p41_inks.png",
+        )
+        self.assertTrue(extra.exists())
+
+    def test_two_differing_images_symlink_and_unreadable_refuse_named_panel(self):
+        inks = self.add_image("issue-02", 2, "inks", value=0)
+        colors = self.add_image("issue-02", 2, "colors", value=255)
+        result = self.run_tool()
+        self.assert_plain_refusal(
+            result,
+            "issue-02 page 1 panel p02",
+            "same panel has two image files that differ",
+            "issue-02_p02_colors.png",
+            "issue-02_p02_inks.png",
+        )
+        inks.unlink()
+        colors.unlink()
+        outside = self.base / "outside.png"
+        outside.write_bytes(make_png(1048, 786))
+        panels = self.repo / "panels" / "issue-02"
+        link = panels / "issue-02_p03_inks.png"
+        link.symlink_to(outside)
+        result = self.run_tool()
+        self.assert_plain_refusal(
+            result,
+            "issue-02 page 1 panel p03",
+            "issue-02_p03_inks.png",
+            "symlink",
+        )
+        link.unlink()
+        unreadable = self.add_image("issue-02", 4)
+        unreadable.chmod(0)
+        self.addCleanup(
+            lambda: unreadable.chmod(0o644) if unreadable.exists() else None
+        )
+        result = self.run_tool()
+        self.assert_plain_refusal(
+            result,
+            "issue-02 page 1 panel p04",
+            "issue-02_p04_inks.png",
+            "cannot read",
+        )
+
+    def test_drawn_progress_is_live_and_drawn_panel_needs_review_fields(self):
+        image = self.add_image("issue-02", 1)
+        result = self.write_queue()
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                "OK: issue-02 missing 39 ready 39 drawn 1 waiting 0; "
+                "issue-03 missing 40 ready 36 drawn 0 waiting 4"
+            ],
+        )
+        data = json.loads((self.repo / JSON_REL).read_text(encoding="utf-8"))
+        self.assertEqual(
+            data["issues"][0],
+            {
+                "issue": "issue-02",
+                "missing": 39,
+                "ready": 39,
+                "drawn": 1,
+                "waiting": 0,
+            },
+        )
+        self.assertEqual(len(data["drawn"]), 1)
+        record = data["drawn"][0]
+        self.assertEqual((record["page"], record["panel"]), (1, "p01"))
+        self.assertEqual(record["status"], "drawn")
+        self.assertIs(record["drawn"], True)
+        self.assertEqual(record["drawn_width"], 1048)
+        self.assertEqual(record["drawn_height"], 786)
+        self.assertEqual(record["actual_width"], 1048)
+        self.assertEqual(record["actual_height"], 786)
+        self.assertEqual(
+            record["drawn_file"], "panels/issue-02/issue-02_p01_inks.png"
+        )
+        self.assertFalse(
+            any(
+                r["issue"] == "issue-02" and r["panel"] == "p01"
+                for r in data["ready"]
+            )
+        )
+        self.assertIs(data["ready"][0]["drawn"], False)
+        md = (self.repo / MD_REL).read_text(encoding="utf-8")
+        self.assertIn("- issue-02 missing 39 ready 39 drawn 1 waiting 0", md)
+        self.assertIn("- Drawn: yes", md)
+        self.assertIn("- Drawn size: 1048 x 786 pixels", md)
+        result = self.run_tool("--check")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            [
+                "issue-02 missing 39 ready 39 drawn 1 waiting 0",
+                "issue-03 missing 40 ready 36 drawn 0 waiting 4",
+            ],
+        )
+        review_path = self.repo / "docs" / "art-review" / "issue-02.json"
+        original = review_path.read_text(encoding="utf-8")
+        for field in ("shot", "angle", "lens"):
+            review = json.loads(original)
+            for entry in review["records"]:
+                if entry["panel"] == "p01":
+                    entry[field] = ""
+            review_path.write_text(json.dumps(review), encoding="utf-8")
+            with self.subTest(field=field):
+                result = self.run_tool()
+                self.assert_plain_refusal(
+                    result,
+                    "issue-02 page 1 panel p01",
+                    "drawn panel review record is missing its shot, angle or lens",
+                    field,
+                )
+        review_path.write_text(original, encoding="utf-8")
+        image.unlink()
+        result = self.run_tool("--check")
+        self.assert_plain_refusal(
+            result,
+            "issue-02 page 1 panel p01",
+            "draw-queue.json is out of date",
+        )
 
     def test_socket_guard_blocks_network_and_tool_still_runs(self):
         result = subprocess.run(

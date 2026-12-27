@@ -151,6 +151,7 @@ and [docs/art-review/draw-queue.md](docs/art-review/draw-queue.md), with one
 record per missing panel and four decisions marked waiting for Jermont. It runs
 inside the `panel art` gate entry through `--check`, so the gate stays at 15
 checks. See [docs/audits/art-queue.md](docs/audits/art-queue.md).
+Each record also reports the drawn state and actual image size, and the report gives missing, ready, drawn and waiting counts per issue from the files on disk.
 
 ## LFS check for art
 
