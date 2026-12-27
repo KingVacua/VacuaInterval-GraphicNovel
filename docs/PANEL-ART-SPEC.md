@@ -90,6 +90,8 @@ out of date with the art folder. It runs in the `Panel art checks` step of
 
 ## What the check says
 
+A missing panel image is reported as not a pass, not a failure, when the script is a draft or the panel's art review record is still result `unset`. A missing image for a reviewed panel is an error.
+
 `scripts/art_check.py` checks the name, format, size and minimum size of each
 stage image, refuses duplicate stage images and symlinked inputs, and validates
 the script panel fields. It runs in the `Panel art checks` step of

@@ -147,6 +147,20 @@ class TestCinematicCheck(unittest.TestCase):
             result.stdout, "ok (0 panels, 0 records, 0 problems)\n"
         )
 
+    def test_drawn_panel_needs_pass_while_undrawn_panel_stays_draft(self):
+        record = review_record()
+        record["result"] = "unset"
+        root = self.make_repo(record)
+        image = root / "panels" / "issue-01" / "issue-01_p01_inks.png"
+        data = image.read_bytes()
+        image.unlink()
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        image.write_bytes(data)
+        result = self.run_check(root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("Error: p01: result is 'unset', not pass", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

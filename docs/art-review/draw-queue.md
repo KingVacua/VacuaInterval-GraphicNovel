@@ -13,181 +13,15 @@ out of date.
 
 | Issue | Missing panels | Ready panels | Drawn panels | Waiting on Jermont |
 | --- | --- | --- | --- | --- |
-| issue-02 | 40 | 40 | 0 | 0 |
+| issue-02 | 37 | 37 | 3 | 0 |
 | issue-03 | 40 | 36 | 0 | 4 |
 
 ## Progress
 
-- issue-02 missing 40 ready 40 drawn 0 waiting 0
+- issue-02 missing 37 ready 37 drawn 3 waiting 0
 - issue-03 missing 40 ready 36 drawn 0 waiting 4
 
 ## Ready panels
-
-### issue-02 page 1 panel p01
-
-- Status: ready
-- Issue: issue-02
-- Page: 1
-- Panel id: p01
-- Panel number: 1
-- Image file: issue-02_p01_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: high
-- Lens: 35mm
-- Essentials:
-  High wide on the tile room threshold, Vacua small on the cot; cold bulb, damp green,
-  wrists red. Vacua sits on the cot, forearms on his knees, wrists still red.
-- Essences:
-  - emotion: quiet
-  - body_signal:
-    hold the pose as scripted: Script: Vacua sits on cot, forearms on knees, wrists still
-    red.
-  - sensory: photo-real cold white tile, green paint, photo-real damp. warm skin against gray.
-- Vibes:
-  - light: one practical source, deepest shadow carries the threat
-  - weather: wet and cold, rain or river mist
-  - texture: rain-wet cloth, rough stone, worn skin
-  - sound: rain hiss, low hum, quiet breath
-  - palette: cold blue-grey, wet green, warm amber
-- Depths:
-  - foreground: against close to the lens, slightly off centre
-  - middle ground: below at mid distance against the light
-  - background: bulb in the darkest zone beyond
-- Continuity carry:
-  Carry from p01: High wide on the tile room threshold, Vacua small on the cot; cold bulb,
-  damp green, wrists red.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 1 panel p02
-
-- Status: ready
-- Issue: issue-02
-- Page: 1
-- Panel id: p02
-- Panel number: 2
-- Image file: issue-02_p02_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: high
-- Lens: 85mm
-- Essentials:
-  Close on counting hands under the cot; one fingertip on the grout line, tile rows as a
-  prison ledger. His finger moves along a grout line.
-- Essences:
-  - emotion: quiet
-  - body_signal:
-    hold the pose as scripted: Script: finger moves along grout line; body outside close
-    frame is not stated.
-  - sensory: photo-real small detail, worn skin, old chipped glaze.
-- Vibes:
-  - light: one practical source, deepest shadow carries the threat
-  - weather: cold night air
-  - texture: damp tile, gray wool, worn cloth
-  - sound: rain hiss, low hum, quiet breath
-  - palette: cold blue-grey, wet green, warm amber
-- Depths:
-  - foreground: close close to the lens, slightly off centre
-  - middle ground: cot at mid distance against the light
-  - background: count in the darkest zone beyond
-- Continuity carry:
-  Carry from p02: Close on counting hands under the cot; one fingertip on the grout line,
-  tile rows as a prison ledger.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 1 panel p03
-
-- Status: ready
-- Issue: issue-02
-- Page: 1
-- Panel id: p03
-- Panel number: 3
-- Image file: issue-02_p03_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: point of view
-- Angle: low
-- Lens: 50mm
-- Essentials:
-  Low point of view from the cot, ceiling pipe and hatch above; shadow covers half the
-  frame. The bulb dips. Somewhere a door closes.
-- Essences:
-  - emotion: quiet
-  - body_signal: no body in frame; hold the room still
-  - sensory: photo-real low angle, shadow over half the frame.
-- Vibes:
-  - light: one practical source, deepest shadow carries the threat
-  - weather: cold night air
-  - texture: damp tile, gray wool, worn cloth
-  - sound: thud, rain hiss, quiet breath
-  - palette: cold blue-grey, wet green, warm amber
-- Depths:
-  - foreground: cot close to the lens, slightly off centre
-  - middle ground: covers at mid distance against the light
-  - background: dips in the darkest zone beyond
-- Continuity carry:
-  Carry from p03: Low point of view from the cot, ceiling pipe and hatch above; shadow
-  covers half the frame.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
 
 ### issue-02 page 1 panel p04
 
@@ -4291,7 +4125,177 @@ out of date.
 
 ## Drawn panels
 
-No drawn panels.
+### issue-02 page 1 panel p01
+
+- Status: ready
+- Issue: issue-02
+- Page: 1
+- Panel id: p01
+- Panel number: 1
+- Image file: issue-02_p01_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p01_inks.png
+- Shot: wide
+- Angle: high
+- Lens: 35mm
+- Essentials:
+  High wide on the tile room threshold, Vacua small on the cot; cold bulb, damp green,
+  wrists red. Vacua sits on the cot, forearms on his knees, wrists still red.
+- Essences:
+  - emotion: quiet
+  - body_signal:
+    hold the pose as scripted: Script: Vacua sits on cot, forearms on knees, wrists still
+    red.
+  - sensory: photo-real cold white tile, green paint, photo-real damp. warm skin against gray.
+- Vibes:
+  - light: one practical source, deepest shadow carries the threat
+  - weather: wet and cold, rain or river mist
+  - texture: rain-wet cloth, rough stone, worn skin
+  - sound: rain hiss, low hum, quiet breath
+  - palette: cold blue-grey, wet green, warm amber
+- Depths:
+  - foreground: against close to the lens, slightly off centre
+  - middle ground: below at mid distance against the light
+  - background: bulb in the darkest zone beyond
+- Continuity carry:
+  Carry from p01: High wide on the tile room threshold, Vacua small on the cot; cold bulb,
+  damp green, wrists red.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 1 panel p02
+
+- Status: ready
+- Issue: issue-02
+- Page: 1
+- Panel id: p02
+- Panel number: 2
+- Image file: issue-02_p02_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p02_inks.png
+- Shot: close
+- Angle: high
+- Lens: 85mm
+- Essentials:
+  Close on counting hands under the cot; one fingertip on the grout line, tile rows as a
+  prison ledger. His finger moves along a grout line.
+- Essences:
+  - emotion: quiet
+  - body_signal:
+    hold the pose as scripted: Script: finger moves along grout line; body outside close
+    frame is not stated.
+  - sensory: photo-real small detail, worn skin, old chipped glaze.
+- Vibes:
+  - light: one practical source, deepest shadow carries the threat
+  - weather: cold night air
+  - texture: damp tile, gray wool, worn cloth
+  - sound: rain hiss, low hum, quiet breath
+  - palette: cold blue-grey, wet green, warm amber
+- Depths:
+  - foreground: close close to the lens, slightly off centre
+  - middle ground: cot at mid distance against the light
+  - background: count in the darkest zone beyond
+- Continuity carry:
+  Carry from p02: Close on counting hands under the cot; one fingertip on the grout line,
+  tile rows as a prison ledger.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 1 panel p03
+
+- Status: ready
+- Issue: issue-02
+- Page: 1
+- Panel id: p03
+- Panel number: 3
+- Image file: issue-02_p03_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p03_inks.png
+- Shot: point of view
+- Angle: low
+- Lens: 50mm
+- Essentials:
+  Low point of view from the cot, ceiling pipe and hatch above; shadow covers half the
+  frame. The bulb dips. Somewhere a door closes.
+- Essences:
+  - emotion: quiet
+  - body_signal: no body in frame; hold the room still
+  - sensory: photo-real low angle, shadow over half the frame.
+- Vibes:
+  - light: one practical source, deepest shadow carries the threat
+  - weather: cold night air
+  - texture: damp tile, gray wool, worn cloth
+  - sound: thud, rain hiss, quiet breath
+  - palette: cold blue-grey, wet green, warm amber
+- Depths:
+  - foreground: cot close to the lens, slightly off centre
+  - middle ground: covers at mid distance against the light
+  - background: dips in the darkest zone beyond
+- Continuity carry:
+  Carry from p03: Low point of view from the cot, ceiling pipe and hatch above; shadow
+  covers half the frame.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
 
 
 ## Waiting on Jermont decision

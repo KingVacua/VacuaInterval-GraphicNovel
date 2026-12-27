@@ -203,3 +203,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-154): generate the panel art list from the scripts and the art keep a `--check` mode that rebuilds the list in memory and add a direct test for each status and for stale-list failure,
 
 Status: closed.
+
+## 2026-12-27 - partial art failed the art and review checks (K-155) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-27
+
+Symptom: the first drawn panels of issue-02 failed the panel art and review checks.
+
+Cause (K-155): `scripts/art_check.py`, `scripts/body_check.py` and `scripts/cinematic_check.py` treated an issue as complete as soon as any image existed. The first three drawn panels made the gate demand all 40 issue-02 images and a pass result for every panel.
+
+Evidence: `python scripts/art_check.py` reported 37 missing images as problems, and `body_check.py` and `cinematic_check.py` failed every unreviewed panel once art started.
+
+Fixed by: The checks now follow each drawn panel. Each drawn panel must pass its art and body review with a reviewer and date. An undrawn panel stays draft, with an unset review result allowed. `tests/test_art_check.py`, `tests/test_body_check.py` and `tests/test_cinematic_check.py` cover the partial issue case and the drawn panel that still fails when unset.
+
+Did not work: No separate failed attempt was recorded; the new checks and tests in Prevention closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-155): gate review results on the panel image on disk, not on whether the issue has any art; keep a missing image as an error for a reviewed panel and add tests for a partly drawn issue and an unreviewed drawn panel.
+
+Status: closed.

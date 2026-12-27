@@ -160,7 +160,13 @@ def check_issue(root, issue, rules, errors):
             specs[entry["index"]] = entry
     except ValueError as exc:
         errors.append(f"Error: {script_rel.as_posix()}: {exc}")
-    art_started = bool(art_check.art_files(root / "panels" / issue))
+    drawn = set()
+    for path in art_check.art_files(root / "panels" / issue):
+        prefix = f"{issue}_p"
+        if path.name.startswith(prefix):
+            number = path.name[len(prefix):].split("_", 1)[0]
+            if number.isdigit():
+                drawn.add(f"p{int(number):02d}")
     declared_shots = []
     for index, panel in enumerate(panels, start=1):
         panel_id = panel["id"]
@@ -197,8 +203,11 @@ def check_issue(root, issue, rules, errors):
                 f"Error: {panel_id}: Shot / framing prose does not name "
                 f"declared shot {shot!r}"
             )
+        panel_drawn = panel_id in drawn
         result = record.get("result")
-        if result != "pass" and not (not art_started and result == "unset"):
+        if result != "pass" and not (
+            not panel_drawn and result == "unset"
+        ):
             errors.append(
                 f"Error: {panel_id}: result is {result!r}, "
                 "not pass"
@@ -209,7 +218,7 @@ def check_issue(root, issue, rules, errors):
         if not clean(record.get("date")):
             errors.append(f"Error: {panel_id}: no review date")
         spec = specs.get(index)
-        if spec is not None and art_started:
+        if spec is not None and panel_drawn:
             rel = (
                 Path("panels")
                 / issue

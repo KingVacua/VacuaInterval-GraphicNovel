@@ -11,6 +11,7 @@ When a script says "Status: final", every panel also needs a colors image.
 Every matching image must be a valid PNG or JPEG, at least the minimum size,
 and the exact pixel size that scripts/panel_spec.py prints for its panel.
 """
+import json
 import re
 import stat
 import struct
@@ -92,6 +93,32 @@ def script_panels(path):
     except (OSError, UnicodeDecodeError):
         return []
     return script_panels_text(text)
+
+
+def unreviewed_panels(root, issue):
+    """Panel ids whose art review record is still result unset."""
+    rel = Path("docs") / "art-review" / f"{issue}.json"
+    if panel_spec.has_symlink_component(root, rel):
+        return set()
+    text, error = panel_spec.safe_read_text(root, rel)
+    if error:
+        return set()
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return set()
+    records = data.get("records") if isinstance(data, dict) else None
+    if not isinstance(records, list):
+        return set()
+    ids = set()
+    for record in records:
+        if (
+            isinstance(record, dict)
+            and record.get("result") == "unset"
+            and isinstance(record.get("panel"), str)
+        ):
+            ids.add(record["panel"])
+    return ids
 
 
 def collect_art_files(panels_dir, root):
@@ -554,15 +581,17 @@ def main():
                     f"{panel_spec.MIN_HEIGHT_PX} pixels"
                 )
 
+        unreviewed = unreviewed_panels(root, issue)
         for index in sorted(panel_map):
             page, panel = panel_map[index]
+            panel_id = f"p{index:02d}"
             if index not in image_panels:
                 message = (
                     f"panels/{issue}: {issue} page {page} panel {panel}: "
                     f"missing panel image for panel p{index:02d} "
                     f"(expected like {issue}_p{index:02d}_inks.png)"
                 )
-                if draft:
+                if draft or panel_id in unreviewed:
                     missing.append(message)
                 else:
                     errors.append(message)
