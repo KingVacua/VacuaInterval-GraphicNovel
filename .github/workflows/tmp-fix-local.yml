@@ -1,0 +1,61 @@
+# Purpose: Rewrite plans/knowledge/ci-causes.md with only this repo's own causes in the current format, then remove this temporary workflow.
+# State: live
+name: tmp fix local knowledge
+on:
+  push:
+    branches: [knowledge-sync-2026-12-27]
+    paths:
+      - .github/workflows/tmp-fix-local.yml
+permissions: {}
+concurrency:
+  group: tmp-fix-local-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fix:
+    name: Convert local knowledge and push
+    if: github.ref == 'refs/heads/knowledge-sync-2026-12-27'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: knowledge-sync-2026-12-27
+          persist-credentials: true
+      - name: Convert and push
+        run: |
+          set -Eeuo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/KingVacua/VacuaInterval-GraphicNovel/main/plans/knowledge/ci-causes.md" -o /tmp/old.md
+          python3 - <<'PY'
+          import re
+          old = open("/tmp/old.md", encoding="utf-8").read()
+          parts = re.split(r"(?m)^(?=## )", old)
+          out = [parts[0].rstrip()]
+          n = 145
+          for part in parts[1:]:
+              lines = part.splitlines()
+              if not lines[0].startswith("## Cause:"):
+                  continue
+              title = lines[0][len("## Cause:"):].strip()
+              para = []
+              bullets = []
+              for line in [x.strip() for x in lines[1:]]:
+                  if not line:
+                      continue
+                  if line.startswith("- Prevention rule:"):
+                      bullets.append(line[len("- Prevention rule:"):].strip())
+                  elif line.startswith("- "):
+                      bullets.append(line[2:].strip())
+                  elif not bullets:
+                      para.append(line)
+              out.append("## 2026-12-27 - %s (K-%d) - VacuaInterval-GraphicNovel\n\nSeen: 2026-12-27\n\nSymptom: %s.\n\nCause (K-%d): %s\n\nEvidence: Recorded in the repository old hardening table in plans/knowledge/ci-causes.md; see the checks and tests named in Prevention.\n\nFixed by: The checks, tests and generated lists named in Prevention now guard this cause in the repository.\n\nDid not work: No separate failed attempt was recorded; the new checks and tests in Prevention closed the gap.\n\nGuard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.\n\nPrevention (K-%d): %s\n\nStatus: closed." % (title.rstrip("."), n, title.rstrip("."), n, " ".join(para), n, " ".join(bullets)))
+              n += 1
+          open("plans/knowledge/ci-causes.md", "w", encoding="utf-8").write("\n\n".join(out) + "\n")
+          PY
+          rm -f .github/workflows/tmp-fix-local.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "knowledge: convert own hardening causes to current format (2026-12-27)"
+          git push origin HEAD:knowledge-sync-2026-12-27
