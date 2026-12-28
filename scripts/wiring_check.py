@@ -41,6 +41,7 @@ NON_CHECK_SCRIPTS = {
     "art_sizes.py",
     "art_review.py",
     "art_queue.py",
+    "art_drift.py",
     "book_rehearsal.py",
     "book_rehearsal_cases.py",
     "ready_digest.py",

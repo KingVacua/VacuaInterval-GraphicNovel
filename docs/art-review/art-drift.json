@@ -1,0 +1,934 @@
+{
+  "generated_by": "scripts/art_drift.py",
+  "sources": {
+    "scenes": "scenes/issue-NN.json",
+    "poses": "poses/issue-NN.json",
+    "reviews": "docs/art-review/issue-NN.json",
+    "panels": "panels/issue-NN/"
+  },
+  "issues": [
+    {
+      "issue": "issue-01",
+      "drawn": 48,
+      "drift": 48,
+      "unchecked": 0,
+      "clean": 0,
+      "panels": [
+        {
+          "panel": "p01",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p01_inks.png"
+        },
+        {
+          "panel": "p02",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p02_inks.png"
+        },
+        {
+          "panel": "p03",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p03_inks.png"
+        },
+        {
+          "panel": "p04",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p04_inks.png"
+        },
+        {
+          "panel": "p05",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p05_inks.png"
+        },
+        {
+          "panel": "p06",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p06_inks.png"
+        },
+        {
+          "panel": "p07",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p07_inks.png"
+        },
+        {
+          "panel": "p08",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p08_inks.png"
+        },
+        {
+          "panel": "p09",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p09_inks.png"
+        },
+        {
+          "panel": "p10",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p10_inks.png"
+        },
+        {
+          "panel": "p11",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p11_inks.png"
+        },
+        {
+          "panel": "p12",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p12_inks.png"
+        },
+        {
+          "panel": "p13",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p13_inks.png"
+        },
+        {
+          "panel": "p14",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-25",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-25",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p14_inks.png"
+        },
+        {
+          "panel": "p15",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-25",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-25",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p15_inks.png"
+        },
+        {
+          "panel": "p16",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-25",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-25",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p16_inks.png"
+        },
+        {
+          "panel": "p17",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p17_inks.png"
+        },
+        {
+          "panel": "p18",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p18_inks.png"
+        },
+        {
+          "panel": "p19",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p19_inks.png"
+        },
+        {
+          "panel": "p20",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p20_inks.png"
+        },
+        {
+          "panel": "p21",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p21_inks.png"
+        },
+        {
+          "panel": "p22",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p22_inks.png"
+        },
+        {
+          "panel": "p23",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p23_inks.png"
+        },
+        {
+          "panel": "p24",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p24_inks.png"
+        },
+        {
+          "panel": "p25",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p25_inks.png"
+        },
+        {
+          "panel": "p26",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p26_inks.png"
+        },
+        {
+          "panel": "p27",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p27_inks.png"
+        },
+        {
+          "panel": "p28",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p28_inks.png"
+        },
+        {
+          "panel": "p29",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p29_inks.png"
+        },
+        {
+          "panel": "p30",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p30_inks.png"
+        },
+        {
+          "panel": "p31",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p31_inks.png"
+        },
+        {
+          "panel": "p32",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p32_inks.png"
+        },
+        {
+          "panel": "p33",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p33_inks.png"
+        },
+        {
+          "panel": "p34",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p34_inks.png"
+        },
+        {
+          "panel": "p35",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p35_inks.png"
+        },
+        {
+          "panel": "p36",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p36_inks.png"
+        },
+        {
+          "panel": "p37",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p37_inks.png"
+        },
+        {
+          "panel": "p38",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p38_inks.png"
+        },
+        {
+          "panel": "p39",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-25",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-25",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p39_inks.png"
+        },
+        {
+          "panel": "p40",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p40_inks.png"
+        },
+        {
+          "panel": "p41",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p41_inks.png"
+        },
+        {
+          "panel": "p42",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p42_inks.png"
+        },
+        {
+          "panel": "p43",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p43_inks.png"
+        },
+        {
+          "panel": "p44",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p44_inks.png"
+        },
+        {
+          "panel": "p45",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p45_inks.png"
+        },
+        {
+          "panel": "p46",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p46_inks.png"
+        },
+        {
+          "panel": "p47",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p47_inks.png"
+        },
+        {
+          "panel": "p48",
+          "status": "drift",
+          "reason": "drift",
+          "review_date": "2026-12-24",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [
+            {
+              "field": "review date",
+              "scene": "scene brief changed 2026-12-28",
+              "recorded": "review dated 2026-12-24",
+              "source": "review.date"
+            }
+          ],
+          "issue": "issue-01",
+          "image_file": "panels/issue-01/issue-01_p48_inks.png"
+        }
+      ]
+    },
+    {
+      "issue": "issue-02",
+      "drawn": 8,
+      "drift": 0,
+      "unchecked": 0,
+      "clean": 8,
+      "panels": [
+        {
+          "panel": "p01",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p01_inks.png"
+        },
+        {
+          "panel": "p02",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p02_inks.png"
+        },
+        {
+          "panel": "p03",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p03_inks.png"
+        },
+        {
+          "panel": "p04",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p04_inks.png"
+        },
+        {
+          "panel": "p05",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p05_inks.png"
+        },
+        {
+          "panel": "p06",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p06_inks.png"
+        },
+        {
+          "panel": "p07",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p07_inks.png"
+        },
+        {
+          "panel": "p08",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-27",
+          "scene_brief_changed": "2026-12-25",
+          "differences": [],
+          "issue": "issue-02",
+          "image_file": "panels/issue-02/issue-02_p08_inks.png"
+        }
+      ]
+    },
+    {
+      "issue": "issue-03",
+      "drawn": 0,
+      "drift": 0,
+      "unchecked": 0,
+      "clean": 0,
+      "panels": []
+    }
+  ],
+  "summary": "OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 8 drift 0 unchecked 0; issue-03 drawn 0 drift 0 unchecked 0"
+}

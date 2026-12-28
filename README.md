@@ -153,6 +153,13 @@ inside the `panel art` gate entry through `--check`, so the gate stays at 15
 checks. See [docs/audits/art-queue.md](docs/audits/art-queue.md).
 Each record also reports the drawn state and actual image size, and the report gives missing, ready, drawn and waiting counts per issue from the files on disk.
 
+Run `python scripts/art_drift.py` to write [docs/art-review/art-drift.json](docs/art-review/art-drift.json)
+and [docs/art-review/art-drift.md](docs/art-review/art-drift.md). It compares
+every drawn panel with its scene brief, pose record and review record, and
+flags drift or unchecked panels. `--check` fails only when the committed
+report is out of date and runs in the `panel art` gate entry, so the gate stays
+at 15 checks. See [docs/audits/art-drift.md](docs/audits/art-drift.md).
+
 ## LFS check for art
 
 Run `python scripts/lfs_check.py` to catch a Git LFS page or panel file that
