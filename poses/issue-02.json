@@ -57,7 +57,7 @@
       "date": "2026-12-27",
       "fact_reasons": {
         "figures[0].posture": "Script 02 p01: \"Vacua sits on the cot\"; p02 counts tiles under the cot, so he reaches from the seat.",
-        "figures[0].support": "Script 02 p01: \"sits on the cot\"; Body-pose-rules §3.6: seated figure thighs on seat, feet on floor.",
+        "figures[0].support": "Script 02 p01: \"sits on the cot\"; Body-pose-rules \u00a73.6: seated figure thighs on seat, feet on floor.",
         "figures[0].hands.left": "Art choice: script 02 p02 gives the right fingertip on the grout line; the left hand rests on his knee as plain balance."
       }
     },
@@ -188,13 +188,13 @@
         }
       ],
       "action": "smile with jar",
-      "result": "unset",
-      "note": "Script: Marrow close, soft and kind, jar in ringed hand, nurse smile.",
-      "reviewer": "unset",
-      "date": "unset",
+      "result": "pass",
+      "note": "Review: Marrow reads heavy, soft and kind; ringed right hand holds the jar clear of the face; both feet on the Ruby Room tile; gaze at Vacua.",
+      "reviewer": "Buffy",
+      "date": "2026-12-27",
       "fact_reasons": {
         "figures[0].posture": "Art choice: script 02 p07 is a close on Marrow's face and jar; leaning beside the seated Vacua is the plain posture.",
-        "figures[0].support": "Art choice: script 02 p07 places Marrow beside the chair; both feet on the Ruby Room tile follow Body-pose-rules §3.1.",
+        "figures[0].support": "Art choice: script 02 p07 places Marrow beside the chair; both feet on the Ruby Room tile follow Body-pose-rules \u00a73.1.",
         "figures[0].hands.left": "Art choice: script 02 p07 gives the jar to Marrow's ringed right hand; the left rests at his side."
       }
     },
@@ -217,10 +217,10 @@
         }
       ],
       "action": "head drops back",
-      "result": "unset",
-      "note": "Script: gold thread rises from forearm to jar; head drops back, eyes open.",
-      "reviewer": "unset",
-      "date": "unset",
+      "result": "pass",
+      "note": "Review: forearm and hand true; the gold thread leaves the forearm and enters the glass; ruby edge in shadow; no face in frame.",
+      "reviewer": "Buffy",
+      "date": "2026-12-27",
       "fact_reasons": {
         "figures[0].hands.right": "Art choice: script 02 p08 has his head drop back while the frame holds the left forearm; right hand loose on the chair arm is the plain resting pose.",
         "figures[0].hands.left": "Script 02 p02: \"iron frame lowering over his left forearm\"; p08: \"A thin gold thread rises from the forearm\"."
@@ -266,7 +266,7 @@
       "date": "unset",
       "fact_reasons": {
         "figures[1].posture": "Art choice: script 02 p09 names the dormitory, bunks, and women in gray; standing by a bunk is the plain background pose.",
-        "figures[1].support": "Art choice: script 02 p09 places the women in gray in the dormitory; feet on the floor follow Body-pose-rules §3.1.",
+        "figures[1].support": "Art choice: script 02 p09 places the women in gray in the dormitory; feet on the floor follow Body-pose-rules \u00a73.1.",
         "figures[1].hands.right": "Art choice: script 02 p09 only fixes the dormitory and women in gray; folding a gray garment is the plain background action.",
         "figures[1].hands.left": "Art choice: script 02 p09 only fixes the dormitory and women in gray; folding a gray garment is the plain background action.",
         "figures[1].contact[0]": "Art choice: script 02 p09 names the women in gray but no contact; hands on the garment match the plain background action.",
@@ -351,11 +351,11 @@
       "date": "unset",
       "fact_reasons": {
         "figures[0].posture": "Script 02 p10: \"Vharia Senn by the door with a clipboard\"; p11 close hands test the grip.",
-        "figures[0].support": "Script 02 p10 places Vharia by the door; Body-pose-rules §3.1 puts a standing figure's weight above her feet.",
+        "figures[0].support": "Script 02 p10 places Vharia by the door; Body-pose-rules \u00a73.1 puts a standing figure's weight above her feet.",
         "figures[0].hands.left": "Script 02 p10: Vharia holds a clipboard; p11 right scarred hand tests the page, so left keeps the clipboard.",
         "figures[0].gaze": "Script 02 p11: \"Vharia gives the paper a small tug, testing the grip\".",
         "figures[1].posture": "Script 02 p10: \"Helena stands and takes the paper she is handed\".",
-        "figures[1].support": "Script 02 p10: \"Helena stands\"; Body-pose-rules §3.1 puts standing weight above her feet."
+        "figures[1].support": "Script 02 p10: \"Helena stands\"; Body-pose-rules \u00a73.1 puts standing weight above her feet."
       }
     },
     {
@@ -730,7 +730,7 @@
       "date": "unset",
       "fact_reasons": {
         "figures[0].posture": "Art choice: script 02 p20 has Helena half turned back and sliding her jacket off without a sound; standing is the plain pose.",
-        "figures[0].support": "Art choice: script 02 p20 places Helena among the ferns; feet on the ravine ground follow Body-pose-rules §3.1."
+        "figures[0].support": "Art choice: script 02 p20 places Helena among the ferns; feet on the ravine ground follow Body-pose-rules \u00a73.1."
       }
     },
     {
@@ -868,11 +868,11 @@
       "date": "unset",
       "fact_reasons": {
         "figures[0].posture": "Art choice: script 02 p24 is a close on the tabletop with bowl, towel, and Rhoric's paw; standing on the tabletop is the plain pose that puts the paw on the towel.",
-        "figures[0].support": "Art choice: script 02 p24 is a close on the tabletop with Rhoric's paw on the towel; Body-pose-rules §4 puts all four paws on the ground when a cub stands.",
+        "figures[0].support": "Art choice: script 02 p24 is a close on the tabletop with Rhoric's paw on the towel; Body-pose-rules \u00a74 puts all four paws on the ground when a cub stands.",
         "figures[0].hands.left": "Art choice: script 02 p24 fixes the right paw on the towel; the other forepaw plants on the tabletop for balance.",
         "figures[0].gaze": "Script 02 p24: \"a bowl of milk, a towel, Rhoric's paw on it\"; the bowl is the plain focus.",
         "figures[1].posture": "Art choice: script 02 p24 shows only Denise's hand setting the bowl down; standing beside the table is the plain body pose outside the close frame.",
-        "figures[1].support": "Art choice: script 02 p24 is a close on Denise's hand at the table; standing on the kitchen floor follows Body-pose-rules §3.1.",
+        "figures[1].support": "Art choice: script 02 p24 is a close on Denise's hand at the table; standing on the kitchen floor follows Body-pose-rules \u00a73.1.",
         "figures[1].gaze": "Art choice: script 02 p23 has Denise look at the tiger then her daughter, and p24 sets the bowl down; eyes on Rhoric and the bowl are the plain line."
       }
     },
@@ -1033,7 +1033,7 @@
       "date": "unset",
       "fact_reasons": {
         "figures[0].posture": "Art choice: script 02 p32 places the ledger on a wooden stand beside the glass; standing at the stand is the plain pose.",
-        "figures[0].support": "Art choice: script 02 p32 places the ledger on a wooden stand beside the glass; standing on the corridor floor follows Body-pose-rules §3.1.",
+        "figures[0].support": "Art choice: script 02 p32 places the ledger on a wooden stand beside the glass; standing on the corridor floor follows Body-pose-rules \u00a73.1.",
         "figures[0].hands.left": "Art choice: script 02 p32 gives the right fingertip to the ledger page on the wooden stand; left braces on the stand."
       }
     },
@@ -1089,7 +1089,7 @@
       "date": "unset",
       "fact_reasons": {
         "figures[0].posture": "Art choice: script 02 p34 is a close on Helena's face with eyes on the iron door behind the glass; standing at the viewing box is the plain body pose outside the close frame.",
-        "figures[0].support": "Art choice: script 02 p34 places her eyes on the iron door behind the glass; standing at the viewing box follows Body-pose-rules §3.1."
+        "figures[0].support": "Art choice: script 02 p34 places her eyes on the iron door behind the glass; standing at the viewing box follows Body-pose-rules \u00a73.1."
       }
     },
     {
