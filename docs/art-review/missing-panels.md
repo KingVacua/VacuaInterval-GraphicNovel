@@ -61,9 +61,9 @@ out of date.
 | issue-02 | 1 | p01 | 1048 x 786 | present |
 | issue-02 | 1 | p02 | 1048 x 786 | present |
 | issue-02 | 1 | p03 | 1048 x 786 | present |
-| issue-02 | 1 | p04 | 1048 x 786 | missing |
-| issue-02 | 2 | p05 | 1048 x 786 | missing |
-| issue-02 | 2 | p06 | 1048 x 786 | missing |
+| issue-02 | 1 | p04 | 1048 x 786 | present |
+| issue-02 | 2 | p05 | 1048 x 786 | present |
+| issue-02 | 2 | p06 | 1048 x 786 | present |
 | issue-02 | 2 | p07 | 1048 x 786 | missing |
 | issue-02 | 2 | p08 | 1048 x 786 | missing |
 | issue-02 | 3 | p09 | 1048 x 786 | missing |
@@ -144,6 +144,6 @@ out of date.
 | Issue | Missing panels |
 | --- | --- |
 | issue-01 | 0 |
-| issue-02 | 37 |
+| issue-02 | 34 |
 | issue-03 | 40 |
-| Total | 77 |
+| Total | 74 |
