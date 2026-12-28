@@ -5,29 +5,29 @@
  "briefs": [
   {
    "panel": "p01",
-   "essentials": "High wide on the corridor under Greylock House; six doors, one bulb, Helena small on the stair with a key in her fist. Helena comes down the stair with no lamp this time. A key in her fist.",
+   "essentials": "Wide at high, 35mm lens. Location: Greylock corridor at night. Action: Helena creeps down the last stair into the corridor with a key gripped in her fist, pressing her back to the wall as the bulb swings above her. Feeling: fear, shown in key gripped in white knuckles, back flat to the wall, eyes scanning the doors.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena comes down the stair with no lamp, a key in her fist.",
-    "sensory": "photo-real green tile, one bulb, her shadow alongside her."
+    "emotion": "fear",
+    "body_signal": "key gripped in white knuckles, back flat to the wall, eyes scanning the doors",
+    "sensory": "a long stone corridor, cold candle draughts, doors shut along one wall"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air, night or early morning",
+    "light": "one guttering wall candle, the far end lost in black",
+    "weather": "still night air inside the stone house",
     "palette": [
-     "warm gold",
-     "dark umber",
-     "cold gray"
+     "deep charcoal",
+     "candle amber",
+     "cold slate"
     ],
-    "texture": "worn vinyl, dark wood, warm ceramic",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "dressed stone, dark timber, worn runner",
+    "sound": "candle flutter, distant door, held breath"
    },
    "depths": {
-    "foreground": "alongside close to the lens, slightly off centre",
-    "middle_ground": "bulb at mid distance against the light",
-    "background": "comes in the darkest zone beyond"
+    "foreground": "iron door handle close to the lens, slightly off centre",
+    "middle_ground": "narrow runner at mid distance against the candle",
+    "background": "corridor turn cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p01: High wide on the corridor under Greylock House; six doors, one bulb, Helena small on the stair with a key in her fist.",
+   "continuity_carry": "Carry from p01: Greylock corridor at night; Helena creeps down the last stair into the corridor with a key gripped in her fist, pressing her back to the wall as the bulb swings above her. Feeling: fear.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -37,29 +37,29 @@
   },
   {
    "panel": "p02",
-   "essentials": "Low close on the iron door, brass plate and key; ruby in the plate, her shaking hand allowed to shake. The key goes in. Her hand shakes and she lets it.",
+   "essentials": "Close at low, 85mm lens. Location: Corridor below Greylock House. Action: The key scrapes into the brass plate and Helena's shaking hand turns it; the ruby in the plate catches her knuckle and the lock gives with a heavy click. Feeling: dread, shown in hand trembling on the key, other palm bracing the iron, breath held.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on iron door, brass plate and key; key goes in, her hand shakes and she lets it.",
-    "sensory": "photo-real iron, brass, worn key. ruby in the plate."
+    "emotion": "dread",
+    "body_signal": "hand trembling on the key, other palm bracing the iron, breath held",
+    "sensory": "green tile, six doors, one caged bulb over the glass wall"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one caged bulb, the far end of the corridor black",
+    "weather": "cold still underground air",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "green tile",
+     "cold gray",
+     "lamp amber"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn tile, painted brick, cold glass",
+    "sound": "bulb hum, soft footsteps, a closing door"
    },
    "depths": {
-    "foreground": "door close to the lens, slightly off centre",
-    "middle_ground": "goes at mid distance against the light",
-    "background": "hand in the darkest zone beyond"
+    "foreground": "tile wall close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "six doors at mid distance against the bulb, softened by the haze",
+    "background": "corridor dark cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p02: Low close on the iron door, brass plate and key; ruby in the plate, her shaking hand allowed to shake.",
+   "continuity_carry": "Carry from p02: Corridor below Greylock House; The key scrapes into the brass plate and Helena's shaking hand turns it; the ruby in the plate catches her knuckle and the lock gives with a heavy click. Feeling: dread.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -69,29 +69,29 @@
   },
   {
    "panel": "p03",
-   "essentials": "Eye-level medium as the Ruby Room door swings; gold jars the only light, chair at centre, lantern set on the floor. She steps in and sets the lantern down on the floor.",
+   "essentials": "Medium at low, 50mm lens. Location: Ruby Room below Greylock House. Action: The iron door swings wide and Helena steps into the dark Ruby Room, setting her lantern on the floor so the jars of gold light throw her shadow across the empty chair. Feeling: nerve, shown in lantern lowered to the floor, one knee bent, head up toward the chair.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: door swings, Helena steps into dark Ruby Room; sets lantern on floor.",
-    "sensory": "photo-real gold jars, deep shadow, the chair at the center."
+    "emotion": "nerve",
+    "body_signal": "lantern lowered to the floor, one knee bent, head up toward the chair",
+    "sensory": "a chair under a brass arc, an iron frame, jars of gold light on shelves"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one ruby point and jars of soft gold light, the corners black",
+    "weather": "still cold interior air",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
+     "brass gold",
+     "sick green",
      "ruby red"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, worn leather, glass jars",
+    "sound": "jar hum, leather creak, held breath"
    },
    "depths": {
-    "foreground": "down close to the lens, slightly off centre",
-    "middle_ground": "except at mid distance against the light",
-    "background": "eye in the darkest zone beyond"
+    "foreground": "iron frame close to the lens, slightly off centre",
+    "middle_ground": "chair at mid distance against the gold jars",
+    "background": "shelf wall cold in the darkest zone beyond, in the ruby room below greylock house"
    },
-   "continuity_carry": "Carry from p03: Eye-level medium as the Ruby Room door swings; gold jars the only light, chair at centre, lantern set on the floor.",
+   "continuity_carry": "Carry from p03: Ruby Room below Greylock House; The iron door swings wide and Helena steps into the dark Ruby Room, setting her lantern on the floor so the jars of gold light throw her shadow across the empty chair. Feeling: nerve.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -101,29 +101,29 @@
   },
   {
    "panel": "p04",
-   "essentials": "Close three-quarter on Vacua on the chair, head coming up; face thinner, eyes clear, forearm mark faint. He looks at her. He does not speak.",
+   "essentials": "Close at three-quarter, 85mm lens. Location: Ruby Room below Greylock House. Action: Vacua's head lifts slowly from the chair as the lantern light touches him, and his eyes find Helena and hold; he does not speak. Feeling: hope, shown in head raised, eyes clear on her, wrists loose in the cuffs, mouth shut.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on Vacua on chair; his head comes up, he looks at her, does not speak.",
-    "sensory": "photo-real face thinner, eyes clear. the mark in his forearm faint."
+    "emotion": "hope",
+    "body_signal": "head raised, eyes clear on her, wrists loose in the cuffs, mouth shut",
+    "sensory": "a chair under a brass arc, an iron frame, jars of gold light on shelves"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one ruby point and jars of soft gold light, the corners black",
+    "weather": "still cold interior air",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "brass gold",
+     "sick green",
+     "ruby red"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, worn leather, glass jars",
+    "sound": "jar hum, leather creak, held breath"
    },
    "depths": {
-    "foreground": "face close to the lens, slightly off centre",
-    "middle_ground": "faint at mid distance against the light",
-    "background": "forearm in the darkest zone beyond"
+    "foreground": "iron frame close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "chair at mid distance against the gold jars, softened by the haze",
+    "background": "shelf wall cold in the darkest zone beyond, one tone deeper, in the ruby room below greylock house"
    },
-   "continuity_carry": "Carry from p04: Close three-quarter on Vacua on the chair, head coming up; face thinner, eyes clear, forearm mark faint.",
+   "continuity_carry": "Carry from p04: Ruby Room below Greylock House; Vacua's head lifts slowly from the chair as the lantern light touches him, and his eyes find Helena and hold; he does not speak. Feeling: hope.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -133,29 +133,29 @@
   },
   {
    "panel": "p05",
-   "essentials": "Low medium at the wrist cuff; Helena bent to the buckle, strap pulled free, leather mark on his skin. She pulls the strap free. The leather has left a mark on his skin.",
+   "essentials": "Medium at low, 50mm lens. Location: Ruby Room below Greylock House. Action: Helena drops to her knees at the chair and hauls the strap through the buckle; the leather peels off Vacua's wrist and leaves a raw red band. Feeling: fierceness, shown in bent low over the cuff, jaw set, hands quick and sure on the buckle.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena at wrist cuff pulls strap free, leather mark left on his skin.",
-    "sensory": "photo-real warm lantern light on cold metal. blood returning to his hands."
+    "emotion": "fierceness",
+    "body_signal": "bent low over the cuff, jaw set, hands quick and sure on the buckle",
+    "sensory": "a chair under a brass arc, an iron frame, jars of gold light on shelves"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air, night or early morning",
+    "light": "one ruby point and jars of soft gold light, the corners black",
+    "weather": "still cold interior air",
     "palette": [
-     "warm gold",
-     "dark umber",
-     "cold gray"
+     "brass gold",
+     "sick green",
+     "ruby red"
     ],
-    "texture": "worn vinyl, dark wood, warm ceramic",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, worn leather, glass jars",
+    "sound": "jar hum, leather creak, held breath"
    },
    "depths": {
-    "foreground": "light close to the lens, slightly off centre",
-    "middle_ground": "low at mid distance against the light",
-    "background": "mark in the darkest zone beyond"
+    "foreground": "iron frame close to the lens, slightly off centre",
+    "middle_ground": "chair at mid distance against the gold jars",
+    "background": "shelf wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p05: Low medium at the wrist cuff; Helena bent to the buckle, strap pulled free, leather mark on his skin.",
+   "continuity_carry": "Carry from p05: Ruby Room below Greylock House; Helena drops to her knees at the chair and hauls the strap through the buckle; the leather peels off Vacua's wrist and leaves a raw red band. Feeling: fierceness.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -165,29 +165,29 @@
   },
   {
    "panel": "p06",
-   "essentials": "Eye-level close on two hands at the second cuff; her face held out, his fingers flexing as blood returns. Her eyes are on the buckle. She is afraid of her own hands.",
+   "essentials": "Close at high, 85mm lens. Location: Ruby Room below Greylock House. Action: Helena's fingers shake on the second buckle as she works it loose; Vacua's freed hand curls and spreads, blood returning to the fingers under the lantern. Feeling: fear, shown in trembling fingertips on the buckle, his fingers flexing open, sweat on her brow.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on two hands at second cuff; his fingers flex, her eyes on buckle.",
-    "sensory": "photo-real sweat, worn leather, a small ruby above them."
+    "emotion": "fear",
+    "body_signal": "trembling fingertips on the buckle, his fingers flexing open, sweat on her brow",
+    "sensory": "a chair under a brass arc, an iron frame, jars of gold light on shelves"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one ruby point and jars of soft gold light, the corners black",
+    "weather": "still cold interior air",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
+     "brass gold",
+     "sick green",
      "ruby red"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, worn leather, glass jars",
+    "sound": "jar hum, leather creak, held breath"
    },
    "depths": {
-    "foreground": "hands close to the lens, slightly off centre",
-    "middle_ground": "held at mid distance against the light",
-    "background": "hers in the darkest zone beyond"
+    "foreground": "iron frame close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "chair at mid distance against the gold jars, softened by the haze",
+    "background": "shelf wall cold in the darkest zone beyond, one tone deeper, in the ruby room below greylock house"
    },
-   "continuity_carry": "Carry from p06: Eye-level close on two hands at the second cuff; her face held out, his fingers flexing as blood returns.",
+   "continuity_carry": "Carry from p06: Ruby Room below Greylock House; Helena's fingers shake on the second buckle as she works it loose; Vacua's freed hand curls and spreads, blood returning to the fingers under the lantern. Feeling: fear.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -197,29 +197,29 @@
   },
   {
    "panel": "p07",
-   "essentials": "Eye-level wide in the Ruby Room; two figures small, iron frame stood against the wall, ruby dull as it leaves him. The ruby in the frame goes dull as it leaves him.",
+   "essentials": "Wide at high, 35mm lens. Location: Ruby Room below Greylock House. Action: Helena heaves the iron frame off his forearm with both hands and leans it against the stone wall; the ruby in the frame dulls and dies as it leaves his skin. Feeling: relief, shown in arms braced under the frame, back straight, breath out hard as she sets it down.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena lifts iron frame off his forearm and stands it against wall; ruby dulls.",
-    "sensory": "photo-real iron, shelf of jars, two people small in the room."
+    "emotion": "relief",
+    "body_signal": "arms braced under the frame, back straight, breath out hard as she sets it down",
+    "sensory": "a chair under a brass arc, an iron frame, jars of gold light on shelves"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one ruby point and jars of soft gold light, the corners black",
+    "weather": "still cold interior air",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
+     "brass gold",
+     "sick green",
      "ruby red"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, worn leather, glass jars",
+    "sound": "jar hum, leather creak, held breath"
    },
    "depths": {
-    "foreground": "look close to the lens, slightly off centre",
-    "middle_ground": "looked at mid distance against the light",
-    "background": "made in the darkest zone beyond"
+    "foreground": "iron frame close to the lens, slightly off centre",
+    "middle_ground": "chair at mid distance against the gold jars",
+    "background": "shelf wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p07: Eye-level wide in the Ruby Room; two figures small, iron frame stood against the wall, ruby dull as it leaves him.",
+   "continuity_carry": "Carry from p07: Ruby Room below Greylock House; Helena heaves the iron frame off his forearm with both hands and leans it against the stone wall; the ruby in the frame dulls and dies as it leaves his skin. Feeling: relief.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -229,29 +229,29 @@
   },
   {
    "panel": "p08",
-   "essentials": "Eye-level close with his face and half of hers; lantern between them, first words, her hand out but not touching. He tries to stand. She puts a hand out and does not touch him.",
+   "essentials": "Close at three-quarter, 85mm lens. Location: Ruby Room below Greylock House. Action: Vacua pushes himself up off the chair and staggers half a step toward the lantern; Helena's open hand comes out to steady him without touching his chest. Feeling: tenderness, shown in his hand braced on the chair arm, knees bending, her palm open between them.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on his face, hers half in frame; he tries to stand, she puts a hand out without touching.",
-    "sensory": "photo-real lantern between them."
+    "emotion": "tenderness",
+    "body_signal": "his hand braced on the chair arm, knees bending, her palm open between them",
+    "sensory": "a chair under a brass arc, an iron frame, jars of gold light on shelves"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one ruby point and jars of soft gold light, the corners black",
+    "weather": "still cold interior air",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "brass gold",
+     "sick green",
+     "ruby red"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, worn leather, glass jars",
+    "sound": "jar hum, leather creak, held breath"
    },
    "depths": {
-    "foreground": "script close to the lens, slightly off centre",
-    "middle_ground": "scripted at mid distance against the light",
-    "background": "stand in the darkest zone beyond"
+    "foreground": "iron frame close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "chair at mid distance against the gold jars, softened by the haze",
+    "background": "shelf wall cold in the darkest zone beyond, one tone deeper, in the ruby room below greylock house"
    },
-   "continuity_carry": "Carry from p08: Eye-level close with his face and half of hers; lantern between them, first words, her hand out but not touching.",
+   "continuity_carry": "Carry from p08: Ruby Room below Greylock House; Vacua pushes himself up off the chair and staggers half a step toward the lantern; Helena's open hand comes out to steady him without touching his chest. Feeling: tenderness.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -261,29 +261,29 @@
   },
   {
    "panel": "p09",
-   "essentials": "Overhead wide on the corridor, two small figures moving under one bulb; Vacua one hand on tiles, Helena lantern low behind. He walks with one hand on the tiles. She carries the lantern low behind her.",
+   "essentials": "Wide at overhead, 24mm lens. Location: Corridor below Greylock House. Action: Vacua shuffles along the corridor with one palm flat on the tile wall while Helena walks close behind with the lantern low, and the bulb above them shudders once. Feeling: tension, shown in palm sliding on the wall, shoulders hunched, her head turning at every sound.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: corridor from above; Vacua walks one hand on tiles, Helena carries lantern low behind.",
-    "sensory": "photo-real long corridor, one bulb, an exiting pair."
+    "emotion": "tension",
+    "body_signal": "palm sliding on the wall, shoulders hunched, her head turning at every sound",
+    "sensory": "green tile, six doors, one caged bulb over the glass wall"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one caged bulb, the far end of the corridor black",
+    "weather": "cold still underground air",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "green tile",
+     "cold gray",
+     "lamp amber"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn tile, painted brick, cold glass",
+    "sound": "bulb hum, soft footsteps, a closing door"
    },
    "depths": {
-    "foreground": "real close to the lens, slightly off centre",
-    "middle_ground": "script at mid distance against the light",
-    "background": "scripted in the darkest zone beyond"
+    "foreground": "tile wall close to the lens, slightly off centre",
+    "middle_ground": "six doors at mid distance against the bulb",
+    "background": "corridor dark cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p09: Overhead wide on the corridor, two small figures moving under one bulb; Vacua one hand on tiles, Helena lantern low behind.",
+   "continuity_carry": "Carry from p09: Corridor below Greylock House; Vacua shuffles along the corridor with one palm flat on the tile wall while Helena walks close behind with the lantern low, and the bulb above them shudders once. Feeling: tension.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -293,29 +293,29 @@
   },
   {
    "panel": "p10",
-   "essentials": "Eye-level medium at the corner; Helena's palm up to stop Vacua, gray coat soft at the far end, not looking down. They wait. The coat does not look down the corridor.",
+   "essentials": "Medium at eye level, 50mm lens. Location: Corridor below Greylock House. Action: Helena throws her arm out and stops Vacua dead at the corner as a gray coat crosses the far end; they press flat to the wall and barely breathe until the footsteps fade. Feeling: terror, shown in palm raised flat to stop him, backs to the wall, eyes wide tracking the coat.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena at corner with hand up; gray coat passes at far end, does not look down corridor.",
-    "sensory": "photo-real tile, shadow, one figure out of focus."
+    "emotion": "terror",
+    "body_signal": "palm raised flat to stop him, backs to the wall, eyes wide tracking the coat",
+    "sensory": "green tile, six doors, one caged bulb over the glass wall"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one caged bulb, the far end of the corridor black",
+    "weather": "cold still underground air",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "green tile",
+     "cold gray",
+     "lamp amber"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn tile, painted brick, cold glass",
+    "sound": "bulb hum, soft footsteps, a closing door"
    },
    "depths": {
-    "foreground": "pose close to the lens, slightly off centre",
-    "middle_ground": "quiet at mid distance against the light",
-    "background": "real in the darkest zone beyond"
+    "foreground": "tile wall close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "six doors at mid distance against the bulb, softened by the haze",
+    "background": "corridor dark cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p10: Eye-level medium at the corner; Helena's palm up to stop Vacua, gray coat soft at the far end, not looking down.",
+   "continuity_carry": "Carry from p10: Corridor below Greylock House; Helena throws her arm out and stops Vacua dead at the corner as a gray coat crosses the far end; they press flat to the wall and barely breathe until the footsteps fade. Feeling: terror.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -325,29 +325,29 @@
   },
   {
    "panel": "p11",
-   "essentials": "Eye-level close on Helena's hand on Vacua's arm; first touch, service door beyond with cold yard light. She pulls him through a service door.",
+   "essentials": "Close at three-quarter, 85mm lens. Location: Greylock side yard in rain. Action: Helena clamps her hand on Vacua's arm, drives the service door open with her shoulder and pulls him through into the cold rain as the lock snaps. Feeling: recklessness, shown in hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on Helena's hand on his arm; she pulls him through service door.",
-    "sensory": "photo-real her hand, his sleeve, the light of the yard beyond the door."
+    "emotion": "recklessness",
+    "body_signal": "hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step",
+    "sensory": "wet gravel yard, a service door under one lamp, a van nose out"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one door lamp, the yard wall and pines black beyond",
+    "weather": "night rain, cold wind around the wall",
     "palette": [
      "cold blue-grey",
      "wet green",
-     "warm amber"
+     "lamp amber"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet gravel, streaming rain, cold steel",
+    "sound": "rain on metal, gravel under boots, idling engine"
    },
    "depths": {
-    "foreground": "cold close to the lens, slightly off centre",
-    "middle_ground": "door at mid distance against the light",
-    "background": "eye in the darkest zone beyond"
+    "foreground": "wet gravel close to the lens, slightly off centre",
+    "middle_ground": "van door at mid distance against the lamp",
+    "background": "yard wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p11: Eye-level close on Helena's hand on Vacua's arm; first touch, service door beyond with cold yard light.",
+   "continuity_carry": "Carry from p11: Greylock side yard in rain; Helena clamps her hand on Vacua's arm, drives the service door open with her shoulder and pulls him through into the cold rain as the lock snaps. Feeling: recklessness.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -357,29 +357,29 @@
   },
   {
    "panel": "p12",
-   "essentials": "Eye-level wide on the side yard in rain; van nose out, dark and wet, two figures small against gravel and blue. She gets him into the passenger side and closes the door with the heel of her hand.",
+   "essentials": "Wide at low, 35mm lens. Location: Greylock side yard in rain. Action: Helena shoves Vacua up into the passenger seat of the dark van and slams the door with the heel of her hand; rain hammers the gravel as she dives round the hood. Feeling: haste, shown in hand flat on the van door, hair plastered to her face, legs driving through rain.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: side yard in rain; Helena gets Vacua into passenger side, closes door with heel of hand.",
-    "sensory": "photo-real rain, wet gravel, cold blue, one warm instrument light."
+    "emotion": "haste",
+    "body_signal": "hand flat on the van door, hair plastered to her face, legs driving through rain",
+    "sensory": "wet gravel yard, a service door under one lamp, a van nose out"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one door lamp, the yard wall and pines black beyond",
+    "weather": "night rain, cold wind around the wall",
     "palette": [
      "cold blue-grey",
      "wet green",
-     "warm amber"
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet gravel, streaming rain, cold steel",
+    "sound": "rain on metal, gravel under boots, idling engine"
    },
    "depths": {
-    "foreground": "warm close to the lens, slightly off centre",
-    "middle_ground": "wet at mid distance against the light",
-    "background": "wide in the darkest zone beyond"
+    "foreground": "wet gravel close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "van door at mid distance against the lamp, softened by the haze",
+    "background": "yard wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p12: Eye-level wide on the side yard in rain; van nose out, dark and wet, two figures small against gravel and blue.",
+   "continuity_carry": "Carry from p12: Greylock side yard in rain; Helena shoves Vacua up into the passenger seat of the dark van and slams the door with the heel of her hand; rain hammers the gravel as she dives round the hood. Feeling: haste.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -389,29 +389,29 @@
   },
   {
    "panel": "p13",
-   "essentials": "Eye-level wide on Rennick's back door in rain; Helena small under Vacua's arm, small stove light deep inside. Helena shoulders the door with Vacua's arm across her shoulders.",
+   "essentials": "Wide at low, 35mm lens. Location: Rennick's back alley in rain. Action: Helena hauls Vacua up the wet alley with his arm across her shoulders and drives her shoulder into the back door of Rennick's. Feeling: desperation, shown in shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Rennick's back door in rain; Helena shoulders door with Vacua's arm across her shoulders.",
-    "sensory": "photo-real deep brown, a small light over the stove."
+    "emotion": "desperation",
+    "body_signal": "shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles",
+    "sensory": "wet cobbles, a crate of folded linens, rain sheeting off a wall lamp"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one wall lamp over the door, alley end lost in shadow",
+    "weather": "steady cold rain, wind in the wires",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet slate",
+     "cold blue",
+     "sodium amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "soaked cloth, slick stone, rusted drain",
+    "sound": "rain drum, dripping gutter, a distant bell"
    },
    "depths": {
-    "foreground": "door close to the lens, slightly off centre",
-    "middle_ground": "eye at mid distance against the light",
-    "background": "father in the darkest zone beyond"
+    "foreground": "rain-beaded crate edge close to the lens, slightly off centre",
+    "middle_ground": "cobbles at mid distance against the wall lamp",
+    "background": "alley mouth cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p13: Eye-level wide on Rennick's back door in rain; Helena small under Vacua's arm, small stove light deep inside.",
+   "continuity_carry": "Carry from p13: Rennick's back alley in rain; Helena hauls Vacua up the wet alley with his arm across her shoulders and drives her shoulder into the back door of Rennick's. Feeling: desperation.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -421,29 +421,29 @@
   },
   {
    "panel": "p14",
-   "essentials": "Eye-level wide interior with warm gold and dark edges; Thomas's chair empty at the end, Helena guiding Vacua to the stove. She sets Vacua in the chair nearest the stove and pulls the blind.",
+   "essentials": "Wide at low, 35mm lens. Location: Rennick's dining room. Action: Helena lowers Vacua into the chair nearest the stove and yanks the blind shut; behind them Thomas's chair stands empty at the end of the long table, one place still set. Feeling: grief, shown in hands guiding him down, arm stretched to the blind, head bowed.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena sets Vacua in chair nearest stove and pulls the blind; Thomas's chair stays empty.",
-    "sensory": "photo-real warm gold, dark edges, photo-real wood and worn vinyl."
+    "emotion": "grief",
+    "body_signal": "hands guiding him down, arm stretched to the blind, head bowed",
+    "sensory": "a long worn table, one place still set, dark wood and a cold stove"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one small lamp over the stove, the empty chair lost in shadow",
+    "weather": "still interior air, night rain on the window",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, dark wood, starched cloth",
+    "sound": "clock tick, rain on glass, chair creak"
    },
    "depths": {
-    "foreground": "chair close to the lens, slightly off centre",
-    "middle_ground": "dark at mid distance against the light",
-    "background": "edges in the darkest zone beyond"
+    "foreground": "table edge close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "empty chair at mid distance against the lamp, softened by the haze",
+    "background": "far wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p14: Eye-level wide interior with warm gold and dark edges; Thomas's chair empty at the end, Helena guiding Vacua to the stove.",
+   "continuity_carry": "Carry from p14: Rennick's dining room; Helena lowers Vacua into the chair nearest the stove and yanks the blind shut; behind them Thomas's chair stands empty at the end of the long table, one place still set. Feeling: grief.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -453,29 +453,29 @@
   },
   {
    "panel": "p15",
-   "essentials": "Low medium beside the table; Helena kneeling with basin and towel, sleeve pushed up, dust wiped from the quiet mark. She wipes the dust from his forearm. The tattoo, and under it, nothing.",
+   "essentials": "Medium at low, 50mm lens. Location: Rennick's kitchen at four in the morning. Action: Helena kneels beside Vacua with a basin of water and wipes the dust from his forearm with a towel; under the tattoo the mark is pale and cold. Feeling: tenderness, shown in towel moving gently over his arm, head bent close, his fingers still.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena kneeling with basin and towel, wipes dust from his forearm; tattoo and nothing beneath.",
-    "sensory": "photo-real water, cloth, skin, the mark faint and quiet."
+    "emotion": "tenderness",
+    "body_signal": "towel moving gently over his arm, head bent close, his fingers still",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "kneeling close to the lens, slightly off centre",
-    "middle_ground": "low at mid distance against the light",
-    "background": "mark in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre",
+    "middle_ground": "table at mid distance against the stove lamp",
+    "background": "doorway cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p15: Low medium beside the table; Helena kneeling with basin and towel, sleeve pushed up, dust wiped from the quiet mark.",
+   "continuity_carry": "Carry from p15: Rennick's kitchen at four in the morning; Helena kneels beside Vacua with a basin of water and wipes the dust from his forearm with a towel; under the tattoo the mark is pale and cold. Feeling: tenderness.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -485,29 +485,29 @@
   },
   {
    "panel": "p16",
-   "essentials": "Eye-level close on Denise in the kitchen doorway; dressed, unafraid, warm light on a hard steady face. She looks at the man at her table, then at her daughter.",
+   "essentials": "Close at three-quarter, 85mm lens. Location: Rennick's kitchen at four in the morning. Action: Denise appears in the kitchen doorway fully dressed, takes in the man at her table and the blood on her daughter's sleeve, then steps into the room with her chin up. Feeling: steel, shown in back straight in the doorway, hands loose at her sides, eyes clear and steady.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on Denise in kitchen doorway, dressed, unafraid; looks at man at table, then daughter.",
-    "sensory": "photo-real denise exact, tired, steady. warm light, hard face."
+    "emotion": "steel",
+    "body_signal": "back straight in the doorway, hands loose at her sides, eyes clear and steady",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "kitchen close to the lens, slightly off centre",
-    "middle_ground": "level at mid distance against the light",
-    "background": "light in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "table at mid distance against the stove lamp, softened by the haze",
+    "background": "doorway cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p16: Eye-level close on Denise in the kitchen doorway; dressed, unafraid, warm light on a hard steady face.",
+   "continuity_carry": "Carry from p16: Rennick's kitchen at four in the morning; Denise appears in the kitchen doorway fully dressed, takes in the man at her table and the blood on her daughter's sleeve, then steps into the room with her chin up. Feeling: steel.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -517,29 +517,29 @@
   },
   {
    "panel": "p17",
-   "essentials": "Eye-level wide on the kitchen at four in the morning; blinds down, mugs half empty, Miller at the table with stethoscope. Miller looks at Vacua's ribs, then at Helena.",
+   "essentials": "Wide at high, 35mm lens. Location: Rennick's kitchen at four in the morning. Action: Miller leans over Vacua's ribs with the stethoscope while Helena stands rigid by the stove and Denise watches from the chair, mugs half empty on the table. Feeling: anxiety, shown in stethoscope in steady hand, Helena's arms crossed tight, Denise's knuckles on the table.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: kitchen at four in morning; Miller with stethoscope looks at Vacua's ribs, then Helena.",
-    "sensory": "photo-real warm, domestic, half-empty mugs."
+    "emotion": "anxiety",
+    "body_signal": "stethoscope in steady hand, Helena's arms crossed tight, Denise's knuckles on the table",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air, night or early morning",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
      "warm gold",
      "dark umber",
      "cold gray"
     ],
-    "texture": "worn vinyl, dark wood, warm ceramic",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "miller close to the lens, slightly off centre",
-    "middle_ground": "morning at mid distance against the light",
-    "background": "mugs in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre",
+    "middle_ground": "table at mid distance against the stove lamp",
+    "background": "doorway cold in the darkest zone beyond, in the rennick's kitchen at four in the morning"
    },
-   "continuity_carry": "Carry from p17: Eye-level wide on the kitchen at four in the morning; blinds down, mugs half empty, Miller at the table with stethoscope.",
+   "continuity_carry": "Carry from p17: Rennick's kitchen at four in the morning; Miller leans over Vacua's ribs with the stethoscope while Helena stands rigid by the stove and Denise watches from the chair, mugs half empty on the table. Feeling: anxiety.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -549,29 +549,29 @@
   },
   {
    "panel": "p18",
-   "essentials": "From-behind medium on Helena at the stove, back to the room; steam and gold light, shoulders tight, stirring an empty pot. She stirs a pot she does not need to stir.",
+   "essentials": "Medium at from behind, 50mm lens. Location: Rennick's kitchen at four in the morning. Action: Helena stands at the stove with her back to them and stirs an empty pot too hard, her shoulders hunched as she answers over the steam. Feeling: shame, shown in shoulders tight, spoon scraping the empty pot, head down.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Helena at stove, back to them; stirs a pot she does not need to stir.",
-    "sensory": "photo-real steam, gold light, her shoulders tight."
+    "emotion": "shame",
+    "body_signal": "shoulders tight, spoon scraping the empty pot, head down",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "shoulders close to the lens, slightly off centre",
-    "middle_ground": "steam at mid distance against the light",
-    "background": "stir in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "table at mid distance against the stove lamp, softened by the haze",
+    "background": "doorway cold in the darkest zone beyond, one tone deeper, in the rennick's kitchen at four in the morning"
    },
-   "continuity_carry": "Carry from p18: From-behind medium on Helena at the stove, back to the room; steam and gold light, shoulders tight, stirring an empty pot.",
+   "continuity_carry": "Carry from p18: Rennick's kitchen at four in the morning; Helena stands at the stove with her back to them and stirs an empty pot too hard, her shoulders hunched as she answers over the steam. Feeling: shame.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -581,29 +581,29 @@
   },
   {
    "panel": "p19",
-   "essentials": "Low close on Vacua's hands around a worn mug; then the scrape at the door and the small weight against wood. A soft scrape, then a small weight against the wood.",
+   "essentials": "Close at low, 85mm lens. Location: Rennick's kitchen at four in the morning. Action: Vacua's hands tighten round the worn mug and go still as a soft scrape sounds at the back door, then the small weight of something leaning against the wood. Feeling: tension, shown in knuckles white on the mug, breath held, eyes sliding toward the door.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on Vacua's hands around a mug; soft scrape then small weight against door.",
-    "sensory": "photo-real photo-real cupboard, worn mug."
+    "emotion": "tension",
+    "body_signal": "knuckles white on the mug, breath held, eyes sliding toward the door",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "tsk tsk, rain hiss, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "hold close to the lens, slightly off centre",
-    "middle_ground": "low at mid distance against the light",
-    "background": "mug in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre",
+    "middle_ground": "table at mid distance against the stove lamp",
+    "background": "doorway cold in the darkest zone beyond, in the rennick's kitchen at four in the morning"
    },
-   "continuity_carry": "Carry from p19: Low close on Vacua's hands around a worn mug; then the scrape at the door and the small weight against wood.",
+   "continuity_carry": "Carry from p19: Rennick's kitchen at four in the morning; Vacua's hands tighten round the worn mug and go still as a soft scrape sounds at the back door, then the small weight of something leaning against the wood. Feeling: tension.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -613,29 +613,29 @@
   },
   {
    "panel": "p20",
-   "essentials": "Eye-level wide to the doorway; Rhoric half grown and wet to the shoulder, Vacua turning with mug down and palm open. Vacua turns. He puts the mug down and holds out his hand, palm open.",
+   "essentials": "Wide at low, 35mm lens. Location: Rennick's kitchen at four in the morning. Action: Vacua shoves the mug onto the table and swings round, one palm open toward the doorway where Rhoric stands soaked to the shoulder and half grown. Feeling: joy, shown in body twisted round in the chair, palm open and reaching, lips parted.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Rhoric wet in doorway; Vacua turns, sets mug down, holds out open hand.",
-    "sensory": "photo-real amber eyes, warm gold, the frame's only warmth."
+    "emotion": "joy",
+    "body_signal": "body twisted round in the chair, palm open and reaching, lips parted",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "mug close to the lens, slightly off centre",
-    "middle_ground": "open at mid distance against the light",
-    "background": "out in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "table at mid distance against the stove lamp, softened by the haze",
+    "background": "doorway cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p20: Eye-level wide to the doorway; Rhoric half grown and wet to the shoulder, Vacua turning with mug down and palm open.",
+   "continuity_carry": "Carry from p20: Rennick's kitchen at four in the morning; Vacua shoves the mug onto the table and swings round, one palm open toward the doorway where Rhoric stands soaked to the shoulder and half grown. Feeling: joy.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -645,29 +645,29 @@
   },
   {
    "panel": "p21",
-   "essentials": "Low close on Rhoric's brow pressed into Vacua's knuckles; warm lamp, fur and skin real, Vacua's eyes closing once. Vacua closes his eyes once.",
+   "essentials": "Close at low, 85mm lens. Location: Rennick's kitchen at four in the morning. Action: Rhoric crosses the floor and presses his brow hard into Vacua's knuckles; Vacua closes his eyes once and lets his hand rest there. Feeling: tenderness, shown in brow pressed into the knuckles, eyes closed once, shoulders dropping.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close low on Rhoric's brow pressed into Vacua's knuckles; Vacua closes his eyes once.",
-    "sensory": "photo-real fur texture real, skin texture real, warm lamp."
+    "emotion": "tenderness",
+    "body_signal": "brow pressed into the knuckles, eyes closed once, shoulders dropping",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "warm gold",
+     "dark umber",
+     "cold gray"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "brow close to the lens, slightly off centre",
-    "middle_ground": "close at mid distance against the light",
-    "background": "closes in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre",
+    "middle_ground": "table at mid distance against the stove lamp",
+    "background": "doorway cold in the darkest zone beyond, in the rennick's kitchen at four in the morning"
    },
-   "continuity_carry": "Carry from p21: Low close on Rhoric's brow pressed into Vacua's knuckles; warm lamp, fur and skin real, Vacua's eyes closing once.",
+   "continuity_carry": "Carry from p21: Rennick's kitchen at four in the morning; Rhoric crosses the floor and presses his brow hard into Vacua's knuckles; Vacua closes his eyes once and lets his hand rest there. Feeling: tenderness.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -677,29 +677,29 @@
   },
   {
    "panel": "p22",
-   "essentials": "Eye-level two-shot from the stove; Helena watching the pair, both hands on the pot, mouth open in wonder. Her mouth is open a little. She has never seen this animal go to anyone.",
+   "essentials": "Two-shot at eye level, 50mm lens. Location: Rennick's kitchen at four in the morning. Action: Helena turns from the stove with both hands still on the pot and stares at Rhoric leaning into Vacua's hand, her mouth open a little in wonder. Feeling: wonder, shown in hands frozen on the pot, lips parted, eyes wide on the pair.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: two-shot of Helena watching from stove, both hands on pot; pair behind her, she has never seen Rhoric go to anyone.",
-    "sensory": "photo-real her face in warm half light. the pair behind her."
+    "emotion": "wonder",
+    "body_signal": "hands frozen on the pot, lips parted, eyes wide on the pair",
+    "sensory": "half-empty mugs, a stove pot, blinds down over the window"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air, night or early morning",
+    "light": "one stove lamp, warm pool on the table and dark corners",
+    "weather": "cold dark morning, rain soft on the blinds",
     "palette": [
      "warm gold",
      "dark umber",
      "cold gray"
     ],
-    "texture": "worn vinyl, dark wood, warm ceramic",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "worn vinyl, chipped mug, damp cloth",
+    "sound": "kettle tick, spoon scrape, low voices"
    },
    "depths": {
-    "foreground": "watching close to the lens, slightly off centre",
-    "middle_ground": "wonder at mid distance against the light",
-    "background": "wouldn in the darkest zone beyond"
+    "foreground": "mug rim close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "table at mid distance against the stove lamp, softened by the haze",
+    "background": "doorway cold in the darkest zone beyond, one tone deeper, in the rennick's kitchen at four in the morning"
    },
-   "continuity_carry": "Carry from p22: Eye-level two-shot from the stove; Helena watching the pair, both hands on the pot, mouth open in wonder.",
+   "continuity_carry": "Carry from p22: Rennick's kitchen at four in the morning; Helena turns from the stove with both hands still on the pot and stares at Rhoric leaning into Vacua's hand, her mouth open a little in wonder. Feeling: wonder.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -709,29 +709,29 @@
   },
   {
    "panel": "p23",
-   "essentials": "Eye-level wide on Denise with coat and keys, back to the room at the door; cold street light beyond the glass. She stops at the door and does not turn around.",
+   "essentials": "Wide at from behind, 35mm lens. Location: Rennick's back alley in rain. Action: Denise grabs her keys off the hook, pulls her coat on and stops at the back door with her back to all of them; her hand tightens on the keys. Feeling: fierceness, shown in back squared to the room, keys clenched in her fist, chin lifted.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Denise with coat and keys, back to all; stops at door, does not turn around.",
-    "sensory": "photo-real her back, the door, cold light outside the glass."
+    "emotion": "fierceness",
+    "body_signal": "back squared to the room, keys clenched in her fist, chin lifted",
+    "sensory": "wet cobbles, a crate of folded linens, rain sheeting off a wall lamp"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one wall lamp over the door, alley end lost in shadow",
+    "weather": "steady cold rain, wind in the wires",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet slate",
+     "cold blue",
+     "sodium amber"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "soaked cloth, slick stone, rusted drain",
+    "sound": "rain drum, dripping gutter, a distant bell"
    },
    "depths": {
-    "foreground": "coat close to the lens, slightly off centre",
-    "middle_ground": "cold at mid distance against the light",
-    "background": "comes in the darkest zone beyond"
+    "foreground": "rain-beaded crate edge close to the lens, slightly off centre",
+    "middle_ground": "cobbles at mid distance against the wall lamp",
+    "background": "alley mouth cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p23: Eye-level wide on Denise with coat and keys, back to the room at the door; cold street light beyond the glass.",
+   "continuity_carry": "Carry from p23: Rennick's back alley in rain; Denise grabs her keys off the hook, pulls her coat on and stops at the back door with her back to all of them; her hand tightens on the keys. Feeling: fierceness.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -741,29 +741,29 @@
   },
   {
    "panel": "p24",
-   "essentials": "Eye-level close on wet window glass; black van passing lights off, Helena's reflection watching it go, tail lights small. Helena's reflection in the glass, watching it go.",
+   "essentials": "Close at low, 85mm lens. Location: Rennick's window on market street. Action: A black van creeps down the wet street with its lights off, and Helena's reflection hangs in the glass, her eyes fixed on it, one hand raised near the pane. Feeling: fear, shown in reflection's eyes locked on the van, hand raised near the glass, body very still.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "no body in frame; hold the room still",
-    "sensory": "photo-real dark street, wet glass, red tail lights, small."
+    "emotion": "fear",
+    "body_signal": "reflection's eyes locked on the van, hand raised near the glass, body very still",
+    "sensory": "wet window glass, a black van creeping on the street, rain on the pane"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one cold streetlamp, the back room dark around the glass",
+    "weather": "night rain, empty street",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet slate",
+     "cold blue",
+     "small red"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "running glass, dark metal, wet tarmac",
+    "sound": "rain on the pane, low engine, dripping gutter"
    },
    "depths": {
-    "foreground": "close close to the lens, slightly off centre",
-    "middle_ground": "dark at mid distance against the light",
-    "background": "eye in the darkest zone beyond"
+    "foreground": "water on the glass close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "black van at mid distance against the streetlamp, softened by the haze",
+    "background": "market street cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p24: Eye-level close on wet window glass; black van passing lights off, Helena's reflection watching it go, tail lights small.",
+   "continuity_carry": "Carry from p24: Rennick's window on market street; A black van creeps down the wet street with its lights off, and Helena's reflection hangs in the glass, her eyes fixed on it, one hand raised near the pane. Feeling: fear.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -773,29 +773,29 @@
   },
   {
    "panel": "p25",
-   "essentials": "High wide on the ravine at night in hard rain; stone dwelling sunk small, Vharia and four coats coming down with a lamp. Vharia Senn comes down the trail with four coats and a lamp.",
+   "essentials": "Wide at high, 24mm lens. Location: Ravine by the stone dwelling. Action: Vharia leads four gray coats down the ravine trail through hard rain, lamp swinging, and stops where the wet path bends to the half-sunk stone dwelling. Feeling: menace, shown in lamp held high, body leaning into the rain, coats hunched behind her.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Vharia comes down trail in rain with four coats and a lamp.",
-    "sensory": "photo-real cold blue, black water, pine."
+    "emotion": "menace",
+    "body_signal": "lamp held high, body leaning into the rain, coats hunched behind her",
+    "sensory": "wet rock, black water below, a half-sunk round stone room"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one small lamp, ravine walls lost in shadow",
+    "weather": "night rain, cold mist rising from the water",
     "palette": [
      "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet stone, slick moss, soaked coats",
+    "sound": "rain on rock, water running, wind in the pines"
    },
    "depths": {
-    "foreground": "wide close to the lens, slightly off centre",
-    "middle_ground": "wrong at mid distance against the light",
-    "background": "black in the darkest zone beyond"
+    "foreground": "wet rock lip close to the lens, slightly off centre",
+    "middle_ground": "stone dwelling at mid distance against the lamp",
+    "background": "ravine wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p25: High wide on the ravine at night in hard rain; stone dwelling sunk small, Vharia and four coats coming down with a lamp.",
+   "continuity_carry": "Carry from p25: Ravine by the stone dwelling; Vharia leads four gray coats down the ravine trail through hard rain, lamp swinging, and stops where the wet path bends to the half-sunk stone dwelling. Feeling: menace.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -805,29 +805,29 @@
   },
   {
    "panel": "p26",
-   "essentials": "Low medium in the round room; Vharia crouched by a spot of blood on stone, lamps low, barred lid in shadow. Vharia crouches by a spot of blood on the stone, still tacky.",
+   "essentials": "Medium at low, 50mm lens. Location: Round room of the stone dwelling. Action: Vharia crouches by a spot of blood on the round room stone and lifts the slick red from it onto two fingers; the coats fan out behind her, lamps low, one holding a strap. Feeling: fury, shown in crouched low, fingers held up to the lamp, jaw working; coats braced wide.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: round room, coats spread with lamps low; Vharia crouches by tacky blood on stone.",
-    "sensory": "photo-real stone, moss, the barred lid."
+    "emotion": "fury",
+    "body_signal": "crouched low, fingers held up to the lamp, jaw working; coats braced wide",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "room close to the lens, slightly off centre",
-    "middle_ground": "round at mid distance against the light",
-    "background": "script in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone floor at mid distance against the lamp, softened by the haze",
+    "background": "round wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p26: Low medium in the round room; Vharia crouched by a spot of blood on stone, lamps low, barred lid in shadow.",
+   "continuity_carry": "Carry from p26: Round room of the stone dwelling; Vharia crouches by a spot of blood on the round room stone and lifts the slick red from it onto two fingers; the coats fan out behind her, lamps low, one holding a strap. Feeling: fury.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -837,29 +837,29 @@
   },
   {
    "panel": "p27",
-   "essentials": "High close on the iron well lid; Vharia's glove wiping rain from the closed horn pattern, no glow, no ruby. Vharia's gloved hand wipes rain off the lid.",
+   "essentials": "Close at high, 85mm lens. Location: Round room of the stone dwelling. Action: Vharia drags her wet glove across the iron well lid, smearing rain off the barred horn pattern; she presses her ear to the metal and hears nothing back. Feeling: unease, shown in gloved palm flat on cold iron, head bent close, shoulders rigid.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on iron well lid; Vharia's gloved hand wipes rain off the barred pattern.",
-    "sensory": "photo-real iron, rust, cold water. no glow, no ruby here."
+    "emotion": "unease",
+    "body_signal": "gloved palm flat on cold iron, head bent close, shoulders rigid",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "gloved close to the lens, slightly off centre",
-    "middle_ground": "glow at mid distance against the light",
-    "background": "hand in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre",
+    "middle_ground": "stone floor at mid distance against the lamp",
+    "background": "round wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p27: High close on the iron well lid; Vharia's glove wiping rain from the closed horn pattern, no glow, no ruby.",
+   "continuity_carry": "Carry from p27: Round room of the stone dwelling; Vharia drags her wet glove across the iron well lid, smearing rain off the barred horn pattern; she presses her ear to the metal and hears nothing back. Feeling: unease.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -869,29 +869,29 @@
   },
   {
    "panel": "p28",
-   "essentials": "Overhead wide from above the round room mouth; two shapes backlit by pursuers' lamps, Helena between Vacua and the coats. Helena stands between Vacua and the coats, one arm back to hold him.",
+   "essentials": "Wide at overhead, 35mm lens. Location: Ravine by the stone dwelling. Action: Helena plants herself at the mouth of the round room with one arm flung back to hold Vacua behind her as Vharia and the coats fan out across the entrance, lamps lifting. Feeling: defiance, shown in feet planted wide, arm back against Vacua, chin lifted at the lamps.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: two shapes at room mouth backlit; Helena stands between Vacua and coats, one arm back to hold him.",
-    "sensory": "photo-real silhouettes, rain, lamp light."
+    "emotion": "defiance",
+    "body_signal": "feet planted wide, arm back against Vacua, chin lifted at the lamps",
+    "sensory": "wet rock, black water below, a half-sunk round stone room"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one small lamp, ravine walls lost in shadow",
+    "weather": "night rain, cold mist rising from the water",
     "palette": [
      "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet stone, slick moss, soaked coats",
+    "sound": "rain on rock, water running, wind in the pines"
    },
    "depths": {
-    "foreground": "mouth close to the lens, slightly off centre",
-    "middle_ground": "overhead at mid distance against the light",
-    "background": "photo in the darkest zone beyond"
+    "foreground": "wet rock lip close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone dwelling at mid distance against the lamp, softened by the haze",
+    "background": "ravine wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p28: Overhead wide from above the round room mouth; two shapes backlit by pursuers' lamps, Helena between Vacua and the coats.",
+   "continuity_carry": "Carry from p28: Ravine by the stone dwelling; Helena plants herself at the mouth of the round room with one arm flung back to hold Vacua behind her as Vharia and the coats fan out across the entrance, lamps lifting. Feeling: defiance.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -901,29 +901,29 @@
   },
   {
    "panel": "p29",
-   "essentials": "Eye-level medium on Vharia, patient and unarmed in rain; one hand out palm up, cold blue, face close to kind. She holds one hand out to Helena, palm up, like an offer of a dance.",
+   "essentials": "Medium at eye level, 50mm lens. Location: Ravine by the stone dwelling. Action: Vharia stops in front of Helena, lets her lamp arm drop and opens one empty hand palm up in the rain, her eyes soft and steady. Feeling: sorrow, shown in hand offered palm up, shoulders loose, face open and patient, rain in her hair.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Vharia in front, patient, unarmed, wet; holds one hand out palm up.",
-    "sensory": "photo-real cold blue. vharia's face close to kind."
+    "emotion": "sorrow",
+    "body_signal": "hand offered palm up, shoulders loose, face open and patient, rain in her hair",
+    "sensory": "wet rock, black water below, a half-sunk round stone room"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one small lamp, ravine walls lost in shadow",
+    "weather": "night rain, cold mist rising from the water",
     "palette": [
      "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet stone, slick moss, soaked coats",
+    "sound": "rain on rock, water running, wind in the pines"
    },
    "depths": {
-    "foreground": "hold close to the lens, slightly off centre",
-    "middle_ground": "holds at mid distance against the light",
-    "background": "home in the darkest zone beyond"
+    "foreground": "wet rock lip close to the lens, slightly off centre",
+    "middle_ground": "stone dwelling at mid distance against the lamp",
+    "background": "ravine wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p29: Eye-level medium on Vharia, patient and unarmed in rain; one hand out palm up, cold blue, face close to kind.",
+   "continuity_carry": "Carry from p29: Ravine by the stone dwelling; Vharia stops in front of Helena, lets her lamp arm drop and opens one empty hand palm up in the rain, her eyes soft and steady. Feeling: sorrow.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -933,29 +933,29 @@
   },
   {
    "panel": "p30",
-   "essentials": "Three-quarter close on Helena, jaw set, rain on her lashes; pendant wet at her collar, hand not taken. She does not take the hand.",
+   "essentials": "Close at three-quarter, 85mm lens. Location: Ravine by the stone dwelling. Action: Helena stares at the offered hand and does not take it; rain runs off her lashes and her jaw sets hard as she lifts her chin. Feeling: contempt, shown in jaw set, chin lifted, eyes hard, hands closed at her sides.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: close on Helena, jaw set, rain on lashes; does not take the hand, pendant wet at collar.",
-    "sensory": "photo-real her face hard. the pendant visible at her collar, wet."
+    "emotion": "contempt",
+    "body_signal": "jaw set, chin lifted, eyes hard, hands closed at her sides",
+    "sensory": "wet rock, black water below, a half-sunk round stone room"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one small lamp, ravine walls lost in shadow",
+    "weather": "night rain, cold mist rising from the water",
     "palette": [
      "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet stone, slick moss, soaked coats",
+    "sound": "rain on rock, water running, wind in the pines"
    },
    "depths": {
-    "foreground": "down close to the lens, slightly off centre",
-    "middle_ground": "face at mid distance against the light",
-    "background": "hand in the darkest zone beyond"
+    "foreground": "wet rock lip close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone dwelling at mid distance against the lamp, softened by the haze",
+    "background": "ravine wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p30: Three-quarter close on Helena, jaw set, rain on her lashes; pendant wet at her collar, hand not taken.",
+   "continuity_carry": "Carry from p30: Ravine by the stone dwelling; Helena stares at the offered hand and does not take it; rain runs off her lashes and her jaw sets hard as she lifts her chin. Feeling: contempt.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -965,29 +965,29 @@
   },
   {
    "panel": "p31",
-   "essentials": "Low medium on Vharia as her face changes and hand comes down; coats closing behind her, one padded strap. Behind her the coats close in, one of them holding a padded strap.",
+   "essentials": "Medium at low, 50mm lens. Location: Ravine by the stone dwelling. Action: Vharia's face closes and her offered hand drops; behind her the coats step in as one, and a padded strap is pulled tight between two gloved hands. Feeling: threat, shown in hand falling to her side, chin dipping, coats closing with strap stretched tight.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: Vharia's face changes, hand comes down; coats close behind her, one holding a padded strap.",
-    "sensory": "photo-real no anger. worse than anger."
+    "emotion": "threat",
+    "body_signal": "hand falling to her side, chin dipping, coats closing with strap stretched tight",
+    "sensory": "wet rock, black water below, a half-sunk round stone room"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "cold night air",
+    "light": "one small lamp, ravine walls lost in shadow",
+    "weather": "night rain, cold mist rising from the water",
     "palette": [
      "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet moss green",
+     "lamp amber"
     ],
-    "texture": "damp tile, gray wool, worn cloth",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet stone, slick moss, soaked coats",
+    "sound": "rain on rock, water running, wind in the pines"
    },
    "depths": {
-    "foreground": "changing close to the lens, slightly off centre",
-    "middle_ground": "close at mid distance against the light",
-    "background": "closing in the darkest zone beyond"
+    "foreground": "wet rock lip close to the lens, slightly off centre",
+    "middle_ground": "stone dwelling at mid distance against the lamp",
+    "background": "ravine wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p31: Low medium on Vharia as her face changes and hand comes down; coats closing behind her, one padded strap.",
+   "continuity_carry": "Carry from p31: Ravine by the stone dwelling; Vharia's face closes and her offered hand drops; behind her the coats step in as one, and a padded strap is pulled tight between two gloved hands. Feeling: threat.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -997,29 +997,29 @@
   },
   {
    "panel": "p32",
-   "essentials": "Low medium from the floor; Vacua on one knee with both palms flat on stone, Rhoric standing over him, hackles up. Rhoric stands over him, hackles up, small and certain.",
+   "essentials": "Medium at low, 50mm lens. Location: Round room of the stone dwelling. Action: Vacua drops to one knee on the wet stone with both palms flat, shoulders heaving, while Rhoric steps over him with hackles up and bares his teeth at the coats. Feeling: resolve, shown in kneeling low, palms flat, head down, breath hard; cub standing over him, back arched.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: low angle from floor; Vacua on one knee with both palms flat, breathing hard; Rhoric stands over him, hackles up.",
-    "sensory": "photo-real stone, rain, the mark on the forearm warming faintly."
+    "emotion": "resolve",
+    "body_signal": "kneeling low, palms flat, head down, breath hard; cub standing over him, back arched",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "medium close to the lens, slightly off centre",
-    "middle_ground": "palms at mid distance against the light",
-    "background": "people in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone floor at mid distance against the lamp, softened by the haze",
+    "background": "round wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p32: Low medium from the floor; Vacua on one knee with both palms flat on stone, Rhoric standing over him, hackles up.",
+   "continuity_carry": "Carry from p32: Round room of the stone dwelling; Vacua drops to one knee on the wet stone with both palms flat, shoulders heaving, while Rhoric steps over him with hackles up and bares his teeth at the coats. Feeling: resolve.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -1029,29 +1029,29 @@
   },
   {
    "panel": "p33",
-   "essentials": "Low extreme close on the left forearm on wet stone; gold under the skin, no rays, air bending as warmth leaves. The warmth goes out of his arm and into the room. Rain stops in the air for one beat.",
+   "essentials": "Extreme close at low, 85mm lens. Location: Round room of the stone dwelling. Action: The gold warmth drains out of Vacua's left forearm into the wet stone, the air bending and the rain standing still above his skin. Feeling: surrender, shown in forearm flat on wet stone, hand open, tendons rising as the light leaves.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: extreme close on left forearm on wet stone; gold warmth goes out of arm into room, rain stops in air.",
-    "sensory": "photo-real gold under skin, no rays. air bending."
+    "emotion": "surrender",
+    "body_signal": "forearm flat on wet stone, hand open, tendons rising as the light leaves",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "not a sound, a pressure, rain hiss, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "quiet close to the lens, slightly off centre",
-    "middle_ground": "rain at mid distance against the light",
-    "background": "rays in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre",
+    "middle_ground": "stone floor at mid distance against the lamp",
+    "background": "round wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p33: Low extreme close on the left forearm on wet stone; gold under the skin, no rays, air bending as warmth leaves.",
+   "continuity_carry": "Carry from p33: Round room of the stone dwelling; The gold warmth drains out of Vacua's left forearm into the wet stone, the air bending and the rain standing still above his skin. Feeling: surrender.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -1061,29 +1061,29 @@
   },
   {
    "panel": "p34",
-   "essentials": "Eye-level wide in the round room; lamps dying one by one, wind and grit inside closed stone, coats staggering back. Wind stands up in a closed stone room with no way in for it.",
+   "essentials": "Wide at low, 35mm lens. Location: Round room of the stone dwelling. Action: Wind bursts up inside the closed stone room, lamps dying one by one; the coats stagger back with their hands clamped over their ears while Helena braces against the grit. Feeling: awe, shown in coats bent back, palms on ears, Helena's forearm across her brow, Vharia's ears covered.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: wide round room; lamps die one by one, wind stands up, coats stagger back with hands to ears.",
-    "sensory": "photo-real air, grit, wet leaves inside the stone circle. no fire."
+    "emotion": "awe",
+    "body_signal": "coats bent back, palms on ears, Helena's forearm across her brow, Vharia's ears covered",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "room close to the lens, slightly off centre",
-    "middle_ground": "round at mid distance against the light",
-    "background": "script in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone floor at mid distance against the lamp, softened by the haze",
+    "background": "round wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p34: Eye-level wide in the round room; lamps dying one by one, wind and grit inside closed stone, coats staggering back.",
+   "continuity_carry": "Carry from p34: Round room of the stone dwelling; Wind bursts up inside the closed stone room, lamps dying one by one; the coats stagger back with their hands clamped over their ears while Helena braces against the grit. Feeling: awe.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -1093,29 +1093,29 @@
   },
   {
    "panel": "p35",
-   "essentials": "High close on the well lid; iron shivers, a thin gold line crosses the bars and goes dark, the lid holds. The lid holds. Something beneath it moves.",
+   "essentials": "Close at high, 85mm lens. Location: Round room of the stone dwelling. Action: The iron well lid shivers in its frame and a thin gold line races across the barred horn pattern, then goes dark as something beneath shifts. Feeling: horror, shown in no figure in frame; the lid quivers and a gold line dies.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "no body in frame; hold the room still",
-    "sensory": "photo-real iron, rain, one gold line. nothing horned shown."
+    "emotion": "horror",
+    "body_signal": "no figure in frame; the lid quivers and a gold line dies",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "thin close to the lens, slightly off centre",
-    "middle_ground": "thing at mid distance against the light",
-    "background": "well in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre",
+    "middle_ground": "stone floor at mid distance against the lamp",
+    "background": "round wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p35: High close on the well lid; iron shivers, a thin gold line crosses the bars and goes dark, the lid holds.",
+   "continuity_carry": "Carry from p35: Round room of the stone dwelling; The iron well lid shivers in its frame and a thin gold line races across the barred horn pattern, then goes dark as something beneath shifts. Feeling: horror.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -1125,29 +1125,29 @@
   },
   {
    "panel": "p36",
-   "essentials": "Low close on Rhoric's head turned up to Vacua, eyes full gold; Vacua reaches back, the first word spoken. Vacua reaches out and does not speak aloud.",
+   "essentials": "Close at low, 85mm lens. Location: Round room of the stone dwelling. Action: Rhoric lifts his head to Vacua with eyes full gold, and Vacua reaches out one hand and rests it on the cub's head, his lips moving without sound. Feeling: revelation, shown in cub's head turned up, eyes gold; Vacua's hand open on his head, mouth moving.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: low close on Rhoric's head turned up, eyes full gold; Vacua reaches out and does not speak aloud.",
-    "sensory": "photo-real amber-gold eyes. the voice is his."
+    "emotion": "revelation",
+    "body_signal": "cub's head turned up, eyes gold; Vacua's hand open on his head, mouth moving",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "hold close to the lens, slightly off centre",
-    "middle_ground": "loud at mid distance against the light",
-    "background": "low in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone floor at mid distance against the lamp, softened by the haze",
+    "background": "round wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p36: Low close on Rhoric's head turned up to Vacua, eyes full gold; Vacua reaches back, the first word spoken.",
+   "continuity_carry": "Carry from p36: Round room of the stone dwelling; Rhoric lifts his head to Vacua with eyes full gold, and Vacua reaches out one hand and rests it on the cub's head, his lips moving without sound. Feeling: revelation.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -1157,29 +1157,29 @@
   },
   {
    "panel": "p37",
-   "essentials": "High wide in the round room; coats breathing on the floor, Vharia on one knee with a broken lamp, Helena pulling Vacua up. Helena pulls Vacua up by the arm. He is shaking.",
+   "essentials": "Wide at high, 35mm lens. Location: Round room of the stone dwelling. Action: The coats lie curled on the wet stone, breathing and unhurt, lamps dead; Vharia kneels with her broken lamp while Helena drags a shaking Vacua up by the arm. Feeling: relief, shown in coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his hands trembling.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: coats on floor breathing, unhurt; Vharia on one knee with broken lamp; Helena pulls Vacua up by arm, he shakes.",
-    "sensory": "photo-real cold, wet, drained. no violence shown."
+    "emotion": "relief",
+    "body_signal": "coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his hands trembling",
+    "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one low lamp, barred well lid sinking into shadow",
+    "weather": "damp cold air, rain leaking through the stone",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet stone grey",
+     "moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "cold iron, rough stone, soaked wool",
+    "sound": "dripping water, wind at the gap, low breath"
    },
    "depths": {
-    "foreground": "violence close to the lens, slightly off centre",
-    "middle_ground": "wet at mid distance against the light",
-    "background": "wide in the darkest zone beyond"
+    "foreground": "iron well lid close to the lens, slightly off centre",
+    "middle_ground": "stone floor at mid distance against the lamp",
+    "background": "round wall cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p37: High wide in the round room; coats breathing on the floor, Vharia on one knee with a broken lamp, Helena pulling Vacua up.",
+   "continuity_carry": "Carry from p37: Round room of the stone dwelling; The coats lie curled on the wet stone, breathing and unhurt, lamps dead; Vharia kneels with her broken lamp while Helena drags a shaking Vacua up by the arm. Feeling: relief.",
    "uniformity": 5,
    "world_state": {
     "condition": "Bruised",
@@ -1189,29 +1189,29 @@
   },
   {
    "panel": "p38",
-   "essentials": "Eye-level medium on Helena and Vharia face to face in rain; Vharia's eyes on the pendant, then on her, small smile. Vharia looks at the pendant on Helena's collar, then at her.",
+   "essentials": "Medium at eye level, 50mm lens. Location: Ravine by the stone dwelling. Action: Vharia pushes up from the stone and faces Helena in the rain, eyes dropping to the pendant at her collar then rising to her face with a small cold smile. Feeling: warning, shown in eyes on the pendant then level on Helena, small smile, shoulders squared despite the wet.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "hold the pose as scripted: Script: medium on Helena and Vharia face to face in rain; Vharia looks at pendant on Helena's collar, then at her.",
-    "sensory": "photo-real the ruby pendant in the rain. vharia's small smile."
+    "emotion": "warning",
+    "body_signal": "eyes on the pendant then level on Helena, small smile, shoulders squared despite the wet",
+    "sensory": "wet rock, black water below, a half-sunk round stone room"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "one small lamp, ravine walls lost in shadow",
+    "weather": "night rain, cold mist rising from the water",
     "palette": [
      "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "wet moss green",
+     "lamp amber"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet stone, slick moss, soaked coats",
+    "sound": "rain on rock, water running, wind in the pines"
    },
    "depths": {
-    "foreground": "want close to the lens, slightly off centre",
-    "middle_ground": "ask at mid distance against the light",
-    "background": "back in the darkest zone beyond"
+    "foreground": "wet rock lip close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "stone dwelling at mid distance against the lamp, softened by the haze",
+    "background": "ravine wall cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p38: Eye-level medium on Helena and Vharia face to face in rain; Vharia's eyes on the pendant, then on her, small smile.",
+   "continuity_carry": "Carry from p38: Ravine by the stone dwelling; Vharia pushes up from the stone and faces Helena in the rain, eyes dropping to the pendant at her collar then rising to her face with a small cold smile. Feeling: warning.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -1221,29 +1221,29 @@
   },
   {
    "panel": "p39",
-   "essentials": "High wide from the ridge at dawn; Calder Falls, mill stack and river below, two figures and a tiger small on the quarry road. Two figures and a tiger come out of the pines onto the quarry road, wet and slow.",
+   "essentials": "Wide at high, 24mm lens. Location: Cliffs above Calder Falls at dawn. Action: Two figures and a tiger come out of the pines onto the cliff road above the river ford at dawn, wet and slow, and stop above the drop to look down at the town. Feeling: exhaustion, shown in two figures leaning on each other, shoulders down, slow steps to the cliff edge; tiger low behind the pair.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "no body in frame; hold the room still",
-    "sensory": "photo-real cold blue to gold dawn. photo-real town below."
+    "emotion": "exhaustion",
+    "body_signal": "two figures leaning on each other, shoulders down, slow steps to the cliff edge; tiger low behind the pair",
+    "sensory": "cliff grass, the river ford far below, the mill stack and the streets of Calder Falls"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "wet and cold, rain or river mist",
+    "light": "cold dawn sky, the town below still in blue shadow",
+    "weather": "clear cold dawn, mist lifting off the river",
     "palette": [
-     "cold blue-grey",
-     "wet green",
-     "warm amber"
+     "dawn gold",
+     "river blue",
+     "pine black"
     ],
-    "texture": "rain-wet cloth, rough stone, worn skin",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wet grass, cold stone, soaked wool",
+    "sound": "river far below, wind on the cliff, birds"
    },
    "depths": {
-    "foreground": "below close to the lens, slightly off centre",
-    "middle_ground": "blue at mid distance against the light",
-    "background": "body in the darkest zone beyond"
+    "foreground": "cliff grass close to the lens, slightly off centre",
+    "middle_ground": "quarry road at mid distance against the dawn",
+    "background": "river ford cold in the darkest zone beyond"
    },
-   "continuity_carry": "Carry from p39: High wide from the ridge at dawn; Calder Falls, mill stack and river below, two figures and a tiger small on the quarry road.",
+   "continuity_carry": "Carry from p39: Cliffs above Calder Falls at dawn; Two figures and a tiger come out of the pines onto the cliff road above the river ford at dawn, wet and slow, and stop above the drop to look down at the town. Feeling: exhaustion.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",
@@ -1253,29 +1253,29 @@
   },
   {
    "panel": "p40",
-   "essentials": "Held eye-level wide on Greylock House on the far ridge; one lamp burning, small inset halberd and cracked ruby. The lamp in the office goes out.",
+   "essentials": "Wide at low, 35mm lens. Location: Snowy pass above Greylock House. Action: Snow blows across the pass toward Greylock House on the far ridge, where one lamp still burns in the office window and then goes out. Feeling: dread, shown in no figure in frame; the lamp in the window dies and snow fills the pass.",
    "essences": {
-    "emotion": "quiet",
-    "body_signal": "no body in frame; hold the room still",
-    "sensory": "photo-real one lamp, one cracked ruby. nothing else red in the frame."
+    "emotion": "dread",
+    "body_signal": "no figure in frame; the lamp in the window dies and snow fills the pass",
+    "sensory": "snow blowing across a mountain pass, the long white house on the far ridge"
    },
    "vibes": {
-    "light": "one practical source, deepest shadow carries the threat",
-    "weather": "still interior air",
+    "light": "one office lamp burning on the far ridge, snow and dark all around",
+    "weather": "snow wind across the pass, deep dusk",
     "palette": [
-     "cold blue-grey",
-     "warm amber",
-     "ruby red"
+     "snow white",
+     "night blue",
+     "lamp amber"
     ],
-    "texture": "dull brass, worn leather, warm jar glass",
-    "sound": "rain hiss, low hum, quiet breath"
+    "texture": "wind-driven snow, dark rock, cold glass",
+    "sound": "snow wind, a lamp hum cut dead, silence"
    },
    "depths": {
-    "foreground": "final close to the lens, slightly off centre",
-    "middle_ground": "frame at mid distance against the light",
-    "background": "goes in the darkest zone beyond"
+    "foreground": "snow drift close to the lens, slightly off centre, half cropped by the frame edge",
+    "middle_ground": "ridge house at mid distance against the lamp, softened by the haze",
+    "background": "pass dark cold in the darkest zone beyond, one tone deeper"
    },
-   "continuity_carry": "Carry from p40: Held eye-level wide on Greylock House on the far ridge; one lamp burning, small inset halberd and cracked ruby.",
+   "continuity_carry": "Carry from p40: Snowy pass above Greylock House; Snow blows across the pass toward Greylock House on the far ridge, where one lamp still burns in the office window and then goes out. Feeling: dread.",
    "uniformity": 5,
    "world_state": {
     "condition": "Healthy",

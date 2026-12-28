@@ -20,12 +20,13 @@
       "boots on stair",
       "key in right hand"
      ],
-     "gaze": "ahead down the corridor"
+     "gaze": "ahead down the corridor",
+     "reason": "Helena in frame: Helena alone in the deep-night corridor; the fear is entirely hers."
     }
    ],
-   "action": "descend with key",
+   "action": "helena creeps down the last stair into the",
    "result": "unset",
-   "note": "Script: Helena comes down the stair with no lamp, a key in her fist.",
+   "note": "Action: helena creeps down the last stair into the. Feeling: fear, shown in key gripped in white knuckles, back flat to the wall, eyes scanning the doors.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -48,12 +49,13 @@
       "right hand on key",
       "key in iron door"
      ],
-     "gaze": "at the lock"
+     "gaze": "at the lock",
+     "reason": "Helena in frame: her hands alone at the lock; the dread is private."
     }
    ],
-   "action": "turn key",
+   "action": "the key scrapes into the brass plate and",
    "result": "unset",
-   "note": "Script: close on iron door, brass plate and key; key goes in, her hand shakes and she lets it.",
+   "note": "Action: the key scrapes into the brass plate and. Feeling: dread, shown in hand trembling on the key, other palm bracing the iron, breath held.",
    "reviewer": "unset",
    "date": "unset",
    "story_reason": "Script action: The key goes in. Her hand shakes and she lets it.",
@@ -79,12 +81,13 @@
       "lantern in right hand",
       "boots on floor"
      ],
-     "gaze": "into the Ruby Room"
+     "gaze": "into the Ruby Room",
+     "reason": "Helena in frame: Helena alone entering the dark room; the first step in is a private dare."
     }
    ],
-   "action": "set lantern down",
+   "action": "the iron door swings wide and helena steps",
    "result": "unset",
-   "note": "Script: door swings, Helena steps into dark Ruby Room; sets lantern on floor.",
+   "note": "Action: the iron door swings wide and helena steps. Feeling: nerve, shown in lantern lowered to the floor, one knee bent, head up toward the chair.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -107,12 +110,13 @@
       "seat in chair",
       "wrists in padded cuffs"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vacua in frame: Vacua alone in the close frame; the hope is a private flicker before words come."
     }
    ],
-   "action": "lift head",
+   "action": "vacua's head lifts slowly from the chair as",
    "result": "unset",
-   "note": "Script: close on Vacua on chair; his head comes up, he looks at her, does not speak.",
+   "note": "Action: vacua's head lifts slowly from the chair as. Feeling: hope, shown in head raised, eyes clear on her, wrists loose in the cuffs, mouth shut.",
    "reviewer": "unset",
    "date": "unset",
    "story_reason": "Script action: He looks at her. He does not speak."
@@ -133,7 +137,8 @@
       "hands on wrist cuff",
       "strap"
      ],
-     "gaze": "at buckle"
+     "gaze": "at buckle",
+     "reason": "Helena in frame: two figures close at the chair; the freeing is a private rescue."
     },
     {
      "who": "Vacua",
@@ -148,12 +153,13 @@
       "seat in chair",
       "left wrist in cuff"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vacua in frame: two figures close at the chair; the freeing is a private rescue."
     }
    ],
-   "action": "free first wrist",
+   "action": "helena drops to her knees at the chair",
    "result": "unset",
-   "note": "Script: Helena at wrist cuff pulls strap free, leather mark left on his skin.",
+   "note": "Action: helena drops to her knees at the chair. Feeling: fierceness, shown in bent low over the cuff, jaw set, hands quick and sure on the buckle.",
    "reviewer": "unset",
    "date": "unset"
   },
@@ -172,7 +178,8 @@
      "contact": [
       "hands on buckle"
      ],
-     "gaze": "on buckle"
+     "gaze": "on buckle",
+     "reason": "Helena in frame: only the two hands are in frame; the fear is quiet and close."
     },
     {
      "who": "Vacua",
@@ -186,12 +193,13 @@
      "contact": [
       "left wrist in cuff"
      ],
-     "gaze": "unset: is Vacua watching the buckle or her face?"
+     "gaze": "at Helena",
+     "reason": "Vacua in frame: only the two hands are in frame; the fear is quiet and close."
     }
    ],
-   "action": "work second cuff",
+   "action": "helena's fingers shake on the second buckle as",
    "result": "unset",
-   "note": "Script: close on two hands at second cuff; his fingers flex, her eyes on buckle.",
+   "note": "Action: helena's fingers shake on the second buckle as. Feeling: fear, shown in trembling fingertips on the buckle, his fingers flexing open, sweat on her brow.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -215,7 +223,8 @@
       "iron frame in hands",
       "boots on floor"
      ],
-     "gaze": "at the iron frame"
+     "gaze": "at the iron frame",
+     "reason": "Helena in frame: two small figures in the big room; the release is shared and exposed on the wide frame."
     },
     {
      "who": "Vacua",
@@ -230,12 +239,13 @@
       "seat in chair",
       "left forearm free of frame"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vacua in frame: two small figures in the big room; the release is shared and exposed on the wide frame."
     }
    ],
-   "action": "lift iron frame",
+   "action": "helena heaves the iron frame off his forearm",
    "result": "unset",
-   "note": "Script: Helena lifts iron frame off his forearm and stands it against wall; ruby dulls.",
+   "note": "Action: helena heaves the iron frame off his forearm. Feeling: relief, shown in arms braced under the frame, back straight, breath out hard as she sets it down.",
    "reviewer": "unset",
    "date": "unset",
    "story_reason": "Script action: The ruby in the frame goes dull as it leaves him.",
@@ -258,7 +268,8 @@
      "contact": [
       "seat or edge of chair"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vacua in frame: the two faces and one lantern; the first care between them is private."
     },
     {
      "who": "Helena",
@@ -270,12 +281,13 @@
       "left": "at her side"
      },
      "contact": [],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "Helena in frame: the two faces and one lantern; the first care between them is private."
     }
    ],
-   "action": "try to stand",
+   "action": "vacua pushes himself up off the chair and",
    "result": "unset",
-   "note": "Script: close on his face, hers half in frame; he tries to stand, she puts a hand out without touching.",
+   "note": "Action: vacua pushes himself up off the chair and. Feeling: tenderness, shown in his hand braced on the chair arm, knees bending, her palm open between them.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -301,7 +313,8 @@
       "right palm on tile wall",
       "boots on tile"
      ],
-     "gaze": "ahead along corridor"
+     "gaze": "ahead along corridor",
+     "reason": "Vacua in frame: the two of them small in the long corridor; the escape is a tight private pair."
     },
     {
      "who": "Helena",
@@ -316,12 +329,13 @@
       "lantern in hand",
       "boots on tile"
      ],
-     "gaze": "ahead along corridor"
+     "gaze": "ahead along corridor",
+     "reason": "Helena in frame: the two of them small in the long corridor; the escape is a tight private pair."
     }
    ],
-   "action": "move under bulb",
+   "action": "vacua shuffles along the corridor with one palm",
    "result": "unset",
-   "note": "Script: corridor from above; Vacua walks one hand on tiles, Helena carries lantern low behind.",
+   "note": "Action: vacua shuffles along the corridor with one palm. Feeling: tension, shown in palm sliding on the wall, shoulders hunched, her head turning at every sound.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -344,7 +358,8 @@
      "contact": [
       "boots on tile"
      ],
-     "gaze": "at gray coat at far end"
+     "gaze": "at gray coat at far end",
+     "reason": "Helena in frame: three figures but the coat never sees them; the scare is private between the two."
     },
     {
      "who": "Vacua",
@@ -358,7 +373,8 @@
      "contact": [
       "boots on tile"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vacua in frame: three figures but the coat never sees them; the scare is private between the two."
     },
     {
      "who": "gray coat",
@@ -372,12 +388,13 @@
      "contact": [
       "boots on tile"
      ],
-     "gaze": "ahead, does not look down corridor"
+     "gaze": "ahead, does not look down corridor",
+     "reason": "gray coat in frame: three figures but the coat never sees them; the scare is private between the two."
     }
    ],
-   "action": "wait at corner",
+   "action": "helena throws her arm out and stops vacua",
    "result": "unset",
-   "note": "Script: Helena at corner with hand up; gray coat passes at far end, does not look down corridor.",
+   "note": "Action: helena throws her arm out and stops vacua. Feeling: terror, shown in palm raised flat to stop him, backs to the wall, eyes wide tracking the coat.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -403,7 +420,8 @@
      "contact": [
       "right hand on Vacua's arm"
      ],
-     "gaze": "ahead through the doorway toward the yard"
+     "gaze": "ahead through the doorway toward the yard",
+     "reason": "Helena in frame: the two of them alone at the door; the first touch is a private dare."
     },
     {
      "who": "Vacua",
@@ -418,12 +436,13 @@
       "Helena's hand on his arm",
       "boots on floor"
      ],
-     "gaze": "ahead through the service doorway"
+     "gaze": "ahead through the service doorway",
+     "reason": "Vacua in frame: the two of them alone at the door; the first touch is a private dare."
     }
    ],
-   "action": "pull through door",
+   "action": "helena clamps her hand on vacua's arm, drives",
    "result": "unset",
-   "note": "Script: close on Helena's hand on his arm; she pulls him through service door.",
+   "note": "Action: helena clamps her hand on vacua's arm, drives. Feeling: recklessness, shown in hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step.",
    "reviewer": "unset",
    "date": "unset",
    "story_reason": "Script action: She pulls him through a service door.",
@@ -454,7 +473,8 @@
       "Vacua's arm",
       "boots on wet gravel"
      ],
-     "gaze": "at van door"
+     "gaze": "at van door",
+     "reason": "Helena in frame: two figures and one van in the empty yard; the theft is theirs alone."
     },
     {
      "who": "Vacua",
@@ -469,12 +489,13 @@
       "boots on gravel",
       "body in van"
      ],
-     "gaze": "into the van's passenger side"
+     "gaze": "into the van's passenger side",
+     "reason": "Vacua in frame: two figures and one van in the empty yard; the theft is theirs alone."
     }
    ],
-   "action": "load van",
+   "action": "helena shoves vacua up into the passenger seat",
    "result": "unset",
-   "note": "Script: side yard in rain; Helena gets Vacua into passenger side, closes door with heel of hand.",
+   "note": "Action: helena shoves vacua up into the passenger seat. Feeling: haste, shown in hand flat on the van door, hair plastered to her face, legs driving through rain.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -500,7 +521,8 @@
       "Vacua's arm across shoulders",
       "boots on wet step"
      ],
-     "gaze": "at door"
+     "gaze": "at door",
+     "reason": "Helena in frame: two figures alone in the dark alley; the hideaway is a private gamble."
     },
     {
      "who": "Vacua",
@@ -515,12 +537,13 @@
       "arm across Helena's shoulders",
       "boots on wet step"
      ],
-     "gaze": "toward the back door ahead"
+     "gaze": "toward the back door ahead",
+     "reason": "Vacua in frame: two figures alone in the dark alley; the hideaway is a private gamble."
     }
    ],
-   "action": "shoulder door",
+   "action": "helena hauls vacua up the wet alley with",
    "result": "unset",
-   "note": "Script: Rennick's back door in rain; Helena shoulders door with Vacua's arm across her shoulders.",
+   "note": "Action: helena hauls vacua up the wet alley with. Feeling: desperation, shown in shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -545,7 +568,8 @@
       "hand on blind",
       "boots on floor"
      ],
-     "gaze": "at the chair then blind"
+     "gaze": "at the chair then blind",
+     "reason": "Helena in frame: the room holds the memory of Thomas; the empty chair makes the loss public to the reader alone."
     },
     {
      "who": "Vacua",
@@ -559,12 +583,13 @@
      "contact": [
       "seat in chair"
      ],
-     "gaze": "toward Helena at the blind"
+     "gaze": "toward Helena at the blind",
+     "reason": "Vacua in frame: the room holds the memory of Thomas; the empty chair makes the loss public to the reader alone."
     }
    ],
-   "action": "seat Vacua",
+   "action": "helena lowers vacua into the chair nearest the",
    "result": "unset",
-   "note": "Script: Helena sets Vacua in chair nearest stove and pulls the blind; Thomas's chair stays empty.",
+   "note": "Action: helena lowers vacua into the chair nearest the. Feeling: grief, shown in hands guiding him down, arm stretched to the blind, head bowed.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -590,7 +615,8 @@
       "basin in hand",
       "knees on floor"
      ],
-     "gaze": "at his forearm"
+     "gaze": "at his forearm",
+     "reason": "Helena in frame: the two of them low by the table; the care is a private, quiet thing."
     },
     {
      "who": "Vacua",
@@ -605,12 +631,13 @@
       "seat in chair",
       "left forearm in Helena's hands"
      ],
-     "gaze": "down at his left forearm"
+     "gaze": "down at his left forearm",
+     "reason": "Vacua in frame: the two of them low by the table; the care is a private, quiet thing."
     }
    ],
-   "action": "wipe dust",
+   "action": "helena kneels beside vacua with a basin of",
    "result": "unset",
-   "note": "Script: Helena kneeling with basin and towel, wipes dust from his forearm; tattoo and nothing beneath.",
+   "note": "Action: helena kneels beside vacua with a basin of. Feeling: tenderness, shown in towel moving gently over his arm, head bent close, his fingers still.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -633,12 +660,13 @@
      "contact": [
       "boots on floor"
      ],
-     "gaze": "at Vacua then Helena"
+     "gaze": "at Vacua then Helena",
+     "reason": "Denise in frame: Denise alone in the doorway; the judgment and the welcome are hers to give."
     }
    ],
-   "action": "watch from doorway",
+   "action": "denise appears in the kitchen doorway fully dressed",
    "result": "unset",
-   "note": "Script: close on Denise in kitchen doorway, dressed, unafraid; looks at man at table, then daughter.",
+   "note": "Action: denise appears in the kitchen doorway fully dressed. Feeling: steel, shown in back straight in the doorway, hands loose at her sides, eyes clear and steady.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -662,7 +690,8 @@
       "seat at table",
       "stethoscope at neck"
      ],
-     "gaze": "at Vacua's ribs then Helena"
+     "gaze": "at Vacua's ribs then Helena",
+     "reason": "Miller in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
     },
     {
      "who": "Vacua",
@@ -676,7 +705,8 @@
      "contact": [
       "seat in chair"
      ],
-     "gaze": "at Miller"
+     "gaze": "at Miller",
+     "reason": "Vacua in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
     },
     {
      "who": "Helena",
@@ -690,12 +720,51 @@
      "contact": [
       "boots on floor"
      ],
-     "gaze": "at Miller and Vacua"
+     "gaze": "at Miller and Vacua",
+     "reason": "Helena in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
+    },
+    {
+     "who": "Denise",
+     "posture": "sit",
+     "support": "chair at the table",
+     "joints": {
+      "spine_flex": 6,
+      "elbow_flex_r": 80
+     },
+     "hands": {
+      "right": "knuckles resting on the table",
+      "left": "flat on the table edge"
+     },
+     "contact": [
+      "knuckles on table",
+      "thighs on the seat"
+     ],
+     "gaze": "at Miller and Vacua",
+     "reason": "Denise in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
+    },
+    {
+     "who": "Denise",
+     "posture": "sit",
+     "support": "chair at the table",
+     "joints": {
+      "spine_flex": 6,
+      "elbow_flex_r": 80
+     },
+     "hands": {
+      "right": "knuckles resting on the table",
+      "left": "flat on the table edge"
+     },
+     "contact": [
+      "knuckles on table",
+      "thighs on the seat"
+     ],
+     "gaze": "at Miller and Vacua",
+     "reason": "Denise in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
     }
    ],
-   "action": "look at ribs",
+   "action": "miller leans over vacua's ribs with the stethoscope",
    "result": "unset",
-   "note": "Script: kitchen at four in morning; Miller with stethoscope looks at Vacua's ribs, then Helena.",
+   "note": "Action: miller leans over vacua's ribs with the stethoscope. Feeling: anxiety, shown in stethoscope in steady hand, Helena's arms crossed tight, Denise's knuckles on the table.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -726,12 +795,13 @@
       "pot at stove",
       "boots on floor"
      ],
-     "gaze": "down at pot, back to others"
+     "gaze": "down at pot, back to others",
+     "reason": "Helena in frame: Helena alone with her back turned; the shame is private from the table."
     }
    ],
-   "action": "stir pot",
+   "action": "helena stands at the stove with her back",
    "result": "unset",
-   "note": "Script: Helena at stove, back to them; stirs a pot she does not need to stir.",
+   "note": "Action: helena stands at the stove with her back. Feeling: shame, shown in shoulders tight, spoon scraping the empty pot, head down.",
    "reviewer": "unset",
    "date": "unset"
   },
@@ -751,12 +821,13 @@
       "mug in hands",
       "seat in chair"
      ],
-     "gaze": "at mug, then toward door at the sound"
+     "gaze": "at mug, then toward door at the sound",
+     "reason": "Vacua in frame: the hands alone hold the suspense; the visitor is unknown to the room."
     }
    ],
-   "action": "hold mug",
+   "action": "vacua's hands tighten round the worn mug and",
    "result": "unset",
-   "note": "Script: close on Vacua's hands around a mug; soft scrape then small weight against door.",
+   "note": "Action: vacua's hands tighten round the worn mug and. Feeling: tension, shown in knuckles white on the mug, breath held, eyes sliding toward the door.",
    "reviewer": "unset",
    "date": "unset"
   },
@@ -775,7 +846,8 @@
      "contact": [
       "paws on threshold"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "Rhoric in frame: the full room turns to the doorway; the reunion becomes a shared public moment."
     },
     {
      "who": "Vacua",
@@ -791,12 +863,13 @@
       "right palm open toward Rhoric",
       "boots on floor"
      ],
-     "gaze": "at Rhoric"
+     "gaze": "at Rhoric",
+     "reason": "Vacua in frame: the full room turns to the doorway; the reunion becomes a shared public moment."
     }
    ],
-   "action": "turn and offer hand",
+   "action": "vacua shoves the mug onto the table and",
    "result": "unset",
-   "note": "Script: Rhoric wet in doorway; Vacua turns, sets mug down, holds out open hand.",
+   "note": "Action: vacua shoves the mug onto the table and. Feeling: joy, shown in body twisted round in the chair, palm open and reaching, lips parted.",
    "reviewer": "unset",
    "date": "unset",
    "story_reason": "Script action: Vacua turns. He puts the mug down and holds out his hand, palm open.",
@@ -822,7 +895,8 @@
       "brow pressed into Vacua's knuckles",
       "paws on floor"
      ],
-     "gaze": "unset: are Rhoric's eyes open or closed?"
+     "gaze": "at Vacua",
+     "reason": "Rhoric in frame: the two of them alone in the close frame; the reunion is private."
     },
     {
      "who": "Vacua",
@@ -837,12 +911,13 @@
       "right knuckles at Rhoric's brow",
       "seat in chair"
      ],
-     "gaze": "eyes closed once"
+     "gaze": "eyes closed once",
+     "reason": "Vacua in frame: the two of them alone in the close frame; the reunion is private."
     }
    ],
-   "action": "brow to knuckles",
+   "action": "rhoric crosses the floor and presses his brow",
    "result": "unset",
-   "note": "Script: close low on Rhoric's brow pressed into Vacua's knuckles; Vacua closes his eyes once.",
+   "note": "Action: rhoric crosses the floor and presses his brow. Feeling: tenderness, shown in brow pressed into the knuckles, eyes closed once, shoulders dropping.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -867,7 +942,8 @@
       "pot in both hands",
       "boots on floor"
      ],
-     "gaze": "at Rhoric and Vacua"
+     "gaze": "at Rhoric and Vacua",
+     "reason": "Helena in frame: the pair and Helena share the frame; the marvel is witnessed but quiet."
     },
     {
      "who": "Vacua",
@@ -881,7 +957,8 @@
      "contact": [
       "seat in chair"
      ],
-     "gaze": "at Rhoric"
+     "gaze": "at Rhoric",
+     "reason": "Vacua in frame: the pair and Helena share the frame; the marvel is witnessed but quiet."
     },
     {
      "who": "Rhoric",
@@ -895,12 +972,13 @@
      "contact": [
       "paws on floor"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "Rhoric in frame: the pair and Helena share the frame; the marvel is witnessed but quiet."
     }
    ],
-   "action": "watch pair",
+   "action": "helena turns from the stove with both hands",
    "result": "unset",
-   "note": "Script: two-shot of Helena watching from stove, both hands on pot; pair behind her, she has never seen Rhoric go to anyone.",
+   "note": "Action: helena turns from the stove with both hands. Feeling: wonder, shown in hands frozen on the pot, lips parted, eyes wide on the pair.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -926,12 +1004,13 @@
       "keys in right hand",
       "boots on floor"
      ],
-     "gaze": "at door, back to others"
+     "gaze": "at door, back to others",
+     "reason": "Denise in frame: Denise alone at the door; her vow is declared without turning to the room."
     }
    ],
-   "action": "stand at door",
+   "action": "denise grabs her keys off the hook, pulls",
    "result": "unset",
-   "note": "Script: Denise with coat and keys, back to all; stops at door, does not turn around.",
+   "note": "Action: denise grabs her keys off the hook, pulls. Feeling: fierceness, shown in back squared to the room, keys clenched in her fist, chin lifted.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -940,10 +1019,41 @@
   },
   {
    "panel": "p24",
-   "figures": [],
-   "action": "reflection watches",
+   "figures": [
+    {
+     "who": "Helena's reflection",
+     "posture": "stand",
+     "support": "both feet on Rennick's room floor, seen in the glass",
+     "joints": {},
+     "hands": {
+      "right": "raised near the glass",
+      "left": "down at her side"
+     },
+     "contact": [
+      "right fingers near the glass"
+     ],
+     "gaze": "at the van",
+     "reason": "Helena's reflection in frame: only her reflection in the glass; the watching is a private alarm."
+    },
+    {
+     "who": "Helena's reflection",
+     "posture": "stand",
+     "support": "both feet on Rennick's room floor, seen in the glass",
+     "joints": {},
+     "hands": {
+      "right": "raised near the glass",
+      "left": "down at her side"
+     },
+     "contact": [
+      "right fingers near the glass"
+     ],
+     "gaze": "at the van",
+     "reason": "Helena's reflection in frame: only her reflection in the glass; the watching is a private alarm."
+    }
+   ],
+   "action": "a black van creeps down the wet street",
    "result": "unset",
-   "note": "Yes — once the panel is drawn, record Helena's glass reflection as its own figure so the reflected pose gets an eye review; the draft keeps figures empty because no panel art exists yet.",
+   "note": "Action: a black van creeps down the wet street. Feeling: fear, shown in reflection's eyes locked on the van, hand raised near the glass, body very still.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -966,7 +1076,8 @@
       "lamp in right hand",
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling"
+     "gaze": "ahead at dwelling",
+     "reason": "Vharia in frame: the five-strong file makes the pursuit a public gang on the dark trail."
     },
     {
      "who": "gray coat 1",
@@ -980,7 +1091,8 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling"
+     "gaze": "ahead at dwelling",
+     "reason": "gray coat 1 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
     },
     {
      "who": "gray coat 2",
@@ -994,7 +1106,8 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling"
+     "gaze": "ahead at dwelling",
+     "reason": "gray coat 2 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
     },
     {
      "who": "gray coat 3",
@@ -1008,7 +1121,8 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling"
+     "gaze": "ahead at dwelling",
+     "reason": "gray coat 3 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
     },
     {
      "who": "gray coat 4",
@@ -1022,12 +1136,13 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling"
+     "gaze": "ahead at dwelling",
+     "reason": "gray coat 4 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
     }
    ],
-   "action": "descend ravine trail",
+   "action": "vharia leads four gray coats down the ravine",
    "result": "unset",
-   "note": "Script: Vharia comes down trail in rain with four coats and a lamp.",
+   "note": "Action: vharia leads four gray coats down the ravine. Feeling: menace, shown in lamp held high, body leaning into the rain, coats hunched behind her.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1058,7 +1173,8 @@
       "boots on stone",
       "crouch on stone floor"
      ],
-     "gaze": "at blood on stone"
+     "gaze": "at blood on stone",
+     "reason": "Vharia in frame: the whole gang crowds the room; the discovery turns public and dangerous."
     },
     {
      "who": "gray coat 1",
@@ -1073,7 +1189,8 @@
       "lamp in hand",
       "boots on stone"
      ],
-     "gaze": "scanning the room"
+     "gaze": "scanning the room",
+     "reason": "gray coat 1 in frame: the whole gang crowds the room; the discovery turns public and dangerous."
     },
     {
      "who": "gray coat 2",
@@ -1087,12 +1204,13 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "scanning the room"
+     "gaze": "scanning the room",
+     "reason": "gray coat 2 in frame: the whole gang crowds the room; the discovery turns public and dangerous."
     }
    ],
-   "action": "crouch by blood",
+   "action": "vharia crouches by a spot of blood on",
    "result": "unset",
-   "note": "Script: round room, coats spread with lamps low; Vharia crouches by tacky blood on stone.",
+   "note": "Action: vharia crouches by a spot of blood on. Feeling: fury, shown in crouched low, fingers held up to the lamp, jaw working; coats braced wide.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1118,12 +1236,13 @@
      "contact": [
       "right glove on iron lid"
      ],
-     "gaze": "at well lid"
+     "gaze": "at well lid",
+     "reason": "Vharia in frame: Vharia alone at the lid; the unease is private and unexplained."
     }
    ],
-   "action": "wipe well lid",
+   "action": "vharia drags her wet glove across the iron",
    "result": "unset",
-   "note": "Script: close on iron well lid; Vharia's gloved hand wipes rain off the barred pattern.",
+   "note": "Action: vharia drags her wet glove across the iron. Feeling: unease, shown in gloved palm flat on cold iron, head bent close, shoulders rigid.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1148,7 +1267,8 @@
       "right arm back against Vacua",
       "boots on stone"
      ],
-     "gaze": "at the coats"
+     "gaze": "at the coats",
+     "reason": "Helena in frame: the coats form a public ring while the two figures are pressed together inside it."
     },
     {
      "who": "Vacua",
@@ -1163,7 +1283,8 @@
       "boots on stone",
       "Helena's arm holding him"
      ],
-     "gaze": "toward Vharia and coats"
+     "gaze": "toward Vharia and coats",
+     "reason": "Vacua in frame: the coats form a public ring while the two figures are pressed together inside it."
     },
     {
      "who": "Vharia",
@@ -1177,7 +1298,8 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vharia in frame: the coats form a public ring while the two figures are pressed together inside it."
     },
     {
      "who": "gray coat 1",
@@ -1191,7 +1313,8 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua"
+     "gaze": "at Helena and Vacua",
+     "reason": "gray coat 1 in frame: the coats form a public ring while the two figures are pressed together inside it."
     },
     {
      "who": "gray coat 2",
@@ -1205,12 +1328,13 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua"
+     "gaze": "at Helena and Vacua",
+     "reason": "gray coat 2 in frame: the coats form a public ring while the two figures are pressed together inside it."
     }
    ],
-   "action": "block the mouth",
+   "action": "helena plants herself at the mouth of the",
    "result": "unset",
-   "note": "Script: two shapes at room mouth backlit; Helena stands between Vacua and coats, one arm back to hold him.",
+   "note": "Action: helena plants herself at the mouth of the. Feeling: defiance, shown in feet planted wide, arm back against Vacua, chin lifted at the lamps.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1240,12 +1364,13 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vharia in frame: Vharia alone facing Helena; the offer is a private, unarmed plea."
     }
    ],
-   "action": "offer hand",
+   "action": "vharia stops in front of helena, lets her",
    "result": "unset",
-   "note": "Script: Vharia in front, patient, unarmed, wet; holds one hand out palm up.",
+   "note": "Action: vharia stops in front of helena, lets her. Feeling: sorrow, shown in hand offered palm up, shoulders loose, face open and patient, rain in her hair.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1265,12 +1390,13 @@
       "left": "not in frame"
      },
      "contact": [],
-     "gaze": "at Vharia"
+     "gaze": "at Vharia",
+     "reason": "Helena in frame: her face alone; the refusal is a private hardening."
     }
    ],
-   "action": "refuse hand",
+   "action": "helena stares at the offered hand and does",
    "result": "unset",
-   "note": "Script: close on Helena, jaw set, rain on lashes; does not take the hand, pendant wet at collar.",
+   "note": "Action: helena stares at the offered hand and does. Feeling: contempt, shown in jaw set, chin lifted, eyes hard, hands closed at her sides.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1293,7 +1419,8 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at Helena"
+     "gaze": "at Helena",
+     "reason": "Vharia in frame: the group closes into a public wall while Vharia stands at its point."
     },
     {
      "who": "gray coat 1",
@@ -1308,7 +1435,8 @@
       "padded strap in hands",
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua"
+     "gaze": "at Helena and Vacua",
+     "reason": "gray coat 1 in frame: the group closes into a public wall while Vharia stands at its point."
     },
     {
      "who": "gray coat 2",
@@ -1322,12 +1450,13 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua"
+     "gaze": "at Helena and Vacua",
+     "reason": "gray coat 2 in frame: the group closes into a public wall while Vharia stands at its point."
     }
    ],
-   "action": "coats close in",
+   "action": "vharia's face closes and her offered hand drops",
    "result": "unset",
-   "note": "Script: Vharia's face changes, hand comes down; coats close behind her, one holding a padded strap.",
+   "note": "Action: vharia's face closes and her offered hand drops. Feeling: threat, shown in hand falling to her side, chin dipping, coats closing with strap stretched tight.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1353,7 +1482,8 @@
       "left palm on stone",
       "right knee on stone"
      ],
-     "gaze": "down at stone"
+     "gaze": "down at stone",
+     "reason": "Vacua in frame: the coats ring them, but the stand is made small and tight between one man and one cub."
     },
     {
      "who": "Rhoric",
@@ -1367,12 +1497,13 @@
      "contact": [
       "paws on wet stone"
      ],
-     "gaze": "at the coats"
+     "gaze": "at the coats",
+     "reason": "Rhoric in frame: the coats ring them, but the stand is made small and tight between one man and one cub."
     }
    ],
-   "action": "kneel on stone",
+   "action": "vacua drops to one knee on the wet",
    "result": "unset",
-   "note": "Script: low angle from floor; Vacua on one knee with both palms flat, breathing hard; Rhoric stands over him, hackles up.",
+   "note": "Action: vacua drops to one knee on the wet. Feeling: resolve, shown in kneeling low, palms flat, head down, breath hard; cub standing over him, back arched.",
    "reviewer": "unset",
    "date": "unset"
   },
@@ -1391,12 +1522,13 @@
      "contact": [
       "left forearm on wet stone"
      ],
-     "gaze": "not in frame"
+     "gaze": "not in frame",
+     "reason": "Vacua in frame: the forearm alone fills the frame; the letting go is a private, silent act."
     }
    ],
-   "action": "gold leaves arm",
+   "action": "the gold warmth drains out of vacua's left",
    "result": "unset",
-   "note": "Script: extreme close on left forearm on wet stone; gold warmth goes out of arm into room, rain stops in air.",
+   "note": "Action: the gold warmth drains out of vacua's left. Feeling: surrender, shown in forearm flat on wet stone, hand open, tendons rising as the light leaves.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1420,7 +1552,8 @@
      "contact": [
       "knee on wet stone"
      ],
-     "gaze": "toward the well lid as the wind rises"
+     "gaze": "toward the well lid as the wind rises",
+     "reason": "Vacua in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "Helena",
@@ -1434,7 +1567,8 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "toward Vacua, bracing against the wind"
+     "gaze": "toward Vacua, bracing against the wind",
+     "reason": "Helena in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "Rhoric",
@@ -1448,7 +1582,8 @@
      "contact": [
       "paws on wet stone"
      ],
-     "gaze": "at the coats"
+     "gaze": "at the coats",
+     "reason": "Rhoric in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "Vharia",
@@ -1456,13 +1591,14 @@
      "support": "wet stone floor",
      "joints": {},
      "hands": {
-      "right": "unset: is Vharia covering her ears or holding her lamp?",
+      "right": "covering her ear",
       "left": "at her side, braced"
      },
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "toward Vacua"
+     "gaze": "toward Vacua",
+     "reason": "Vharia in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "gray coat 1",
@@ -1477,7 +1613,8 @@
       "palms over ears",
       "boots on stone"
      ],
-     "gaze": "eyes open toward the room"
+     "gaze": "eyes open toward the room",
+     "reason": "gray coat 1 in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "gray coat 2",
@@ -1492,7 +1629,8 @@
       "palms over ears",
       "boots on stone"
      ],
-     "gaze": "eyes open toward the room"
+     "gaze": "eyes open toward the room",
+     "reason": "gray coat 2 in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "gray coat 3",
@@ -1507,7 +1645,8 @@
       "palms over ears",
       "boots on stone"
      ],
-     "gaze": "eyes open toward the room"
+     "gaze": "eyes open toward the room",
+     "reason": "gray coat 3 in frame: the full gang is thrown back at once; the crowd shows the power is public."
     },
     {
      "who": "gray coat 4",
@@ -1522,12 +1661,13 @@
       "palms over ears",
       "boots on stone"
      ],
-     "gaze": "eyes open toward the room"
+     "gaze": "eyes open toward the room",
+     "reason": "gray coat 4 in frame: the full gang is thrown back at once; the crowd shows the power is public."
     }
    ],
-   "action": "wind stands up",
+   "action": "wind bursts up inside the closed stone room",
    "result": "unset",
-   "note": "Script: wide round room; lamps die one by one, wind stands up, coats stagger back with hands to ears.",
+   "note": "Action: wind bursts up inside the closed stone room. Feeling: awe, shown in coats bent back, palms on ears, Helena's forearm across her brow, Vharia's ears covered.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1549,9 +1689,9 @@
   {
    "panel": "p35",
    "figures": [],
-   "action": "well lid shivers",
+   "action": "the iron well lid shivers in its frame",
    "result": "unset",
-   "note": "Close on iron well lid; thin gold line crosses bars and goes dark; lid holds, something beneath moves.",
+   "note": "Action: the iron well lid shivers in its frame. Feeling: horror, shown in no figure in frame; the lid quivers and a gold line dies.",
    "reviewer": "unset",
    "date": "unset"
   },
@@ -1570,7 +1710,8 @@
      "contact": [
       "paws on wet stone"
      ],
-     "gaze": "up at Vacua, eyes full gold"
+     "gaze": "up at Vacua, eyes full gold",
+     "reason": "Rhoric in frame: the man and the cub alone in the close frame; the first word is between them."
     },
     {
      "who": "Vacua",
@@ -1582,14 +1723,15 @@
       "left": "palm flat on wet stone for balance"
      },
      "contact": [
-      "unset: what does Vacua touch?"
+      "right palm on Rhoric's head"
      ],
-     "gaze": "at Rhoric"
+     "gaze": "at Rhoric",
+     "reason": "Vacua in frame: the man and the cub alone in the close frame; the first word is between them."
     }
    ],
-   "action": "reach to Rhoric",
+   "action": "rhoric lifts his head to vacua with eyes",
    "result": "unset",
-   "note": "Script: low close on Rhoric's head turned up, eyes full gold; Vacua reaches out and does not speak aloud.",
+   "note": "Action: rhoric lifts his head to vacua with eyes. Feeling: revelation, shown in cub's head turned up, eyes gold; Vacua's hand open on his head, mouth moving.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1619,7 +1761,8 @@
       "hands on Vacua's arm",
       "boots on wet stone"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "Helena in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
     },
     {
      "who": "Vacua",
@@ -1634,7 +1777,8 @@
       "Helena's hands on his arm",
       "boots on wet stone"
      ],
-     "gaze": "at Helena as she pulls him up"
+     "gaze": "at Helena as she pulls him up",
+     "reason": "Vacua in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
     },
     {
      "who": "Vharia",
@@ -1648,7 +1792,8 @@
      "contact": [
       "knee on wet stone"
      ],
-     "gaze": "toward Helena and Vacua"
+     "gaze": "toward Helena and Vacua",
+     "reason": "Vharia in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
     },
     {
      "who": "gray coats",
@@ -1662,12 +1807,13 @@
      "contact": [
       "body on stone floor"
      ],
-     "gaze": "eyes closed, dazed"
+     "gaze": "eyes closed, dazed",
+     "reason": "gray coats in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
     }
    ],
-   "action": "pull Vacua up",
+   "action": "the coats lie curled on the wet stone",
    "result": "unset",
-   "note": "Script: coats on floor breathing, unhurt; Vharia on one knee with broken lamp; Helena pulls Vacua up by arm, he shakes.",
+   "note": "Action: the coats lie curled on the wet stone. Feeling: relief, shown in coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his hands trembling.",
    "reviewer": "unset",
    "date": "unset",
    "story_reason": "Script action: Helena pulls Vacua up by the arm. He is shaking.",
@@ -1697,7 +1843,8 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at Vharia"
+     "gaze": "at Vharia",
+     "reason": "Helena in frame: the two women face to face; the last words stay between them."
     },
     {
      "who": "Vharia",
@@ -1711,12 +1858,13 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at pendant then Helena"
+     "gaze": "at pendant then Helena",
+     "reason": "Vharia in frame: the two women face to face; the last words stay between them."
     }
    ],
-   "action": "face to face",
+   "action": "vharia pushes up from the stone and faces",
    "result": "unset",
-   "note": "Script: medium on Helena and Vharia face to face in rain; Vharia looks at pendant on Helena's collar, then at her.",
+   "note": "Action: vharia pushes up from the stone and faces. Feeling: warning, shown in eyes on the pendant then level on Helena, small smile, shoulders squared despite the wet.",
    "reviewer": "unset",
    "date": "unset",
    "fact_reasons": {
@@ -1729,18 +1877,18 @@
   {
    "panel": "p39",
    "figures": [],
-   "action": "ridge at dawn",
+   "action": "two figures and a tiger come out of",
    "result": "unset",
-   "note": "High wide from ridge at dawn over Calder Falls; tiny figures and tiger on quarry road, no readable body pose at scale.",
+   "note": "Action: two figures and a tiger come out of. Feeling: exhaustion, shown in two figures leaning on each other, shoulders down, slow steps to the cliff edge; tiger low behind the pair.",
    "reviewer": "unset",
    "date": "unset"
   },
   {
    "panel": "p40",
    "figures": [],
-   "action": "final held wide",
+   "action": "snow blows across the pass toward greylock house",
    "result": "unset",
-   "note": "Final held wide on Greylock House far ridge with one lamp, inset halberd and cracked ruby; no figure in frame.",
+   "note": "Action: snow blows across the pass toward greylock house. Feeling: dread, shown in no figure in frame; the lamp in the window dies and snow fills the pass.",
    "reviewer": "unset",
    "date": "unset"
   }
