@@ -127,7 +127,8 @@ class TestPagePlanCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         self.assertEqual(
-            result.stdout.strip(), "ok (0 pages, 0 panels checked)"
+            result.stdout.strip(),
+            "ok (0 pages, 0 panels checked)\nPAGE_PLAN pages=0 panels=0",
         )
         self.assertNotIn("Traceback", text)
         self.assertNotIn("network use is blocked", text)
@@ -139,7 +140,8 @@ class TestPagePlanCheck(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         self.assertEqual(
-            result.stdout.strip(), "ok (2 pages, 3 panels checked)"
+            result.stdout.strip(),
+            "ok (2 pages, 3 panels checked)\nPAGE_PLAN pages=2 panels=3",
         )
 
     def test_repeated_page_number_refuses_with_one_line(self):
@@ -267,14 +269,20 @@ class TestPagePlanCheck(unittest.TestCase):
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
-        self.assertEqual(result.stdout.strip(), "ok (0 pages, 0 panels checked)")
+        self.assertEqual(
+            result.stdout.strip(),
+            "ok (0 pages, 0 panels checked)\nPAGE_PLAN pages=0 panels=0",
+        )
         self.assertNotIn("Error:", result.stdout)
         shutil.rmtree(self.root / "script")
         result = self.run_check()
         text = result.stdout + result.stderr
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
-        self.assertEqual(result.stdout.strip(), "ok (0 pages, 0 panels checked)")
+        self.assertEqual(
+            result.stdout.strip(),
+            "ok (0 pages, 0 panels checked)\nPAGE_PLAN pages=0 panels=0",
+        )
         self.assertNotIn("Error:", result.stdout)
 
     def test_unreadable_script_file_refuses_with_plain_line(self):

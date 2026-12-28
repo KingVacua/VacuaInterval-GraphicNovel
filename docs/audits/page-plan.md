@@ -16,15 +16,19 @@ Run the check from the repository root with:
 
 `python scripts/page_plan_check.py`
 
-It exits 0 when the plan passes and prints one line in the form
-`ok (N pages, N panels checked)`. The real repository has no issue folders
-under `script/` today, so the real page plan prints:
+It exits 0 when the plan passes and prints one human line in the form
+`ok (N pages, N panels checked)`, then one machine-readable marker line in the
+form `PAGE_PLAN pages=N panels=N`. The marker line is the stable signal for
+callers: it does not change when the human wording changes. The real
+repository has no issue folders under `script/` today, so the real page plan
+prints:
 
 `ok (0 pages, 0 panels checked)`
+`PAGE_PLAN pages=0 panels=0`
 
 A missing or empty `script/` folder, or issue folders with no script text, is
-an empty plan and prints the same `ok (0 pages, 0 panels checked)` line with
-exit 0. A real page plan mistake in a script that exists still refuses with
+an empty plan and prints the same `ok (0 pages, 0 panels checked)` and
+`PAGE_PLAN pages=0 panels=0` lines with exit 0. A real page plan mistake in a script that exists still refuses with
 its `FAIL:` line and exit 1.
 
 | Risk | Result | What was found or fixed |
@@ -71,7 +75,10 @@ script, so the page plan check prints
 `CAUGHT: break 'page-plan' refused by page plan`. The rehearsal also adds
 `--break empty-repo`, which empties the fake book's pages and script folders
 and proves the digest and the page plan check both report the plain empty
-state. Every existing break still works and the clean run passes all 10 steps.
+state. For the page plan it reads the exit code and the counts from the
+`PAGE_PLAN` marker line, not the human sentence. The tests prove that changed
+human wording with the same counts still passes and that wrong counts fail.
+Every existing break still works and the clean run passes all 10 steps.
 
 The tests under `tests/` cover the real page plan line, the clean plan counts,
 the empty and missing script state, each refusal line, an unreadable script

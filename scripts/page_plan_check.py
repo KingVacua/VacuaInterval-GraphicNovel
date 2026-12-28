@@ -12,6 +12,9 @@ print fit code in scripts/print_check.py for panel sizes against
 spec/print_rules.json, and refuses a broken plan with one plain FAIL line for
 each fault. It writes no files and makes no network calls. A missing or empty script/
 folder is an empty plan and prints 'ok (0 pages, 0 panels checked)'.
+On success it also prints one machine-readable marker line in the form
+'PAGE_PLAN pages=<n> panels=<n>' so callers can read the counts without
+matching the human sentence.
 """
 import re
 import sys
@@ -31,6 +34,7 @@ PANEL_RE = re.compile(r"^###\s+Panel\s+([0-9]+)\s*$")
 PAGE_LIKE_RE = re.compile(r"^##\s+Page(?![A-Za-z])")
 PANEL_LIKE_RE = re.compile(r"^###\s+Panel(?![A-Za-z])")
 MAX_ARG_CHARS = 4096
+PLAN_MARKER_TAG = "PAGE_PLAN"
 
 
 class PlanError(Exception):
@@ -362,9 +366,10 @@ def print_usage():
         "or skipped page and panel numbers, a panel with no script id, two\n"
         "panels with one script id, and a panel size that does not fit its\n"
         "page under spec/print_rules.json. Print one plain FAIL line for each\n"
-        "fault, or one line like 'ok (2 pages, 3 panels checked)'.\n"
+        "fault, or one line like 'ok (2 pages, 3 panels checked)' followed by\n"
+        "the marker line 'PAGE_PLAN pages=2 panels=3'.\n"
         "A missing or empty script/ folder is an empty plan and prints\n"
-        "'ok (0 pages, 0 panels checked)'.\n"
+        "'ok (0 pages, 0 panels checked)' and 'PAGE_PLAN pages=0 panels=0'.\n"
         "It writes no files and makes no network calls.\n"
     )
 
@@ -404,6 +409,7 @@ def main(argv=None):
             print(plain_text(line))
         return 1
     print(f"ok ({total_pages} pages, {total_panels} panels checked)")
+    print(f"{PLAN_MARKER_TAG} pages={total_pages} panels={total_panels}")
     return 0
 
 
