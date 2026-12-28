@@ -345,7 +345,7 @@
         "Bleed": "PASS",
         "Panel boxes": "PASS",
         "Lettering": "PASS",
-        "Missing art": "UNARTED"
+        "Missing art": "PASS"
       },
       "details": {
         "Page size": [],
@@ -354,11 +354,9 @@
         "Bleed": [],
         "Panel boxes": [],
         "Lettering": [],
-        "Missing art": [
-          "Missing art: Page 1 has 4 of 4 panels with no art (UNARTED)."
-        ]
+        "Missing art": []
       },
-      "result": "UNARTED"
+      "result": "PASS"
     },
     {
       "issue": "issue-02",
@@ -380,7 +378,7 @@
         "Panel boxes": [],
         "Lettering": [],
         "Missing art": [
-          "Missing art: Page 2 has 4 of 4 panels with no art (UNARTED)."
+          "Missing art: Page 2 has 2 of 4 panels with no art (UNARTED)."
         ]
       },
       "result": "UNARTED"
@@ -3575,10 +3573,10 @@
         }
       ],
       "art_statuses": {
-        "p01": "missing",
-        "p02": "missing",
-        "p03": "missing",
-        "p04": "missing"
+        "p01": "present",
+        "p02": "present",
+        "p03": "present",
+        "p04": "present"
       }
     },
     {
@@ -3783,8 +3781,8 @@
         }
       ],
       "art_statuses": {
-        "p05": "missing",
-        "p06": "missing",
+        "p05": "present",
+        "p06": "present",
         "p07": "missing",
         "p08": "missing"
       }
@@ -11730,8 +11728,8 @@
   },
   "summary": {
     "pages": 32,
-    "pass": 12,
-    "unarted": 20,
+    "pass": 13,
+    "unarted": 19,
     "fail": 0,
     "failures_by_rule": {
       "Page size": 0,
