@@ -3,9 +3,9 @@
   "issues": [
     {
       "issue": "issue-02",
-      "missing": 24,
-      "ready": 24,
-      "drawn": 16,
+      "missing": 16,
+      "ready": 16,
+      "drawn": 24,
       "waiting": 0
     },
     {
@@ -17,462 +17,6 @@
     }
   ],
   "ready": [
-    {
-      "issue": "issue-02",
-      "page": 5,
-      "panel": "p17",
-      "panel_number": 1,
-      "image_file": "issue-02_p17_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "wide",
-      "angle": "high",
-      "lens": "24mm",
-      "scene": {
-        "essentials": "Wide at high, 24mm lens. Location: Ravine by the stone dwelling. Action: Five gray coats file down the wet ravine trail at dusk, Vharia waving them on, Helena stumbling last with her eyes fixed on the half-sunk stone dwelling. Feeling: unease, shown in careful steps on the wet slope, shoulders tense, heads down against the wind.",
-        "essences": {
-          "emotion": "unease",
-          "body_signal": "careful steps on the wet slope, shoulders tense, heads down against the wind",
-          "sensory": "wet rock, black water below, a half-sunk round stone room"
-        },
-        "vibes": {
-          "light": "one small lamp, ravine walls lost in shadow",
-          "weather": "night rain, cold mist rising from the water",
-          "palette": [
-            "cold blue-grey",
-            "wet moss green",
-            "lamp amber"
-          ],
-          "texture": "wet stone, slick moss, soaked coats",
-          "sound": "rain on rock, water running, wind in the pines"
-        },
-        "depths": {
-          "foreground": "wet rock lip close to the lens, slightly off centre",
-          "middle_ground": "stone dwelling at mid distance against the lamp",
-          "background": "ravine wall cold in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p17: Ravine by the stone dwelling; Five gray coats file down the wet ravine trail at dusk, Vharia waving them on, Helena stumbling last with her eyes fixed on the half-sunk stone dwelling. Feeling: unease."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 5,
-      "panel": "p18",
-      "panel_number": 2,
-      "image_file": "issue-02_p18_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "medium",
-      "angle": "eye level",
-      "lens": "50mm",
-      "scene": {
-        "essentials": "Medium at eye level, 50mm lens. Location: Round room of the stone dwelling. Action: Two members shrink back at the threshold of the round room, one hand braced on the wall and breath ragged; Vharia steps past the iron-lidded well and jerks her chin at them. Feeling: fear, shown in braced palm on the wall, chest heaving, eyes fixed on the lid.",
-        "essences": {
-          "emotion": "fear",
-          "body_signal": "braced palm on the wall, chest heaving, eyes fixed on the lid",
-          "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
-        },
-        "vibes": {
-          "light": "one low lamp, barred well lid sinking into shadow",
-          "weather": "damp cold air, rain leaking through the stone",
-          "palette": [
-            "wet stone grey",
-            "moss green",
-            "lamp amber"
-          ],
-          "texture": "cold iron, rough stone, soaked wool",
-          "sound": "dripping water, wind at the gap, low breath"
-        },
-        "depths": {
-          "foreground": "iron well lid close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "stone floor at mid distance against the lamp, softened by the haze",
-          "background": "round wall cold in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p18: Round room of the stone dwelling; Two members shrink back at the threshold of the round room, one hand braced on the wall and breath ragged; Vharia steps past the iron-lidded well and jerks her chin at them. Feeling: fear."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 5,
-      "panel": "p19",
-      "panel_number": 3,
-      "image_file": "issue-02_p19_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "close",
-      "angle": "low",
-      "lens": "85mm",
-      "scene": {
-        "essentials": "Close at low, 85mm lens. Location: Ravine by the stone dwelling. Action: The tiger cub crouches low in the wet ferns and watches Helena without a sound, muscles gathered, tail still. Feeling: curiosity, shown in small body flat among fronds, amber eyes locked on her, ears pricked.",
-        "essences": {
-          "emotion": "curiosity",
-          "body_signal": "small body flat among fronds, amber eyes locked on her, ears pricked",
-          "sensory": "wet rock, black water below, a half-sunk round stone room"
-        },
-        "vibes": {
-          "light": "one small lamp, ravine walls lost in shadow",
-          "weather": "night rain, cold mist rising from the water",
-          "palette": [
-            "cold blue-grey",
-            "wet moss green",
-            "lamp amber"
-          ],
-          "texture": "wet stone, slick moss, soaked coats",
-          "sound": "rain on rock, water running, wind in the pines"
-        },
-        "depths": {
-          "foreground": "wet rock lip close to the lens, slightly off centre",
-          "middle_ground": "stone dwelling at mid distance against the lamp",
-          "background": "ravine wall cold in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p19: Ravine by the stone dwelling; The tiger cub crouches low in the wet ferns and watches Helena without a sound, muscles gathered, tail still. Feeling: curiosity."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 5,
-      "panel": "p20",
-      "panel_number": 4,
-      "image_file": "issue-02_p20_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "close",
-      "angle": "three-quarter",
-      "lens": "85mm",
-      "scene": {
-        "essentials": "Close at three-quarter, 85mm lens. Location: Ravine by the stone dwelling. Action: Helena glances back at the voices in the round room, then slides her jacket off one shoulder and reaches toward the cub, lips pressed tight. Feeling: decision, shown in jacket slipping off her shoulders, one arm out low, eyes darting back.",
-        "essences": {
-          "emotion": "decision",
-          "body_signal": "jacket slipping off her shoulders, one arm out low, eyes darting back",
-          "sensory": "wet rock, black water below, a half-sunk round stone room"
-        },
-        "vibes": {
-          "light": "one small lamp, ravine walls lost in shadow",
-          "weather": "night rain, cold mist rising from the water",
-          "palette": [
-            "cold blue-grey",
-            "wet moss green",
-            "lamp amber"
-          ],
-          "texture": "wet stone, slick moss, soaked coats",
-          "sound": "rain on rock, water running, wind in the pines"
-        },
-        "depths": {
-          "foreground": "wet rock lip close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "stone dwelling at mid distance against the lamp, softened by the haze",
-          "background": "ravine wall cold in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p20: Ravine by the stone dwelling; Helena glances back at the voices in the round room, then slides her jacket off one shoulder and reaches toward the cub, lips pressed tight. Feeling: decision."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 6,
-      "panel": "p21",
-      "panel_number": 1,
-      "image_file": "issue-02_p21_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "wide",
-      "angle": "high",
-      "lens": "35mm",
-      "scene": {
-        "essentials": "Wide at high, 35mm lens. Location: Rennick's kitchen pass. Action: Helena shoulders the back door open and slips into the dark kitchen with the cub bundled inside her jacket, rain blowing in behind her. Feeling: wariness, shown in jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room.",
-        "essences": {
-          "emotion": "wariness",
-          "body_signal": "jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room",
-          "sensory": "copper pots, a steel counter, steam still hanging in the air"
-        },
-        "vibes": {
-          "light": "one gold lamp over the bench, deep brown shadow behind",
-          "weather": "warm still kitchen air after close",
-          "palette": [
-            "warm gold",
-            "deep brown",
-            "cold blue"
-          ],
-          "texture": "worn wood, soft towel, brushed steel",
-          "sound": "lamp hum, cloth snap, rain against glass"
-        },
-        "depths": {
-          "foreground": "steel counter edge close to the lens, slightly off centre",
-          "middle_ground": "copper pots at mid distance against the lamp",
-          "background": "back door deep in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p21: Rennick's kitchen pass; Helena shoulders the back door open and slips into the dark kitchen with the cub bundled inside her jacket, rain blowing in behind her. Feeling: wariness."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 6,
-      "panel": "p22",
-      "panel_number": 2,
-      "image_file": "issue-02_p22_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "medium",
-      "angle": "low",
-      "lens": "50mm",
-      "scene": {
-        "essentials": "Medium at low, 50mm lens. Location: Rennick's kitchen pass. Action: Rhoric shakes himself on the steel prep counter, flinging water across the clean tiles; Helena throws up one arm and bites back a laugh. Feeling: relief, shown in cub's back arched mid-shake, Helena's arm raised, shoulders loosening.",
-        "essences": {
-          "emotion": "relief",
-          "body_signal": "cub's back arched mid-shake, Helena's arm raised, shoulders loosening",
-          "sensory": "copper pots, a steel counter, steam still hanging in the air"
-        },
-        "vibes": {
-          "light": "one gold lamp over the bench, deep brown shadow behind",
-          "weather": "warm still kitchen air after close",
-          "palette": [
-            "warm gold",
-            "deep brown",
-            "cold blue"
-          ],
-          "texture": "worn wood, soft towel, brushed steel",
-          "sound": "lamp hum, cloth snap, rain against glass"
-        },
-        "depths": {
-          "foreground": "steel counter edge close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "copper pots at mid distance against the lamp, softened by the haze",
-          "background": "back door deep in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p22: Rennick's kitchen pass; Rhoric shakes himself on the steel prep counter, flinging water across the clean tiles; Helena throws up one arm and bites back a laugh. Feeling: relief."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 6,
-      "panel": "p23",
-      "panel_number": 3,
-      "image_file": "issue-02_p23_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "two-shot",
-      "angle": "eye level",
-      "lens": "50mm",
-      "scene": {
-        "essentials": "Two-shot at eye level, 50mm lens. Location: Rennick's kitchen pass. Action: Denise flicks on her flashlight and levels the beam at the cub, then swings it onto Helena; both of them freeze in the doorway light. Feeling: shock, shown in flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide.",
-        "essences": {
-          "emotion": "shock",
-          "body_signal": "flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide",
-          "sensory": "copper pots, a steel counter, steam still hanging in the air"
-        },
-        "vibes": {
-          "light": "one gold lamp over the bench, deep brown shadow behind",
-          "weather": "warm still kitchen air after close",
-          "palette": [
-            "warm gold",
-            "deep brown",
-            "cold blue"
-          ],
-          "texture": "worn wood, soft towel, brushed steel",
-          "sound": "lamp hum, cloth snap, rain against glass"
-        },
-        "depths": {
-          "foreground": "steel counter edge close to the lens, slightly off centre",
-          "middle_ground": "copper pots at mid distance against the lamp",
-          "background": "back door deep in the darkest zone beyond, in the rennick's kitchen pass"
-        },
-        "continuity_carry": "Carry from p23: Rennick's kitchen pass; Denise flicks on her flashlight and levels the beam at the cub, then swings it onto Helena; both of them freeze in the doorway light. Feeling: shock."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-02",
-      "page": 6,
-      "panel": "p24",
-      "panel_number": 4,
-      "image_file": "issue-02_p24_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "close",
-      "angle": "low",
-      "lens": "85mm",
-      "scene": {
-        "essentials": "Close at low, 85mm lens. Location: Rennick's kitchen pass. Action: Denise sets the bowl of milk down on the table hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the towel and he drinks. Feeling: acceptance, shown in paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing.",
-        "essences": {
-          "emotion": "acceptance",
-          "body_signal": "paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing",
-          "sensory": "copper pots, a steel counter, steam still hanging in the air"
-        },
-        "vibes": {
-          "light": "one gold lamp over the bench, deep brown shadow behind",
-          "weather": "warm still kitchen air after close",
-          "palette": [
-            "warm gold",
-            "deep brown",
-            "cold blue"
-          ],
-          "texture": "worn wood, soft towel, brushed steel",
-          "sound": "lamp hum, cloth snap, rain against glass"
-        },
-        "depths": {
-          "foreground": "steel counter edge close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "copper pots at mid distance against the lamp, softened by the haze",
-          "background": "back door deep in the darkest zone beyond, one tone deeper, in the rennick's kitchen pass"
-        },
-        "continuity_carry": "Carry from p24: Rennick's kitchen pass; Denise sets the bowl of milk down on the table hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the towel and he drinks. Feeling: acceptance."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
     {
       "issue": "issue-02",
       "page": 7,
@@ -4337,6 +3881,462 @@
           "background": "yard wall cold in the darkest zone beyond, one tone deeper"
         },
         "continuity_carry": "Carry from p16: Greylock side yard in rain; Helena stands alone under the yard lamp as the van pulls out with the crates, red tail lights shrinking across the wet gravel; her hand closes round the pendant at her collar. Feeling: resolve."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": "p17",
+      "panel_number": 1,
+      "image_file": "issue-02_p17_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p17_inks.png",
+      "shot": "wide",
+      "angle": "high",
+      "lens": "24mm",
+      "scene": {
+        "essentials": "Wide at high, 24mm lens. Location: Ravine by the stone dwelling. Action: Five gray coats file down the wet ravine trail at dusk, Vharia waving them on, Helena stumbling last with her eyes fixed on the half-sunk stone dwelling. Feeling: unease, shown in careful steps on the wet slope, shoulders tense, heads down against the wind.",
+        "essences": {
+          "emotion": "unease",
+          "body_signal": "careful steps on the wet slope, shoulders tense, heads down against the wind",
+          "sensory": "wet rock, black water below, a half-sunk round stone room"
+        },
+        "vibes": {
+          "light": "one small lamp, ravine walls lost in shadow",
+          "weather": "night rain, cold mist rising from the water",
+          "palette": [
+            "cold blue-grey",
+            "wet moss green",
+            "lamp amber"
+          ],
+          "texture": "wet stone, slick moss, soaked coats",
+          "sound": "rain on rock, water running, wind in the pines"
+        },
+        "depths": {
+          "foreground": "wet rock lip close to the lens, slightly off centre",
+          "middle_ground": "stone dwelling at mid distance against the lamp",
+          "background": "ravine wall cold in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p17: Ravine by the stone dwelling; Five gray coats file down the wet ravine trail at dusk, Vharia waving them on, Helena stumbling last with her eyes fixed on the half-sunk stone dwelling. Feeling: unease."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": "p18",
+      "panel_number": 2,
+      "image_file": "issue-02_p18_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p18_inks.png",
+      "shot": "medium",
+      "angle": "eye level",
+      "lens": "50mm",
+      "scene": {
+        "essentials": "Medium at eye level, 50mm lens. Location: Round room of the stone dwelling. Action: Two members shrink back at the threshold of the round room, one hand braced on the wall and breath ragged; Vharia steps past the iron-lidded well and jerks her chin at them. Feeling: fear, shown in braced palm on the wall, chest heaving, eyes fixed on the lid.",
+        "essences": {
+          "emotion": "fear",
+          "body_signal": "braced palm on the wall, chest heaving, eyes fixed on the lid",
+          "sensory": "round stone walls, moss, an iron-lidded well and old rain on the floor"
+        },
+        "vibes": {
+          "light": "one low lamp, barred well lid sinking into shadow",
+          "weather": "damp cold air, rain leaking through the stone",
+          "palette": [
+            "wet stone grey",
+            "moss green",
+            "lamp amber"
+          ],
+          "texture": "cold iron, rough stone, soaked wool",
+          "sound": "dripping water, wind at the gap, low breath"
+        },
+        "depths": {
+          "foreground": "iron well lid close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "stone floor at mid distance against the lamp, softened by the haze",
+          "background": "round wall cold in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p18: Round room of the stone dwelling; Two members shrink back at the threshold of the round room, one hand braced on the wall and breath ragged; Vharia steps past the iron-lidded well and jerks her chin at them. Feeling: fear."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": "p19",
+      "panel_number": 3,
+      "image_file": "issue-02_p19_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p19_inks.png",
+      "shot": "close",
+      "angle": "low",
+      "lens": "85mm",
+      "scene": {
+        "essentials": "Close at low, 85mm lens. Location: Ravine by the stone dwelling. Action: The tiger cub crouches low in the wet ferns and watches Helena without a sound, muscles gathered, tail still. Feeling: curiosity, shown in small body flat among fronds, amber eyes locked on her, ears pricked.",
+        "essences": {
+          "emotion": "curiosity",
+          "body_signal": "small body flat among fronds, amber eyes locked on her, ears pricked",
+          "sensory": "wet rock, black water below, a half-sunk round stone room"
+        },
+        "vibes": {
+          "light": "one small lamp, ravine walls lost in shadow",
+          "weather": "night rain, cold mist rising from the water",
+          "palette": [
+            "cold blue-grey",
+            "wet moss green",
+            "lamp amber"
+          ],
+          "texture": "wet stone, slick moss, soaked coats",
+          "sound": "rain on rock, water running, wind in the pines"
+        },
+        "depths": {
+          "foreground": "wet rock lip close to the lens, slightly off centre",
+          "middle_ground": "stone dwelling at mid distance against the lamp",
+          "background": "ravine wall cold in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p19: Ravine by the stone dwelling; The tiger cub crouches low in the wet ferns and watches Helena without a sound, muscles gathered, tail still. Feeling: curiosity."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 5,
+      "panel": "p20",
+      "panel_number": 4,
+      "image_file": "issue-02_p20_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p20_inks.png",
+      "shot": "close",
+      "angle": "three-quarter",
+      "lens": "85mm",
+      "scene": {
+        "essentials": "Close at three-quarter, 85mm lens. Location: Ravine by the stone dwelling. Action: Helena glances back at the voices in the round room, then slides her jacket off one shoulder and reaches toward the cub, lips pressed tight. Feeling: decision, shown in jacket slipping off her shoulders, one arm out low, eyes darting back.",
+        "essences": {
+          "emotion": "decision",
+          "body_signal": "jacket slipping off her shoulders, one arm out low, eyes darting back",
+          "sensory": "wet rock, black water below, a half-sunk round stone room"
+        },
+        "vibes": {
+          "light": "one small lamp, ravine walls lost in shadow",
+          "weather": "night rain, cold mist rising from the water",
+          "palette": [
+            "cold blue-grey",
+            "wet moss green",
+            "lamp amber"
+          ],
+          "texture": "wet stone, slick moss, soaked coats",
+          "sound": "rain on rock, water running, wind in the pines"
+        },
+        "depths": {
+          "foreground": "wet rock lip close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "stone dwelling at mid distance against the lamp, softened by the haze",
+          "background": "ravine wall cold in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p20: Ravine by the stone dwelling; Helena glances back at the voices in the round room, then slides her jacket off one shoulder and reaches toward the cub, lips pressed tight. Feeling: decision."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": "p21",
+      "panel_number": 1,
+      "image_file": "issue-02_p21_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p21_inks.png",
+      "shot": "wide",
+      "angle": "high",
+      "lens": "35mm",
+      "scene": {
+        "essentials": "Wide at high, 35mm lens. Location: Rennick's kitchen pass. Action: Helena shoulders the back door open and slips into the dark kitchen with the cub bundled inside her jacket, rain blowing in behind her. Feeling: wariness, shown in jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room.",
+        "essences": {
+          "emotion": "wariness",
+          "body_signal": "jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room",
+          "sensory": "copper pots, a steel counter, steam still hanging in the air"
+        },
+        "vibes": {
+          "light": "one gold lamp over the bench, deep brown shadow behind",
+          "weather": "warm still kitchen air after close",
+          "palette": [
+            "warm gold",
+            "deep brown",
+            "cold blue"
+          ],
+          "texture": "worn wood, soft towel, brushed steel",
+          "sound": "lamp hum, cloth snap, rain against glass"
+        },
+        "depths": {
+          "foreground": "steel counter edge close to the lens, slightly off centre",
+          "middle_ground": "copper pots at mid distance against the lamp",
+          "background": "back door deep in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p21: Rennick's kitchen pass; Helena shoulders the back door open and slips into the dark kitchen with the cub bundled inside her jacket, rain blowing in behind her. Feeling: wariness."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": "p22",
+      "panel_number": 2,
+      "image_file": "issue-02_p22_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p22_inks.png",
+      "shot": "medium",
+      "angle": "low",
+      "lens": "50mm",
+      "scene": {
+        "essentials": "Medium at low, 50mm lens. Location: Rennick's kitchen pass. Action: Rhoric shakes himself on the steel prep counter, flinging water across the clean tiles; Helena throws up one arm and bites back a laugh. Feeling: relief, shown in cub's back arched mid-shake, Helena's arm raised, shoulders loosening.",
+        "essences": {
+          "emotion": "relief",
+          "body_signal": "cub's back arched mid-shake, Helena's arm raised, shoulders loosening",
+          "sensory": "copper pots, a steel counter, steam still hanging in the air"
+        },
+        "vibes": {
+          "light": "one gold lamp over the bench, deep brown shadow behind",
+          "weather": "warm still kitchen air after close",
+          "palette": [
+            "warm gold",
+            "deep brown",
+            "cold blue"
+          ],
+          "texture": "worn wood, soft towel, brushed steel",
+          "sound": "lamp hum, cloth snap, rain against glass"
+        },
+        "depths": {
+          "foreground": "steel counter edge close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "copper pots at mid distance against the lamp, softened by the haze",
+          "background": "back door deep in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p22: Rennick's kitchen pass; Rhoric shakes himself on the steel prep counter, flinging water across the clean tiles; Helena throws up one arm and bites back a laugh. Feeling: relief."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": "p23",
+      "panel_number": 3,
+      "image_file": "issue-02_p23_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p23_inks.png",
+      "shot": "two-shot",
+      "angle": "eye level",
+      "lens": "50mm",
+      "scene": {
+        "essentials": "Two-shot at eye level, 50mm lens. Location: Rennick's kitchen pass. Action: Denise flicks on her flashlight and levels the beam at the cub, then swings it onto Helena; both of them freeze in the doorway light. Feeling: shock, shown in flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide.",
+        "essences": {
+          "emotion": "shock",
+          "body_signal": "flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide",
+          "sensory": "copper pots, a steel counter, steam still hanging in the air"
+        },
+        "vibes": {
+          "light": "one gold lamp over the bench, deep brown shadow behind",
+          "weather": "warm still kitchen air after close",
+          "palette": [
+            "warm gold",
+            "deep brown",
+            "cold blue"
+          ],
+          "texture": "worn wood, soft towel, brushed steel",
+          "sound": "lamp hum, cloth snap, rain against glass"
+        },
+        "depths": {
+          "foreground": "steel counter edge close to the lens, slightly off centre",
+          "middle_ground": "copper pots at mid distance against the lamp",
+          "background": "back door deep in the darkest zone beyond, in the rennick's kitchen pass"
+        },
+        "continuity_carry": "Carry from p23: Rennick's kitchen pass; Denise flicks on her flashlight and levels the beam at the cub, then swings it onto Helena; both of them freeze in the doorway light. Feeling: shock."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-02",
+      "page": 6,
+      "panel": "p24",
+      "panel_number": 4,
+      "image_file": "issue-02_p24_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-02/issue-02_p24_inks.png",
+      "shot": "close",
+      "angle": "low",
+      "lens": "85mm",
+      "scene": {
+        "essentials": "Close at low, 85mm lens. Location: Rennick's kitchen pass. Action: Denise sets the bowl of milk down on the table hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the towel and he drinks. Feeling: acceptance, shown in paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing.",
+        "essences": {
+          "emotion": "acceptance",
+          "body_signal": "paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing",
+          "sensory": "copper pots, a steel counter, steam still hanging in the air"
+        },
+        "vibes": {
+          "light": "one gold lamp over the bench, deep brown shadow behind",
+          "weather": "warm still kitchen air after close",
+          "palette": [
+            "warm gold",
+            "deep brown",
+            "cold blue"
+          ],
+          "texture": "worn wood, soft towel, brushed steel",
+          "sound": "lamp hum, cloth snap, rain against glass"
+        },
+        "depths": {
+          "foreground": "steel counter edge close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "copper pots at mid distance against the lamp, softened by the haze",
+          "background": "back door deep in the darkest zone beyond, one tone deeper, in the rennick's kitchen pass"
+        },
+        "continuity_carry": "Carry from p24: Rennick's kitchen pass; Denise sets the bowl of milk down on the table hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the towel and he drinks. Feeling: acceptance."
       },
       "photo_real_look": {
         "source": "docs/SERIES-BIBLE.md",

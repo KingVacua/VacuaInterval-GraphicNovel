@@ -14,11 +14,11 @@ of date with the data. Drift alone never fails the check.
 | Issue | Drawn | Clean | Drift | Unchecked |
 | --- | --- | --- | --- | --- |
 | issue-01 | 48 | 0 | 48 | 0 |
-| issue-02 | 16 | 16 | 0 | 0 |
+| issue-02 | 24 | 24 | 0 | 0 |
 | issue-03 | 0 | 0 | 0 | 0 |
 
 ```
-OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 16 drift 0 unchecked 0; issue-03 drawn 0 drift 0 unchecked 0
+OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 24 drift 0 unchecked 0; issue-03 drawn 0 drift 0 unchecked 0
 ```
 
 ## issue-01
@@ -371,8 +371,8 @@ OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 16 drift 0 unchecked 
 
 ## issue-02
 
-- Drawn: 16
-- Clean: 16
+- Drawn: 24
+- Clean: 24
 - Drift: 0
 - Unchecked: 0
 
@@ -394,6 +394,14 @@ OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 16 drift 0 unchecked 
 | p14 | clean | 2026-12-28 | 2026-12-28 | none |
 | p15 | clean | 2026-12-28 | 2026-12-28 | none |
 | p16 | clean | 2026-12-28 | 2026-12-28 | none |
+| p17 | clean | 2026-12-28 | 2026-12-28 | none |
+| p18 | clean | 2026-12-28 | 2026-12-28 | none |
+| p19 | clean | 2026-12-28 | 2026-12-28 | none |
+| p20 | clean | 2026-12-28 | 2026-12-28 | none |
+| p21 | clean | 2026-12-28 | 2026-12-28 | none |
+| p22 | clean | 2026-12-28 | 2026-12-28 | none |
+| p23 | clean | 2026-12-28 | 2026-12-28 | none |
+| p24 | clean | 2026-12-28 | 2026-12-28 | none |
 
 ### Panel details
 
@@ -474,6 +482,46 @@ OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 16 drift 0 unchecked 
 
 - **p16**: clean
   - Image: `panels/issue-02/issue-02_p16_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p17**: clean
+  - Image: `panels/issue-02/issue-02_p17_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p18**: clean
+  - Image: `panels/issue-02/issue-02_p18_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p19**: clean
+  - Image: `panels/issue-02/issue-02_p19_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p20**: clean
+  - Image: `panels/issue-02/issue-02_p20_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p21**: clean
+  - Image: `panels/issue-02/issue-02_p21_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p22**: clean
+  - Image: `panels/issue-02/issue-02_p22_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p23**: clean
+  - Image: `panels/issue-02/issue-02_p23_inks.png`
+  - Review date: 2026-12-28
+  - Scene brief changed: 2026-12-28
+
+- **p24**: clean
+  - Image: `panels/issue-02/issue-02_p24_inks.png`
   - Review date: 2026-12-28
   - Scene brief changed: 2026-12-28
 
