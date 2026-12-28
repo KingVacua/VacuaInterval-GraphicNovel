@@ -13,127 +13,15 @@ out of date.
 
 | Issue | Missing panels | Ready panels | Drawn panels | Waiting on Jermont |
 | --- | --- | --- | --- | --- |
-| issue-02 | 34 | 34 | 6 | 0 |
+| issue-02 | 32 | 32 | 8 | 0 |
 | issue-03 | 40 | 36 | 0 | 4 |
 
 ## Progress
 
-- issue-02 missing 34 ready 34 drawn 6 waiting 0
+- issue-02 missing 32 ready 32 drawn 8 waiting 0
 - issue-03 missing 40 ready 36 drawn 0 waiting 4
 
 ## Ready panels
-
-### issue-02 page 2 panel p07
-
-- Status: ready
-- Issue: issue-02
-- Page: 2
-- Panel id: p07
-- Panel number: 3
-- Image file: issue-02_p07_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: three-quarter
-- Lens: 85mm
-- Essentials:
-  Close three-quarter on Marrow's kind face and ringed hand; nurse smile, jar held
-  carefully. He smiles at Vacua the way a nurse smiles.
-- Essences:
-  - emotion: quiet
-  - body_signal:
-    hold the pose as scripted: Script: Marrow close, soft and kind, jar in ringed hand,
-    nurse smile.
-  - sensory: photo-real fat, gentle, careful with the jar.
-- Vibes:
-  - light: one practical source, deepest shadow carries the threat
-  - weather: still interior air, night or early morning
-  - texture: worn vinyl, dark wood, warm ceramic
-  - sound: rain hiss, low hum, quiet breath
-  - palette: warm gold, dark umber, cold gray
-- Depths:
-  - foreground: quarter close to the lens, slightly off centre
-  - middle ground: quiet at mid distance against the light
-  - background: real in the darkest zone beyond
-- Continuity carry:
-  Carry from p07: Close three-quarter on Marrow's kind face and ringed hand; nurse smile,
-  jar held carefully.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 2 panel p08
-
-- Status: ready
-- Issue: issue-02
-- Page: 2
-- Panel id: p08
-- Panel number: 4
-- Image file: issue-02_p08_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: low
-- Lens: 85mm
-- Essentials:
-  Low close on the jar, gold thread rising from the forearm to the glass; ruby edge in
-  shadow. Vacua's head drops back. His eyes stay open.
-- Essences:
-  - emotion: quiet
-  - body_signal:
-    hold the pose as scripted: Script: gold thread rises from forearm to jar; head drops
-    back, eyes open.
-  - sensory: photo-real gold thread, dark room, ruby edge.
-- Vibes:
-  - light: one practical source, deepest shadow carries the threat
-  - weather: still interior air
-  - texture: dull brass, worn leather, warm jar glass
-  - sound: rain hiss, low hum, quiet breath
-  - palette: cold blue-grey, warm amber, ruby red
-- Depths:
-  - foreground: rising close to the lens, slightly off centre
-  - middle ground: room at mid distance against the light
-  - background: ruby in the darkest zone beyond
-- Continuity carry:
-  Carry from p08: Low close on the jar, gold thread rising from the forearm to the glass;
-  ruby edge in shadow.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
 
 ### issue-02 page 3 panel p09
 
@@ -4282,6 +4170,122 @@ out of date.
 - Continuity carry:
   Carry from p06: Low close on the iron frame lowering over the left forearm; ruby
   settling over the tattoo, gold answer faint.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 2 panel p07
+
+- Status: ready
+- Issue: issue-02
+- Page: 2
+- Panel id: p07
+- Panel number: 3
+- Image file: issue-02_p07_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p07_inks.png
+- Shot: close
+- Angle: three-quarter
+- Lens: 85mm
+- Essentials:
+  Close three-quarter on Marrow's kind face and ringed hand; nurse smile, jar held
+  carefully. He smiles at Vacua the way a nurse smiles.
+- Essences:
+  - emotion: quiet
+  - body_signal:
+    hold the pose as scripted: Script: Marrow close, soft and kind, jar in ringed hand,
+    nurse smile.
+  - sensory: photo-real fat, gentle, careful with the jar.
+- Vibes:
+  - light: one practical source, deepest shadow carries the threat
+  - weather: still interior air, night or early morning
+  - texture: worn vinyl, dark wood, warm ceramic
+  - sound: rain hiss, low hum, quiet breath
+  - palette: warm gold, dark umber, cold gray
+- Depths:
+  - foreground: quarter close to the lens, slightly off centre
+  - middle ground: quiet at mid distance against the light
+  - background: real in the darkest zone beyond
+- Continuity carry:
+  Carry from p07: Close three-quarter on Marrow's kind face and ringed hand; nurse smile,
+  jar held carefully.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 2 panel p08
+
+- Status: ready
+- Issue: issue-02
+- Page: 2
+- Panel id: p08
+- Panel number: 4
+- Image file: issue-02_p08_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p08_inks.png
+- Shot: close
+- Angle: low
+- Lens: 85mm
+- Essentials:
+  Low close on the jar, gold thread rising from the forearm to the glass; ruby edge in
+  shadow. Vacua's head drops back. His eyes stay open.
+- Essences:
+  - emotion: quiet
+  - body_signal:
+    hold the pose as scripted: Script: gold thread rises from forearm to jar; head drops
+    back, eyes open.
+  - sensory: photo-real gold thread, dark room, ruby edge.
+- Vibes:
+  - light: one practical source, deepest shadow carries the threat
+  - weather: still interior air
+  - texture: dull brass, worn leather, warm jar glass
+  - sound: rain hiss, low hum, quiet breath
+  - palette: cold blue-grey, warm amber, ruby red
+- Depths:
+  - foreground: rising close to the lens, slightly off centre
+  - middle ground: room at mid distance against the light
+  - background: ruby in the darkest zone beyond
+- Continuity carry:
+  Carry from p08: Low close on the jar, gold thread rising from the forearm to the glass;
+  ruby edge in shadow.
 - Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
   - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
     panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
