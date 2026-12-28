@@ -243,3 +243,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-156): decide from the exit code and a tagged marker line with parsed counts, never the human sentence; add tests for changed wording and wrong counts.
 
 Status: closed.
+
+## 2026-12-28 - new panel intake left the art drift report stale (K-157) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-28
+
+Symptom: after `scripts/art_intake.py` landed new issue-02 panels, the panel art gate failed because the committed art reports were stale, even though the intake check passed.
+
+Cause (K-157): `scripts/art_intake.py` rebuilds the draw queue, review records and pose records, but it does not rebuild the committed art drift report or the missing-panels report. Its `--check` validates image size, records and queue only. The panel art gate also runs `scripts/art_drift.py --check` and checks `docs/art-review/missing-panels.md`, which compare the new drawn panel count with those committed reports.
+
+Evidence: `python scripts/art_intake.py --check` printed `OK: art intake check passed: 64 drawn panels, 0 problems` while the gate failed with `docs/art-review/art-drift.json is out of date; run python scripts/art_drift.py --write` and `docs/art-review/missing-panels.md is out of date; run python scripts/art_review.py --write`.
+
+Fixed by: run `scripts/art_drift.py --write` and `scripts/art_review.py --write` after the intake lands the panels, then run the panel art gate. Both reports record the new panels and stay in step with disk. Check each drawn image against its declared shot and angle before landing; neither intake nor drift can see that a picture shows the wrong framing.
+
+Did not work: No separate failed attempt was recorded; rebuilding the drift report closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-157): after landing drawn panels with intake, rebuild the art drift report and the missing-panels report before opening the PR; do not treat the intake check line alone as the panel art gate; compare every image with its declared shot and angle before landing because the checks read records, not picture content.
+
+Status: closed.
