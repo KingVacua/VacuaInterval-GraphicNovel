@@ -368,7 +368,7 @@
         "Bleed": "PASS",
         "Panel boxes": "PASS",
         "Lettering": "PASS",
-        "Missing art": "UNARTED"
+        "Missing art": "PASS"
       },
       "details": {
         "Page size": [],
@@ -377,11 +377,9 @@
         "Bleed": [],
         "Panel boxes": [],
         "Lettering": [],
-        "Missing art": [
-          "Missing art: Page 2 has 2 of 4 panels with no art (UNARTED)."
-        ]
+        "Missing art": []
       },
-      "result": "UNARTED"
+      "result": "PASS"
     },
     {
       "issue": "issue-02",
@@ -3783,8 +3781,8 @@
       "art_statuses": {
         "p05": "present",
         "p06": "present",
-        "p07": "missing",
-        "p08": "missing"
+        "p07": "present",
+        "p08": "present"
       }
     },
     {
@@ -11728,8 +11726,8 @@
   },
   "summary": {
     "pages": 32,
-    "pass": 13,
-    "unarted": 19,
+    "pass": 14,
+    "unarted": 18,
     "fail": 0,
     "failures_by_rule": {
       "Page size": 0,
