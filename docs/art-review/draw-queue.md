@@ -13,472 +13,15 @@ out of date.
 
 | Issue | Missing panels | Ready panels | Drawn panels | Waiting on Jermont |
 | --- | --- | --- | --- | --- |
-| issue-02 | 16 | 16 | 24 | 0 |
+| issue-02 | 8 | 8 | 32 | 0 |
 | issue-03 | 40 | 36 | 0 | 4 |
 
 ## Progress
 
-- issue-02 missing 16 ready 16 drawn 24 waiting 0
+- issue-02 missing 8 ready 8 drawn 32 waiting 0
 - issue-03 missing 40 ready 36 drawn 0 waiting 4
 
 ## Ready panels
-
-### issue-02 page 7 panel p25
-
-- Status: ready
-- Issue: issue-02
-- Page: 7
-- Panel id: p25
-- Panel number: 1
-- Image file: issue-02_p25_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: high
-- Lens: 35mm
-- Essentials:
-  Wide at high, 35mm lens. Location: Greylock corridor at night. Action: Helena freezes
-  mid-step in the empty corridor with linens against her chest as a thin warm line of
-  light spills from Nephra's ajar office door across the green tile. Feeling: suspicion,
-  shown in body stopped mid-stride, linens hugged tight, head turned to the light.
-- Essences:
-  - emotion: suspicion
-  - body_signal: body stopped mid-stride, linens hugged tight, head turned to the light
-  - sensory: a long stone corridor, cold candle draughts, doors shut along one wall
-- Vibes:
-  - light: one guttering wall candle, the far end lost in black
-  - weather: still night air inside the stone house
-  - texture: dressed stone, dark timber, worn runner
-  - sound: candle flutter, distant door, held breath
-  - palette: deep charcoal, candle amber, cold slate
-- Depths:
-  - foreground: iron door handle close to the lens, slightly off centre
-  - middle ground: narrow runner at mid distance against the candle
-  - background: corridor turn cold in the darkest zone beyond
-- Continuity carry:
-  Carry from p25: Greylock corridor at night; Helena freezes mid-step in the empty
-  corridor with linens against her chest as a thin warm line of light spills from Nephra's
-  ajar office door across the green tile. Feeling: suspicion.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 7 panel p26
-
-- Status: ready
-- Issue: issue-02
-- Page: 7
-- Panel id: p26
-- Panel number: 2
-- Image file: issue-02_p26_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: high
-- Lens: 35mm
-- Essentials:
-  Wide at high, 35mm lens. Location: Nephra's sparse office. Action: The office stands
-  empty; a lamp sits on the floor beside a rug turned back from a narrow stair door, and
-  cold air moves the desk papers. Feeling: intrigue, shown in no figure in frame; the rug
-  edge lifts and the stair door stands ajar.
-- Essences:
-  - emotion: intrigue
-  - body_signal: no figure in frame; the rug edge lifts and the stair door stands ajar
-  - sensory: bare walls, a plain desk, one lamp and a rug turned back from a stair door
-- Vibes:
-  - light: one desk lamp, the stair door a black slot beyond
-  - weather: cold quiet interior air, dawn outside
-  - texture: bare plaster, worn rug, dark wood
-  - sound: lamp hum, stair draft, far birds
-  - palette: ivory, cold gray, lamp amber
-- Depths:
-  - foreground: rug edge close to the lens, slightly off centre, half cropped by the frame edge
-  - middle ground: desk at mid distance against the lamp, softened by the haze
-  - background: stair door cold in the darkest zone beyond, one tone deeper
-- Continuity carry:
-  Carry from p26: Nephra's sparse office; The office stands empty; a lamp sits on the
-  floor beside a rug turned back from a narrow stair door, and cold air moves the desk
-  papers. Feeling: intrigue.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 7 panel p27
-
-- Status: ready
-- Issue: issue-02
-- Page: 7
-- Panel id: p27
-- Panel number: 3
-- Image file: issue-02_p27_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: high
-- Lens: 85mm
-- Essentials:
-  Close at high, 85mm lens. Location: Stair passage below Greylock House. Action: Helena
-  feels her way down the narrow stone stair with one hand on the wall and the lamp held
-  low; her huge shadow climbs the old tile ahead of her. Feeling: fear, shown in palm
-  sliding along the wall, lamp low, shoulders bunched, careful steps.
-- Essences:
-  - emotion: fear
-  - body_signal: palm sliding along the wall, lamp low, shoulders bunched, careful steps
-  - sensory: old white tile, green paint, six shut doors and one caged bulb
-- Vibes:
-  - light: one caged bulb, the corridor end deep in shadow
-  - weather: damp cold underground air
-  - texture: cracked tile, damp plaster, iron hinges
-  - sound: bulb buzz, dripping pipe, footsteps
-  - palette: old white, green paint, cold gray
-- Depths:
-  - foreground: iron door edge close to the lens, slightly off centre
-  - middle ground: six doors at mid distance against the bulb
-  - background: corridor end cold in the darkest zone beyond, in the stair passage below greylock house
-- Continuity carry:
-  Carry from p27: Stair passage below Greylock House; Helena feels her way down the narrow
-  stone stair with one hand on the wall and the lamp held low; her huge shadow climbs the
-  old tile ahead of her. Feeling: fear.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 7 panel p28
-
-- Status: ready
-- Issue: issue-02
-- Page: 7
-- Panel id: p28
-- Panel number: 4
-- Image file: issue-02_p28_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: low
-- Lens: 24mm
-- Essentials:
-  Wide at low, 24mm lens. Location: Corridor below Greylock House. Action: Helena reaches
-  the foot of the stair and raises her lamp; six doors face her along the tiled corridor
-  and the single caged bulb over the glass wall gutters once. Feeling: dread, shown in
-  lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to
-  door.
-- Essences:
-  - emotion: dread
-  - body_signal: lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to door
-  - sensory: green tile, six doors, one caged bulb over the glass wall
-- Vibes:
-  - light: one caged bulb, the far end of the corridor black
-  - weather: cold still underground air
-  - texture: worn tile, painted brick, cold glass
-  - sound: bulb hum, soft footsteps, a closing door
-  - palette: green tile, cold gray, lamp amber
-- Depths:
-  - foreground: tile wall close to the lens, slightly off centre, half cropped by the frame edge
-  - middle ground: six doors at mid distance against the bulb, softened by the haze
-  - background: corridor dark cold in the darkest zone beyond, one tone deeper
-- Continuity carry:
-  Carry from p28: Corridor below Greylock House; Helena reaches the foot of the stair and
-  raises her lamp; six doors face her along the tiled corridor and the single caged bulb
-  over the glass wall gutters once. Feeling: dread.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 8 panel p29
-
-- Status: ready
-- Issue: issue-02
-- Page: 8
-- Panel id: p29
-- Panel number: 1
-- Image file: issue-02_p29_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: medium
-- Angle: three-quarter
-- Lens: 50mm
-- Essentials:
-  Medium at three-quarter, 50mm lens. Location: Viewing box corridor. Action: Helena
-  presses close to the thick glass of the viewing box, one palm flat on the wooden ledge,
-  lamp held low behind her, and stares into the clean small room. Feeling: curiosity,
-  shown in palm flat on the ledge, face almost on the glass, breath fogging a small patch.
-- Essences:
-  - emotion: curiosity
-  - body_signal: palm flat on the ledge, face almost on the glass, breath fogging a small patch
-  - sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
-- Vibes:
-  - light: one hand lamp low, the Ruby Room lit beyond the glass
-  - weather: cold still corridor air
-  - texture: cold glass, worn wood, ruled paper
-  - sound: lamp tick, glass creak, quiet breath
-  - palette: green tile, cold gray, gold glass
-- Depths:
-  - foreground: wooden ledge close to the lens, slightly off centre
-  - middle ground: viewing glass at mid distance against the lamp
-  - background: corridor dark cold in the darkest zone beyond
-- Continuity carry:
-  Carry from p29: Viewing box corridor; Helena presses close to the thick glass of the
-  viewing box, one palm flat on the wooden ledge, lamp held low behind her, and stares
-  into the clean small room. Feeling: curiosity.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 8 panel p30
-
-- Status: ready
-- Issue: issue-02
-- Page: 8
-- Panel id: p30
-- Panel number: 2
-- Image file: issue-02_p30_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: high
-- Lens: 35mm
-- Essentials:
-  Wide at high, 35mm lens. Location: Ruby Room below Greylock House. Action: Beyond the
-  thick glass the jars glow soft gold row on row while the empty chair waits under the
-  brass arc and the ruby sits dark in its iron frame. Feeling: unease, shown in no figure
-  in frame; the jars glow and the ruby stays dark.
-- Essences:
-  - emotion: unease
-  - body_signal: no figure in frame; the jars glow and the ruby stays dark
-  - sensory: a chair under a brass arc, an iron frame, jars of gold light on shelves
-- Vibes:
-  - light: one ruby point and jars of soft gold light, the corners black
-  - weather: still cold interior air
-  - texture: cold iron, worn leather, glass jars
-  - sound: jar hum, leather creak, held breath
-  - palette: brass gold, sick green, ruby red
-- Depths:
-  - foreground: iron frame close to the lens, slightly off centre, half cropped by the frame edge
-  - middle ground: chair at mid distance against the gold jars, softened by the haze
-  - background: shelf wall cold in the darkest zone beyond, one tone deeper
-- Continuity carry:
-  Carry from p30: Ruby Room below Greylock House; Beyond the thick glass the jars glow
-  soft gold row on row while the empty chair waits under the brass arc and the ruby sits
-  dark in its iron frame. Feeling: unease.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 8 panel p31
-
-- Status: ready
-- Issue: issue-02
-- Page: 8
-- Panel id: p31
-- Panel number: 3
-- Image file: issue-02_p31_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: low
-- Lens: 85mm
-- Essentials:
-  Close at low, 85mm lens. Location: Ruby Room below Greylock House. Action: The padded
-  cuffs on the empty chair are worn smooth, one strap mended twice and hanging loose, the
-  leather shaped by long use. Feeling: horror, shown in no figure in frame; the empty
-  cuffs hang open and a mended seam shows.
-- Essences:
-  - emotion: horror
-  - body_signal: no figure in frame; the empty cuffs hang open and a mended seam shows
-  - sensory: a chair under a brass arc, an iron frame, jars of gold light on shelves
-- Vibes:
-  - light: one ruby point and jars of soft gold light, the corners black
-  - weather: still cold interior air
-  - texture: cold iron, worn leather, glass jars
-  - sound: jar hum, leather creak, held breath
-  - palette: brass gold, sick green, ruby red
-- Depths:
-  - foreground: iron frame close to the lens, slightly off centre
-  - middle ground: chair at mid distance against the gold jars
-  - background: shelf wall cold in the darkest zone beyond, in the ruby room below greylock house
-- Continuity carry:
-  Carry from p31: Ruby Room below Greylock House; The padded cuffs on the empty chair are
-  worn smooth, one strap mended twice and hanging loose, the leather shaped by long use.
-  Feeling: horror.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-02 page 8 panel p32
-
-- Status: ready
-- Issue: issue-02
-- Page: 8
-- Panel id: p32
-- Panel number: 4
-- Image file: issue-02_p32_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: high
-- Lens: 85mm
-- Essentials:
-  Close at high, 85mm lens. Location: Viewing box corridor. Action: Helena's finger slides
-  down the open ledger on its wooden stand and stops on a plain name; her other hand
-  braces the stand, knuckles tight. Feeling: shock, shown in forefinger pressed to the
-  page, knuckles white on the stand, breath held.
-- Essences:
-  - emotion: shock
-  - body_signal: forefinger pressed to the page, knuckles white on the stand, breath held
-  - sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
-- Vibes:
-  - light: one hand lamp low, the Ruby Room lit beyond the glass
-  - weather: cold still corridor air
-  - texture: cold glass, worn wood, ruled paper
-  - sound: lamp tick, glass creak, quiet breath
-  - palette: green tile, cold gray, gold glass
-- Depths:
-  - foreground: wooden ledge close to the lens, slightly off centre, half cropped by the frame edge
-  - middle ground: viewing glass at mid distance against the lamp, softened by the haze
-  - background: corridor dark cold in the darkest zone beyond, one tone deeper
-- Continuity carry:
-  Carry from p32: Viewing box corridor; Helena's finger slides down the open ledger on its
-  wooden stand and stops on a plain name; her other hand braces the stand, knuckles tight.
-  Feeling: shock.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
 
 ### issue-02 page 9 panel p33
 
@@ -4405,6 +3948,479 @@ out of date.
   Carry from p24: Rennick's kitchen pass; Denise sets the bowl of milk down on the table
   hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the
   towel and he drinks. Feeling: acceptance.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 7 panel p25
+
+- Status: ready
+- Issue: issue-02
+- Page: 7
+- Panel id: p25
+- Panel number: 1
+- Image file: issue-02_p25_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p25_inks.png
+- Shot: wide
+- Angle: high
+- Lens: 35mm
+- Essentials:
+  Wide at high, 35mm lens. Location: Greylock corridor at night. Action: Helena freezes
+  mid-step in the empty corridor with linens against her chest as a thin warm line of
+  light spills from Nephra's ajar office door across the green tile. Feeling: suspicion,
+  shown in body stopped mid-stride, linens hugged tight, head turned to the light.
+- Essences:
+  - emotion: suspicion
+  - body_signal: body stopped mid-stride, linens hugged tight, head turned to the light
+  - sensory: a long stone corridor, cold candle draughts, doors shut along one wall
+- Vibes:
+  - light: one guttering wall candle, the far end lost in black
+  - weather: still night air inside the stone house
+  - texture: dressed stone, dark timber, worn runner
+  - sound: candle flutter, distant door, held breath
+  - palette: deep charcoal, candle amber, cold slate
+- Depths:
+  - foreground: iron door handle close to the lens, slightly off centre
+  - middle ground: narrow runner at mid distance against the candle
+  - background: corridor turn cold in the darkest zone beyond
+- Continuity carry:
+  Carry from p25: Greylock corridor at night; Helena freezes mid-step in the empty
+  corridor with linens against her chest as a thin warm line of light spills from Nephra's
+  ajar office door across the green tile. Feeling: suspicion.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 7 panel p26
+
+- Status: ready
+- Issue: issue-02
+- Page: 7
+- Panel id: p26
+- Panel number: 2
+- Image file: issue-02_p26_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p26_inks.png
+- Shot: wide
+- Angle: high
+- Lens: 35mm
+- Essentials:
+  Wide at high, 35mm lens. Location: Nephra's sparse office. Action: The office stands
+  empty; a lamp sits on the floor beside a rug turned back from a narrow stair door, and
+  cold air moves the desk papers. Feeling: intrigue, shown in no figure in frame; the rug
+  edge lifts and the stair door stands ajar.
+- Essences:
+  - emotion: intrigue
+  - body_signal: no figure in frame; the rug edge lifts and the stair door stands ajar
+  - sensory: bare walls, a plain desk, one lamp and a rug turned back from a stair door
+- Vibes:
+  - light: one desk lamp, the stair door a black slot beyond
+  - weather: cold quiet interior air, dawn outside
+  - texture: bare plaster, worn rug, dark wood
+  - sound: lamp hum, stair draft, far birds
+  - palette: ivory, cold gray, lamp amber
+- Depths:
+  - foreground: rug edge close to the lens, slightly off centre, half cropped by the frame edge
+  - middle ground: desk at mid distance against the lamp, softened by the haze
+  - background: stair door cold in the darkest zone beyond, one tone deeper
+- Continuity carry:
+  Carry from p26: Nephra's sparse office; The office stands empty; a lamp sits on the
+  floor beside a rug turned back from a narrow stair door, and cold air moves the desk
+  papers. Feeling: intrigue.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 7 panel p27
+
+- Status: ready
+- Issue: issue-02
+- Page: 7
+- Panel id: p27
+- Panel number: 3
+- Image file: issue-02_p27_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p27_inks.png
+- Shot: close
+- Angle: high
+- Lens: 85mm
+- Essentials:
+  Close at high, 85mm lens. Location: Stair passage below Greylock House. Action: Helena
+  feels her way down the narrow stone stair with one hand on the wall and the lamp held
+  low; her huge shadow climbs the old tile ahead of her. Feeling: fear, shown in palm
+  sliding along the wall, lamp low, shoulders bunched, careful steps.
+- Essences:
+  - emotion: fear
+  - body_signal: palm sliding along the wall, lamp low, shoulders bunched, careful steps
+  - sensory: old white tile, green paint, six shut doors and one caged bulb
+- Vibes:
+  - light: one caged bulb, the corridor end deep in shadow
+  - weather: damp cold underground air
+  - texture: cracked tile, damp plaster, iron hinges
+  - sound: bulb buzz, dripping pipe, footsteps
+  - palette: old white, green paint, cold gray
+- Depths:
+  - foreground: iron door edge close to the lens, slightly off centre
+  - middle ground: six doors at mid distance against the bulb
+  - background: corridor end cold in the darkest zone beyond, in the stair passage below greylock house
+- Continuity carry:
+  Carry from p27: Stair passage below Greylock House; Helena feels her way down the narrow
+  stone stair with one hand on the wall and the lamp held low; her huge shadow climbs the
+  old tile ahead of her. Feeling: fear.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 7 panel p28
+
+- Status: ready
+- Issue: issue-02
+- Page: 7
+- Panel id: p28
+- Panel number: 4
+- Image file: issue-02_p28_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p28_inks.png
+- Shot: wide
+- Angle: low
+- Lens: 24mm
+- Essentials:
+  Wide at low, 24mm lens. Location: Corridor below Greylock House. Action: Helena reaches
+  the foot of the stair and raises her lamp; six doors face her along the tiled corridor
+  and the single caged bulb over the glass wall gutters once. Feeling: dread, shown in
+  lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to
+  door.
+- Essences:
+  - emotion: dread
+  - body_signal: lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to door
+  - sensory: green tile, six doors, one caged bulb over the glass wall
+- Vibes:
+  - light: one caged bulb, the far end of the corridor black
+  - weather: cold still underground air
+  - texture: worn tile, painted brick, cold glass
+  - sound: bulb hum, soft footsteps, a closing door
+  - palette: green tile, cold gray, lamp amber
+- Depths:
+  - foreground: tile wall close to the lens, slightly off centre, half cropped by the frame edge
+  - middle ground: six doors at mid distance against the bulb, softened by the haze
+  - background: corridor dark cold in the darkest zone beyond, one tone deeper
+- Continuity carry:
+  Carry from p28: Corridor below Greylock House; Helena reaches the foot of the stair and
+  raises her lamp; six doors face her along the tiled corridor and the single caged bulb
+  over the glass wall gutters once. Feeling: dread.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 8 panel p29
+
+- Status: ready
+- Issue: issue-02
+- Page: 8
+- Panel id: p29
+- Panel number: 1
+- Image file: issue-02_p29_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p29_inks.png
+- Shot: medium
+- Angle: three-quarter
+- Lens: 50mm
+- Essentials:
+  Medium at three-quarter, 50mm lens. Location: Viewing box corridor. Action: Helena
+  presses close to the thick glass of the viewing box, one palm flat on the wooden ledge,
+  lamp held low behind her, and stares into the clean small room. Feeling: curiosity,
+  shown in palm flat on the ledge, face almost on the glass, breath fogging a small patch.
+- Essences:
+  - emotion: curiosity
+  - body_signal: palm flat on the ledge, face almost on the glass, breath fogging a small patch
+  - sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes:
+  - light: one hand lamp low, the Ruby Room lit beyond the glass
+  - weather: cold still corridor air
+  - texture: cold glass, worn wood, ruled paper
+  - sound: lamp tick, glass creak, quiet breath
+  - palette: green tile, cold gray, gold glass
+- Depths:
+  - foreground: wooden ledge close to the lens, slightly off centre
+  - middle ground: viewing glass at mid distance against the lamp
+  - background: corridor dark cold in the darkest zone beyond
+- Continuity carry:
+  Carry from p29: Viewing box corridor; Helena presses close to the thick glass of the
+  viewing box, one palm flat on the wooden ledge, lamp held low behind her, and stares
+  into the clean small room. Feeling: curiosity.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 8 panel p30
+
+- Status: ready
+- Issue: issue-02
+- Page: 8
+- Panel id: p30
+- Panel number: 2
+- Image file: issue-02_p30_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p30_inks.png
+- Shot: wide
+- Angle: high
+- Lens: 35mm
+- Essentials:
+  Wide at high, 35mm lens. Location: Ruby Room below Greylock House. Action: Beyond the
+  thick glass the jars glow soft gold row on row while the empty chair waits under the
+  brass arc and the ruby sits dark in its iron frame. Feeling: unease, shown in no figure
+  in frame; the jars glow and the ruby stays dark.
+- Essences:
+  - emotion: unease
+  - body_signal: no figure in frame; the jars glow and the ruby stays dark
+  - sensory: a chair under a brass arc, an iron frame, jars of gold light on shelves
+- Vibes:
+  - light: one ruby point and jars of soft gold light, the corners black
+  - weather: still cold interior air
+  - texture: cold iron, worn leather, glass jars
+  - sound: jar hum, leather creak, held breath
+  - palette: brass gold, sick green, ruby red
+- Depths:
+  - foreground: iron frame close to the lens, slightly off centre, half cropped by the frame edge
+  - middle ground: chair at mid distance against the gold jars, softened by the haze
+  - background: shelf wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry:
+  Carry from p30: Ruby Room below Greylock House; Beyond the thick glass the jars glow
+  soft gold row on row while the empty chair waits under the brass arc and the ruby sits
+  dark in its iron frame. Feeling: unease.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 8 panel p31
+
+- Status: ready
+- Issue: issue-02
+- Page: 8
+- Panel id: p31
+- Panel number: 3
+- Image file: issue-02_p31_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p31_inks.png
+- Shot: close
+- Angle: low
+- Lens: 85mm
+- Essentials:
+  Close at low, 85mm lens. Location: Ruby Room below Greylock House. Action: The padded
+  cuffs on the empty chair are worn smooth, one strap mended twice and hanging loose, the
+  leather shaped by long use. Feeling: horror, shown in no figure in frame; the empty
+  cuffs hang open and a mended seam shows.
+- Essences:
+  - emotion: horror
+  - body_signal: no figure in frame; the empty cuffs hang open and a mended seam shows
+  - sensory: a chair under a brass arc, an iron frame, jars of gold light on shelves
+- Vibes:
+  - light: one ruby point and jars of soft gold light, the corners black
+  - weather: still cold interior air
+  - texture: cold iron, worn leather, glass jars
+  - sound: jar hum, leather creak, held breath
+  - palette: brass gold, sick green, ruby red
+- Depths:
+  - foreground: iron frame close to the lens, slightly off centre
+  - middle ground: chair at mid distance against the gold jars
+  - background: shelf wall cold in the darkest zone beyond, in the ruby room below greylock house
+- Continuity carry:
+  Carry from p31: Ruby Room below Greylock House; The padded cuffs on the empty chair are
+  worn smooth, one strap mended twice and hanging loose, the leather shaped by long use.
+  Feeling: horror.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-02 page 8 panel p32
+
+- Status: ready
+- Issue: issue-02
+- Page: 8
+- Panel id: p32
+- Panel number: 4
+- Image file: issue-02_p32_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-02/issue-02_p32_inks.png
+- Shot: close
+- Angle: high
+- Lens: 85mm
+- Essentials:
+  Close at high, 85mm lens. Location: Viewing box corridor. Action: Helena's finger slides
+  down the open ledger on its wooden stand and stops on a plain name; her other hand
+  braces the stand, knuckles tight. Feeling: shock, shown in forefinger pressed to the
+  page, knuckles white on the stand, breath held.
+- Essences:
+  - emotion: shock
+  - body_signal: forefinger pressed to the page, knuckles white on the stand, breath held
+  - sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes:
+  - light: one hand lamp low, the Ruby Room lit beyond the glass
+  - weather: cold still corridor air
+  - texture: cold glass, worn wood, ruled paper
+  - sound: lamp tick, glass creak, quiet breath
+  - palette: green tile, cold gray, gold glass
+- Depths:
+  - foreground: wooden ledge close to the lens, slightly off centre, half cropped by the frame edge
+  - middle ground: viewing glass at mid distance against the lamp, softened by the haze
+  - background: corridor dark cold in the darkest zone beyond, one tone deeper
+- Continuity carry:
+  Carry from p32: Viewing box corridor; Helena's finger slides down the open ledger on its
+  wooden stand and stops on a plain name; her other hand braces the stand, knuckles tight.
+  Feeling: shock.
 - Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
   - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
     panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no

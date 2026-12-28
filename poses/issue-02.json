@@ -1043,34 +1043,40 @@
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "corridor tile",
-     "joints": {},
+     "support": "one boot on green tile, mid-step in the corridor",
+     "joints": {
+      "spine_flex": 10,
+      "elbow_flex": 95
+     },
      "hands": {
-      "right": "holding folded linens",
-      "left": "holding folded linens"
+      "right": "arm hugging the folded linens to her chest",
+      "left": "arm hugging the folded linens to her chest"
      },
      "contact": [
-      "linens in arms",
-      "boots on tile"
+      "linens against her chest",
+      "boot on green tile"
      ],
-     "gaze": "toward Nephra's office door",
-     "reason": "Helena in frame: Helena alone in the empty corridor; the lit door is a private temptation."
+     "gaze": "turned toward the ajar office door and the warm light line"
     }
    ],
    "action": "helena freezes mid-step in the empty corridor with",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena freezes mid-step in the empty corridor with. Feeling: suspicion, shown in body stopped mid-stride, linens hugged tight, head turned to the light.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "9135477e88cfbc47a556d13c650390f2c057aba8e0c0b0206fc3a4e1ebca0fb8",
+   "image_file": "panels/issue-02/issue-02_p25_inks.png"
   },
   {
    "panel": "p26",
    "figures": [],
    "action": "the office stands empty; a lamp sits on",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the office stands empty; a lamp sits on. Feeling: intrigue, shown in no figure in frame; the rug edge lifts and the stair door stands ajar.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "01570c74b4fa22faf1eb483380a36afe4e9c7eeacd62c03d3a708562d39b2cd0",
+   "image_file": "panels/issue-02/issue-02_p26_inks.png"
   },
   {
    "panel": "p27",
@@ -1078,25 +1084,30 @@
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "stone steps",
-     "joints": {},
+     "support": "boots on the worn stone steps, descending the narrow stair",
+     "joints": {
+      "shoulder_flex": 130,
+      "elbow_flex": 40
+     },
      "hands": {
-      "right": "on wall",
-      "left": "holding lamp low"
+      "right": "palm sliding along the old tiled wall",
+      "left": "holding the small lamp low at her side"
      },
      "contact": [
-      "right palm on wall",
+      "right palm on tiled wall",
+      "lamp in left hand",
       "boots on stone steps"
      ],
-     "gaze": "down the stairs",
-     "reason": "Helena in frame: Helena alone on the dark stair; the fear needs no other figure."
+     "gaze": "down the dark stair ahead"
     }
    ],
    "action": "helena feels her way down the narrow stone",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena feels her way down the narrow stone. Feeling: fear, shown in palm sliding along the wall, lamp low, shoulders bunched, careful steps.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "ffa3fd448468fc960c6983145d0ed251f89799816169cfd8f64396d4f2a1ae85",
+   "image_file": "panels/issue-02/issue-02_p27_inks.png"
   },
   {
    "panel": "p28",
@@ -1104,28 +1115,32 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "feet on old tile at foot of stair",
-     "joints": {},
+     "support": "both feet planted at the foot of the stone stair",
+     "joints": {
+      "shoulder_flex": 140,
+      "elbow_flex": 35
+     },
      "hands": {
-      "right": "lamp raised",
-      "left": "at her side"
+      "right": "at her side",
+      "left": "raised, holding the lamp"
      },
      "contact": [
-      "lamp in right hand",
-      "boots on old tile"
+      "boots on green tile",
+      "lamp in raised left hand"
      ],
-     "gaze": "at the six doors",
-     "reason": "Helena in frame: Helena alone before the six doors; the scale makes her one small witness."
+     "gaze": "moving from door to door down the corridor"
     }
    ],
    "action": "helena reaches the foot of the stair and",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena reaches the foot of the stair and. Feeling: dread, shown in lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to door.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p28 has Helena at the foot of the stair with the lamp raised in her right hand; left rests at her side."
-   }
+   },
+   "image_sha256": "d2a1df7a9cf1d7dc6e1056e1146efe6f008bb2b7d0af09cfb0caf49928b923da",
+   "image_file": "panels/issue-02/issue-02_p28_inks.png"
   },
   {
    "panel": "p29",
@@ -1133,75 +1148,90 @@
     {
      "who": "Helena",
      "posture": "lean",
-     "support": "feet on floor, weight toward glass",
-     "joints": {},
+     "support": "both feet on the corridor floor, leaning to the thick glass",
+     "joints": {
+      "spine_flex": 25,
+      "shoulder_flex": 80,
+      "elbow_flex": 40
+     },
      "hands": {
-      "right": "lamp held at side",
-      "left": "braced on the wooden ledge beside the glass"
+      "right": "palm flat on the wooden ledge",
+      "left": "holding the small lamp low behind her"
      },
      "contact": [
-      "lamp in right hand"
+      "right palm on wooden ledge",
+      "boots on floor"
      ],
-     "gaze": "through glass into Ruby Room",
-     "reason": "Helena in frame: Helena alone at the glass; the uncovering is private and quiet."
+     "gaze": "through the thick glass into the small clean room"
     }
    ],
    "action": "helena presses close to the thick glass of",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena presses close to the thick glass of. Feeling: curiosity, shown in palm flat on the ledge, face almost on the glass, breath fogging a small patch.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p29: \"She leans to the glass with the lamp held to her side\"; the free left hand braces on the ledge."
-   }
+   },
+   "image_sha256": "3eab0391e2810f4a9c40c484ba8bb0feddf38e277f4e7d00226759cc1b678138",
+   "image_file": "panels/issue-02/issue-02_p29_inks.png"
   },
   {
    "panel": "p30",
    "figures": [],
    "action": "beyond the thick glass the jars glow soft",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: beyond the thick glass the jars glow soft. Feeling: unease, shown in no figure in frame; the jars glow and the ruby stays dark.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "5e5dcbd1d450755e8a43a29e265d42618ff23dd2bb37ef6b95fc044dcbbe5608",
+   "image_file": "panels/issue-02/issue-02_p30_inks.png"
   },
   {
    "panel": "p31",
    "figures": [],
    "action": "the padded cuffs on the empty chair are",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the padded cuffs on the empty chair are. Feeling: horror, shown in no figure in frame; the empty cuffs hang open and a mended seam shows.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "de4f57cbdbe66479f97deab1ec72fc4dfa88690b0f9f336200c576972206b387",
+   "image_file": "panels/issue-02/issue-02_p31_inks.png"
   },
   {
    "panel": "p32",
    "figures": [
     {
      "who": "Helena",
-     "posture": "stand",
-     "support": "both feet on corridor floor before the wooden stand",
-     "joints": {},
+     "posture": "lean",
+     "support": "both feet on the green tile, leaning over the wooden stand",
+     "joints": {
+      "shoulder_flex": 40,
+      "elbow_flex": 35
+     },
      "hands": {
-      "right": "fingertip on page",
-      "left": "braced on the wooden stand"
+      "right": "forefinger pressed on a plain name in the open ledger",
+      "left": "bracing the wooden stand, knuckles tight"
      },
      "contact": [
-      "right fingertip on ledger page"
+      "right fingertip on the ledger page",
+      "left hand on the wooden stand"
      ],
-     "gaze": "at ledger page",
-     "reason": "Helena in frame: her hands alone on the ledger; the discovery is a private, silent find."
+     "gaze": "down at the plain name under her finger"
     }
    ],
    "action": "helena's finger slides down the open ledger on",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena's finger slides down the open ledger on. Feeling: shock, shown in forefinger pressed to the page, knuckles white on the stand, breath held.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].posture": "Art choice: script 02 p32 places the ledger on a wooden stand beside the glass; standing at the stand is the plain pose.",
     "figures[0].support": "Art choice: script 02 p32 places the ledger on a wooden stand beside the glass; standing on the corridor floor follows Body-pose-rules §3.1.",
     "figures[0].hands.left": "Art choice: script 02 p32 gives the right fingertip to the ledger page on the wooden stand; left braces on the stand."
-   }
+   },
+   "image_sha256": "c3c917c731e79fcbaeea000b80840bc2889919ae22a6310849b64bd1ce8e5ff3",
+   "image_file": "panels/issue-02/issue-02_p32_inks.png"
   },
   {
    "panel": "p33",
