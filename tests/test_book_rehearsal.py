@@ -407,7 +407,7 @@ class TestBookRehearsal(unittest.TestCase):
         self.assertEqual(result.returncode, 0, text)
         self.assertEqual(result.stderr, "", text)
         self.assertIn("PASS empty state page plan", result.stdout)
-        self.assertIn("ok (0 pages, 0 panels checked)", result.stdout)
+        self.assertIn("PAGE_PLAN pages=0 panels=0", result.stdout)
         self.assertIn("PASS empty state digest", result.stdout)
         self.assertIn("No pages yet.", result.stdout)
         self.assertIn("No script yet.", result.stdout)
@@ -422,6 +422,52 @@ class TestBookRehearsal(unittest.TestCase):
         )
         self.assertNotIn("Traceback", text)
         self.assertNotIn("network use is blocked", text)
+        self.assert_tmp_removed()
+
+    def test_empty_repo_accepts_changed_planner_wording_with_same_counts(
+        self,
+    ):
+        planner = self.repo / "scripts" / "page_plan_check.py"
+        source = planner.read_text(encoding="utf-8")
+        old = 'print(f"ok ({total_pages} pages, {total_panels} panels checked)")'
+        new = 'print(f"OK: {total_pages} pages and {total_panels} panels")'
+        self.assertIn(old, source)
+        planner.write_text(source.replace(old, new), encoding="utf-8")
+        result = self.run_rehearsal("--break", "empty-repo", cache=False)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("PASS empty state page plan", result.stdout)
+        self.assertIn("PAGE_PLAN pages=0 panels=0", result.stdout)
+        self.assertNotIn("ok (0 pages, 0 panels checked)", result.stdout)
+        self.assertIn(
+            "OK: break 'empty-repo' reported the empty state in digest "
+            "and page plan",
+            result.stdout,
+        )
+        self.assertNotIn("Traceback", text)
+        self.assert_tmp_removed()
+
+    def test_empty_repo_rejects_wrong_page_plan_counts(self):
+        planner = self.repo / "scripts" / "page_plan_check.py"
+        source = planner.read_text(encoding="utf-8")
+        old = (
+            'print(f"{PLAN_MARKER_TAG} pages={total_pages} '
+            'panels={total_panels}")'
+        )
+        new = 'print("PAGE_PLAN pages=0 panels=1")'
+        self.assertIn(old, source)
+        planner.write_text(source.replace(old, new), encoding="utf-8")
+        result = self.run_rehearsal("--break", "empty-repo", cache=False)
+        text = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, text)
+        self.assertEqual(result.stderr, "", text)
+        self.assertIn("FAIL empty state page plan", result.stdout)
+        self.assertIn("PAGE_PLAN pages=0 panels=1", result.stdout)
+        self.assertNotIn("PASS empty state page plan", result.stdout)
+        self.assertNotIn("OK: break 'empty-repo'", result.stdout)
+        self.assertIn("Error: break 'empty-repo' did not report", result.stdout)
+        self.assertNotIn("Traceback", text)
         self.assert_tmp_removed()
 
     def test_handoff_break_removes_checklist_and_names_it(self):

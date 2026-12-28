@@ -223,3 +223,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-155): gate review results on the panel image on disk, not on whether the issue has any art; keep a missing image as an error for a reviewed panel in the art, body, cinematic and reader checks, and add tests for a partly drawn issue and an unreviewed drawn panel.
 
 Status: closed.
+
+## 2026-12-28 - rehearsal compared the planner's exact success sentence (K-156) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-28
+
+Symptom: a wording change in the page plan check success line could fail the empty-repo rehearsal.
+
+Cause (K-156): `scripts/book_rehearsal.py` `run_empty_repo_break` compared the planner stdout with the exact sentence `ok (0 pages, 0 panels checked)`. Any change to the human wording, spacing or page count word made the rehearsal fail even when the planner reported the right counts. A check must test a rule or a marker, never exact content text.
+
+Evidence: `scripts/book_rehearsal.py` compared `plan_line == "ok (0 pages, 0 panels checked)"`; `run_step_page_plan` matched the success line by its prefix and suffix.
+
+Fixed by: `scripts/page_plan_check.py` now prints a stable machine-readable marker line `PAGE_PLAN pages=<n> panels=<n>` after the human line on success. The rehearsal reads the planner exit code and the counts from that marker line, so changed human wording passes and wrong counts fail. `run_step_page_plan` also requires the marker. The book rehearsal tests cover changed wording with the same counts and wrong counts; the page plan check tests cover the marker output.
+
+Did not work: No separate failed attempt was recorded; the new checks and tests in Prevention closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-156): decide from the exit code and a tagged marker line with parsed counts, never the human sentence; add tests for changed wording and wrong counts.
+
+Status: closed.

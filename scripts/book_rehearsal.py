@@ -1092,12 +1092,7 @@ def run_step_continuity(root, env):
 def run_step_page_plan(root, env):
     code, text = run_child(root, env, ["scripts/page_plan_check.py"])
     lines = clean_lines(text, root)
-    ok_lines = [
-        line
-        for line in lines
-        if line.startswith("ok (") and line.endswith("panels checked)")
-    ]
-    if code == 0 and ok_lines:
+    if code == 0 and page_plan_counts(lines) is not None:
         return True, []
     fails = [line for line in lines if line.startswith("FAIL:")]
     if fails:
@@ -1323,6 +1318,23 @@ def first_failure(results):
     return None
 
 
+PAGE_PLAN_MARKER_RE = re.compile(
+    r"^PAGE_PLAN pages=([0-9]+) panels=([0-9]+)$"
+)
+
+
+def page_plan_counts(lines):
+    """Return the (pages, panels) counts from the planner marker, or None."""
+    found = []
+    for line in lines:
+        match = PAGE_PLAN_MARKER_RE.match(line)
+        if match:
+            found.append((int(match.group(1)), int(match.group(2))))
+    if len(found) != 1:
+        return None
+    return found[0]
+
+
 def run_empty_repo_break(root, env):
     break_empty_repo(root, env, root / ".rehearsal-canon.zip")
     plan_code, plan_text = run_child(
@@ -1333,12 +1345,10 @@ def run_empty_repo_break(root, env):
     )
     plan_lines = clean_lines(plan_text, root)
     digest_lines = clean_lines(digest_text, root)
-    plan_line = next(
-        (line for line in plan_lines if line.startswith("ok (")), ""
-    )
+    plan_counts = page_plan_counts(plan_lines)
     plan_ok = (
         plan_code == 0
-        and plan_line == "ok (0 pages, 0 panels checked)"
+        and plan_counts == (0, 0)
         and not any(line.startswith("Error:") for line in plan_lines)
     )
     digest_ok = (
@@ -1352,7 +1362,11 @@ def run_empty_repo_break(root, env):
     )
     print(f"{'PASS' if plan_ok else 'FAIL'} empty state page plan")
     if plan_ok:
-        print(plan_line)
+        for line in plan_lines:
+            if line.startswith("ok ("):
+                print(line)
+                break
+        print(f"PAGE_PLAN pages={plan_counts[0]} panels={plan_counts[1]}")
     else:
         for line in plan_lines[:3]:
             print(f"  {line}")
