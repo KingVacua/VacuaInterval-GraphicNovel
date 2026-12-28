@@ -23,7 +23,8 @@
       "feet on concrete",
       "string in both hands"
      ],
-     "gaze": "down the string line"
+     "gaze": "down the string line",
+     "reason": "Vacua in frame: the crew sets the public work site and shows the line Vacua will defend."
     },
     {
      "who": "worker 1",
@@ -39,7 +40,8 @@
      "contact": [
       "boots on concrete"
      ],
-     "gaze": "toward the deck"
+     "gaze": "toward the deck",
+     "reason": "worker 1 in frame: the crew sets the public work site and shows the line Vacua will defend."
     },
     {
      "who": "worker 2",
@@ -55,7 +57,8 @@
      "contact": [
       "boots on concrete"
      ],
-     "gaze": "toward the deck"
+     "gaze": "toward the deck",
+     "reason": "worker 2 in frame: the crew sets the public work site and shows the line Vacua will defend."
     },
     {
      "who": "worker 3",
@@ -71,7 +74,8 @@
      "contact": [
       "boots on concrete"
      ],
-     "gaze": "toward the deck"
+     "gaze": "toward the deck",
+     "reason": "worker 3 in frame: the crew sets the public work site and shows the line Vacua will defend."
     },
     {
      "who": "worker 4",
@@ -87,12 +91,13 @@
      "contact": [
       "boots on concrete"
      ],
-     "gaze": "toward the deck"
+     "gaze": "toward the deck",
+     "reason": "worker 4 in frame: the crew sets the public work site and shows the line Vacua will defend."
     }
    ],
-   "action": "stand",
+   "action": "the crew rakes the fresh pour in a",
    "result": "pass",
-   "note": "four workers rake behind him, Vacua draws the string from a ground coil",
+   "note": "Action: the crew rakes the fresh pour in a. Feeling: resolve, shown in jaw set, both hands pulling the string tight, weight braced on his heels.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -117,7 +122,8 @@
      "contact": [
       "string runs in both hands"
      ],
-     "gaze": "down the string"
+     "gaze": "down the string",
+     "reason": "Vacua in frame: the foreman is in frame to show the public pressure on the private line."
     },
     {
      "who": "foreman",
@@ -133,12 +139,13 @@
      "contact": [
       "boots on deck"
      ],
-     "gaze": "straight ahead"
+     "gaze": "straight ahead",
+     "reason": "foreman in frame: the foreman is in frame to show the public pressure on the private line."
     }
    ],
-   "action": "walk past",
+   "action": "vacua sights down the taut string as the",
    "result": "pass",
-   "note": "the string crosses the cheek; the hands hold it, the eyes sight along it",
+   "note": "Action: vacua sights down the taut string as the. Feeling: defiance, shown in elbow knocked, knuckles white on the string, eyes fixed down the line.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -159,12 +166,13 @@
       "thumb on paper",
       "paper against the post"
      ],
-     "gaze": "n/a"
+     "gaze": "n/a",
+     "reason": "Vacua's hand in frame: his hand anchors the only record of the day; his habit marks the wrong thing."
     }
    ],
-   "action": "pinch",
+   "action": "his thumb pins the rain-curled schedule to the",
    "result": "pass",
-   "note": "thumb and fingers pinch the damp sheet, thumb print reads true",
+   "note": "Action: his thumb pins the rain-curled schedule to the. Feeling: unease, shown in thumb pressed hard on wet paper, fingers curled round the post edge.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -189,7 +197,8 @@
       "pencil on notebook",
       "boots on deck"
      ],
-     "gaze": "down at the page"
+     "gaze": "down at the page",
+     "reason": "Vacua in frame: the crew leaves frame to show how alone he stays with the line."
     },
     {
      "who": "crew",
@@ -205,12 +214,13 @@
      "contact": [
       "boots on deck"
      ],
-     "gaze": "toward the shed"
+     "gaze": "toward the shed",
+     "reason": "crew in frame: the crew leaves frame to show how alone he stays with the line."
     }
    ],
-   "action": "crouch and write",
+   "action": "the crew walks off toward the shed while",
    "result": "pass",
-   "note": "back view of the crouch, head, spine and heels read natural",
+   "note": "Action: the crew walks off toward the shed while. Feeling: resolve, shown in back bent over the page, pencil held tight, shoulders hunched.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -234,21 +244,22 @@
       "hands on towel",
       "feet on floor"
      ],
-     "gaze": "down on the towel"
+     "gaze": "down on the towel",
+     "reason": "Helena in frame: she works alone in the public alley; the empty yard makes her close work feel exposed."
     }
    ],
-   "action": "fold",
+   "action": "helena lifts a stack of damp linens from",
    "result": "pass",
-   "note": "both hands work the towel square, elbows at the ribs",
+   "note": "Action: helena lifts a stack of damp linens from. Feeling: strain, shown in arms straight, cloth snapped taut in both hands, mouth pressed thin.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
   {
    "panel": "p06",
    "figures": [],
-   "action": "buzz",
+   "action": "the phone rattles face down on the steel",
    "result": "pass",
-   "note": "insert of the phone only, no body in frame",
+   "note": "Action: the phone rattles face down on the steel. Feeling: foreboding, shown in no figure in frame; the buzzing phone jumps and slides on the steel.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -270,12 +281,13 @@
      "contact": [
       "hands on towel"
      ],
-     "gaze": "down on the towel"
+     "gaze": "down on the towel",
+     "reason": "Helena in frame: Helena alone; her private dread needs no witness."
     }
    ],
-   "action": "keep folding",
+   "action": "helena grips the towel in both fists and",
    "result": "pass",
-   "note": "head down, jaw set, neck bend within range",
+   "note": "Action: helena grips the towel in both fists and. Feeling: dread, shown in jaw clenched, knuckles white on the towel, eyes fixed down.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -298,12 +310,13 @@
       "hands on towel",
       "feet on floor"
      ],
-     "gaze": "toward the ruby at the back door"
+     "gaze": "toward the ruby at the back door",
+     "reason": "Helena in frame: Helena alone with the ruby light; the private watcher is the one wrong thing."
     }
    ],
-   "action": "pause",
+   "action": "helena turns from the pass toward the dark",
    "result": "pass",
-   "note": "towel held at the waist, shoulders turned toward the door",
+   "note": "Action: helena turns from the pass toward the dark. Feeling: suspicion, shown in shoulders half turned, fingers clenched in the towel, eyes locked on the glint.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -326,12 +339,81 @@
       "jacket over the right shoulder",
       "boots in the gutter"
      ],
-     "gaze": "ahead along the road"
+     "gaze": "ahead along the road",
+     "reason": "Vacua in frame: the stall keepers make the street public and leave Vacua small among people."
+    },
+    {
+     "who": "stall keeper 1",
+     "posture": "stand",
+     "support": "both feet by the stall",
+     "joints": {
+      "elbow_flex_r": 40
+     },
+     "hands": {
+      "right": "grip on the shutter bar",
+      "left": "at her side"
+     },
+     "contact": [
+      "boots on wet asphalt"
+     ],
+     "gaze": "down at the shutter",
+     "reason": "stall keeper 1 in frame: the stall keepers make the street public and leave Vacua small among people."
+    },
+    {
+     "who": "stall keeper 2",
+     "posture": "walk",
+     "support": "one foot down on the wet street",
+     "joints": {
+      "spine_flex": 6
+     },
+     "hands": {
+      "right": "hand on a crate of coins",
+      "left": "at side"
+     },
+     "contact": [
+      "boots in the gutter"
+     ],
+     "gaze": "toward Vacua",
+     "reason": "stall keeper 2 in frame: the stall keepers make the street public and leave Vacua small among people."
+    },
+    {
+     "who": "stall keeper 1",
+     "posture": "stand",
+     "support": "both feet by the stall",
+     "joints": {
+      "elbow_flex_r": 40
+     },
+     "hands": {
+      "right": "grip on the shutter bar",
+      "left": "at her side"
+     },
+     "contact": [
+      "boots on wet asphalt"
+     ],
+     "gaze": "down at the shutter",
+     "reason": "stall keeper 1 in frame: the stall keepers make the street public and leave Vacua small among people."
+    },
+    {
+     "who": "stall keeper 2",
+     "posture": "walk",
+     "support": "one foot down on the wet street",
+     "joints": {
+      "spine_flex": 6
+     },
+     "hands": {
+      "right": "hand on a crate of coins",
+      "left": "at side"
+     },
+     "contact": [
+      "boots in the gutter"
+     ],
+     "gaze": "toward Vacua",
+     "reason": "stall keeper 2 in frame: the stall keepers make the street public and leave Vacua small among people."
     }
    ],
-   "action": "walk home",
+   "action": "vacua walks home along the wet market gutter",
    "result": "pass",
-   "note": "jacket hangs from one raised hand on the shoulder, stride reads a walk",
+   "note": "Action: vacua walks home along the wet market gutter. Feeling: weariness, shown in boots heavy in the gutter, jacket hooked over one shoulder, eyes low.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -353,21 +435,22 @@
      "contact": [
       "boot on asphalt"
      ],
-     "gaze": "toward the headlights"
+     "gaze": "toward the headlights",
+     "reason": "Vacua in frame: only Vacua in frame; the scare is private even on a public street."
     }
    ],
-   "action": "step off the curb",
+   "action": "a car sweeps past and its headlights hit",
    "result": "pass",
-   "note": "over-the-shoulder, step off the curb, head turned to the light",
+   "note": "Action: a car sweeps past and its headlights hit. Feeling: alarm, shown in forearm up against glare, feet stumbling back, shoulders hunched.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
   {
    "panel": "p11",
    "figures": [],
-   "action": "the car rolls on",
+   "action": "the car rolls on; one headlight sputters and",
    "result": "pass",
-   "note": "headlights only, no body in frame",
+   "note": "Action: the car rolls on; one headlight sputters and. Feeling: fear, shown in no figure in frame; the reflection dies from the puddles as the lamps go dark.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -389,12 +472,13 @@
      "contact": [
       "tattoo on the forearm"
      ],
-     "gaze": "on the forearm"
+     "gaze": "on the forearm",
+     "reason": "Vacua's forearm in frame: his forearm alone is in frame; the mark is a private thing found on a public street."
     }
    ],
-   "action": "turn the arm",
+   "action": "vacua turns his bare forearm under the last",
    "result": "pass",
-   "note": "left forearm turned over, five digits in a loose fist, thumb at top",
+   "note": "Action: vacua turns his bare forearm under the last. Feeling: wonder, shown in forearm turned over, fingers opening slowly, thumb tracing the skin.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -418,12 +502,13 @@
       "flashlight in right hand",
       "boots on the trail"
      ],
-     "gaze": "ahead, low"
+     "gaze": "ahead, low",
+     "reason": "Vacua in frame: Vacua alone on the night trail; the black forest supplies the threat."
     }
    ],
-   "action": "walk the trail",
+   "action": "vacua climbs the muddy forest track above the",
    "result": "pass",
-   "note": "flashlight low in one hand, other arm swings, weight forward",
+   "note": "Action: vacua climbs the muddy forest track above the. Feeling: wariness, shown in weight forward on the trail, flashlight held low, head cocked toward the sound.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -444,12 +529,13 @@
      "contact": [
       "paws on the trail"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "Rhoric in frame: only the cub is in frame so the meeting stays private."
     }
    ],
-   "action": "step out",
+   "action": "the tiger cub pads out from the ferns",
    "result": "pass",
-   "note": "redrawn 22:05 CT: small cub on four paws, both eyes amber, no ruby; old panel failed for mismatched eyes",
+   "note": "Action: the tiger cub pads out from the ferns. Feeling: surprise, shown in small body low to the ground, one forepaw lifted mid-step, amber eyes fixed.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -473,7 +559,8 @@
       "palm under the cub's brow",
       "palm of the left hand on the ground"
      ],
-     "gaze": "on the cub"
+     "gaze": "on the cub",
+     "reason": "Vacua in frame: the man and cub alone; the offered hand is the whole scene."
     },
     {
      "who": "Rhoric",
@@ -490,12 +577,13 @@
       "paws on the trail",
       "brow on his palm"
      ],
-     "gaze": "at his hand"
+     "gaze": "at his hand",
+     "reason": "Rhoric in frame: the man and cub alone; the offered hand is the whole scene."
     }
    ],
-   "action": "laugh",
+   "action": "vacua drops to one knee in the mud",
    "result": "pass",
-   "note": "redrawn 22:12 CT: cub cat-sized with brow in his palm, kneeling figure balanced on knee and boot",
+   "note": "Action: vacua drops to one knee in the mud. Feeling: tenderness, shown in kneeling low, palm open and steady, shoulders loose with a quiet laugh.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -519,7 +607,8 @@
       "cub against the chest inside the open jacket",
       "boots on the trail"
      ],
-     "gaze": "down into the ravine"
+     "gaze": "down into the ravine",
+     "reason": "Vacua in frame: Vacua and the cub alone at the ravine lip; the place is the witness."
     },
     {
      "who": "Rhoric",
@@ -536,21 +625,22 @@
       "body against his chest",
       "paws on the jacket"
      ],
-     "gaze": "out at the ravine"
+     "gaze": "out at the ravine",
+     "reason": "Rhoric in frame: Vacua and the cub alone at the ravine lip; the place is the witness."
     }
    ],
-   "action": "gather the cub",
+   "action": "he tucks the cub inside his open jacket",
    "result": "pass",
-   "note": "redrawn 22:05 CT: cub held in front inside the open jacket, both arms bent and supporting it; old panel had the cub on his back",
+   "note": "Action: he tucks the cub inside his open jacket. Feeling: awe, shown in both arms folded under the cub at his chest, body still, eyes down into the ravine.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
   {
    "panel": "p17",
    "figures": [],
-   "action": "the van idles",
+   "action": "a van idles on the wet fell drive",
    "result": "pass",
-   "note": "van and house only, no body in frame",
+   "note": "Action: a van idles on the wet fell drive. Feeling: threat, shown in no figure in frame; the engine idles and the painted sign wavers under the beam.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -572,7 +662,8 @@
      "contact": [
       "boots on wet gravel"
      ],
-     "gaze": "over the women"
+     "gaze": "over the women",
+     "reason": "Vharia in frame: the full crew makes the cult a public crowd of height and threat."
     },
     {
      "who": "woman 1",
@@ -588,7 +679,8 @@
      "contact": [
       "boots on gravel"
      ],
-     "gaze": "on Vharia"
+     "gaze": "on Vharia",
+     "reason": "woman 1 in frame: the full crew makes the cult a public crowd of height and threat."
     },
     {
      "who": "woman 2",
@@ -604,7 +696,8 @@
      "contact": [
       "boots on gravel"
      ],
-     "gaze": "on Vharia"
+     "gaze": "on Vharia",
+     "reason": "woman 2 in frame: the full crew makes the cult a public crowd of height and threat."
     },
     {
      "who": "woman 3",
@@ -620,7 +713,8 @@
      "contact": [
       "boots on gravel"
      ],
-     "gaze": "on Vharia"
+     "gaze": "on Vharia",
+     "reason": "woman 3 in frame: the full crew makes the cult a public crowd of height and threat."
     },
     {
      "who": "woman 4",
@@ -636,12 +730,13 @@
      "contact": [
       "boots on gravel"
      ],
-     "gaze": "on Vharia"
+     "gaze": "on Vharia",
+     "reason": "woman 4 in frame: the full crew makes the cult a public crowd of height and threat."
     }
    ],
-   "action": "hand out assignments",
+   "action": "vharia snaps her fingers and the women in",
    "result": "pass",
-   "note": "four women in gray coats around her, hands quiet, weights on both feet",
+   "note": "Action: vharia snaps her fingers and the women in. Feeling: menace, shown in open hands low at the waist, chin lifted, women leaning in.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -664,7 +759,8 @@
      "contact": [
       "arms crossed over the coat"
      ],
-     "gaze": "down at Vacua"
+     "gaze": "down at Vacua",
+     "reason": "Mara in frame: two figures only; the distance between them is private."
     },
     {
      "who": "Vacua",
@@ -683,12 +779,13 @@
       "hands on the mug",
       "thighs on the seat"
      ],
-     "gaze": "down at the mug"
+     "gaze": "down at the mug",
+     "reason": "Vacua in frame: two figures only; the distance between them is private."
     }
    ],
-   "action": "argue",
+   "action": "mara grips the porch rail and turns her",
    "result": "pass",
-   "note": "her head stands above his seated head, arms crossed at the ribs, hands on the mug",
+   "note": "Action: mara grips the porch rail and turns her. Feeling: hurt, shown in arms crossed hard, head turned away, his hands wrapped round a cold mug.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -710,12 +807,13 @@
       "forearms on the table",
       "thighs on the seat"
      ],
-     "gaze": "at the closing door"
+     "gaze": "at the closing door",
+     "reason": "Vacua in frame: only Vacua remains; the empty porch keeps the grief private."
     }
    ],
-   "action": "the door closes",
+   "action": "the porch door clicks shut in front of",
    "result": "pass",
-   "note": "foreground back of head and shoulders, seated at the table, mug still full",
+   "note": "Action: the porch door clicks shut in front of. Feeling: loss, shown in back of his head and shoulders, forearms on his knees, hand tipping the mug.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -742,7 +840,8 @@
       "thighs on the seat",
       "heels on the floor"
      ],
-     "gaze": "down, then up at Nephra"
+     "gaze": "down, then up at Nephra",
+     "reason": "Helena in frame: two figures in an emptied graveyard; the place itself watches."
     },
     {
      "who": "Nephra",
@@ -760,12 +859,13 @@
       "hands clasped at the waist",
       "feet on floor"
      ],
-     "gaze": "down at Helena"
+     "gaze": "down at Helena",
+     "reason": "Nephra in frame: two figures in an emptied graveyard; the place itself watches."
     }
    ],
-   "action": "first meeting",
+   "action": "helena sits rigid on a folding chair among",
    "result": "pass",
-   "note": "seated head sits below the standing head; legs crossed at the knee read true",
+   "note": "Action: helena sits rigid on a folding chair among. Feeling: dread, shown in hands clasped white in her lap, shoulders square, eyes down then up.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -786,12 +886,13 @@
      "contact": [
       "fingertips on the cup rim"
      ],
-     "gaze": "on the cup"
+     "gaze": "on the cup",
+     "reason": "Nephra's hand in frame: the hand alone is the subject; the offer is a quiet, private thing."
     }
    ],
-   "action": "slide the cup",
+   "action": "nephra slides the paper cup across the folding",
    "result": "pass",
-   "note": "four fingers and thumb spread over the rim, thumb side correct",
+   "note": "Action: nephra slides the paper cup across the folding. Feeling: care, shown in slim fingers spread on the rim, thin gold ring catching the light, wrist steady.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -812,7 +913,8 @@
      "contact": [
       "hands on the table"
      ],
-     "gaze": "level at Helena"
+     "gaze": "level at Helena",
+     "reason": "Nephra in frame: only the two of them in frame; the test of will is face to face."
     },
     {
      "who": "Helena",
@@ -830,12 +932,13 @@
       "fingers on the cup",
       "cup on the table edge"
      ],
-     "gaze": "up from the cup"
+     "gaze": "up from the cup",
+     "reason": "Helena in frame: only the two of them in frame; the test of will is face to face."
     }
    ],
-   "action": "two-shot",
+   "action": "helena lifts her eyes from the cup and",
    "result": "pass",
-   "note": "two seated figures eye to eye, hands seen on cup and table",
+   "note": "Action: helena lifts her eyes from the cup and. Feeling: defiance, shown in chins lifted, eyes locked, her hand tightening round the cup.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -860,12 +963,13 @@
       "fingers on the velvet box",
       "box in the left palm"
      ],
-     "gaze": "on the pendant"
+     "gaze": "on the pendant",
+     "reason": "Helena's hands in frame: only her hands are in frame; the pendant arrives as a private, unsettling gift."
     }
    ],
-   "action": "lift the pendant",
+   "action": "helena's hands open a velvet box on the",
    "result": "pass",
-   "note": "two careful hands on the box, the pendant lifted by its chain",
+   "note": "Action: helena's hands open a velvet box on the. Feeling: bewilderment, shown in two careful hands on the box, the pendant lifted by the chain, thumb still on the lid.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -888,12 +992,13 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "ahead on the road"
+     "gaze": "ahead on the road",
+     "reason": "Vacua in frame: Vacua alone in the wide night road; the empty road makes the sound feel close."
     }
    ],
-   "action": "run",
+   "action": "vacua runs the quarry road alone, feet light",
    "result": "pass",
-   "note": "running stride natural, forward lean, arms bent",
+   "note": "Action: vacua runs the quarry road alone, feet light. Feeling: foreboding, shown in mid-stride, elbows bent, head coming up at the sound.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -914,7 +1019,8 @@
      "contact": [
       "boots on the road"
      ],
-     "gaze": "ahead at the pine edge"
+     "gaze": "ahead at the pine edge",
+     "reason": "Vacua in frame: three coats make the ambush a public wall across the road."
     },
     {
      "who": "woman 1",
@@ -930,7 +1036,8 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "woman 1 in frame: three coats make the ambush a public wall across the road."
     },
     {
      "who": "woman 2",
@@ -946,7 +1053,8 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "woman 2 in frame: three coats make the ambush a public wall across the road."
     },
     {
      "who": "woman 3",
@@ -962,12 +1070,13 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "at Vacua"
+     "gaze": "at Vacua",
+     "reason": "woman 3 in frame: three coats make the ambush a public wall across the road."
     }
    ],
-   "action": "step out",
+   "action": "three gray coats step out of the pines",
    "result": "pass",
-   "note": "three coats step out of the pines and spread across the road",
+   "note": "Action: three gray coats step out of the pines. Feeling: terror, shown in his back to camera, shoulders lifting, coats walking wide with hands loose.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -989,12 +1098,13 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "back over the shoulder"
+     "gaze": "back over the shoulder",
+     "reason": "Vacua in frame: his face alone; the fear is private even as the road behind is blocked."
     }
    ],
-   "action": "turn his head",
+   "action": "vacua turns his head slowly, breath steaming, and",
    "result": "pass",
-   "note": "head turned within the neck limit, eyes wide, sweat on the brow",
+   "note": "Action: vacua turns his head slowly, breath steaming, and. Feeling: fear, shown in head turned three-quarter, eyes wide, jaw tight, shoulders fighting to stay level.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1016,12 +1126,13 @@
       "boots on gravel",
       "hand inside the coat"
      ],
-     "gaze": "down at Vacua"
+     "gaze": "down at Vacua",
+     "reason": "coats in frame: no faces in frame; the boots and the hand make the threat plain and close."
     }
    ],
-   "action": "move in",
+   "action": "boots stride into frame on the wet gravel",
    "result": "pass",
-   "note": "boots planted on the gravel, the reaching hand enters the coat naturally",
+   "note": "Action: boots stride into frame on the wet gravel. Feeling: menace, shown in boots planted wide, coat hem swinging, gloved fingers closing on the cloth.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1046,7 +1157,8 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "level, shaking"
+     "gaze": "level, shaking",
+     "reason": "Vacua in frame: the coats crowd the frame so the capture reads as a public round-up."
     },
     {
      "who": "woman 1",
@@ -1062,7 +1174,8 @@
      "contact": [
       "hand on his arm"
      ],
-     "gaze": "at him"
+     "gaze": "at him",
+     "reason": "woman 1 in frame: the coats crowd the frame so the capture reads as a public round-up."
     },
     {
      "who": "woman 2",
@@ -1078,12 +1191,13 @@
      "contact": [
       "hand on his arm"
      ],
-     "gaze": "at him"
+     "gaze": "at him",
+     "reason": "woman 2 in frame: the coats crowd the frame so the capture reads as a public round-up."
     }
    ],
-   "action": "hands up",
+   "action": "two coats take vacua by the arms while",
    "result": "pass",
-   "note": "hands on his arms carry weight, his shoulders up and elbows bent",
+   "note": "Action: two coats take vacua by the arms while. Feeling: humiliation, shown in hands raised open at shoulder height, arms trembling, head forced up.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1104,7 +1218,8 @@
      "contact": [
       "cloth pressed to his face"
      ],
-     "gaze": "over the cloth"
+     "gaze": "over the cloth",
+     "reason": "Vacua in frame: one coat and Vacua close together; the taking is hidden from the road."
     },
     {
      "who": "woman",
@@ -1122,12 +1237,13 @@
       "cloth on his mouth",
       "hand on his shoulder"
      ],
-     "gaze": "at him"
+     "gaze": "at him",
+     "reason": "woman in frame: one coat and Vacua close together; the taking is hidden from the road."
     }
    ],
-   "action": "the cloth",
+   "action": "a cloth clamps over his mouth and nose",
    "result": "pass",
-   "note": "the hand spreads over the jaw, the arm reaches from behind without breaking",
+   "note": "Action: a cloth clamps over his mouth and nose. Feeling: panic, shown in eyes stretched wide over the cloth, brow creased, shoulder driven down by the grip.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1148,7 +1264,8 @@
      "contact": [
       "boots on the gravel"
      ],
-     "gaze": "down"
+     "gaze": "down",
+     "reason": "Vacua in frame: the group at the van marks the public end of the chase."
     },
     {
      "who": "woman 1",
@@ -1164,7 +1281,8 @@
      "contact": [
       "hand on his arm"
      ],
-     "gaze": "ahead at the van"
+     "gaze": "ahead at the van",
+     "reason": "woman 1 in frame: the group at the van marks the public end of the chase."
     },
     {
      "who": "woman 2",
@@ -1180,21 +1298,22 @@
      "contact": [
       "hand on his arm"
      ],
-     "gaze": "ahead at the van"
+     "gaze": "ahead at the van",
+     "reason": "woman 2 in frame: the group at the van marks the public end of the chase."
     }
    ],
-   "action": "walk him to the van",
+   "action": "the coats march him to the van between",
    "result": "pass",
-   "note": "two coats take him by the arms, one grip each, bodies upright",
+   "note": "Action: the coats march him to the van between. Feeling: resignation, shown in head ducked, boots dragging, arms gripped above the elbow.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
   {
    "panel": "p32",
    "figures": [],
-   "action": "rain dots it",
+   "action": "rain drums on the gravel and dots the",
    "result": "pass",
-   "note": "the glove on the gravel only, no body in frame",
+   "note": "Action: rain drums on the gravel and dots the. Feeling: loss, shown in no figure in frame; the glove fills the foreground and rain pocks the gravel.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1218,12 +1337,13 @@
       "linens stacked on both forearms",
       "feet on the step"
      ],
-     "gaze": "out at the van"
+     "gaze": "out at the van",
+     "reason": "Helena in frame: Helena alone at the door; the arriving van is the public threat she must not name."
     }
    ],
-   "action": "stand at the door",
+   "action": "helena shoulders the service door open under the",
    "result": "pass",
-   "note": "linen stack carried on both forearms against the chest",
+   "note": "Action: helena shoulders the service door open under the. Feeling: foreboding, shown in forearms flat under the stack, body braced in the doorway, eyes on the van.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1245,7 +1365,8 @@
      "contact": [
       "boot on the gravel"
      ],
-     "gaze": "ahead"
+     "gaze": "ahead",
+     "reason": "Vharia in frame: two figures at the service door; the threat passes in a tight, private moment."
     },
     {
      "who": "Helena",
@@ -1262,12 +1383,13 @@
      "contact": [
       "linens against her chest"
      ],
-     "gaze": "at the van door"
+     "gaze": "at the van door",
+     "reason": "Helena in frame: two figures at the service door; the threat passes in a tight, private moment."
     }
    ],
-   "action": "step out",
+   "action": "vharia steps down from the van first and",
    "result": "pass",
-   "note": "Vharia steps down mid-stride, Helena's fingers dig into the linens",
+   "note": "Action: vharia steps down from the van first and. Feeling: dread, shown in fingers digging into the linens, chin ducked, shoulders hunched.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1289,12 +1411,13 @@
      "contact": [
       "linens in her arms"
      ],
-     "gaze": "follows him"
+     "gaze": "follows him",
+     "reason": "Helena in frame: her face alone; the looking is private and forbidden."
     }
    ],
-   "action": "do not move",
+   "action": "helena holds still as two coats drag a",
    "result": "pass",
-   "note": "one tear line, eyes following, neck within the range",
+   "note": "Action: helena holds still as two coats drag a. Feeling: shame, shown in eyes tracking sideways, one tear line, lips pressed shut, no movement in the shoulders.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1315,7 +1438,8 @@
      "contact": [
       "boots on the hall floor"
      ],
-     "gaze": "at the stair door"
+     "gaze": "at the stair door",
+     "reason": "Helena in frame: Helena's back and the two coats at the door; the loss happens at a small distance."
     },
     {
      "who": "coat 1",
@@ -1331,7 +1455,8 @@
      "contact": [
       "boots on the tile"
      ],
-     "gaze": "at the door"
+     "gaze": "at the door",
+     "reason": "coat 1 in frame: Helena's back and the two coats at the door; the loss happens at a small distance."
     },
     {
      "who": "coat 2",
@@ -1347,12 +1472,13 @@
      "contact": [
       "boots on the tile"
      ],
-     "gaze": "at the door"
+     "gaze": "at the door",
+     "reason": "coat 2 in frame: Helena's back and the two coats at the door; the loss happens at a small distance."
     }
    ],
-   "action": "the door shuts",
+   "action": "two coats haul him through the stair door",
    "result": "pass",
-   "note": "back view of Helena, two coats walk away at the far end",
+   "note": "Action: two coats haul him through the stair door. Feeling: grief, shown in back stiff, hands knotted in the linens, head tilted toward the shutting door.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1373,7 +1499,8 @@
      "contact": [
       "boots on the tile"
      ],
-     "gaze": "down"
+     "gaze": "down",
+     "reason": "Vacua in frame: the two coats and Vacua make a small procession in a long cold corridor."
     },
     {
      "who": "coat 1",
@@ -1389,7 +1516,8 @@
      "contact": [
       "hand on his arm"
      ],
-     "gaze": "ahead down the corridor"
+     "gaze": "ahead down the corridor",
+     "reason": "coat 1 in frame: the two coats and Vacua make a small procession in a long cold corridor."
     },
     {
      "who": "coat 2",
@@ -1405,12 +1533,13 @@
      "contact": [
       "hand on his arm"
      ],
-     "gaze": "ahead down the corridor"
+     "gaze": "ahead down the corridor",
+     "reason": "coat 2 in frame: the two coats and Vacua make a small procession in a long cold corridor."
     }
    ],
-   "action": "move him along",
+   "action": "the coats drag vacua along the tiled corridor",
    "result": "pass",
-   "note": "three figures mid-walk down the tiled corridor, shadows ahead",
+   "note": "Action: the coats drag vacua along the tiled corridor. Feeling: numbness, shown in head hanging, shoulders held down, feet dragging on the old tile.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1431,12 +1560,13 @@
       "key in the lock",
       "fingers on the key"
      ],
-     "gaze": "on the lock"
+     "gaze": "on the lock",
+     "reason": "coat's hand in frame: only the gloved hand is in frame; the door opens on a private dark."
     }
    ],
-   "action": "turn the key",
+   "action": "a gloved hand drives the key into the",
    "result": "pass",
-   "note": "gloved hand wraps the key, four fingers and thumb read true",
+   "note": "Action: a gloved hand drives the key into the. Feeling: dread, shown in gloved fingers wrapped round the key, wrist twisting hard, knuckles white.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1460,7 +1590,8 @@
       "thighs on the seat",
       "left forearm on the chair arm"
      ],
-     "gaze": "down at the frame"
+     "gaze": "down at the frame",
+     "reason": "Vacua in frame: the full room gathers: coats, chair and jars make the threat a public ritual."
     },
     {
      "who": "coat's hand",
@@ -1476,12 +1607,13 @@
       "frame on his left forearm",
       "fingers on the frame"
      ],
-     "gaze": "on the forearm"
+     "gaze": "on the forearm",
+     "reason": "coat's hand in frame: the full room gathers: coats, chair and jars make the threat a public ritual."
     }
    ],
-   "action": "sit him down",
+   "action": "the coats shove vacua down into the chair",
    "result": "pass",
-   "note": "redrawn 22:20 CT: seated bald man upright in the chair, left forearm on the arm, a hand setting the iron frame on it; old panel hid the body and put the frame on the wrong arm",
+   "note": "Action: the coats shove vacua down into the chair. Feeling: terror, shown in spine straight, fist clenched on the chair arm, jaw hard, eyes on the frame.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1503,12 +1635,13 @@
      "contact": [
       "hands on the desk"
      ],
-     "gaze": "open, upward"
+     "gaze": "open, upward",
+     "reason": "Nephra in frame: Nephra alone above the house; the waking is a private shock before it becomes public."
     }
    ],
-   "action": "lift her head",
+   "action": "nephra's head comes up on the dark cliffside",
    "result": "pass",
-   "note": "head lifting, eyes open, posture upright; inset has no body",
+   "note": "Action: nephra's head comes up on the dark cliffside. Feeling: alarm, shown in head lifting, eyes wide and gold-lit, hands braced on the terrace rail, coat snapping in the wind.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1531,7 +1664,8 @@
       "rake head on the deck",
       "boots on the concrete"
      ],
-     "gaze": "down the deck"
+     "gaze": "down the deck",
+     "reason": "worker 1 in frame: the full crew makes the missing man a public absence on the deck."
     },
     {
      "who": "worker 2",
@@ -1549,7 +1683,8 @@
       "rake head on the deck",
       "boots on the concrete"
      ],
-     "gaze": "down the deck"
+     "gaze": "down the deck",
+     "reason": "worker 2 in frame: the full crew makes the missing man a public absence on the deck."
     },
     {
      "who": "worker 3",
@@ -1567,7 +1702,8 @@
       "rake head on the deck",
       "boots on the concrete"
      ],
-     "gaze": "down the deck"
+     "gaze": "down the deck",
+     "reason": "worker 3 in frame: the full crew makes the missing man a public absence on the deck."
     },
     {
      "who": "worker 4",
@@ -1585,12 +1721,13 @@
       "rake head on the deck",
       "boots on the concrete"
      ],
-     "gaze": "down the deck"
+     "gaze": "down the deck",
+     "reason": "worker 4 in frame: the full crew makes the missing man a public absence on the deck."
     }
    ],
-   "action": "count heads",
+   "action": "the crew drags their rakes across the fresh",
    "result": "pass",
-   "note": "redrawn 22:05 CT: four men each hold their rake in both hands, the spare rake leans on the parapet and touches the deck; old panel floated a rake on its handle",
+   "note": "Action: the crew drags their rakes across the fresh. Feeling: unease, shown in workers bent over long rakes, foreman's neck craned, lips moving in the count.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1611,21 +1748,22 @@
      "contact": [
       "gloves in his hand"
      ],
-     "gaze": "on the gloves"
+     "gaze": "on the gloves",
+     "reason": "foreman's hand in frame: the foreman alone in frame; the small kindness and the guilt stay private."
     }
    ],
-   "action": "pick them up",
+   "action": "the foreman's boot nudges the pair of work",
    "result": "pass",
-   "note": "hand lifts the gloves by the fingers, thumb side correct, worker with rake behind",
+   "note": "Action: the foreman's boot nudges the pair of work. Feeling: guilt, shown in hand gripping the gloves by the fingers, jaw tight, boot planted beside the post.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
   {
    "panel": "p43",
    "figures": [],
-   "action": "the ink runs",
+   "action": "rain runs off the deck lip and onto",
    "result": "pass",
-   "note": "notebook on the wet concrete only, no body in frame",
+   "note": "Action: rain runs off the deck lip and onto. Feeling: unease, shown in no figure in frame; ink bleeding through wet paper in the rain.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1650,12 +1788,13 @@
       "thighs on the seat",
       "feet on the floor"
      ],
-     "gaze": "at the phone, then the plate"
+     "gaze": "at the phone, then the plate",
+     "reason": "Mara in frame: Mara alone at a public window; the silence on the phone is a private wound."
     }
    ],
-   "action": "eat",
+   "action": "mara sits alone in the corner booth by",
    "result": "pass",
-   "note": "seated at the table, weight down, fork hand drawn with five digits",
+   "note": "Action: mara sits alone in the corner booth by. Feeling: hurt, shown in fork suspended, shoulders curled, eyes fixed on the dark phone.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1679,7 +1818,8 @@
       "hat in both hands at the chest",
       "boots on the floor"
      ],
-     "gaze": "at Nephra"
+     "gaze": "at Nephra",
+     "reason": "Marrow in frame: two figures only; the bad news stays private and exposed on the cliff."
     },
     {
      "who": "Nephra",
@@ -1695,12 +1835,13 @@
      "contact": [
       "hands on the desk"
      ],
-     "gaze": "down at the cup"
+     "gaze": "down at the cup",
+     "reason": "Nephra in frame: two figures only; the bad news stays private and exposed on the cliff."
     }
    ],
-   "action": "stand before the desk",
+   "action": "marrow stands before nephra's table in the wind",
    "result": "pass",
-   "note": "standing Marrow with the hat in both hands, seated Nephra lower, scale between them true",
+   "note": "Action: marrow stands before nephra's table in the wind. Feeling: unease, shown in hat brim bent between both fists, weight shifting foot to foot, eyes down at her.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1721,12 +1862,13 @@
       "fingers on the cup",
       "cup on the desk"
      ],
-     "gaze": "down on the desk"
+     "gaze": "down on the desk",
+     "reason": "Nephra's hand in frame: her hand alone is in frame; the cold calm is a private tell."
     }
    ],
-   "action": "set the cup down",
+   "action": "nephra sets the plain cup down on the",
    "result": "pass",
-   "note": "hand lowers the plain cup, five digits, thumb side correct",
+   "note": "Action: nephra sets the plain cup down on the. Feeling: coldness, shown in elegant hand steady, fingertip pressing the cup rim, face calm.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1748,7 +1890,8 @@
      "contact": [
       "hands on the desk"
      ],
-     "gaze": "level at Marrow"
+     "gaze": "level at Marrow",
+     "reason": "Nephra in frame: the two of them alone; the order passes quietly on an open cliff."
     },
     {
      "who": "Marrow",
@@ -1765,12 +1908,13 @@
       "hat in his hands",
       "boots on the floor"
      ],
-     "gaze": "at Nephra"
+     "gaze": "at Nephra",
+     "reason": "Marrow in frame: the two of them alone; the order passes quietly on an open cliff."
     }
    ],
-   "action": "lift her eyes",
+   "action": "nephra lifts her eyes to marrow and he",
    "result": "pass",
-   "note": "she looks up from the desk, he shifts back half a step, hats and hands true",
+   "note": "Action: nephra lifts her eyes to marrow and he. Feeling: dread, shown in level eyes, faint smile, both hands folded on the table; his step back, hat clutched.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   },
@@ -1792,12 +1936,13 @@
      "contact": [
       "cup in both hands"
      ],
-     "gaze": "at the cup"
+     "gaze": "at the cup",
+     "reason": "Nephra in frame: Nephra alone at the cliff edge; the closing vow is hers alone."
     }
    ],
-   "action": "tap the rim",
+   "action": "nephra taps the rim of the cup once",
    "result": "pass",
-   "note": "cup held in both hands, fingertip taps the rim, the halberd stands in its rack behind her",
+   "note": "Action: nephra taps the rim of the cup once. Feeling: resolve, shown in fingertip poised on the cup rim, shoulders still, eyes far out over the valley.",
    "reviewer": "Buffy",
    "date": "2026-12-24"
   }

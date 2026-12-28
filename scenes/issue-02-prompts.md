@@ -84,320 +84,320 @@ One prompt per panel: essentials, essences, vibes, three depths and continuity c
 
 ## p09 (Page 3 Panel 1) - wide / eye level / 35mm
 
-- Essentials: Wide on the gray dormitory, Helena small on a bunk edge; cold morning window, women in gray. Helena sits on the edge of a bunk, tying her boot, hair bound tight.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena sits on bunk edge tying boot; other women in gray in dormitory, exact poses unstated.; sensory: photo-real cold morning light in a dusty window. practical gray.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: pose close to the lens, slightly off centre; middle ground: poses at mid distance against the light; background: practical in the darkest zone beyond
-- Continuity carry: Carry from p09: Wide on the gray dormitory, Helena small on a bunk edge; cold morning window, women in gray.
+- Essentials: Wide at eye level, 35mm lens. Location: Dormitory under the roof beams. Action: Helena sits on the edge of the bunk and yanks her boot lace tight while gray-clad women rush past her with folded garments, one ringing the brass bell hard. Feeling: resolve, shown in shoulders hunched, jaw set, hands quick on the lace.
+- Essences: emotion: resolve; body signal: shoulders hunched, jaw set, hands quick on the lace; sensory: sloped roof beams, iron bunks, gray garments and a brass bell
+- Vibes: light: one cold window, the far bunks in shadow; weather: cold dry morning, dust in the window light; palette: gray wool, cold white, iron black; texture: worn blanket, rough beam, brass bell; sound: boots on boards, quiet orders, bell ring
+- Depths: foreground: bunk rail close to the lens, slightly off centre; middle ground: dormitory floor at mid distance against the window; background: roof beams cold in the darkest zone beyond
+- Continuity carry: Carry from p09: Dormitory under the roof beams; Helena sits on the edge of the bunk and yanks her boot lace tight while gray-clad women rush past her with folded garments, one ringing the brass bell hard. Feeling: resolve.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p10 (Page 3 Panel 2) - medium / low / 50mm
 
-- Essentials: Low medium on Vharia by the door with clipboard; her height over Helena, blank page between them. Helena stands and takes the paper she is handed. It is blank.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Vharia by door unimpressed; Helena stands and takes blank paper.; sensory: photo-real vharia, 40s, weathered, steady. helena's jaw set.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: vharia close to the lens, slightly off centre; middle ground: weathered at mid distance against the light; background: written in the darkest zone beyond
-- Continuity carry: Carry from p10: Low medium on Vharia by the door with clipboard; her height over Helena, blank page between them.
+- Essentials: Medium at low, 50mm lens. Location: Dormitory under the roof beams. Action: Vharia slaps a blank sheet against Helena's chest and Helena catches it one-handed, staring back while Vharia leans in over her. Feeling: shame, shown in jaw set, sheet pinned to chest, knuckles tight on the paper.
+- Essences: emotion: shame; body signal: jaw set, sheet pinned to chest, knuckles tight on the paper; sensory: sloped roof beams, iron bunks, gray garments and a brass bell
+- Vibes: light: one cold window, the far bunks in shadow; weather: cold dry morning, dust in the window light; palette: gray wool, cold white, iron black; texture: worn blanket, rough beam, brass bell; sound: boots on boards, quiet orders, bell ring
+- Depths: foreground: bunk rail close to the lens, slightly off centre, half cropped by the frame edge; middle ground: dormitory floor at mid distance against the window, softened by the haze; background: roof beams cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p10: Dormitory under the roof beams; Vharia slaps a blank sheet against Helena's chest and Helena catches it one-handed, staring back while Vharia leans in over her. Feeling: shame.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p11 (Page 3 Panel 3) - close / eye level / 85mm
 
-- Essentials: Eye-level close on two hands and the blank page; scarred knuckles, fresh callus, a testing tug. Vharia gives the paper a small tug, testing the grip.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close on Vharia's scarred hand and Helena's hand on the page; Vharia tugs.; sensory: photo-real photo-real hands, old scar, new callus.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: scripted close to the lens, slightly off centre; middle ground: small at mid distance against the light; background: testing in the darkest zone beyond
-- Continuity carry: Carry from p11: Eye-level close on two hands and the blank page; scarred knuckles, fresh callus, a testing tug.
+- Essentials: Close at eye level, 85mm lens. Location: Dormitory under the roof beams. Action: Vharia grips the blank page and jerks it toward her; Helena's fingers clamp on it and the sheet tears at the corner between their hands. Feeling: fury, shown in scarred knuckles, white fingertips, paper tearing between two grips.
+- Essences: emotion: fury; body signal: scarred knuckles, white fingertips, paper tearing between two grips; sensory: sloped roof beams, iron bunks, gray garments and a brass bell
+- Vibes: light: one cold window, the far bunks in shadow; weather: cold dry morning, dust in the window light; palette: gray wool, cold white, iron black; texture: worn blanket, rough beam, brass bell; sound: boots on boards, quiet orders, bell ring
+- Depths: foreground: bunk rail close to the lens, slightly off centre; middle ground: dormitory floor at mid distance against the window; background: roof beams cold in the darkest zone beyond
+- Continuity carry: Carry from p11: Dormitory under the roof beams; Vharia grips the blank page and jerks it toward her; Helena's fingers clamp on it and the sheet tears at the corner between their hands. Feeling: fury.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p12 (Page 3 Panel 4) - wide / high / 35mm
 
-- Essentials: High wide from the window, Helena alone at the long table; pendant at her lips, ruby pinprick in gray. She lifts the pendant, then puts it to her lips.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena alone at long table with blank page and pendant; lifts pendant to lips.; sensory: photo-real ruby pinprick against ivory. gray room, one warm hand.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: against close to the lens, slightly off centre; middle ground: alone at mid distance against the light; background: anyone in the darkest zone beyond
-- Continuity carry: Carry from p12: High wide from the window, Helena alone at the long table; pendant at her lips, ruby pinprick in gray.
+- Essentials: Wide at high, 35mm lens. Location: Fells terrace in rain. Action: Helena stands alone on the rain-swept terrace with the blank page crushed in one fist; she lifts the pendant to her lips as the wind whips her coat. Feeling: grief, shown in fist crumpled around the paper, pendant lifted to lips, eyes shut against the rain.
+- Essences: emotion: grief; body signal: fist crumpled around the paper, pendant lifted to lips, eyes shut against the rain; sensory: rain-swept stone terrace, bent grass, the fells vanishing in cloud
+- Vibes: light: one gray window glow behind her, the fells black beyond; weather: cold hard rain, low cloud racing; palette: fells grey, wet green, ivory; texture: wet stone, soaked wool, cold chain; sound: rain on stone, wind over the fells, a distant bell
+- Depths: foreground: wet terrace stone close to the lens, slightly off centre, half cropped by the frame edge; middle ground: terrace edge at mid distance against the window glow, softened by the haze; background: fells cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p12: Fells terrace in rain; Helena stands alone on the rain-swept terrace with the blank page crushed in one fist; she lifts the pendant to her lips as the wind whips her coat. Feeling: grief.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p13 (Page 4 Panel 1) - wide / high / 24mm
 
-- Essentials: High wide exterior on Greylock House side yard in rain; crew and van small, crates black with no writing. A small crew loads crates with no writing on them. Vharia directs by a flashlight.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: crew loads unmarked crates in rain; Vharia directs with flashlight.; sensory: photo-real cold blue, wet leaves, black crates.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: wet and cold, rain or river mist; palette: cold blue-grey, wet green, warm amber; texture: rain-wet cloth, rough stone, worn skin; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: yard close to the lens, slightly off centre; middle ground: black at mid distance against the light; background: blue in the darkest zone beyond
-- Continuity carry: Carry from p13: High wide exterior on Greylock House side yard in rain; crew and van small, crates black with no writing.
+- Essentials: Wide at high, 24mm lens. Location: Greylock side yard in rain. Action: The side yard floods with rain as a crew hauls black crates up a ramp and shoulders them into the running van; Vharia swings her flashlight beam across them. Feeling: strain, shown in crew bent under crates, boots sliding, Vharia's arm pointing.
+- Essences: emotion: strain; body signal: crew bent under crates, boots sliding, Vharia's arm pointing; sensory: wet gravel yard, a service door under one lamp, a van nose out
+- Vibes: light: one door lamp, the yard wall and pines black beyond; weather: night rain, cold wind around the wall; palette: cold blue-grey, wet green, lamp amber; texture: wet gravel, streaming rain, cold steel; sound: rain on metal, gravel under boots, idling engine
+- Depths: foreground: wet gravel close to the lens, slightly off centre; middle ground: van door at mid distance against the lamp; background: yard wall cold in the darkest zone beyond
+- Continuity carry: Carry from p13: Greylock side yard in rain; The side yard floods with rain as a crew hauls black crates up a ramp and shoulders them into the running van; Vharia swings her flashlight beam across them. Feeling: strain.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p14 (Page 4 Panel 2) - medium / low / 50mm
 
-- Essentials: Low medium on Helena holding the slipping crate; rain on her face, hands steady against the downpour. The latch slips, one hand catches it. She does not drop it.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena holds crate against chest in downpour; latch slips, one hand catches it.; sensory: photo-real rain on her face. steady.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: wet and cold, rain or river mist; palette: cold blue-grey, wet green, warm amber; texture: rain-wet cloth, rough stone, worn skin; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: holding close to the lens, slightly off centre; middle ground: holds at mid distance against the light; background: latch in the darkest zone beyond
-- Continuity carry: Carry from p14: Low medium on Helena holding the slipping crate; rain on her face, hands steady against the downpour.
+- Essentials: Medium at low, 50mm lens. Location: Greylock side yard in rain. Action: Helena hauls a crate against her chest through the downpour; the latch springs and she snaps one hand under it, refusing to let it fall. Feeling: stubbornness, shown in arms shaking, one hand jammed under the slipping latch, teeth gritted.
+- Essences: emotion: stubbornness; body signal: arms shaking, one hand jammed under the slipping latch, teeth gritted; sensory: wet gravel yard, a service door under one lamp, a van nose out
+- Vibes: light: one door lamp, the yard wall and pines black beyond; weather: night rain, cold wind around the wall; palette: cold blue-grey, wet green, lamp amber; texture: wet gravel, streaming rain, cold steel; sound: rain on metal, gravel under boots, idling engine
+- Depths: foreground: wet gravel close to the lens, slightly off centre, half cropped by the frame edge; middle ground: van door at mid distance against the lamp, softened by the haze; background: yard wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p14: Greylock side yard in rain; Helena hauls a crate against her chest through the downpour; the latch springs and she snaps one hand under it, refusing to let it fall. Feeling: stubbornness.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p15 (Page 4 Panel 3) - close / eye level / 85mm
+## p15 (Page 4 Panel 3) - close / three-quarter / 85mm
 
-- Essentials: Close on Vharia's hand on Helena's shoulder; warm lamp behind Vharia, cold gray beyond, first nod. Vharia nods once. The nod means something.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close on Vharia's hand on Helena's shoulder; Vharia nods once.; sensory: photo-real warm lamp light behind vharia, cold gray background.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: helena close to the lens, slightly off centre; middle ground: hold at mid distance against the light; background: lamp in the darkest zone beyond
-- Continuity carry: Carry from p15: Close on Vharia's hand on Helena's shoulder; warm lamp behind Vharia, cold gray beyond, first nod.
+- Essentials: Close at three-quarter, 85mm lens. Location: Greylock side yard in rain. Action: Vharia catches Helena's shoulder with a hard grip and leans in to be heard over the rain, then nods once and walks toward the van. Feeling: belonging, shown in fingers digging into Helena's wet coat, steady eyes, single sharp nod.
+- Essences: emotion: belonging; body signal: fingers digging into Helena's wet coat, steady eyes, single sharp nod; sensory: wet gravel yard, a service door under one lamp, a van nose out
+- Vibes: light: one door lamp, the yard wall and pines black beyond; weather: night rain, cold wind around the wall; palette: cold blue-grey, wet green, lamp amber; texture: wet gravel, streaming rain, cold steel; sound: rain on metal, gravel under boots, idling engine
+- Depths: foreground: wet gravel close to the lens, slightly off centre; middle ground: van door at mid distance against the lamp; background: yard wall cold in the darkest zone beyond
+- Continuity carry: Carry from p15: Greylock side yard in rain; Vharia catches Helena's shoulder with a hard grip and leans in to be heard over the rain, then nods once and walks toward the van. Feeling: belonging.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p16 (Page 4 Panel 4) - wide / high / 35mm
 
-- Essentials: High wide from the door looking down at the departing van; Helena small under the lamp, tail lights fading. Helena stands under the lamp with the pendant at her collar.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena stands under lamp with pendant at collar as van drives off.; sensory: photo-real night rain, red tail lights fading.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: wet and cold, rain or river mist; palette: cold blue-grey, wet green, warm amber; texture: rain-wet cloth, rough stone, worn skin; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: hold close to the lens, slightly off centre; middle ground: lamp at mid distance against the light; background: lights in the darkest zone beyond
-- Continuity carry: Carry from p16: High wide from the door looking down at the departing van; Helena small under the lamp, tail lights fading.
+- Essentials: Wide at high, 35mm lens. Location: Greylock side yard in rain. Action: Helena stands alone under the yard lamp as the van pulls out with the crates, red tail lights shrinking across the wet gravel; her hand closes round the pendant at her collar. Feeling: resolve, shown in hand closed on the pendant, coat dripping, eyes following the tail lights.
+- Essences: emotion: resolve; body signal: hand closed on the pendant, coat dripping, eyes following the tail lights; sensory: wet gravel yard, a service door under one lamp, a van nose out
+- Vibes: light: one door lamp, the yard wall and pines black beyond; weather: night rain, cold wind around the wall; palette: cold blue-grey, wet green, lamp amber; texture: wet gravel, streaming rain, cold steel; sound: rain on metal, gravel under boots, idling engine
+- Depths: foreground: wet gravel close to the lens, slightly off centre, half cropped by the frame edge; middle ground: van door at mid distance against the lamp, softened by the haze; background: yard wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p16: Greylock side yard in rain; Helena stands alone under the yard lamp as the van pulls out with the crates, red tail lights shrinking across the wet gravel; her hand closes round the pendant at her collar. Feeling: resolve.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p17 (Page 5 Panel 1) - wide / high / 24mm
 
-- Essentials: High wide on the ravine and half-sunk dwelling at dusk; five small figures on a wet trail, gold sliver of sunset. Five gray coats move down a wet trail. Vharia first, Helena at the back.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: five gray coats move down wet trail; Vharia first, Helena at back.; sensory: photo-real photo-real, wet pine, cold blue, a gold sliver of sunset.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: wet and cold, rain or river mist; palette: cold blue-grey, wet green, warm amber; texture: rain-wet cloth, rough stone, worn skin; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: assignment close to the lens, slightly off centre; middle ground: back at mid distance against the light; background: blue in the darkest zone beyond
-- Continuity carry: Carry from p17: High wide on the ravine and half-sunk dwelling at dusk; five small figures on a wet trail, gold sliver of sunset.
+- Essentials: Wide at high, 24mm lens. Location: Ravine by the stone dwelling. Action: Five gray coats file down the wet ravine trail at dusk, Vharia waving them on, Helena stumbling last with her eyes fixed on the half-sunk stone dwelling. Feeling: unease, shown in careful steps on the wet slope, shoulders tense, heads down against the wind.
+- Essences: emotion: unease; body signal: careful steps on the wet slope, shoulders tense, heads down against the wind; sensory: wet rock, black water below, a half-sunk round stone room
+- Vibes: light: one small lamp, ravine walls lost in shadow; weather: night rain, cold mist rising from the water; palette: cold blue-grey, wet moss green, lamp amber; texture: wet stone, slick moss, soaked coats; sound: rain on rock, water running, wind in the pines
+- Depths: foreground: wet rock lip close to the lens, slightly off centre; middle ground: stone dwelling at mid distance against the lamp; background: ravine wall cold in the darkest zone beyond
+- Continuity carry: Carry from p17: Ravine by the stone dwelling; Five gray coats file down the wet ravine trail at dusk, Vharia waving them on, Helena stumbling last with her eyes fixed on the half-sunk stone dwelling. Feeling: unease.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p18 (Page 5 Panel 2) - medium / eye level / 50mm
 
-- Essentials: Eye-level medium in the round room; iron-lidded well centred, two members held back at the threshold. Two members will not step past the threshold. One is breathing hard.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: two members will not step past threshold, one breathing hard; Vharia orders them on.; sensory: photo-real stone, moss, the lid's barred pattern like a horn, closed.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: iron close to the lens, slightly off centre; middle ground: level at mid distance against the light; background: lid in the darkest zone beyond
-- Continuity carry: Carry from p18: Eye-level medium in the round room; iron-lidded well centred, two members held back at the threshold.
+- Essentials: Medium at eye level, 50mm lens. Location: Round room of the stone dwelling. Action: Two members shrink back at the threshold of the round room, one hand braced on the wall and breath ragged; Vharia steps past the iron-lidded well and jerks her chin at them. Feeling: fear, shown in braced palm on the wall, chest heaving, eyes fixed on the lid.
+- Essences: emotion: fear; body signal: braced palm on the wall, chest heaving, eyes fixed on the lid; sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
+- Vibes: light: one low lamp, barred well lid sinking into shadow; weather: damp cold air, rain leaking through the stone; palette: wet stone grey, moss green, lamp amber; texture: cold iron, rough stone, soaked wool; sound: dripping water, wind at the gap, low breath
+- Depths: foreground: iron well lid close to the lens, slightly off centre, half cropped by the frame edge; middle ground: stone floor at mid distance against the lamp, softened by the haze; background: round wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p18: Round room of the stone dwelling; Two members shrink back at the threshold of the round room, one hand braced on the wall and breath ragged; Vharia steps past the iron-lidded well and jerks her chin at them. Feeling: fear.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p19 (Page 5 Panel 3) - close / low / 85mm
 
-- Essentials: Low close in the ferns on Rhoric; amber eyes watching Helena, wet fur, no red, first sight of the cub. Rhoric sits still as a held breath among the fronds. No growl.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: tiger cub small and wet watches Helena; sits still among fronds, no growl.; sensory: photo-real amber eyes, no red. this is her first sight of him.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: wet and cold, rain or river mist; palette: cold blue-grey, wet green, warm amber; texture: rain-wet cloth, rough stone, worn skin; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: rhoric close to the lens, slightly off centre; middle ground: script at mid distance against the light; background: scripted in the darkest zone beyond
-- Continuity carry: Carry from p19: Low close in the ferns on Rhoric; amber eyes watching Helena, wet fur, no red, first sight of the cub.
+- Essentials: Close at low, 85mm lens. Location: Ravine by the stone dwelling. Action: The tiger cub crouches low in the wet ferns and watches Helena without a sound, muscles gathered, tail still. Feeling: curiosity, shown in small body flat among fronds, amber eyes locked on her, ears pricked.
+- Essences: emotion: curiosity; body signal: small body flat among fronds, amber eyes locked on her, ears pricked; sensory: wet rock, black water below, a half-sunk round stone room
+- Vibes: light: one small lamp, ravine walls lost in shadow; weather: night rain, cold mist rising from the water; palette: cold blue-grey, wet moss green, lamp amber; texture: wet stone, slick moss, soaked coats; sound: rain on rock, water running, wind in the pines
+- Depths: foreground: wet rock lip close to the lens, slightly off centre; middle ground: stone dwelling at mid distance against the lamp; background: ravine wall cold in the darkest zone beyond
+- Continuity carry: Carry from p19: Ravine by the stone dwelling; The tiger cub crouches low in the wet ferns and watches Helena without a sound, muscles gathered, tail still. Feeling: curiosity.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p20 (Page 5 Panel 4) - close / three-quarter / 85mm
 
-- Essentials: Close three-quarter on Helena half turned back; wide eyes, decision made as the jacket comes off. She slides her jacket off without a sound.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena close, half turned back toward the others; slides jacket off without a sound.; sensory: photo-real wide eyes, a decision already made.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: cold night air; palette: cold blue-grey, wet green, warm amber; texture: damp tile, gray wool, worn cloth; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: comes close to the lens, slightly off centre; middle ground: decision at mid distance against the light; background: eyes in the darkest zone beyond
-- Continuity carry: Carry from p20: Close three-quarter on Helena half turned back; wide eyes, decision made as the jacket comes off.
+- Essentials: Close at three-quarter, 85mm lens. Location: Ravine by the stone dwelling. Action: Helena glances back at the voices in the round room, then slides her jacket off one shoulder and reaches toward the cub, lips pressed tight. Feeling: decision, shown in jacket slipping off her shoulders, one arm out low, eyes darting back.
+- Essences: emotion: decision; body signal: jacket slipping off her shoulders, one arm out low, eyes darting back; sensory: wet rock, black water below, a half-sunk round stone room
+- Vibes: light: one small lamp, ravine walls lost in shadow; weather: night rain, cold mist rising from the water; palette: cold blue-grey, wet moss green, lamp amber; texture: wet stone, slick moss, soaked coats; sound: rain on rock, water running, wind in the pines
+- Depths: foreground: wet rock lip close to the lens, slightly off centre, half cropped by the frame edge; middle ground: stone dwelling at mid distance against the lamp, softened by the haze; background: ravine wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p20: Ravine by the stone dwelling; Helena glances back at the voices in the round room, then slides her jacket off one shoulder and reaches toward the cub, lips pressed tight. Feeling: decision.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p21 (Page 6 Panel 1) - wide / eye level / 35mm
+## p21 (Page 6 Panel 1) - wide / high / 35mm
 
-- Essentials: Eye-level wide in Rennick's after close; warm gold and brown, chairs up on tables, Helena small at the back door. The back door opens. Helena comes in with her jacket gathered at her chest.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: back door opens; Helena comes in with jacket gathered at chest.; sensory: photo-real warm gold and brown after two cold pages. photo-real.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: lamps close to the lens, slightly off centre; middle ground: level at mid distance against the light; background: low in the darkest zone beyond
-- Continuity carry: Carry from p21: Eye-level wide in Rennick's after close; warm gold and brown, chairs up on tables, Helena small at the back door.
+- Essentials: Wide at high, 35mm lens. Location: Rennick's kitchen pass. Action: Helena shoulders the back door open and slips into the dark kitchen with the cub bundled inside her jacket, rain blowing in behind her. Feeling: wariness, shown in jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room.
+- Essences: emotion: wariness; body signal: jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room; sensory: copper pots, a steel counter, steam still hanging in the air
+- Vibes: light: one gold lamp over the bench, deep brown shadow behind; weather: warm still kitchen air after close; palette: warm gold, deep brown, cold blue; texture: worn wood, soft towel, brushed steel; sound: lamp hum, cloth snap, rain against glass
+- Depths: foreground: steel counter edge close to the lens, slightly off centre; middle ground: copper pots at mid distance against the lamp; background: back door deep in the darkest zone beyond
+- Continuity carry: Carry from p21: Rennick's kitchen pass; Helena shoulders the back door open and slips into the dark kitchen with the cub bundled inside her jacket, rain blowing in behind her. Feeling: wariness.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p22 (Page 6 Panel 2) - medium / eye level / 50mm
+## p22 (Page 6 Panel 2) - medium / low / 50mm
 
-- Essentials: Eye-level medium on Rhoric on the steel prep counter under a lamp; water flies, warm light on clean tile. He shakes once. Water flies. Helena flinches, almost laughs.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Rhoric on steel prep counter dripping; shakes once, Helena flinches almost laughs.; sensory: photo-real comedic beat held small and quiet. warm lamp.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: fwup, rain hiss, quiet breath
-- Depths: foreground: small close to the lens, slightly off centre; middle ground: stands at mid distance against the light; background: steel in the darkest zone beyond
-- Continuity carry: Carry from p22: Eye-level medium on Rhoric on the steel prep counter under a lamp; water flies, warm light on clean tile.
+- Essentials: Medium at low, 50mm lens. Location: Rennick's kitchen pass. Action: Rhoric shakes himself on the steel prep counter, flinging water across the clean tiles; Helena throws up one arm and bites back a laugh. Feeling: relief, shown in cub's back arched mid-shake, Helena's arm raised, shoulders loosening.
+- Essences: emotion: relief; body signal: cub's back arched mid-shake, Helena's arm raised, shoulders loosening; sensory: copper pots, a steel counter, steam still hanging in the air
+- Vibes: light: one gold lamp over the bench, deep brown shadow behind; weather: warm still kitchen air after close; palette: warm gold, deep brown, cold blue; texture: worn wood, soft towel, brushed steel; sound: lamp hum, cloth snap, rain against glass
+- Depths: foreground: steel counter edge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: copper pots at mid distance against the lamp, softened by the haze; background: back door deep in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p22: Rennick's kitchen pass; Rhoric shakes himself on the steel prep counter, flinging water across the clean tiles; Helena throws up one arm and bites back a laugh. Feeling: relief.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p23 (Page 6 Panel 3) - two-shot / eye level / 50mm
 
-- Essentials: Eye-level two-shot at the kitchen doorway; Denise still as a post with flashlight, Helena fixed in the beam. Denise looks at the tiger. Then at her daughter.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Denise in doorway with flashlight; looks at tiger, then daughter.; sensory: photo-real denise, hard, loving, exact. flashlight beam cutting the gold.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: doorway close to the lens, slightly off centre; middle ground: dressing at mid distance against the light; background: exact in the darkest zone beyond
-- Continuity carry: Carry from p23: Eye-level two-shot at the kitchen doorway; Denise still as a post with flashlight, Helena fixed in the beam.
+- Essentials: Two-shot at eye level, 50mm lens. Location: Rennick's kitchen pass. Action: Denise flicks on her flashlight and levels the beam at the cub, then swings it onto Helena; both of them freeze in the doorway light. Feeling: shock, shown in flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide.
+- Essences: emotion: shock; body signal: flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide; sensory: copper pots, a steel counter, steam still hanging in the air
+- Vibes: light: one gold lamp over the bench, deep brown shadow behind; weather: warm still kitchen air after close; palette: warm gold, deep brown, cold blue; texture: worn wood, soft towel, brushed steel; sound: lamp hum, cloth snap, rain against glass
+- Depths: foreground: steel counter edge close to the lens, slightly off centre; middle ground: copper pots at mid distance against the lamp; background: back door deep in the darkest zone beyond, in the rennick's kitchen pass
+- Continuity carry: Carry from p23: Rennick's kitchen pass; Denise flicks on her flashlight and levels the beam at the cub, then swings it onto Helena; both of them freeze in the doorway light. Feeling: shock.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p24 (Page 6 Panel 4) - close / low / 85mm
 
-- Essentials: Low close on the table, bowl of milk and Rhoric's paw on a towel; Denise's hand withdrawing, one gold lamp. Denise's hand puts down the bowl, then leaves the frame.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close on table with bowl of milk, towel, Rhoric's paw; Denise's hand sets bowl down and leaves frame.; sensory: photo-real warm, domestic, one gold lamp.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: down close to the lens, slightly off centre; middle ground: frame at mid distance against the light; background: gold in the darkest zone beyond
-- Continuity carry: Carry from p24: Low close on the table, bowl of milk and Rhoric's paw on a towel; Denise's hand withdrawing, one gold lamp.
+- Essentials: Close at low, 85mm lens. Location: Rennick's kitchen pass. Action: Denise sets the bowl of milk down on the table hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the towel and he drinks. Feeling: acceptance, shown in paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing.
+- Essences: emotion: acceptance; body signal: paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing; sensory: copper pots, a steel counter, steam still hanging in the air
+- Vibes: light: one gold lamp over the bench, deep brown shadow behind; weather: warm still kitchen air after close; palette: warm gold, deep brown, cold blue; texture: worn wood, soft towel, brushed steel; sound: lamp hum, cloth snap, rain against glass
+- Depths: foreground: steel counter edge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: copper pots at mid distance against the lamp, softened by the haze; background: back door deep in the darkest zone beyond, one tone deeper, in the rennick's kitchen pass
+- Continuity carry: Carry from p24: Rennick's kitchen pass; Denise sets the bowl of milk down on the table hard enough to slop it, then her hand leaves the frame; Rhoric's paw comes down on the towel and he drinks. Feeling: acceptance.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p25 (Page 7 Panel 1) - wide / eye level / 35mm
+## p25 (Page 7 Panel 1) - wide / high / 35mm
 
-- Essentials: Eye-level wide on the empty corridor; Nephra's door ajar at the end, one low line of warm light on green tile. Helena walks past with folded linens. She stops. Light spills out low.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena walks past with folded linens, stops; light spills low from office door.; sensory: photo-real green corridor, tile, the one warm line of light.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: real close to the lens, slightly off centre; middle ground: script at mid distance against the light; background: scripted in the darkest zone beyond
-- Continuity carry: Carry from p25: Eye-level wide on the empty corridor; Nephra's door ajar at the end, one low line of warm light on green tile.
+- Essentials: Wide at high, 35mm lens. Location: Greylock corridor at night. Action: Helena freezes mid-step in the empty corridor with linens against her chest as a thin warm line of light spills from Nephra's ajar office door across the green tile. Feeling: suspicion, shown in body stopped mid-stride, linens hugged tight, head turned to the light.
+- Essences: emotion: suspicion; body signal: body stopped mid-stride, linens hugged tight, head turned to the light; sensory: a long stone corridor, cold candle draughts, doors shut along one wall
+- Vibes: light: one guttering wall candle, the far end lost in black; weather: still night air inside the stone house; palette: deep charcoal, candle amber, cold slate; texture: dressed stone, dark timber, worn runner; sound: candle flutter, distant door, held breath
+- Depths: foreground: iron door handle close to the lens, slightly off centre; middle ground: narrow runner at mid distance against the candle; background: corridor turn cold in the darkest zone beyond
+- Continuity carry: Carry from p25: Greylock corridor at night; Helena freezes mid-step in the empty corridor with linens against her chest as a thin warm line of light spills from Nephra's ajar office door across the green tile. Feeling: suspicion.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p26 (Page 7 Panel 2) - wide / high / 35mm
 
-- Essentials: High wide from the office doorway; sparse room, rug turned back from the narrow stair door, lamp on the floor. The light comes from the floor. A rug is turned back from a narrow door.
-- Essences: emotion: quiet; body signal: no body in frame; hold the room still; sensory: photo-real sparse room. one lamp, torn-back rug, dark stair door.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: walls close to the lens, slightly off centre; middle ground: watched at mid distance against the light; background: wide in the darkest zone beyond
-- Continuity carry: Carry from p26: High wide from the office doorway; sparse room, rug turned back from the narrow stair door, lamp on the floor.
+- Essentials: Wide at high, 35mm lens. Location: Nephra's sparse office. Action: The office stands empty; a lamp sits on the floor beside a rug turned back from a narrow stair door, and cold air moves the desk papers. Feeling: intrigue, shown in no figure in frame; the rug edge lifts and the stair door stands ajar.
+- Essences: emotion: intrigue; body signal: no figure in frame; the rug edge lifts and the stair door stands ajar; sensory: bare walls, a plain desk, one lamp and a rug turned back from a stair door
+- Vibes: light: one desk lamp, the stair door a black slot beyond; weather: cold quiet interior air, dawn outside; palette: ivory, cold gray, lamp amber; texture: bare plaster, worn rug, dark wood; sound: lamp hum, stair draft, far birds
+- Depths: foreground: rug edge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: desk at mid distance against the lamp, softened by the haze; background: stair door cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p26: Nephra's sparse office; The office stands empty; a lamp sits on the floor beside a rug turned back from a narrow stair door, and cold air moves the desk papers. Feeling: intrigue.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p27 (Page 7 Panel 3) - close / high / 85mm
 
-- Essentials: High close down the stair on Helena's hand on the wall; lamp held low, huge careful shadow on old tile. Her boots find stone steps, then old tile.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close down the stair on Helena's hand on the wall; lamp held low, boots find stone steps then old tile.; sensory: photo-real tiled stair, green paint, her shadow huge and careful.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: held close to the lens, slightly off centre; middle ground: helena at mid distance against the light; background: high in the darkest zone beyond
-- Continuity carry: Carry from p27: High close down the stair on Helena's hand on the wall; lamp held low, huge careful shadow on old tile.
+- Essentials: Close at high, 85mm lens. Location: Stair passage below Greylock House. Action: Helena feels her way down the narrow stone stair with one hand on the wall and the lamp held low; her huge shadow climbs the old tile ahead of her. Feeling: fear, shown in palm sliding along the wall, lamp low, shoulders bunched, careful steps.
+- Essences: emotion: fear; body signal: palm sliding along the wall, lamp low, shoulders bunched, careful steps; sensory: old white tile, green paint, six shut doors and one caged bulb
+- Vibes: light: one caged bulb, the corridor end deep in shadow; weather: damp cold underground air; palette: old white, green paint, cold gray; texture: cracked tile, damp plaster, iron hinges; sound: bulb buzz, dripping pipe, footsteps
+- Depths: foreground: iron door edge close to the lens, slightly off centre; middle ground: six doors at mid distance against the bulb; background: corridor end cold in the darkest zone beyond, in the stair passage below greylock house
+- Continuity carry: Carry from p27: Stair passage below Greylock House; Helena feels her way down the narrow stone stair with one hand on the wall and the lamp held low; her huge shadow climbs the old tile ahead of her. Feeling: fear.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p28 (Page 7 Panel 4) - wide / eye level / 24mm
+## p28 (Page 7 Panel 4) - wide / low / 24mm
 
-- Essentials: Eye-level wide on the corridor below; six doors in a ruled wall, one glass wall, one caged bulb, Helena small at the stair foot. Helena stands at the foot of the stair with her lamp raised.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena stands at foot of stair with lamp raised; six doors, one glass wall, one bulb.; sensory: photo-real symmetry, tile, deep shadow. one bulb.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: hold close to the lens, slightly off centre; middle ground: lamp at mid distance against the light; background: level in the darkest zone beyond
-- Continuity carry: Carry from p28: Eye-level wide on the corridor below; six doors in a ruled wall, one glass wall, one caged bulb, Helena small at the stair foot.
+- Essentials: Wide at low, 24mm lens. Location: Corridor below Greylock House. Action: Helena reaches the foot of the stair and raises her lamp; six doors face her along the tiled corridor and the single caged bulb over the glass wall gutters once. Feeling: dread, shown in lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to door.
+- Essences: emotion: dread; body signal: lamp arm raised, feet planted at the stair foot, face half lit, eyes moving door to door; sensory: green tile, six doors, one caged bulb over the glass wall
+- Vibes: light: one caged bulb, the far end of the corridor black; weather: cold still underground air; palette: green tile, cold gray, lamp amber; texture: worn tile, painted brick, cold glass; sound: bulb hum, soft footsteps, a closing door
+- Depths: foreground: tile wall close to the lens, slightly off centre, half cropped by the frame edge; middle ground: six doors at mid distance against the bulb, softened by the haze; background: corridor dark cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p28: Corridor below Greylock House; Helena reaches the foot of the stair and raises her lamp; six doors face her along the tiled corridor and the single caged bulb over the glass wall gutters once. Feeling: dread.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p29 (Page 8 Panel 1) - medium / three-quarter / 50mm
 
-- Essentials: Three-quarter medium at the viewing box; Helena leans to the glass, lamp low, her face ghosted over the room. She leans to the glass with the lamp held to her side.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena leans to the viewing glass with lamp held to her side.; sensory: photo-real glass reflections, her face ghosted over what is behind.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: quarter close to the lens, slightly off centre; middle ground: quiet at mid distance against the light; background: real in the darkest zone beyond
-- Continuity carry: Carry from p29: Three-quarter medium at the viewing box; Helena leans to the glass, lamp low, her face ghosted over the room.
+- Essentials: Medium at three-quarter, 50mm lens. Location: Viewing box corridor. Action: Helena presses close to the thick glass of the viewing box, one palm flat on the wooden ledge, lamp held low behind her, and stares into the clean small room. Feeling: curiosity, shown in palm flat on the ledge, face almost on the glass, breath fogging a small patch.
+- Essences: emotion: curiosity; body signal: palm flat on the ledge, face almost on the glass, breath fogging a small patch; sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes: light: one hand lamp low, the Ruby Room lit beyond the glass; weather: cold still corridor air; palette: green tile, cold gray, gold glass; texture: cold glass, worn wood, ruled paper; sound: lamp tick, glass creak, quiet breath
+- Depths: foreground: wooden ledge close to the lens, slightly off centre; middle ground: viewing glass at mid distance against the lamp; background: corridor dark cold in the darkest zone beyond
+- Continuity carry: Carry from p29: Viewing box corridor; Helena presses close to the thick glass of the viewing box, one palm flat on the wooden ledge, lamp held low behind her, and stares into the clean small room. Feeling: curiosity.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p30 (Page 8 Panel 2) - wide / eye level / 35mm
+## p30 (Page 8 Panel 2) - wide / high / 35mm
 
-- Essentials: Eye-level wide through the glass to the Ruby Room; chair and brass arc, shelves of gold jars, ruby waiting. The jars hold soft gold light, row on row, like peaches in syrup.
-- Essences: emotion: quiet; body signal: no body in frame; hold the room still; sensory: photo-real cold room, warm jars. ruby in its iron frame, waiting.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: like close to the lens, slightly off centre; middle ground: looked at mid distance against the light; background: peaches in the darkest zone beyond
-- Continuity carry: Carry from p30: Eye-level wide through the glass to the Ruby Room; chair and brass arc, shelves of gold jars, ruby waiting.
+- Essentials: Wide at high, 35mm lens. Location: Ruby Room below Greylock House. Action: Beyond the thick glass the jars glow soft gold row on row while the empty chair waits under the brass arc and the ruby sits dark in its iron frame. Feeling: unease, shown in no figure in frame; the jars glow and the ruby stays dark.
+- Essences: emotion: unease; body signal: no figure in frame; the jars glow and the ruby stays dark; sensory: a chair under a brass arc, an iron frame, jars of gold light on shelves
+- Vibes: light: one ruby point and jars of soft gold light, the corners black; weather: still cold interior air; palette: brass gold, sick green, ruby red; texture: cold iron, worn leather, glass jars; sound: jar hum, leather creak, held breath
+- Depths: foreground: iron frame close to the lens, slightly off centre, half cropped by the frame edge; middle ground: chair at mid distance against the gold jars, softened by the haze; background: shelf wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p30: Ruby Room below Greylock House; Beyond the thick glass the jars glow soft gold row on row while the empty chair waits under the brass arc and the ruby sits dark in its iron frame. Feeling: unease.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p31 (Page 8 Panel 3) - close / eye level / 85mm
+## p31 (Page 8 Panel 3) - close / low / 85mm
 
-- Essentials: Eye-level close on the empty chair and padded restraints; smooth worn cuffs, stitching mended twice. Nobody is in it. The padding is shaped by someone.
-- Essences: emotion: quiet; body signal: no body in frame; hold the room still; sensory: photo-real detail: stitching, padded cuffs.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: wet and cold, rain or river mist; palette: cold blue-grey, wet green, warm amber; texture: rain-wet cloth, rough stone, worn skin; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: leather close to the lens, slightly off centre; middle ground: level at mid distance against the light; background: mended in the darkest zone beyond
-- Continuity carry: Carry from p31: Eye-level close on the empty chair and padded restraints; smooth worn cuffs, stitching mended twice.
+- Essentials: Close at low, 85mm lens. Location: Ruby Room below Greylock House. Action: The padded cuffs on the empty chair are worn smooth, one strap mended twice and hanging loose, the leather shaped by long use. Feeling: horror, shown in no figure in frame; the empty cuffs hang open and a mended seam shows.
+- Essences: emotion: horror; body signal: no figure in frame; the empty cuffs hang open and a mended seam shows; sensory: a chair under a brass arc, an iron frame, jars of gold light on shelves
+- Vibes: light: one ruby point and jars of soft gold light, the corners black; weather: still cold interior air; palette: brass gold, sick green, ruby red; texture: cold iron, worn leather, glass jars; sound: jar hum, leather creak, held breath
+- Depths: foreground: iron frame close to the lens, slightly off centre; middle ground: chair at mid distance against the gold jars; background: shelf wall cold in the darkest zone beyond, in the ruby room below greylock house
+- Continuity carry: Carry from p31: Ruby Room below Greylock House; The padded cuffs on the empty chair are worn smooth, one strap mended twice and hanging loose, the leather shaped by long use. Feeling: horror.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p32 (Page 8 Panel 4) - close / high / 85mm
 
-- Essentials: High close on the ledger on its wooden stand; Helena's finger on the column, ordinary names around one plain hand. Helena's finger on the page. A single name written in plain hand.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close on ledger open at a column; Helena's fingertip on a single plain name.; sensory: photo-real handwriting, columns: date, name, amount. one entry left blank in the amount column.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: cold night air; palette: cold blue-grey, wet green, warm amber; texture: damp tile, gray wool, worn cloth; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: hold close to the lens, slightly off centre; middle ground: knew at mid distance against the light; background: ledger in the darkest zone beyond
-- Continuity carry: Carry from p32: High close on the ledger on its wooden stand; Helena's finger on the column, ordinary names around one plain hand.
+- Essentials: Close at high, 85mm lens. Location: Viewing box corridor. Action: Helena's finger slides down the open ledger on its wooden stand and stops on a plain name; her other hand braces the stand, knuckles tight. Feeling: shock, shown in forefinger pressed to the page, knuckles white on the stand, breath held.
+- Essences: emotion: shock; body signal: forefinger pressed to the page, knuckles white on the stand, breath held; sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes: light: one hand lamp low, the Ruby Room lit beyond the glass; weather: cold still corridor air; palette: green tile, cold gray, gold glass; texture: cold glass, worn wood, ruled paper; sound: lamp tick, glass creak, quiet breath
+- Depths: foreground: wooden ledge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: viewing glass at mid distance against the lamp, softened by the haze; background: corridor dark cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p32: Viewing box corridor; Helena's finger slides down the open ledger on its wooden stand and stops on a plain name; her other hand braces the stand, knuckles tight. Feeling: shock.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p33 (Page 9 Panel 1) - extreme close / high / 85mm
 
-- Essentials: High extreme close on the readable ledger page; VACUA entered with no family name and no address. Her fingertip stops on the line beside it.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: extreme close on ledger page; fingertip stops beside the VACUA line with no family name or address.; sensory: photo-real ink, ruled lines, a tea-colored stain in one corner.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: reads close to the lens, slightly off centre; middle ground: real at mid distance against the light; background: ruled in the darkest zone beyond
-- Continuity carry: Carry from p33: High extreme close on the readable ledger page; VACUA entered with no family name and no address.
+- Essentials: Extreme close at high, 85mm lens. Location: Viewing box corridor. Action: Her fingertip stops hard on the line beside the name Vacua, and the ink blurs a little as her hand presses the page flat. Feeling: dread, shown in fingertip pressed flat on the ruled line, hand still, shadow over the ink.
+- Essences: emotion: dread; body signal: fingertip pressed flat on the ruled line, hand still, shadow over the ink; sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes: light: one hand lamp low, the Ruby Room lit beyond the glass; weather: cold still corridor air; palette: green tile, cold gray, gold glass; texture: cold glass, worn wood, ruled paper; sound: lamp tick, glass creak, quiet breath
+- Depths: foreground: wooden ledge close to the lens, slightly off centre; middle ground: viewing glass at mid distance against the lamp; background: corridor dark cold in the darkest zone beyond
+- Continuity carry: Carry from p33: Viewing box corridor; Her fingertip stops hard on the line beside the name Vacua, and the ink blurs a little as her hand presses the page flat. Feeling: dread.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p34 (Page 9 Panel 2) - close / low / 85mm
 
-- Essentials: Low close on Helena's face lit from below, eyes on the iron door behind the glass; ruby reflected in one eye. Her lips part. She does not say the name aloud.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close on Helena's face lit from below, eyes on the iron door behind the glass; lips part, name unspoken.; sensory: photo-real her first doubt. no tears. the ruby reflects in her eye.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: tears close to the lens, slightly off centre; middle ground: unspoken at mid distance against the light; background: wall in the darkest zone beyond
-- Continuity carry: Carry from p34: Low close on Helena's face lit from below, eyes on the iron door behind the glass; ruby reflected in one eye.
+- Essentials: Close at low, 85mm lens. Location: Viewing box corridor. Action: Helena's lips part and her eyes lift from the ledger to the iron door behind the glass; the lamp from below catches one wide eye and a ruby reflection. Feeling: doubt, shown in lips parted, eyes wide and fixed on the iron door, chest lifted with a held breath.
+- Essences: emotion: doubt; body signal: lips parted, eyes wide and fixed on the iron door, chest lifted with a held breath; sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes: light: one hand lamp low, the Ruby Room lit beyond the glass; weather: cold still corridor air; palette: green tile, cold gray, gold glass; texture: cold glass, worn wood, ruled paper; sound: lamp tick, glass creak, quiet breath
+- Depths: foreground: wooden ledge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: viewing glass at mid distance against the lamp, softened by the haze; background: corridor dark cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p34: Viewing box corridor; Helena's lips part and her eyes lift from the ledger to the iron door behind the glass; the lamp from below catches one wide eye and a ruby reflection. Feeling: doubt.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p35 (Page 9 Panel 3) - medium / eye level / 50mm
+## p35 (Page 9 Panel 3) - medium / low / 50mm
 
-- Essentials: Eye-level medium on the pendant at Helena's collar; hand closes then releases, same ruby red as the room beyond. Her hand closes around the pendant. Slowly. Then she lets it go.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: medium on pendant at collar; hand closes slowly, then lets go.; sensory: photo-real ivory, ruby, fingers. the same red as the frame beyond the glass.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: closes close to the lens, slightly off centre; middle ground: collar at mid distance against the light; background: eye in the darkest zone beyond
-- Continuity carry: Carry from p35: Eye-level medium on the pendant at Helena's collar; hand closes then releases, same ruby red as the room beyond.
+- Essentials: Medium at low, 50mm lens. Location: Viewing box corridor. Action: Helena's hand closes slowly round the pendant at her collar until the ruby disappears, then she forces her fingers open and lets it fall back against her coat. Feeling: conflict, shown in fingers closing hard then releasing, jaw tight, eyes down on the pendant.
+- Essences: emotion: conflict; body signal: fingers closing hard then releasing, jaw tight, eyes down on the pendant; sensory: thick viewing glass, a wooden ledge, a stool and a ledger stand
+- Vibes: light: one hand lamp low, the Ruby Room lit beyond the glass; weather: cold still corridor air; palette: green tile, cold gray, gold glass; texture: cold glass, worn wood, ruled paper; sound: lamp tick, glass creak, quiet breath
+- Depths: foreground: wooden ledge close to the lens, slightly off centre; middle ground: viewing glass at mid distance against the lamp; background: corridor dark cold in the darkest zone beyond
+- Continuity carry: Carry from p35: Viewing box corridor; Helena's hand closes slowly round the pendant at her collar until the ruby disappears, then she forces her fingers open and lets it fall back against her coat. Feeling: conflict.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p36 (Page 9 Panel 4) - wide / overhead / 35mm
 
-- Essentials: Overhead wide from above the stair; office, rug, lamp, dark, empty hands, Helena small at the top step. She stands at the top of the stairs and looks back down once.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena stands at top of stairs and looks back down once; empty hands, office above.; sensory: photo-real the lamp on the desk is the warmest thing in the frame.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: warmest close to the lens, slightly off centre; middle ground: wide at mid distance against the light; background: yet in the darkest zone beyond
-- Continuity carry: Carry from p36: Overhead wide from above the stair; office, rug, lamp, dark, empty hands, Helena small at the top step.
+- Essentials: Wide at overhead, 35mm lens. Location: Nephra's sparse office. Action: Helena stands at the top of the narrow stair and looks back down once into the dark, both hands empty at her sides, the office lamp glowing behind her. Feeling: resolve, shown in hands open and empty, shoulders squared, one last glance down the stair.
+- Essences: emotion: resolve; body signal: hands open and empty, shoulders squared, one last glance down the stair; sensory: bare walls, a plain desk, one lamp and a rug turned back from a stair door
+- Vibes: light: one desk lamp, the stair door a black slot beyond; weather: cold quiet interior air, dawn outside; palette: ivory, cold gray, lamp amber; texture: bare plaster, worn rug, dark wood; sound: lamp hum, stair draft, far birds
+- Depths: foreground: rug edge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: desk at mid distance against the lamp, softened by the haze; background: stair door cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p36: Nephra's sparse office; Helena stands at the top of the narrow stair and looks back down once into the dark, both hands empty at her sides, the office lamp glowing behind her. Feeling: resolve.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
-## p37 (Page 10 Panel 1) - wide / eye level / 35mm
+## p37 (Page 10 Panel 1) - wide / high / 35mm
 
-- Essentials: Eye-level wide in Helena's small room; gray walls, narrow bed, moon at window, figure alone with her boots on. She sits on the bed, still dressed, hands in her lap, staring at the wall.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena sits on bed still dressed, hands in lap, staring at the wall; boots on.; sensory: photo-real cold gray, no lamp, moon at the window.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air, night or early morning; palette: warm gold, dark umber, cold gray; texture: worn vinyl, dark wood, warm ceramic; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: alone close to the lens, slightly off centre; middle ground: bed at mid distance against the light; background: boots in the darkest zone beyond
-- Continuity carry: Carry from p37: Eye-level wide in Helena's small room; gray walls, narrow bed, moon at window, figure alone with her boots on.
+- Essentials: Wide at high, 35mm lens. Location: Helena's small room at Greylock House. Action: Helena sits on the edge of the narrow bed with her boots still on and both palms pressed flat to her knees, staring at the gray wall while the moon crosses the window. Feeling: dread, shown in palms flat on her knees, spine straight, unblinking eyes on the wall.
+- Essences: emotion: dread; body signal: palms flat on her knees, spine straight, unblinking eyes on the wall; sensory: gray walls, a narrow bed, a chair and a moonlit window
+- Vibes: light: cold moonlight through the window, the room corners black; weather: clear cold night, moon high; palette: deep blue, gray wall, moon white; texture: rough blanket, cold glass, old paint; sound: wind at the pane, bed creak, quiet breath
+- Depths: foreground: blanket edge close to the lens, slightly off centre; middle ground: narrow bed at mid distance against the moon; background: gray wall cold in the darkest zone beyond
+- Continuity carry: Carry from p37: Helena's small room at Greylock House; Helena sits on the edge of the narrow bed with her boots still on and both palms pressed flat to her knees, staring at the gray wall while the moon crosses the window. Feeling: dread.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p38 (Page 10 Panel 2) - close / low / 85mm
 
-- Essentials: Low close on the dark ruby pendant on the blanket; Helena's hand comes down and withdraws again. Her hand comes down over it. She pulls it back again.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: close on pendant on blanket, ruby dark; her hand comes down over it and pulls back.; sensory: photo-real the ruby, small and real, cold light.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: still interior air; palette: cold blue-grey, warm amber, ruby red; texture: dull brass, worn leather, warm jar glass; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: small close to the lens, slightly off centre; middle ground: still at mid distance against the light; background: took in the darkest zone beyond
-- Continuity carry: Carry from p38: Low close on the dark ruby pendant on the blanket; Helena's hand comes down and withdraws again.
+- Essentials: Close at low, 85mm lens. Location: Helena's small room at Greylock House. Action: Helena's hand comes down toward the dark ruby on the blanket, hovers, then pulls back and knots into the sheet. Feeling: temptation, shown in hand hovering open over the pendant, fingers curling back, shoulders hunched.
+- Essences: emotion: temptation; body signal: hand hovering open over the pendant, fingers curling back, shoulders hunched; sensory: gray walls, a narrow bed, a chair and a moonlit window
+- Vibes: light: cold moonlight through the window, the room corners black; weather: clear cold night, moon high; palette: deep blue, gray wall, moon white; texture: rough blanket, cold glass, old paint; sound: wind at the pane, bed creak, quiet breath
+- Depths: foreground: blanket edge close to the lens, slightly off centre, half cropped by the frame edge; middle ground: narrow bed at mid distance against the moon, softened by the haze; background: gray wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p38: Helena's small room at Greylock House; Helena's hand comes down toward the dark ruby on the blanket, hovers, then pulls back and knots into the sheet. Feeling: temptation.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p39 (Page 10 Panel 3) - medium / low / 50mm
 
-- Essentials: Low medium on Helena small on the floor, back to the wall, knees up in deep blue dark; moonlight crosses the floor. The moon moves a hand's width across the floor.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena rolls off bed and sits on floor, back to wall, knees up in dark; moon moves a hand's width.; sensory: photo-real deep blue, one window, a figure small in the room.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: cold night air; palette: cold blue-grey, wet green, warm amber; texture: damp tile, gray wool, worn cloth; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: across close to the lens, slightly off centre; middle ground: back at mid distance against the light; background: bed in the darkest zone beyond
-- Continuity carry: Carry from p39: Low medium on Helena small on the floor, back to the wall, knees up in deep blue dark; moonlight crosses the floor.
+- Essentials: Medium at low, 50mm lens. Location: Helena's small room at Greylock House. Action: Helena slides off the bed and sits on the floor with her back to the wall and knees drawn up, watching the moonlit patch creep across the boards. Feeling: resolve, shown in knees drawn tight, arms round them, chin on her arms, eyes on the moonlit floor.
+- Essences: emotion: resolve; body signal: knees drawn tight, arms round them, chin on her arms, eyes on the moonlit floor; sensory: gray walls, a narrow bed, a chair and a moonlit window
+- Vibes: light: cold moonlight through the window, the room corners black; weather: clear cold night, moon high; palette: deep blue, gray wall, moon white; texture: rough blanket, cold glass, old paint; sound: wind at the pane, bed creak, quiet breath
+- Depths: foreground: blanket edge close to the lens, slightly off centre; middle ground: narrow bed at mid distance against the moon; background: gray wall cold in the darkest zone beyond
+- Continuity carry: Carry from p39: Helena's small room at Greylock House; Helena slides off the bed and sits on the floor with her back to the wall and knees drawn up, watching the moonlit patch creep across the boards. Feeling: resolve.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
 
 ## p40 (Page 10 Panel 4) - wide / from behind / 35mm
 
-- Essentials: Wide from behind Helena at the closed office door at dawn; rug tucked straight, raised hand open, face withheld. Her hand is raised, open, about to knock, or not. The door is shut.
-- Essences: emotion: quiet; body signal: hold the pose as scripted: Script: Helena stands at closed office door with rug tucked straight; hand raised open, face not shown.; sensory: photo-real cold gray morning. her face not shown. end of issue.
-- Vibes: light: one practical source, deepest shadow carries the threat; weather: cold night air; palette: cold blue-grey, wet green, warm amber; texture: damp tile, gray wool, worn cloth; sound: rain hiss, low hum, quiet breath
-- Depths: foreground: dawn close to the lens, slightly off centre; middle ground: door at mid distance against the light; background: end in the darkest zone beyond
-- Continuity carry: Carry from p40: Wide from behind Helena at the closed office door at dawn; rug tucked straight, raised hand open, face withheld.
+- Essentials: Wide at from behind, 35mm lens. Location: Cliffside terrace above Greylock House. Action: Helena stands before the closed office door at dawn with her hand raised to knock, and does not knock; wind tugs at her coat and the lamp inside glows through the crack. Feeling: resolve, shown in open hand raised an inch from the wood, shoulders squared, face not shown.
+- Essences: emotion: resolve; body signal: open hand raised an inch from the wood, shoulders squared, face not shown; sensory: a stone terrace rail, wind-bent grass, the valley and town far below
+- Vibes: light: one lamp on the terrace table, the cliff face black beyond; weather: dawn wind, cold air off the valley; palette: pale grey, wet green, lamp amber; texture: cold stone, wind-blown cloth, worn paper; sound: wind over the cliff, far river, a lamp hiss
+- Depths: foreground: terrace rail close to the lens, slightly off centre, half cropped by the frame edge; middle ground: table at mid distance against the lamp, softened by the haze; background: valley cold in the darkest zone beyond, one tone deeper
+- Continuity carry: Carry from p40: Cliffside terrace above Greylock House; Helena stands before the closed office door at dawn with her hand raised to knock, and does not knock; wind tugs at her coat and the lamp inside glows through the crack. Feeling: resolve.
 - Uniformity: 5
 - World state: Healthy, pain 0, fatigue 1
