@@ -232,74 +232,63 @@
     {
      "who": "Helena",
      "posture": "sit",
-     "support": "edge of bunk",
-     "joints": {},
+     "support": "seat on the edge of the iron bunk",
+     "joints": {
+      "spine_flex": 35,
+      "knee_flex": 85
+     },
      "hands": {
-      "right": "tying boot",
-      "left": "tying boot"
+      "right": "tying boot lace",
+      "left": "tying boot lace"
      },
      "contact": [
       "seat on bunk edge",
-      "boot in hands"
+      "boot between her feet"
      ],
-     "gaze": "down at boot",
-     "reason": "Helena in frame: the dormitory crowd shows the public routine pressing on her."
+     "gaze": "down at her boot"
+    },
+    {
+     "who": "woman with bell",
+     "posture": "stand",
+     "support": "both feet on the dormitory floor by the bell rope",
+     "joints": {
+      "shoulder_flex": 120,
+      "elbow_flex": 70
+     },
+     "hands": {
+      "right": "grip on the brass bell rope",
+      "left": "at her side"
+     },
+     "contact": [
+      "boots on dormitory boards",
+      "hand on bell rope"
+     ],
+     "gaze": "toward the doorway"
     },
     {
      "who": "women in gray",
-     "posture": "stand",
-     "support": "both feet on dormitory floor",
-     "joints": {},
-     "hands": {
-      "right": "holding a folded gray garment",
-      "left": "holding a folded gray garment"
-     },
-     "contact": [
-      "hands on folded gray garment"
-     ],
-     "gaze": "down at the garment in her hands",
-     "reason": "women in gray in frame: the dormitory crowd shows the public routine pressing on her."
-    },
-    {
-     "who": "woman with bell",
-     "posture": "stand",
-     "support": "both feet by the bell rope",
+     "posture": "walk",
+     "support": "both feet on the dormitory floor",
      "joints": {
-      "elbow_flex_r": 70
+      "spine_flex": 10,
+      "elbow_flex": 85
      },
      "hands": {
-      "right": "grip on the bell rope",
-      "left": "at her side"
+      "right": "holding folded gray garment",
+      "left": "holding folded gray garment"
      },
      "contact": [
+      "hands on folded gray garment",
       "boots on dormitory boards"
      ],
-     "gaze": "toward the doorway",
-     "reason": "woman with bell in frame: the dormitory crowd shows the public routine pressing on her."
-    },
-    {
-     "who": "woman with bell",
-     "posture": "stand",
-     "support": "both feet by the bell rope",
-     "joints": {
-      "elbow_flex_r": 70
-     },
-     "hands": {
-      "right": "grip on the bell rope",
-      "left": "at her side"
-     },
-     "contact": [
-      "boots on dormitory boards"
-     ],
-     "gaze": "toward the doorway",
-     "reason": "woman with bell in frame: the dormitory crowd shows the public routine pressing on her."
+     "gaze": "down at the garment in her hands"
     }
    ],
    "action": "helena sits on the edge of the bunk",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena sits on the edge of the bunk. Feeling: resolve, shown in shoulders hunched, jaw set, hands quick on the lace.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[1].posture": "Art choice: script 02 p09 names the dormitory, bunks, and women in gray; standing by a bunk is the plain background pose.",
     "figures[1].support": "Art choice: script 02 p09 places the women in gray in the dormitory; feet on the floor follow Body-pose-rules §3.1.",
@@ -307,48 +296,59 @@
     "figures[1].hands.left": "Art choice: script 02 p09 only fixes the dormitory and women in gray; folding a gray garment is the plain background action.",
     "figures[1].contact[0]": "Art choice: script 02 p09 names the women in gray but no contact; hands on the garment match the plain background action.",
     "figures[1].gaze": "Art choice: script 02 p09 names the women in gray but no gaze; eyes down at the garment are the plain line."
-   }
+   },
+   "image_sha256": "025697a45e45c0e6a6efe075da02d05386dea079e74357496e7249a4a8192f64",
+   "image_file": "panels/issue-02/issue-02_p09_inks.png"
   },
   {
    "panel": "p10",
    "figures": [
     {
      "who": "Vharia",
-     "posture": "stand",
-     "support": "feet by the door",
-     "joints": {},
+     "posture": "lean",
+     "support": "both feet by the dormitory door",
+     "joints": {
+      "spine_flex": 25,
+      "elbow_flex": 20
+     },
      "hands": {
-      "right": "holding clipboard",
-      "left": "handing over blank paper"
+      "right": "holding clipboard at her side",
+      "left": "palm flat on the blank sheet at Helena's chest"
      },
      "contact": [
       "clipboard in right hand",
-      "paper in left hand"
+      "palm on blank sheet",
+      "boots on boards"
      ],
-     "gaze": "at Helena",
-     "reason": "Vharia in frame: two figures only; the blank order is a private test of will."
+     "gaze": "at Helena"
     },
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "feet on floor",
-     "joints": {},
+     "support": "both feet on the dormitory floor",
+     "joints": {
+      "shoulder_flex": 25,
+      "elbow_flex": 110
+     },
      "hands": {
-      "right": "taking paper",
-      "left": "taking paper"
+      "right": "catching the sheet one-handed at her chest",
+      "left": "tense at her side"
      },
      "contact": [
-      "paper in hands"
+      "sheet pinned against her chest",
+      "fingers on the white paper",
+      "boots on boards"
      ],
-     "gaze": "at Vharia",
-     "reason": "Helena in frame: two figures only; the blank order is a private test of will."
+     "gaze": "at Vharia"
     }
    ],
    "action": "vharia slaps a blank sheet against helena's chest",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia slaps a blank sheet against helena's chest. Feeling: shame, shown in jaw set, sheet pinned to chest, knuckles tight on the paper.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "e4ac588f287b17a1b284a54528940c17f2bd21d8f208e580e3b9318d68faed1b",
+   "image_file": "panels/issue-02/issue-02_p10_inks.png"
   },
   {
    "panel": "p11",
@@ -356,39 +356,43 @@
     {
      "who": "Vharia",
      "posture": "stand",
-     "support": "both feet on dormitory floor",
-     "joints": {},
+     "support": "both feet on the dormitory floor",
+     "joints": {
+      "elbow_flex": 90,
+      "wrist_flex": 15
+     },
      "hands": {
-      "right": "scarred hand gripping page",
+      "right": "scarred hand gripping and jerking the page",
       "left": "holding clipboard at her side"
      },
      "contact": [
       "page in right hand"
      ],
-     "gaze": "at Helena's grip on the page",
-     "reason": "Vharia in frame: only the two hands are in frame; the struggle over the page is a private clash."
+     "gaze": "at Helena's grip on the page"
     },
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "both feet on dormitory floor",
-     "joints": {},
+     "support": "both feet on the dormitory floor",
+     "joints": {
+      "elbow_flex": 95,
+      "wrist_flex": 20
+     },
      "hands": {
-      "right": "gripping page",
-      "left": "gripping page"
+      "right": "fingers clamped on the page",
+      "left": "fingers clamped on the page"
      },
      "contact": [
       "page in both hands"
      ],
-     "gaze": "at page",
-     "reason": "Helena in frame: only the two hands are in frame; the struggle over the page is a private clash."
+     "gaze": "at the page"
     }
    ],
    "action": "vharia grips the blank page and jerks it",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia grips the blank page and jerks it. Feeling: fury, shown in scarred knuckles, white fingertips, paper tearing between two grips.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].posture": "Script 02 p10: \"Vharia Senn by the door with a clipboard\"; p11 close hands test the grip.",
     "figures[0].support": "Script 02 p10 places Vharia by the door; Body-pose-rules §3.1 puts a standing figure's weight above her feet.",
@@ -396,7 +400,9 @@
     "figures[0].gaze": "Script 02 p11: \"Vharia gives the paper a small tug, testing the grip\".",
     "figures[1].posture": "Script 02 p10: \"Helena stands and takes the paper she is handed\".",
     "figures[1].support": "Script 02 p10: \"Helena stands\"; Body-pose-rules §3.1 puts standing weight above her feet."
-   }
+   },
+   "image_sha256": "936f5cf0fbd08ad56108ca0a5f42235c2a2c6aace566fb8b07484bac43c6a8fd",
+   "image_file": "panels/issue-02/issue-02_p11_inks.png"
   },
   {
    "panel": "p12",
@@ -405,26 +411,31 @@
      "who": "Helena",
      "posture": "stand",
      "support": "both feet on wet terrace stone",
-     "joints": {},
+     "joints": {
+      "spine_flex": 10,
+      "shoulder_flex": 135,
+      "elbow_flex": 120
+     },
      "hands": {
-      "right": "lifting pendant to lips",
-      "left": "holding pendant chain"
+      "right": "fist crushed around the blank page",
+      "left": "lifting the pendant chain to her lips"
      },
      "contact": [
-      "pendant in hands",
+      "boots on wet stone",
       "pendant at lips",
-      "boots on wet stone"
+      "paper crushed in right fist"
      ],
-     "gaze": "at pendant",
-     "reason": "Helena in frame: Helena alone on the open terrace; the grief protects itself with distance."
+     "gaze": "eyes shut against the rain"
     }
    ],
    "action": "helena stands alone on the rain-swept terrace with",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena stands alone on the rain-swept terrace with. Feeling: grief, shown in fist crumpled around the paper, pendant lifted to lips, eyes shut against the rain.",
-   "reviewer": "unset",
-   "date": "unset",
-   "story_reason": "Script action: She lifts the pendant, then puts it to her lips."
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "story_reason": "Script action: She lifts the pendant, then puts it to her lips.",
+   "image_sha256": "a2ba05ef2894599df9467cbbf05516f803d2b5b98667c08233df136923d5764c",
+   "image_file": "panels/issue-02/issue-02_p12_inks.png"
   },
   {
    "panel": "p13",
@@ -432,41 +443,48 @@
     {
      "who": "Vharia",
      "posture": "stand",
-     "support": "wet ground",
-     "joints": {},
+     "support": "wet ground beside the van ramp",
+     "joints": {
+      "shoulder_flex": 20,
+      "elbow_flex": 80
+     },
      "hands": {
-      "right": "holding flashlight",
-      "left": "directing the crew toward the van"
+      "right": "holding flashlight and sweeping the beam",
+      "left": "arm pointing toward the van"
      },
      "contact": [
       "flashlight in right hand",
-      "boots on wet ground"
+      "boots on wet gravel"
      ],
-     "gaze": "at crew and crates",
-     "reason": "Vharia in frame: the full work crew makes the night loading public and heavy."
+     "gaze": "at crew and crates"
     },
     {
      "who": "crew",
      "posture": "carry",
-     "support": "wet ground",
-     "joints": {},
+     "support": "wet ground on the ramp",
+     "joints": {
+      "spine_flex": 70,
+      "knee_flex": 55,
+      "shoulder_flex": 80
+     },
      "hands": {
-      "right": "lifting crate",
-      "left": "lifting crate"
+      "right": "lifting a black crate",
+      "left": "lifting a black crate"
      },
      "contact": [
       "crate in hands",
-      "boots on wet ground"
+      "boots sliding on wet gravel"
      ],
-     "gaze": "toward van",
-     "reason": "crew in frame: the full work crew makes the night loading public and heavy."
+     "gaze": "toward the van"
     },
     {
      "who": "crew 2",
      "posture": "carry",
-     "support": "wet ground",
+     "support": "wet ground at the van door",
      "joints": {
-      "spine_flex": 12
+      "spine_flex": 40,
+      "knee_flex": 30,
+      "elbow_flex": 95
      },
      "hands": {
       "right": "grip on a black crate",
@@ -474,74 +492,21 @@
      },
      "contact": [
       "crate against chest",
-      "boots on wet ground"
+      "boots on wet gravel"
      ],
-     "gaze": "toward the van",
-     "reason": "crew 2 in frame: the full work crew makes the night loading public and heavy."
-    },
-    {
-     "who": "crew 3",
-     "posture": "carry",
-     "support": "wet ground",
-     "joints": {
-      "spine_flex": 12
-     },
-     "hands": {
-      "right": "grip on a black crate",
-      "left": "grip on a black crate"
-     },
-     "contact": [
-      "crate against chest",
-      "boots on wet ground"
-     ],
-     "gaze": "toward the van",
-     "reason": "crew 3 in frame: the full work crew makes the night loading public and heavy."
-    },
-    {
-     "who": "crew 2",
-     "posture": "carry",
-     "support": "wet ground",
-     "joints": {
-      "spine_flex": 12
-     },
-     "hands": {
-      "right": "grip on a black crate",
-      "left": "grip on a black crate"
-     },
-     "contact": [
-      "crate against chest",
-      "boots on wet ground"
-     ],
-     "gaze": "toward the van",
-     "reason": "crew 2 in frame: the full work crew makes the night loading public and heavy."
-    },
-    {
-     "who": "crew 3",
-     "posture": "carry",
-     "support": "wet ground",
-     "joints": {
-      "spine_flex": 12
-     },
-     "hands": {
-      "right": "grip on a black crate",
-      "left": "grip on a black crate"
-     },
-     "contact": [
-      "crate against chest",
-      "boots on wet ground"
-     ],
-     "gaze": "toward the van",
-     "reason": "crew 3 in frame: the full work crew makes the night loading public and heavy."
+     "gaze": "toward the van"
     }
    ],
    "action": "the side yard floods with rain as a",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the side yard floods with rain as a. Feeling: strain, shown in crew bent under crates, boots sliding, Vharia's arm pointing.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p13 says Vharia directs by flashlight; right holds the flashlight, left directs the crew."
-   }
+   },
+   "image_sha256": "2ab51e490b585d0d0f74f601efed3e41062107e4a135ccf97a46ceab98bc2eaf",
+   "image_file": "panels/issue-02/issue-02_p13_inks.png"
   },
   {
    "panel": "p14",
@@ -549,26 +514,31 @@
     {
      "who": "Helena",
      "posture": "carry",
-     "support": "feet on wet ground",
-     "joints": {},
+     "support": "both feet on wet gravel",
+     "joints": {
+      "spine_flex": 25,
+      "elbow_flex": 110,
+      "shoulder_flex": 35
+     },
      "hands": {
-      "right": "gripping crate",
-      "left": "catching slipping latch"
+      "right": "gripping the crate edge",
+      "left": "jammed under the slipping metal latch"
      },
      "contact": [
-      "crate against chest",
-      "hands on crate",
-      "boots on wet ground"
+      "crate against her chest",
+      "left hand under the latch",
+      "boots on wet gravel"
      ],
-     "gaze": "at crate",
-     "reason": "Helena in frame: Helena alone in the rain with the crate; the test is hers in the open yard."
+     "gaze": "down at the crate"
     }
    ],
    "action": "helena hauls a crate against her chest through",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena hauls a crate against her chest through. Feeling: stubbornness, shown in arms shaking, one hand jammed under the slipping latch, teeth gritted.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "82d800dc89a1265714528e9788f294f8865be118e348d9b9144d4abc1745c9c7",
+   "image_file": "panels/issue-02/issue-02_p14_inks.png"
   },
   {
    "panel": "p15",
@@ -576,46 +546,52 @@
     {
      "who": "Vharia",
      "posture": "stand",
-     "support": "wet ground",
-     "joints": {},
+     "support": "both feet on wet ground",
+     "joints": {
+      "shoulder_flex": 45,
+      "elbow_flex": 80
+     },
      "hands": {
-      "right": "on Helena's shoulder",
+      "right": "hard grip on Helena's shoulder",
       "left": "at her side"
      },
      "contact": [
-      "right palm on Helena's shoulder",
-      "boots on wet ground"
+      "right palm on Helena's wet shoulder",
+      "boots on wet gravel"
      ],
-     "gaze": "at Helena",
-     "reason": "Vharia in frame: the two women alone at the yard edge; the nod is a private acceptance."
+     "gaze": "steady on Helena"
     },
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "wet ground",
-     "joints": {},
+     "support": "both feet on wet ground",
+     "joints": {
+      "spine_flex": 5
+     },
      "hands": {
       "right": "at her side",
       "left": "at her side"
      },
      "contact": [
-      "Vharia's hand on her shoulder"
+      "Vharia's hand on her shoulder",
+      "boots on wet gravel"
      ],
-     "gaze": "at Vharia",
-     "reason": "Helena in frame: the two women alone at the yard edge; the nod is a private acceptance."
+     "gaze": "on Vharia, following the nod"
     }
    ],
    "action": "vharia catches helena's shoulder with a hard grip",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia catches helena's shoulder with a hard grip. Feeling: belonging, shown in fingers digging into Helena's wet coat, steady eyes, single sharp nod.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p15 puts Vharia's right hand on Helena's shoulder; left at her side is the plain balance.",
     "figures[1].hands.right": "Art choice: script 02 p15 is a close on Vharia's hand on Helena's shoulder; Helena's hands are outside the action and rest at her sides.",
     "figures[1].hands.left": "Art choice: script 02 p15 is a close on Vharia's hand on Helena's shoulder; Helena's hands are outside the action and rest at her sides.",
     "figures[1].gaze": "Script 02 p15: \"Vharia nods once\"; Helena's eyes on her follow the nod."
-   }
+   },
+   "image_sha256": "f226e075a55696d7435c71b54511291b43525296b4929953b12cc4b2dda105ff",
+   "image_file": "panels/issue-02/issue-02_p15_inks.png"
   },
   {
    "panel": "p16",
@@ -623,29 +599,34 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "wet ground under lamp",
-     "joints": {},
+     "support": "both feet on wet ground under the yard lamp",
+     "joints": {
+      "shoulder_flex": 15,
+      "elbow_flex": 95
+     },
      "hands": {
-      "right": "at her side",
+      "right": "closed round the pendant at her collar",
       "left": "at her side"
      },
      "contact": [
-      "boots on wet ground"
+      "boots on wet gravel",
+      "hand on pendant at collar"
      ],
-     "gaze": "watching the van drive off",
-     "reason": "Helena in frame: Helena alone under the lamp; the trust and the doubt stay private."
+     "gaze": "watching the van tail lights drive off"
     }
    ],
    "action": "helena stands alone under the yard lamp as",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena stands alone under the yard lamp as. Feeling: resolve, shown in hand closed on the pendant, coat dripping, eyes following the tail lights.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 02 p16 has Helena stand under the lamp with the pendant at her collar; hands at her sides are the plain quiet pose.",
     "figures[0].hands.left": "Art choice: script 02 p16 has Helena stand under the lamp with the pendant at her collar; hands at her sides are the plain quiet pose.",
     "figures[0].gaze": "Script 02 p16: \"looking down from the door at the van driving off\"; \"Helena stands under the lamp\"."
-   }
+   },
+   "image_sha256": "888f5c1fe5afaddf16f96f1c37f186c1c2241467e42d18bfc18c27783da6d571",
+   "image_file": "panels/issue-02/issue-02_p16_inks.png"
   },
   {
    "panel": "p17",
