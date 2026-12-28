@@ -633,85 +633,82 @@
    "figures": [
     {
      "who": "Vharia",
-     "posture": "walk",
-     "support": "wet trail",
-     "joints": {},
+     "posture": "stand",
+     "support": "both feet on wet ravine trail",
+     "joints": {
+      "shoulder_flex": 150,
+      "elbow_flex": 45
+     },
      "hands": {
-      "right": "at her side",
+      "right": "raised, waving the file on",
       "left": "at her side"
      },
      "contact": [
-      "boots on wet trail"
+      "boots on wet rock"
      ],
-     "gaze": "down the wet trail",
-     "reason": "Vharia in frame: the five-strong file shows the cult as a public gang on the dark trail."
+     "gaze": "back at the file behind her"
     },
     {
      "who": "gray coat 1",
      "posture": "walk",
-     "support": "wet trail",
-     "joints": {},
+     "support": "both feet on wet ravine trail",
      "hands": {
-      "right": "at her side",
-      "left": "at her side"
+      "right": "at his side",
+      "left": "at his side"
      },
      "contact": [
-      "boots on wet trail"
+      "boots on wet rock"
      ],
-     "gaze": "down the wet trail",
-     "reason": "gray coat 1 in frame: the five-strong file shows the cult as a public gang on the dark trail."
+     "gaze": "down against the wind"
     },
     {
      "who": "gray coat 2",
      "posture": "walk",
-     "support": "wet trail",
-     "joints": {},
+     "support": "both feet on wet ravine trail",
      "hands": {
-      "right": "at her side",
-      "left": "at her side"
+      "right": "at his side",
+      "left": "at his side"
      },
      "contact": [
-      "boots on wet trail"
+      "boots on wet rock"
      ],
-     "gaze": "down the wet trail",
-     "reason": "gray coat 2 in frame: the five-strong file shows the cult as a public gang on the dark trail."
+     "gaze": "down against the wind"
     },
     {
      "who": "gray coat 3",
      "posture": "walk",
-     "support": "wet trail",
-     "joints": {},
+     "support": "both feet on wet ravine trail",
      "hands": {
-      "right": "at her side",
-      "left": "at her side"
+      "right": "at his side",
+      "left": "at his side"
      },
      "contact": [
-      "boots on wet trail"
+      "boots on wet rock"
      ],
-     "gaze": "down the wet trail",
-     "reason": "gray coat 3 in frame: the five-strong file shows the cult as a public gang on the dark trail."
+     "gaze": "down against the wind"
     },
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "wet trail",
-     "joints": {},
+     "support": "both feet on wet ravine trail",
+     "joints": {
+      "spine_flex": 10
+     },
      "hands": {
       "right": "at her side",
       "left": "at her side"
      },
      "contact": [
-      "boots on wet trail"
+      "boots on wet rock"
      ],
-     "gaze": "at the stone dwelling ahead",
-     "reason": "Helena in frame: the five-strong file shows the cult as a public gang on the dark trail."
+     "gaze": "fixed on the half-sunk stone dwelling"
     }
    ],
    "action": "five gray coats file down the wet ravine",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: five gray coats file down the wet ravine. Feeling: unease, shown in careful steps on the wet slope, shoulders tense, heads down against the wind.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 02 p17 puts Vharia first on the wet trail; walking hands at her sides are the plain pose.",
     "figures[0].hands.left": "Art choice: script 02 p17 puts Vharia first on the wet trail; walking hands at her sides are the plain pose.",
@@ -724,31 +721,53 @@
     "figures[4].hands.right": "Art choice: script 02 p17 puts Helena at the back of the trail; hands at her sides are the plain walking pose.",
     "figures[4].hands.left": "Art choice: script 02 p17 puts Helena at the back of the trail; hands at her sides are the plain walking pose.",
     "figures[4].gaze": "Script 02 p17: \"the half-sunk stone dwelling\" lies ahead on the trail; her eyes look toward it."
-   }
+   },
+   "image_sha256": "e6e96eb348c5025bd977c6d6512fc99edd93f33ffae14d5b9024e94cbb87fd8a",
+   "image_file": "panels/issue-02/issue-02_p17_inks.png"
   },
   {
    "panel": "p18",
    "figures": [
     {
-     "who": "Vharia",
+     "who": "gray coat 1",
      "posture": "stand",
-     "support": "stone floor",
-     "joints": {},
+     "support": "both feet on round room flagstones",
+     "joints": {
+      "shoulder_flex": 120,
+      "elbow_flex": 90
+     },
      "hands": {
-      "right": "at her side",
-      "left": "at her side"
+      "right": "palm flat on the wet stone wall",
+      "left": "at his side"
      },
      "contact": [
-      "boots on stone floor"
+      "right palm on wall",
+      "boots on stone"
      ],
-     "gaze": "at the two members",
-     "reason": "Vharia in frame: four figures split across the threshold; the fear spreads in front of the group."
+     "gaze": "fixed on the iron lid"
     },
     {
-     "who": "member 1",
+     "who": "gray coat 2",
      "posture": "stand",
-     "support": "feet on stone",
-     "joints": {},
+     "support": "both feet on round room flagstones",
+     "joints": {
+      "shoulder_flex": 30,
+      "elbow_flex": 95
+     },
+     "hands": {
+      "right": "at his side",
+      "left": "gripping his companion's coat"
+     },
+     "contact": [
+      "hand on companion's coat",
+      "boots on stone"
+     ],
+     "gaze": "fixed on the iron lid"
+    },
+    {
+     "who": "Vharia",
+     "posture": "stand",
+     "support": "both feet by the doorway",
      "hands": {
       "right": "at her side",
       "left": "at her side"
@@ -756,30 +775,14 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at the well",
-     "reason": "member 1 in frame: four figures split across the threshold; the fear spreads in front of the group."
-    },
-    {
-     "who": "member 2",
-     "posture": "stand",
-     "support": "feet on stone",
-     "joints": {},
-     "hands": {
-      "right": "braced flat on the threshold wall",
-      "left": "pressed flat to her chest"
-     },
-     "contact": [
-      "right palm on threshold wall; boots on stone"
-     ],
-     "gaze": "at the well",
-     "reason": "member 2 in frame: four figures split across the threshold; the fear spreads in front of the group."
+     "gaze": "hard on the two members"
     }
    ],
    "action": "two members shrink back at the threshold of",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: two members shrink back at the threshold of. Feeling: fear, shown in braced palm on the wall, chest heaving, eyes fixed on the lid.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 02 p18 puts Vharia standing back from the well and ordering the members on; hands at her sides are plain.",
     "figures[0].hands.left": "Art choice: script 02 p18 puts Vharia standing back from the well and ordering the members on; hands at her sides are plain.",
@@ -788,90 +791,106 @@
     "figures[2].hands.right": "Art choice: script 02 p18: \"One is breathing hard\" and will not step past the threshold; bracing at the threshold is the plain pose.",
     "figures[2].hands.left": "Art choice: script 02 p18: \"One is breathing hard\" at the threshold; a hand pressed to the chest is the plain physical pose.",
     "figures[2].contact[0]": "Art choice: script 02 p18 places the hard-breathing member at the threshold; palm on the threshold wall matches the brace."
-   }
+   },
+   "image_sha256": "d496581da21039fd20e9a8dc15137068c7e4d4166c1479ae5db950bbdde42607",
+   "image_file": "panels/issue-02/issue-02_p18_inks.png"
   },
   {
    "panel": "p19",
    "figures": [
     {
      "who": "Rhoric",
-     "posture": "sit",
-     "support": "forest floor among ferns",
-     "joints": {},
+     "posture": "crouch",
+     "support": "wet ground among the ferns",
+     "joints": {
+      "spine_flex": 15,
+      "knee_flex": 80
+     },
      "hands": {
-      "right": "forepaw on forest floor",
-      "left": "forepaw on forest floor"
+      "right": "forepaw planted on wet moss",
+      "left": "forepaw planted forward"
      },
      "contact": [
-      "paws on forest floor"
+      "paws on wet ground"
      ],
-     "gaze": "at Helena",
-     "reason": "Rhoric in frame: only the cub is in frame for a private first sighting."
+     "gaze": "locked on Helena off frame"
     }
    ],
    "action": "the tiger cub crouches low in the wet",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the tiger cub crouches low in the wet. Feeling: curiosity, shown in small body flat among fronds, amber eyes locked on her, ears pricked.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "a008758b8683fa8d043aeb42e8974807db2f56c55d443d849f718ce76b305e60",
+   "image_file": "panels/issue-02/issue-02_p19_inks.png"
   },
   {
    "panel": "p20",
    "figures": [
     {
      "who": "Helena",
-     "posture": "stand",
-     "support": "both feet on ravine ground",
-     "joints": {},
+     "posture": "reach",
+     "support": "both feet on wet ravine rock",
+     "joints": {
+      "spine_flex": 10,
+      "shoulder_flex": 50,
+      "elbow_flex": 60
+     },
      "hands": {
-      "right": "sliding jacket off",
-      "left": "sliding jacket off"
+      "right": "reaching low toward the cub",
+      "left": "easing the gray coat off her shoulder"
      },
      "contact": [
-      "jacket at shoulders"
+      "boots on wet rock",
+      "coat slipping off one shoulder"
      ],
-     "gaze": "back toward the others",
-     "reason": "Helena in frame: Helena and the cub alone; the choice to hide him is hers in secret."
+     "gaze": "darting back over her shoulder toward the round room"
     }
    ],
    "action": "helena glances back at the voices in the",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena glances back at the voices in the. Feeling: decision, shown in jacket slipping off her shoulders, one arm out low, eyes darting back.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].posture": "Art choice: script 02 p20 has Helena half turned back and sliding her jacket off without a sound; standing is the plain pose.",
     "figures[0].support": "Art choice: script 02 p20 places Helena among the ferns; feet on the ravine ground follow Body-pose-rules §3.1."
-   }
+   },
+   "image_sha256": "b16f48b4e9f847576d48bddc04eb17e6e3f9597cefa84be10f565881f3d1c48d",
+   "image_file": "panels/issue-02/issue-02_p20_inks.png"
   },
   {
    "panel": "p21",
    "figures": [
     {
      "who": "Helena",
-     "posture": "walk",
-     "support": "feet on kitchen floor",
-     "joints": {},
+     "posture": "stand",
+     "support": "both feet on the kitchen floor, back pressed to the back door",
+     "joints": {
+      "shoulder_flex": 25,
+      "elbow_flex": 110
+     },
      "hands": {
-      "right": "gathering jacket at chest",
-      "left": "gathering jacket at chest"
+      "right": "hugging the jacket shut at her chest",
+      "left": "hugging the jacket shut at her chest"
      },
      "contact": [
-      "jacket in hands at chest",
+      "back against the back door",
       "boots on floor"
      ],
-     "gaze": "into the dark kitchen ahead",
-     "reason": "Helena in frame: Helena alone in the dark room; the hiding is private and risky."
+     "gaze": "sweeping the dark kitchen"
     }
    ],
    "action": "helena shoulders the back door open and slips",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena shoulders the back door open and slips. Feeling: wariness, shown in jacket hugged shut at the chest, back pressed to the door, eyes sweeping the dark room.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].gaze": "Art choice: script 02 p21: \"The back door opens. Helena comes in with her jacket gathered at her chest\"; eyes into the kitchen are the plain line."
-   }
+   },
+   "image_sha256": "bfa01a98ddcbb1b9e2c39e3151ddeab65ed8393081926ee34aa305b314d52c3b",
+   "image_file": "panels/issue-02/issue-02_p21_inks.png"
   },
   {
    "panel": "p22",
@@ -880,23 +899,43 @@
      "who": "Rhoric",
      "posture": "stand",
      "support": "steel prep counter",
-     "joints": {},
+     "joints": {
+      "spine_flex": 20
+     },
      "hands": {
-      "right": "forepaw on steel counter",
-      "left": "forepaw on steel counter"
+      "right": "forepaw braced on the steel",
+      "left": "forepaw braced on the steel"
      },
      "contact": [
       "paws on steel counter"
      ],
-     "gaze": "toward Helena",
-     "reason": "Rhoric in frame: the cub and Helena alone; the laugh is a private breath after the ravine."
+     "gaze": "down, head shaking off the water"
+    },
+    {
+     "who": "Helena",
+     "posture": "stand",
+     "support": "both feet on the kitchen floor by the counter",
+     "joints": {
+      "shoulder_flex": 130,
+      "elbow_flex": 100
+     },
+     "hands": {
+      "right": "forearm raised to shield her face",
+      "left": "at her side"
+     },
+     "contact": [
+      "boots on floor"
+     ],
+     "gaze": "on the cub"
     }
    ],
    "action": "rhoric shakes himself on the steel prep counter",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: rhoric shakes himself on the steel prep counter. Feeling: relief, shown in cub's back arched mid-shake, Helena's arm raised, shoulders loosening.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-28",
+   "image_sha256": "b2d3cd37ecc05a364c434cd8e4b955b42fd26049f9bc85a19d43a30a8b30fc6c",
+   "image_file": "panels/issue-02/issue-02_p22_inks.png"
   },
   {
    "panel": "p23",
@@ -904,45 +943,51 @@
     {
      "who": "Denise",
      "posture": "stand",
-     "support": "feet in kitchen doorway",
-     "joints": {},
+     "support": "both feet in the doorway",
+     "joints": {
+      "shoulder_flex": 70,
+      "elbow_flex": 20
+     },
      "hands": {
-      "right": "holding flashlight",
+      "right": "holding the flashlight dead steady",
       "left": "at her side"
      },
      "contact": [
       "flashlight in right hand",
       "boots on floor"
      ],
-     "gaze": "at Rhoric then Helena",
-     "reason": "Denise in frame: mother and daughter only; the discovery stays private in the kitchen."
+     "gaze": "leveled at the cub, then Helena"
     },
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "feet on kitchen floor",
-     "joints": {},
+     "support": "both feet on the kitchen floor",
+     "joints": {
+      "shoulder_flex": 25,
+      "elbow_flex": 20
+     },
      "hands": {
-      "right": "at her side",
-      "left": "at her side"
+      "right": "open palm out at her side",
+      "left": "open palm out at her side"
      },
      "contact": [
       "boots on floor"
      ],
-     "gaze": "at Denise",
-     "reason": "Helena in frame: mother and daughter only; the discovery stays private in the kitchen."
+     "gaze": "wide on Denise"
     }
    ],
    "action": "denise flicks on her flashlight and levels the",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: denise flicks on her flashlight and levels the. Feeling: shock, shown in flashlight held dead steady, jaw set; Helena's arms open, caught, eyes wide.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p23 gives Denise a flashlight in the doorway; left hand rests at her side.",
     "figures[1].hands.right": "Art choice: script 02 p23 is a two-shot of Denise looking at the tiger then her daughter; Helena's hands are unstated and rest at her sides.",
     "figures[1].hands.left": "Art choice: script 02 p23 is a two-shot of Denise looking at the tiger then her daughter; Helena's hands are unstated and rest at her sides."
-   }
+   },
+   "image_sha256": "62e9cb8a117bfc7cbd02b1f616cabc4d631632a126157d87cf4cf1aa9759b63a",
+   "image_file": "panels/issue-02/issue-02_p23_inks.png"
   },
   {
    "panel": "p24",
@@ -950,39 +995,36 @@
     {
      "who": "Rhoric",
      "posture": "stand",
-     "support": "tabletop; all four paws grounded",
-     "joints": {},
+     "support": "wooden kitchen tabletop",
+     "joints": {
+      "spine_flex": 40
+     },
      "hands": {
-      "right": "paw on towel",
-      "left": "forepaw planted on tabletop"
+      "right": "forepaw planted on the folded towel",
+      "left": "forepaw braced on the table"
      },
      "contact": [
-      "right paw on towel"
+      "forepaw on the towel",
+      "head lowered to the bowl"
      ],
-     "gaze": "at the bowl of milk",
-     "reason": "Rhoric in frame: the hand and the cub only; the silent truce stays unspoken."
+     "gaze": "down on the bowl of milk"
     },
     {
      "who": "Denise",
      "posture": "stand",
-     "support": "both feet on kitchen floor",
-     "joints": {},
+     "support": "behind the table, out of frame",
      "hands": {
-      "right": "setting bowl down",
+      "right": "withdrawing from the bowl at the frame edge",
       "left": "not in frame"
      },
-     "contact": [
-      "right hand on bowl"
-     ],
-     "gaze": "at Rhoric and the bowl",
-     "reason": "Denise in frame: the hand and the cub only; the silent truce stays unspoken."
+     "gaze": "down at the bowl"
     }
    ],
    "action": "denise sets the bowl of milk down on",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: denise sets the bowl of milk down on. Feeling: acceptance, shown in paw planted on the towel, head lowered to the bowl, Denise's fingers withdrawing.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-28",
    "fact_reasons": {
     "figures[0].posture": "Art choice: script 02 p24 is a close on the tabletop with bowl, towel, and Rhoric's paw; standing on the tabletop is the plain pose that puts the paw on the towel.",
     "figures[0].support": "Art choice: script 02 p24 is a close on the tabletop with Rhoric's paw on the towel; Body-pose-rules §4 puts all four paws on the ground when a cub stands.",
@@ -991,7 +1033,9 @@
     "figures[1].posture": "Art choice: script 02 p24 shows only Denise's hand setting the bowl down; standing beside the table is the plain body pose outside the close frame.",
     "figures[1].support": "Art choice: script 02 p24 is a close on Denise's hand at the table; standing on the kitchen floor follows Body-pose-rules §3.1.",
     "figures[1].gaze": "Art choice: script 02 p23 has Denise look at the tiger then her daughter, and p24 sets the bowl down; eyes on Rhoric and the bowl are the plain line."
-   }
+   },
+   "image_sha256": "405e1436cfe5ad8ae2afbdc3a1b68e2366a17ea519f5f53e91fa910bf8cc2911",
+   "image_file": "panels/issue-02/issue-02_p24_inks.png"
   },
   {
    "panel": "p25",
