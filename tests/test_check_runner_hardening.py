@@ -57,6 +57,7 @@ RULE_SCRIPTS = (
     "art_queue.py",
     "art_drift.py",
     "art_intake.py",
+    "art_record_fault_scan.py",
     "preflight.py",
     "check_write_safety.py",
 )
