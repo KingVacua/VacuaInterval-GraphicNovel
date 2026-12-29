@@ -10,9 +10,9 @@ type and the missing field. It never changes art.
 
 | Issue | Drawn | Flagged | hair | light | blood | lid_pattern | arm_hand_pose | strap | age |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| issue-01 | 48 | 39 | 0 | 36 | 1 | 2 | 0 | 0 | 0 |
-| issue-02 | 40 | 21 | 0 | 20 | 0 | 1 | 0 | 0 | 0 |
-| issue-03 | 36 | 6 | 1 | 0 | 2 | 2 | 0 | 1 | 0 |
+| issue-01 | 48 | 49 | 0 | 36 | 1 | 2 | 10 | 0 | 0 |
+| issue-02 | 40 | 25 | 0 | 20 | 0 | 1 | 4 | 0 | 0 |
+| issue-03 | 36 | 15 | 1 | 0 | 2 | 2 | 8 | 1 | 1 |
 
 ## Totals
 
@@ -20,16 +20,19 @@ type and the missing field. It never changes art.
 - light: 56 (field: fault_checks.light or time of day in camera_notes)
 - blood: 3 (field: fault_checks.blood or blood amount in anatomy_notes or camera_notes)
 - lid_pattern: 5 (field: fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes)
-- arm_hand_pose: 0 (field: fault_checks.arm_hand_pose or hands in the pose record figures)
+- arm_hand_pose: 22 (field: fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose)
 - strap: 1 (field: fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes)
-- age: 0 (field: fault_checks.age or stated age in proportions_notes or anatomy_notes)
+- age: 1 (field: fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose))
 
 ## Flagged panels
 
 - issue-01 p01 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
 - issue-01 p02 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
 - issue-01 p03 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
+- issue-01 p03 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: grip)
 - issue-01 p04 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
+- issue-01 p07 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: grips)
+- issue-01 p08 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hands)
 - issue-01 p09 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dusk)
 - issue-01 p10 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dusk)
 - issue-01 p11 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dusk)
@@ -42,26 +45,33 @@ type and the missing field. It never changes art.
 - issue-01 p17 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p18 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p19 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dusk)
+- issue-01 p19 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: grips)
 - issue-01 p20 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dusk)
+- issue-01 p22 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: fingers)
 - issue-01 p24 - lid_pattern: missing fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes (brief claims: well lid)
 - issue-01 p25 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p26 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p27 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p28 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
+- issue-01 p28 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-01 p29 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p30 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
+- issue-01 p30 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-01 p31 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p32 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p33 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p34 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-01 p34 - blood: missing fault_checks.blood or blood amount in anatomy_notes or camera_notes (brief claims: blood)
 - issue-01 p35 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
+- issue-01 p39 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-01 p40 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
 - issue-01 p41 - light: missing fault_checks.light or time of day in camera_notes (brief claims: morning)
 - issue-01 p42 - light: missing fault_checks.light or time of day in camera_notes (brief claims: morning)
+- issue-01 p42 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-01 p43 - light: missing fault_checks.light or time of day in camera_notes (brief claims: morning)
 - issue-01 p44 - light: missing fault_checks.light or time of day in camera_notes (brief claims: morning)
 - issue-01 p45 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
+- issue-01 p45 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hands)
 - issue-01 p46 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
 - issue-01 p47 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
 - issue-01 p48 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
@@ -82,16 +92,29 @@ type and the missing field. It never changes art.
 - issue-02 p20 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-02 p25 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-02 p26 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
+- issue-02 p27 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
+- issue-02 p32 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: finger)
+- issue-02 p33 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-02 p36 - light: missing fault_checks.light or time of day in camera_notes (brief claims: dawn)
 - issue-02 p37 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
+- issue-02 p37 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: palms)
 - issue-02 p38 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
 - issue-02 p39 - light: missing fault_checks.light or time of day in camera_notes (brief claims: night)
+- issue-03 p01 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: fist)
+- issue-03 p02 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-03 p05 - strap: missing fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes (brief claims: strap)
+- issue-03 p09 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: palm)
+- issue-03 p10 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: arm)
 - issue-03 p12 - hair: missing fault_checks.hair or hair colour in proportions_notes, anatomy_notes or camera_notes (brief claims: hair)
 - issue-03 p16 - blood: missing fault_checks.blood or blood amount in anatomy_notes or camera_notes (brief claims: blood)
+- issue-03 p23 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-03 p26 - blood: missing fault_checks.blood or blood amount in anatomy_notes or camera_notes (brief claims: blood)
 - issue-03 p26 - lid_pattern: missing fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes (brief claims: well lid)
+- issue-03 p27 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: palm)
+- issue-03 p30 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: hand)
 - issue-03 p32 - lid_pattern: missing fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes (brief claims: well lid)
+- issue-03 p33 - arm_hand_pose: missing fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose (brief claims: forearm)
+- issue-03 p38 - age: missing fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose) (brief claims: record prose: forties)
 
 ## Unparsed records
 

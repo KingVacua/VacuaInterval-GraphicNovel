@@ -102,9 +102,9 @@ Each fault type reads a fixed field:
 | light | brief names a time of day | `fault_checks.light`, or the time of day in `camera_notes` |
 | blood | brief names blood | `fault_checks.blood`, or a blood amount (pool, puddle, spread) in `anatomy_notes` or `camera_notes` |
 | lid_pattern | brief names a well lid | `fault_checks.lid_pattern`, or the horn shape in `proportions_notes`, `anatomy_notes` or `camera_notes` |
-| arm_hand_pose | brief names an arm or hand pose | `fault_checks.arm_hand_pose`, or non-empty `hands` in the pose record `figures` |
+| arm_hand_pose | brief names an arm or hand pose | `fault_checks.arm_hand_pose`, or `figures[].hands` in the pose record that asserts every hand detail in the brief and in `anatomy_notes` (palm up, fist, open, grip, flat, spread) |
 | strap | brief names a strap or padding | `fault_checks.strap`, or a padded strap or cuff in `proportions_notes`, `anatomy_notes` or `camera_notes` |
-| age | brief states an age | `fault_checks.age`, or the stated age in `proportions_notes` or `anatomy_notes` |
+| age | brief or record prose states an age | `fault_checks.age`, or the stated age in `proportions_notes` or `anatomy_notes` (an age in `camera_notes` alone is a claim, not an assertion) |
 
 A record may carry a `fault_checks` object with one entry per fault type,
 for example `{"hair": "dark hair", "light": "deep night", "age": "reads 29"}`.
@@ -120,7 +120,25 @@ scan report; it is not a check failure. A record the scan cannot parse is
 reported in the report, not failed. The check runs in the `panel art` gate of
 `scripts/check_all.py`, which keeps the gate at 15 checks.
 
+## Repair queue
+
+The scan output feeds a repair queue. Run
+`python scripts/art_repair_queue.py` to write
+`docs/art-review/art-repair-queue.json` and
+`docs/art-review/art-repair-queue.md`. The queue has one row per flagged
+panel: issue, panel, fault, brief claim, the record field and its current
+value, and the smallest fix (correct the record or redraw the panel). Rows
+are grouped by fault so one pass can take one fault at a time. The queue
+reads the scan result in `docs/art-review/art-fault-scan.json` and the
+landed records only; it never changes art.
+
+Run `python scripts/art_repair_queue.py --check` to fail when the queue
+files are missing or stale against the scan. Rebuild the scan with
+`python scripts/art_record_fault_scan.py` and the queue with
+`python scripts/art_repair_queue.py` after any record change. The check runs
+in the `panel art` gate of `scripts/check_all.py`, which keeps the gate at
+15 checks.
+
 The story briefs in `scenes/` and the panel descriptions in `script/` are
-Jermont's. This tool only reads them. It never edits `scenes/`, `script/`,
-canon or any drawn picture. It writes only the landed panel image, the two
-issue record files and the draw queue.
+Jermont's. These tools only read them. They never edit `scenes/`, `script/`,
+canon or any drawn picture.

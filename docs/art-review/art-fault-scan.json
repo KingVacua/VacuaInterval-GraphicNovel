@@ -19,21 +19,21 @@
     "light": "fault_checks.light or time of day in camera_notes",
     "blood": "fault_checks.blood or blood amount in anatomy_notes or camera_notes",
     "lid_pattern": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
-    "arm_hand_pose": "fault_checks.arm_hand_pose or hands in the pose record figures",
+    "arm_hand_pose": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose",
     "strap": "fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes",
-    "age": "fault_checks.age or stated age in proportions_notes or anatomy_notes"
+    "age": "fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose)"
   },
   "issues": [
     {
       "issue": "issue-01",
       "drawn": 48,
-      "flagged": 39,
+      "flagged": 49,
       "counts": {
         "hair": 0,
         "light": 36,
         "blood": 1,
         "lid_pattern": 2,
-        "arm_hand_pose": 0,
+        "arm_hand_pose": 10,
         "strap": 0,
         "age": 0
       }
@@ -41,13 +41,13 @@
     {
       "issue": "issue-02",
       "drawn": 40,
-      "flagged": 21,
+      "flagged": 25,
       "counts": {
         "hair": 0,
         "light": 20,
         "blood": 0,
         "lid_pattern": 1,
-        "arm_hand_pose": 0,
+        "arm_hand_pose": 4,
         "strap": 0,
         "age": 0
       }
@@ -55,15 +55,15 @@
     {
       "issue": "issue-03",
       "drawn": 36,
-      "flagged": 6,
+      "flagged": 15,
       "counts": {
         "hair": 1,
         "light": 0,
         "blood": 2,
         "lid_pattern": 2,
-        "arm_hand_pose": 0,
+        "arm_hand_pose": 8,
         "strap": 1,
-        "age": 0
+        "age": 1
       }
     }
   ],
@@ -72,9 +72,9 @@
     "light": 56,
     "blood": 3,
     "lid_pattern": 5,
-    "arm_hand_pose": 0,
+    "arm_hand_pose": 22,
     "strap": 1,
-    "age": 0
+    "age": 1
   },
   "flagged": [
     {
@@ -100,10 +100,31 @@
     },
     {
       "issue": "issue-01",
+      "panel": "p03",
+      "fault": "arm_hand_pose",
+      "brief_claim": "grip",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-01",
       "panel": "p04",
       "fault": "light",
       "brief_claim": "dawn",
       "missing": "fault_checks.light or time of day in camera_notes"
+    },
+    {
+      "issue": "issue-01",
+      "panel": "p07",
+      "fault": "arm_hand_pose",
+      "brief_claim": "grips",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-01",
+      "panel": "p08",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hands",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
       "issue": "issue-01",
@@ -191,10 +212,24 @@
     },
     {
       "issue": "issue-01",
+      "panel": "p19",
+      "fault": "arm_hand_pose",
+      "brief_claim": "grips",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-01",
       "panel": "p20",
       "fault": "light",
       "brief_claim": "dusk",
       "missing": "fault_checks.light or time of day in camera_notes"
+    },
+    {
+      "issue": "issue-01",
+      "panel": "p22",
+      "fault": "arm_hand_pose",
+      "brief_claim": "fingers",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
       "issue": "issue-01",
@@ -233,6 +268,13 @@
     },
     {
       "issue": "issue-01",
+      "panel": "p28",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-01",
       "panel": "p29",
       "fault": "light",
       "brief_claim": "night",
@@ -244,6 +286,13 @@
       "fault": "light",
       "brief_claim": "night",
       "missing": "fault_checks.light or time of day in camera_notes"
+    },
+    {
+      "issue": "issue-01",
+      "panel": "p30",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
       "issue": "issue-01",
@@ -289,6 +338,13 @@
     },
     {
       "issue": "issue-01",
+      "panel": "p39",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-01",
       "panel": "p40",
       "fault": "light",
       "brief_claim": "dawn",
@@ -310,6 +366,13 @@
     },
     {
       "issue": "issue-01",
+      "panel": "p42",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-01",
       "panel": "p43",
       "fault": "light",
       "brief_claim": "morning",
@@ -328,6 +391,13 @@
       "fault": "light",
       "brief_claim": "dawn",
       "missing": "fault_checks.light or time of day in camera_notes"
+    },
+    {
+      "issue": "issue-01",
+      "panel": "p45",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hands",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
       "issue": "issue-01",
@@ -471,6 +541,27 @@
     },
     {
       "issue": "issue-02",
+      "panel": "p27",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-02",
+      "panel": "p32",
+      "fault": "arm_hand_pose",
+      "brief_claim": "finger",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-02",
+      "panel": "p33",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-02",
       "panel": "p36",
       "fault": "light",
       "brief_claim": "dawn",
@@ -482,6 +573,13 @@
       "fault": "light",
       "brief_claim": "night",
       "missing": "fault_checks.light or time of day in camera_notes"
+    },
+    {
+      "issue": "issue-02",
+      "panel": "p37",
+      "fault": "arm_hand_pose",
+      "brief_claim": "palms",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
       "issue": "issue-02",
@@ -499,10 +597,38 @@
     },
     {
       "issue": "issue-03",
+      "panel": "p01",
+      "fault": "arm_hand_pose",
+      "brief_claim": "fist",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
+      "panel": "p02",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
       "panel": "p05",
       "fault": "strap",
       "brief_claim": "strap",
       "missing": "fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes"
+    },
+    {
+      "issue": "issue-03",
+      "panel": "p09",
+      "fault": "arm_hand_pose",
+      "brief_claim": "palm",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
+      "panel": "p10",
+      "fault": "arm_hand_pose",
+      "brief_claim": "arm",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
       "issue": "issue-03",
@@ -520,6 +646,13 @@
     },
     {
       "issue": "issue-03",
+      "panel": "p23",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
       "panel": "p26",
       "fault": "blood",
       "brief_claim": "blood",
@@ -534,10 +667,38 @@
     },
     {
       "issue": "issue-03",
+      "panel": "p27",
+      "fault": "arm_hand_pose",
+      "brief_claim": "palm",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
+      "panel": "p30",
+      "fault": "arm_hand_pose",
+      "brief_claim": "hand",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
       "panel": "p32",
       "fault": "lid_pattern",
       "brief_claim": "well lid",
       "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes"
+    },
+    {
+      "issue": "issue-03",
+      "panel": "p33",
+      "fault": "arm_hand_pose",
+      "brief_claim": "forearm",
+      "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
+    },
+    {
+      "issue": "issue-03",
+      "panel": "p38",
+      "fault": "age",
+      "brief_claim": "record prose: forties",
+      "missing": "fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose)"
     }
   ],
   "unparsed": []
