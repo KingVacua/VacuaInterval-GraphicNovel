@@ -1595,25 +1595,27 @@
      "joints": {},
      "hands": {
       "right": "palm flat on wet stone",
-      "left": "left forearm flat on wet stone"
+      "left": "forearm flat on wet stone, hand open"
      },
      "contact": [
-      "left forearm on wet stone"
+      "left forearm on wet stone",
+      "right palm on wet stone"
      ],
-     "gaze": "not in frame",
-     "reason": "Vacua in frame: the forearm alone fills the frame; the letting go is a private, silent act."
+     "gaze": "not in frame"
     }
    ],
    "action": "the gold warmth drains out of vacua's left",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the gold warmth drains out of vacua's left. Feeling: surrender, shown in forearm flat on wet stone, hand open, tendons rising as the light leaves.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Script 03 p32: \"Vacua on one knee, both hands flat on the stone\"; p33: \"Extreme close on the left forearm on wet stone.\"",
     "figures[0].support": "Script 03 p32: \"Vacua on one knee, both hands flat on the stone\"; p33 keeps the left forearm on wet stone.",
     "figures[0].hands.right": "Script 03 p32: \"both hands flat on the stone\"; p33 concentrates on the left forearm, so the right hand stays planted."
-   }
+   },
+   "image_sha256": "a25da622a4bf775988cce8ff6d2acab56fc78eb36c7dde68bfc3eb66234987f8",
+   "image_file": "panels/issue-03/issue-03_p33_inks.png"
   },
   {
    "panel": "p34",
@@ -1768,10 +1770,12 @@
    "panel": "p35",
    "figures": [],
    "action": "the iron well lid shivers in its frame",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the iron well lid shivers in its frame. Feeling: horror, shown in no figure in frame; the lid quivers and a gold line dies.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "5851ea328eeb0de8307cdd6bba660b3aedf0ad0b10494d76d66f57ae6bc2d2e3",
+   "image_file": "panels/issue-03/issue-03_p35_inks.png"
   },
   {
    "panel": "p36",
@@ -1839,8 +1843,7 @@
       "hands on Vacua's arm",
       "boots on wet stone"
      ],
-     "gaze": "at Vacua",
-     "reason": "Helena in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
+     "gaze": "at Vacua"
     },
     {
      "who": "Vacua",
@@ -1855,8 +1858,7 @@
       "Helena's hands on his arm",
       "boots on wet stone"
      ],
-     "gaze": "at Helena as she pulls him up",
-     "reason": "Vacua in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
+     "gaze": "at Helena as she pulls him up"
     },
     {
      "who": "Vharia",
@@ -1870,11 +1872,10 @@
      "contact": [
       "knee on wet stone"
      ],
-     "gaze": "toward Helena and Vacua",
-     "reason": "Vharia in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
+     "gaze": "toward Helena and Vacua"
     },
     {
-     "who": "gray coats",
+     "who": "gray coat 1",
      "posture": "lie",
      "support": "stone floor",
      "joints": {},
@@ -1885,15 +1886,42 @@
      "contact": [
       "body on stone floor"
      ],
-     "gaze": "eyes closed, dazed",
-     "reason": "gray coats in frame: the fallen crowd shows the cost was shared; Helena and Vacua are small inside it."
+     "gaze": "eyes closed, dazed"
+    },
+    {
+     "who": "gray coat 2",
+     "posture": "lie",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "loose at his side on the stone",
+      "left": "loose at his side on the stone"
+     },
+     "contact": [
+      "body on stone floor"
+     ],
+     "gaze": "eyes closed, dazed"
+    },
+    {
+     "who": "gray coat 3",
+     "posture": "lie",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "loose at her side on the stone",
+      "left": "loose at her side on the stone"
+     },
+     "contact": [
+      "body on stone floor"
+     ],
+     "gaze": "eyes closed, dazed"
     }
    ],
    "action": "the coats lie curled on the wet stone",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the coats lie curled on the wet stone. Feeling: relief, shown in coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his hands trembling.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "story_reason": "Script action: Helena pulls Vacua up by the arm. He is shaking.",
    "fact_reasons": {
     "figures[1].hands.right": "Script 03 p37: \"Helena pulls Vacua up by the arm. He is shaking\"; the free hands hang at his sides.",
@@ -1904,7 +1932,9 @@
     "figures[3].hands.right": "Art choice: script 03 p37: \"The coats on the floor, breathing, unhurt, lights out\"; hands lying loose on the stone are the plain pose.",
     "figures[3].hands.left": "Art choice: script 03 p37: \"The coats on the floor, breathing, unhurt, lights out\"; hands lying loose on the stone are the plain pose.",
     "figures[3].gaze": "Art choice: script 03 p37: \"The coats on the floor, breathing, unhurt, lights out\"; eyes closed in the dark are the plain dazed pose."
-   }
+   },
+   "image_sha256": "521d42b3449f316441c4d0835c77de9132442c0aacbbfaee19efd150ca27a88c",
+   "image_file": "panels/issue-03/issue-03_p37_inks.png"
   },
   {
    "panel": "p38",
@@ -1921,8 +1951,7 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at Vharia",
-     "reason": "Helena in frame: the two women face to face; the last words stay between them."
+     "gaze": "at Vharia"
     },
     {
      "who": "Vharia",
@@ -1936,39 +1965,44 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at pendant then Helena",
-     "reason": "Vharia in frame: the two women face to face; the last words stay between them."
+     "gaze": "at pendant then Helena"
     }
    ],
    "action": "vharia pushes up from the stone and faces",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia pushes up from the stone and faces. Feeling: warning, shown in eyes on the pendant then level on Helena, small smile, shoulders squared despite the wet.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 03 p38 is a close on Helena and Vharia face to face with Helena's answer \"She can come and ask\"; hands at her sides are the plain stance.",
     "figures[0].hands.left": "Art choice: script 03 p38 is a close on Helena and Vharia face to face with Helena's answer \"She can come and ask\"; hands at her sides are the plain stance.",
     "figures[1].hands.right": "Art choice: script 03 p38 gives Vharia a small smile and no hand action; hands at her sides are the plain stance.",
     "figures[1].hands.left": "Art choice: script 03 p38 gives Vharia a small smile and no hand action; hands at her sides are the plain stance."
-   }
+   },
+   "image_sha256": "0640757e480f12cbadb8fdea75e262421887d325b2badf06dbc689598d413390",
+   "image_file": "panels/issue-03/issue-03_p38_inks.png"
   },
   {
    "panel": "p39",
    "figures": [],
    "action": "two figures and a tiger come out of",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: two figures and a tiger come out of. Feeling: exhaustion, shown in two figures leaning on each other, shoulders down, slow steps to the cliff edge; tiger low behind the pair.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "7da312bbfd2bc41f397739c45916c9c572f0047bee536e71ea7f3b26b5633c99",
+   "image_file": "panels/issue-03/issue-03_p39_inks.png"
   },
   {
    "panel": "p40",
    "figures": [],
    "action": "snow blows across the pass toward greylock house",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: snow blows across the pass toward greylock house. Feeling: dread, shown in no figure in frame; the lamp in the window dies and snow fills the pass.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "63ab98d604eae413239bc6e5db1c159a5603c21e75c99389b9a77ff3200416d3",
+   "image_file": "panels/issue-03/issue-03_p40_inks.png"
   }
  ],
  "escalations": [

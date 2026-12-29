@@ -14,363 +14,16 @@ out of date.
 | Issue | Missing panels | Ready panels | Drawn panels | Waiting on Jermont |
 | --- | --- | --- | --- | --- |
 | issue-02 | 0 | 0 | 40 | 0 |
-| issue-03 | 10 | 6 | 30 | 4 |
+| issue-03 | 4 | 0 | 36 | 4 |
 
 ## Progress
 
 - issue-02 missing 0 ready 0 drawn 40 waiting 0
-- issue-03 missing 10 ready 6 drawn 30 waiting 4
+- issue-03 missing 4 ready 0 drawn 36 waiting 4
 
 ## Ready panels
 
-### issue-03 page 9 panel p33
-
-- Status: ready
-- Issue: issue-03
-- Page: 9
-- Panel id: p33
-- Panel number: 1
-- Image file: issue-03_p33_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: extreme close
-- Angle: low
-- Lens: 85mm
-- Essentials:
-  Extreme close at low, 85mm lens. Location: Round room of the stone dwelling. Action: The
-  gold warmth drains out of Vacua's left forearm into the wet stone, the air bending and
-  the rain standing still above his skin. Feeling: surrender, shown in forearm flat on wet
-  stone, hand open, tendons rising as the light leaves.
-- Essences:
-  - emotion: surrender
-  - body_signal: forearm flat on wet stone, hand open, tendons rising as the light leaves
-  - sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
-- Vibes:
-  - light: one low lamp, barred well lid sinking into shadow
-  - weather: damp cold air, rain leaking through the stone
-  - texture: cold iron, rough stone, soaked wool
-  - sound: dripping water, wind at the gap, low breath
-  - palette: wet stone grey, moss green, lamp amber
-- Depths:
-  - foreground: iron well lid close to the lens, slightly off centre
-  - middle ground: stone floor at mid distance against the lamp
-  - background: round wall cold in the darkest zone beyond
-- Continuity carry:
-  Carry from p33: Round room of the stone dwelling; The gold warmth drains out of Vacua's
-  left forearm into the wet stone, the air bending and the rain standing still above his
-  skin. Feeling: surrender.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-03 page 9 panel p35
-
-- Status: ready
-- Issue: issue-03
-- Page: 9
-- Panel id: p35
-- Panel number: 3
-- Image file: issue-03_p35_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: close
-- Angle: high
-- Lens: 85mm
-- Essentials:
-  Close at high, 85mm lens. Location: Round room of the stone dwelling. Action: The iron
-  well lid shivers in its frame and a thin gold line races across the barred horn pattern,
-  then goes dark as something beneath shifts. Feeling: horror, shown in no figure in
-  frame; the lid quivers and a gold line dies.
-- Essences:
-  - emotion: horror
-  - body_signal: no figure in frame; the lid quivers and a gold line dies
-  - sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
-- Vibes:
-  - light: one low lamp, barred well lid sinking into shadow
-  - weather: damp cold air, rain leaking through the stone
-  - texture: cold iron, rough stone, soaked wool
-  - sound: dripping water, wind at the gap, low breath
-  - palette: wet stone grey, moss green, lamp amber
-- Depths:
-  - foreground: iron well lid close to the lens, slightly off centre
-  - middle ground: stone floor at mid distance against the lamp
-  - background: round wall cold in the darkest zone beyond
-- Continuity carry:
-  Carry from p35: Round room of the stone dwelling; The iron well lid shivers in its frame
-  and a thin gold line races across the barred horn pattern, then goes dark as something
-  beneath shifts. Feeling: horror.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-03 page 10 panel p37
-
-- Status: ready
-- Issue: issue-03
-- Page: 10
-- Panel id: p37
-- Panel number: 1
-- Image file: issue-03_p37_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: high
-- Lens: 35mm
-- Essentials:
-  Wide at high, 35mm lens. Location: Round room of the stone dwelling. Action: The coats
-  lie curled on the wet stone, breathing and unhurt, lamps dead; Vharia kneels with her
-  broken lamp while Helena drags a shaking Vacua up by the arm. Feeling: relief, shown in
-  coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his
-  hands trembling.
-- Essences:
-  - emotion: relief
-  - body_signal:
-    coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his
-    hands trembling
-  - sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
-- Vibes:
-  - light: one low lamp, barred well lid sinking into shadow
-  - weather: damp cold air, rain leaking through the stone
-  - texture: cold iron, rough stone, soaked wool
-  - sound: dripping water, wind at the gap, low breath
-  - palette: wet stone grey, moss green, lamp amber
-- Depths:
-  - foreground: iron well lid close to the lens, slightly off centre
-  - middle ground: stone floor at mid distance against the lamp
-  - background: round wall cold in the darkest zone beyond
-- Continuity carry:
-  Carry from p37: Round room of the stone dwelling; The coats lie curled on the wet stone,
-  breathing and unhurt, lamps dead; Vharia kneels with her broken lamp while Helena drags
-  a shaking Vacua up by the arm. Feeling: relief.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-03 page 10 panel p38
-
-- Status: ready
-- Issue: issue-03
-- Page: 10
-- Panel id: p38
-- Panel number: 2
-- Image file: issue-03_p38_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: medium
-- Angle: eye level
-- Lens: 50mm
-- Essentials:
-  Medium at eye level, 50mm lens. Location: Ravine by the stone dwelling. Action: Vharia
-  pushes up from the stone and faces Helena in the rain, eyes dropping to the pendant at
-  her collar then rising to her face with a small cold smile. Feeling: warning, shown in
-  eyes on the pendant then level on Helena, small smile, shoulders squared despite the
-  wet.
-- Essences:
-  - emotion: warning
-  - body_signal: eyes on the pendant then level on Helena, small smile, shoulders squared despite the wet
-  - sensory: wet rock, black water below, a half-sunk round stone room
-- Vibes:
-  - light: one small lamp, ravine walls lost in shadow
-  - weather: night rain, cold mist rising from the water
-  - texture: wet stone, slick moss, soaked coats
-  - sound: rain on rock, water running, wind in the pines
-  - palette: cold blue-grey, wet moss green, lamp amber
-- Depths:
-  - foreground: wet rock lip close to the lens, slightly off centre, half cropped by the frame edge
-  - middle ground: stone dwelling at mid distance against the lamp, softened by the haze
-  - background: ravine wall cold in the darkest zone beyond, one tone deeper
-- Continuity carry:
-  Carry from p38: Ravine by the stone dwelling; Vharia pushes up from the stone and faces
-  Helena in the rain, eyes dropping to the pendant at her collar then rising to her face
-  with a small cold smile. Feeling: warning.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-03 page 10 panel p39
-
-- Status: ready
-- Issue: issue-03
-- Page: 10
-- Panel id: p39
-- Panel number: 3
-- Image file: issue-03_p39_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: high
-- Lens: 24mm
-- Essentials:
-  Wide at high, 24mm lens. Location: Cliffs above Calder Falls at dawn. Action: Two
-  figures and a tiger come out of the pines onto the cliff road above the river ford at
-  dawn, wet and slow, and stop above the drop to look down at the town. Feeling:
-  exhaustion, shown in two figures leaning on each other, shoulders down, slow steps to
-  the cliff edge; tiger low behind the pair.
-- Essences:
-  - emotion: exhaustion
-  - body_signal:
-    two figures leaning on each other, shoulders down, slow steps to the cliff edge; tiger
-    low behind the pair
-  - sensory: cliff grass, the river ford far below, the mill stack and the streets of Calder Falls
-- Vibes:
-  - light: cold dawn sky, the town below still in blue shadow
-  - weather: clear cold dawn, mist lifting off the river
-  - texture: wet grass, cold stone, soaked wool
-  - sound: river far below, wind on the cliff, birds
-  - palette: dawn gold, river blue, pine black
-- Depths:
-  - foreground: cliff grass close to the lens, slightly off centre
-  - middle ground: quarry road at mid distance against the dawn
-  - background: river ford cold in the darkest zone beyond
-- Continuity carry:
-  Carry from p39: Cliffs above Calder Falls at dawn; Two figures and a tiger come out of
-  the pines onto the cliff road above the river ford at dawn, wet and slow, and stop above
-  the drop to look down at the town. Feeling: exhaustion.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
-
-### issue-03 page 10 panel p40
-
-- Status: ready
-- Issue: issue-03
-- Page: 10
-- Panel id: p40
-- Panel number: 4
-- Image file: issue-03_p40_inks.png
-- Panel box: 1048 x 786 pixels
-- Drawn: no
-- Shot: wide
-- Angle: low
-- Lens: 35mm
-- Essentials:
-  Wide at low, 35mm lens. Location: Snowy pass above Greylock House. Action: Snow blows
-  across the pass toward Greylock House on the far ridge, where one lamp still burns in
-  the office window and then goes out. Feeling: dread, shown in no figure in frame; the
-  lamp in the window dies and snow fills the pass.
-- Essences:
-  - emotion: dread
-  - body_signal: no figure in frame; the lamp in the window dies and snow fills the pass
-  - sensory: snow blowing across a mountain pass, the long white house on the far ridge
-- Vibes:
-  - light: one office lamp burning on the far ridge, snow and dark all around
-  - weather: snow wind across the pass, deep dusk
-  - texture: wind-driven snow, dark rock, cold glass
-  - sound: snow wind, a lamp hum cut dead, silence
-  - palette: snow white, night blue, lamp amber
-- Depths:
-  - foreground: snow drift close to the lens, slightly off centre, half cropped by the frame edge
-  - middle ground: ridge house at mid distance against the lamp, softened by the haze
-  - background: pass dark cold in the darkest zone beyond, one tone deeper
-- Continuity carry:
-  Carry from p40: Snowy pass above Greylock House; Snow blows across the pass toward
-  Greylock House on the far ridge, where one lamp still burns in the office window and
-  then goes out. Feeling: dread.
-- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
-  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
-    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
-    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
-    real fabric, real wet concrete, real lens depth of field, real film grain.
-  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
-    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
-    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
-    it, wet ground reflecting a light that is not there, a ruby glint where no one is
-    standing, a face that is too calm. Darkness holds the frame edges; light is small,
-    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
-  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
-    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
-  - Build from this in art, in the scene engine and in the writing: the scene brief names
-    one eerie detail in the background, one small light source, and where the shadow pools.
-    The obvious reading of a room is the wrong one.
-  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
-    the rest. Any panel whose surface stops reading as a photograph is redrawn.
-  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
-    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+No ready panels.
 
 
 ## Drawn panels
@@ -4497,6 +4150,367 @@ out of date.
   Carry from p32: Round room of the stone dwelling; Vacua drops to one knee on the wet
   stone with both palms flat, shoulders heaving, while Rhoric steps over him with hackles
   up and bares his teeth at the coats. Feeling: resolve.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-03 page 9 panel p33
+
+- Status: ready
+- Issue: issue-03
+- Page: 9
+- Panel id: p33
+- Panel number: 1
+- Image file: issue-03_p33_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-03/issue-03_p33_inks.png
+- Shot: extreme close
+- Angle: low
+- Lens: 85mm
+- Essentials:
+  Extreme close at low, 85mm lens. Location: Round room of the stone dwelling. Action: The
+  gold warmth drains out of Vacua's left forearm into the wet stone, the air bending and
+  the rain standing still above his skin. Feeling: surrender, shown in forearm flat on wet
+  stone, hand open, tendons rising as the light leaves.
+- Essences:
+  - emotion: surrender
+  - body_signal: forearm flat on wet stone, hand open, tendons rising as the light leaves
+  - sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
+- Vibes:
+  - light: one low lamp, barred well lid sinking into shadow
+  - weather: damp cold air, rain leaking through the stone
+  - texture: cold iron, rough stone, soaked wool
+  - sound: dripping water, wind at the gap, low breath
+  - palette: wet stone grey, moss green, lamp amber
+- Depths:
+  - foreground: iron well lid close to the lens, slightly off centre
+  - middle ground: stone floor at mid distance against the lamp
+  - background: round wall cold in the darkest zone beyond
+- Continuity carry:
+  Carry from p33: Round room of the stone dwelling; The gold warmth drains out of Vacua's
+  left forearm into the wet stone, the air bending and the rain standing still above his
+  skin. Feeling: surrender.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-03 page 9 panel p35
+
+- Status: ready
+- Issue: issue-03
+- Page: 9
+- Panel id: p35
+- Panel number: 3
+- Image file: issue-03_p35_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-03/issue-03_p35_inks.png
+- Shot: close
+- Angle: high
+- Lens: 85mm
+- Essentials:
+  Close at high, 85mm lens. Location: Round room of the stone dwelling. Action: The iron
+  well lid shivers in its frame and a thin gold line races across the barred horn pattern,
+  then goes dark as something beneath shifts. Feeling: horror, shown in no figure in
+  frame; the lid quivers and a gold line dies.
+- Essences:
+  - emotion: horror
+  - body_signal: no figure in frame; the lid quivers and a gold line dies
+  - sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
+- Vibes:
+  - light: one low lamp, barred well lid sinking into shadow
+  - weather: damp cold air, rain leaking through the stone
+  - texture: cold iron, rough stone, soaked wool
+  - sound: dripping water, wind at the gap, low breath
+  - palette: wet stone grey, moss green, lamp amber
+- Depths:
+  - foreground: iron well lid close to the lens, slightly off centre
+  - middle ground: stone floor at mid distance against the lamp
+  - background: round wall cold in the darkest zone beyond
+- Continuity carry:
+  Carry from p35: Round room of the stone dwelling; The iron well lid shivers in its frame
+  and a thin gold line races across the barred horn pattern, then goes dark as something
+  beneath shifts. Feeling: horror.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-03 page 10 panel p37
+
+- Status: ready
+- Issue: issue-03
+- Page: 10
+- Panel id: p37
+- Panel number: 1
+- Image file: issue-03_p37_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-03/issue-03_p37_inks.png
+- Shot: wide
+- Angle: high
+- Lens: 35mm
+- Essentials:
+  Wide at high, 35mm lens. Location: Round room of the stone dwelling. Action: The coats
+  lie curled on the wet stone, breathing and unhurt, lamps dead; Vharia kneels with her
+  broken lamp while Helena drags a shaking Vacua up by the arm. Feeling: relief, shown in
+  coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his
+  hands trembling.
+- Essences:
+  - emotion: relief
+  - body_signal:
+    coats sprawled still breathing, Vharia's head bowed, Helena hauling Vacua upright, his
+    hands trembling
+  - sensory: round stone walls, moss, an iron-lidded well and old rain on the floor
+- Vibes:
+  - light: one low lamp, barred well lid sinking into shadow
+  - weather: damp cold air, rain leaking through the stone
+  - texture: cold iron, rough stone, soaked wool
+  - sound: dripping water, wind at the gap, low breath
+  - palette: wet stone grey, moss green, lamp amber
+- Depths:
+  - foreground: iron well lid close to the lens, slightly off centre
+  - middle ground: stone floor at mid distance against the lamp
+  - background: round wall cold in the darkest zone beyond
+- Continuity carry:
+  Carry from p37: Round room of the stone dwelling; The coats lie curled on the wet stone,
+  breathing and unhurt, lamps dead; Vharia kneels with her broken lamp while Helena drags
+  a shaking Vacua up by the arm. Feeling: relief.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-03 page 10 panel p38
+
+- Status: ready
+- Issue: issue-03
+- Page: 10
+- Panel id: p38
+- Panel number: 2
+- Image file: issue-03_p38_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-03/issue-03_p38_inks.png
+- Shot: medium
+- Angle: eye level
+- Lens: 50mm
+- Essentials:
+  Medium at eye level, 50mm lens. Location: Ravine by the stone dwelling. Action: Vharia
+  pushes up from the stone and faces Helena in the rain, eyes dropping to the pendant at
+  her collar then rising to her face with a small cold smile. Feeling: warning, shown in
+  eyes on the pendant then level on Helena, small smile, shoulders squared despite the
+  wet.
+- Essences:
+  - emotion: warning
+  - body_signal: eyes on the pendant then level on Helena, small smile, shoulders squared despite the wet
+  - sensory: wet rock, black water below, a half-sunk round stone room
+- Vibes:
+  - light: one small lamp, ravine walls lost in shadow
+  - weather: night rain, cold mist rising from the water
+  - texture: wet stone, slick moss, soaked coats
+  - sound: rain on rock, water running, wind in the pines
+  - palette: cold blue-grey, wet moss green, lamp amber
+- Depths:
+  - foreground: wet rock lip close to the lens, slightly off centre, half cropped by the frame edge
+  - middle ground: stone dwelling at mid distance against the lamp, softened by the haze
+  - background: ravine wall cold in the darkest zone beyond, one tone deeper
+- Continuity carry:
+  Carry from p38: Ravine by the stone dwelling; Vharia pushes up from the stone and faces
+  Helena in the rain, eyes dropping to the pendant at her collar then rising to her face
+  with a small cold smile. Feeling: warning.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-03 page 10 panel p39
+
+- Status: ready
+- Issue: issue-03
+- Page: 10
+- Panel id: p39
+- Panel number: 3
+- Image file: issue-03_p39_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-03/issue-03_p39_inks.png
+- Shot: wide
+- Angle: high
+- Lens: 24mm
+- Essentials:
+  Wide at high, 24mm lens. Location: Cliffs above Calder Falls at dawn. Action: Two
+  figures and a tiger come out of the pines onto the cliff road above the river ford at
+  dawn, wet and slow, and stop above the drop to look down at the town. Feeling:
+  exhaustion, shown in two figures leaning on each other, shoulders down, slow steps to
+  the cliff edge; tiger low behind the pair.
+- Essences:
+  - emotion: exhaustion
+  - body_signal:
+    two figures leaning on each other, shoulders down, slow steps to the cliff edge; tiger
+    low behind the pair
+  - sensory: cliff grass, the river ford far below, the mill stack and the streets of Calder Falls
+- Vibes:
+  - light: cold dawn sky, the town below still in blue shadow
+  - weather: clear cold dawn, mist lifting off the river
+  - texture: wet grass, cold stone, soaked wool
+  - sound: river far below, wind on the cliff, birds
+  - palette: dawn gold, river blue, pine black
+- Depths:
+  - foreground: cliff grass close to the lens, slightly off centre
+  - middle ground: quarry road at mid distance against the dawn
+  - background: river ford cold in the darkest zone beyond
+- Continuity carry:
+  Carry from p39: Cliffs above Calder Falls at dawn; Two figures and a tiger come out of
+  the pines onto the cliff road above the river ford at dawn, wet and slow, and stop above
+  the drop to look down at the town. Feeling: exhaustion.
+- Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
+  - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
+    panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
+    cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin,
+    real fabric, real wet concrete, real lens depth of field, real film grain.
+  - Every scene carries an eerie darkness. It is the series' own flavour and it is built
+    from the story, not sprinkled on top. Eerie comes from the ordinary being slightly
+    wrong: a lamp lit in a room that should be dark, a doorway darker than the room around
+    it, wet ground reflecting a light that is not there, a ruby glint where no one is
+    standing, a face that is too calm. Darkness holds the frame edges; light is small,
+    sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).
+  - Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red
+    only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.
+  - Build from this in art, in the scene engine and in the writing: the scene brief names
+    one eerie detail in the background, one small light source, and where the shadow pools.
+    The obvious reading of a room is the wrong one.
+  - The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like
+    the rest. Any panel whose surface stops reading as a photograph is redrawn.
+  - Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular
+    fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03).
+
+### issue-03 page 10 panel p40
+
+- Status: ready
+- Issue: issue-03
+- Page: 10
+- Panel id: p40
+- Panel number: 4
+- Image file: issue-03_p40_inks.png
+- Panel box: 1048 x 786 pixels
+- Drawn: yes
+- Drawn size: 1048 x 786 pixels
+- Drawn file: panels/issue-03/issue-03_p40_inks.png
+- Shot: wide
+- Angle: low
+- Lens: 35mm
+- Essentials:
+  Wide at low, 35mm lens. Location: Snowy pass above Greylock House. Action: Snow blows
+  across the pass toward Greylock House on the far ridge, where one lamp still burns in
+  the office window and then goes out. Feeling: dread, shown in no figure in frame; the
+  lamp in the window dies and snow fills the pass.
+- Essences:
+  - emotion: dread
+  - body_signal: no figure in frame; the lamp in the window dies and snow fills the pass
+  - sensory: snow blowing across a mountain pass, the long white house on the far ridge
+- Vibes:
+  - light: one office lamp burning on the far ridge, snow and dark all around
+  - weather: snow wind across the pass, deep dusk
+  - texture: wind-driven snow, dark rock, cold glass
+  - sound: snow wind, a lamp hum cut dead, silence
+  - palette: snow white, night blue, lamp amber
+- Depths:
+  - foreground: snow drift close to the lens, slightly off centre, half cropped by the frame edge
+  - middle ground: ridge house at mid distance against the lamp, softened by the haze
+  - background: pass dark cold in the darkest zone beyond, one tone deeper
+- Continuity carry:
+  Carry from p40: Snowy pass above Greylock House; Snow blows across the pass toward
+  Greylock House on the far ridge, where one lamp still burns in the office window and
+  then goes out. Feeling: dread.
 - Photo-real look rule (docs/SERIES-BIBLE.md): Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)
   - The Unacceptable graphic novel is photo-realistic, always, in every issue and every
     panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no
