@@ -143,19 +143,23 @@ are grouped by fault so one pass can take one fault at a time. The queue
 reads the scan result in `docs/art-review/art-fault-scan.json` and the
 landed records only; it never changes art.
 
-The same run also writes `docs/art-review/art-decisions.md`, the page for
-Jermont. It has one short row per flagged panel, ordered by issue and then
-panel, in plain words. Each row says what is wrong, asks whether to correct
-the record or redraw the panel, and gives the work each choice costs.
+The same run reads the character check and writes
+`docs/art-review/art-character-check.json`,
+`docs/art-review/art-character-check.md` and the single page for Jermont,
+`docs/art-review/art-decisions.md`. The page holds every art decision: the
+scene fault rows first, then the character fact rows. Each group is ordered
+by issue and then panel. Each row says what is wrong, asks whether to
+correct the record or redraw the panel, gives the brief or sheet value and
+the panel value, and gives the work each choice costs.
 
 Run `python scripts/art_repair_queue.py --check` to fail when the queue
-files are missing or stale against the scan, or when
-`docs/art-review/art-decisions.md` is missing or stale against the queue.
-Rebuild the scan with
-`python scripts/art_record_fault_scan.py` and the queue with
-`python scripts/art_repair_queue.py` after any record change. The check runs
-in the `panel art` gate of `scripts/check_all.py`, which keeps the gate at
-15 checks.
+files, the character check files or `docs/art-review/art-decisions.md` are
+missing or stale against the records, or when an answer in
+`docs/art-review/art-decisions-answers.json` names a row that no longer
+exists. Rebuild with `python scripts/art_record_fault_scan.py` and
+`python scripts/art_repair_queue.py --write` after any record change. The
+check runs in the `panel art` gate of `scripts/check_all.py`, which keeps
+the gate at 15 checks.
 
 ## New panels are checked at intake
 
@@ -168,18 +172,25 @@ intake tool. Existing records are not changed by this check.
 
 ## Answers by group
 
-Write answers in `docs/art-review/art-decisions-answers.json`. Each entry
-names `issue`, `fault`, `choice` (`correct_record` or `redraw`), and an
-optional `panels` list. With no `panels` list, one entry covers every
-flagged row for that issue and fault. A row with no matching entry stays
-open. This file is read only; no answer changes art or records yet.
+Write answers in `docs/art-review/art-decisions-answers.json`. Each answer
+is a scene fault or a character fact, and uses `correct_record` or `redraw`
+as its `choice`, with an optional `panels` list. A scene fault answer names
+`issue` and `fault`; with no `panels` list it covers every flagged row for
+that issue and fault. A character fact answer names `character` and
+`field`; the character can be the full name or the short name, and with no
+`panels` list it covers every flagged row for that character and field. An
+optional `kind` can be `scene_fault` or `character_fact`. A row with no
+matching answer stays open. This file is read only; no answer changes art
+or records yet.
 
 Run `python scripts/art_decisions_report.py` to print the answered rows,
-the open rows, and the count of each choice per issue. Run
+all open rows grouped by issue with scene and character rows together, and
+the count of each choice per issue. Run
 `python scripts/art_decisions_report.py --check` to fail when an answer
-names an issue, panel or fault that is not in the queue, uses another
-choice, or answers a row more than once. The check runs in the `panel art`
-gate of `scripts/check_all.py`; the gate stays at 15 checks.
+names an issue, panel, fault, character or field that is not in the queue,
+uses another choice, or answers a row more than once. The check runs in
+the `panel art` gate of `scripts/check_all.py`; the gate stays at 15
+checks.
 
 ## Character continuity across panels
 

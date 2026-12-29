@@ -13,6 +13,30 @@ SCAN_REL = Path("docs") / "art-review" / "art-fault-scan.json"
 JSON_REL = Path("docs") / "art-review" / "art-repair-queue.json"
 MD_REL = Path("docs") / "art-review" / "art-repair-queue.md"
 DECISIONS_REL = Path("docs") / "art-review" / "art-decisions.md"
+CHARACTER_JSON_REL = Path("docs") / "art-review" / "art-character-check.json"
+CHARACTER_MD_REL = Path("docs") / "art-review" / "art-character-check.md"
+ANSWERS_REL = Path("docs") / "art-review" / "art-decisions-answers.json"
+
+CHARACTER_SHEET = """# Testa
+
+Status: approved
+Canon ID: CHR-901
+Scope: book-only
+Reveal: issue-01
+Alt-continuity: none
+
+## Story
+- Alias / title: Testa
+- Role in the story: Main tester. A 30-year-old fixture character.
+- Origin: Test room.
+
+## Visual direction
+- Silhouette and palette: 30, dark hair, lean, a scar on the left cheek.
+- Signature props / costume: Plain coat.
+
+## Continuity notes
+- Must never: Make her old.
+"""
 
 
 def make_scan(flagged):
@@ -42,6 +66,10 @@ class TestArtRepairQueue(unittest.TestCase):
         review_dir = root / "docs" / "art-review"
         review_dir.mkdir(parents=True)
         (root / "poses").mkdir()
+        (root / "canon").mkdir()
+        (root / ANSWERS_REL).write_text(
+            json.dumps({"answers": []}, indent=2) + "\n", encoding="utf-8"
+        )
         if flagged is None:
             flagged = [
                 {
@@ -195,8 +223,129 @@ class TestArtRepairQueue(unittest.TestCase):
         for row in rows:
             self.assertIn("Correct the record, or redraw the panel?", row)
             self.assertIn("Cost if you correct the record", md)
+            self.assertIn("Brief or sheet value", md)
+            self.assertIn("Panel value", md)
             self.assertIn("Small: change the text record", row)
             self.assertIn("Large: draw the panel again", row)
+        self.assertIn("## Scene fault rows (4)", md)
+        self.assertIn("## Character fact rows (0)", md)
+        self.assertLess(
+            md.index("## Scene fault rows"), md.index("## Character fact rows")
+        )
+
+    def make_character_repo(self):
+        root = self.make_repo()
+        (root / "canon" / "CHR-901.md").write_text(
+            CHARACTER_SHEET, encoding="utf-8"
+        )
+        review_path = root / "docs" / "art-review" / "issue-01.json"
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        review["records"][1]["camera_notes"] = (
+            "Testa reads about 55 in the cold light."
+        )
+        review_path.write_text(json.dumps(review, indent=1), encoding="utf-8")
+        return root
+
+    def test_decisions_page_holds_scene_rows_then_character_rows(self):
+        root = self.make_character_repo()
+        result = self.run_tool(root, "--write")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        md = (root / DECISIONS_REL).read_text(encoding="utf-8")
+        self.assertIn("Totals: 4 scene fault rows, 1 character fact rows.", md)
+        self.assertIn("## Scene fault rows (4)", md)
+        self.assertIn("## Character fact rows (1)", md)
+        rows = [
+            line for line in md.splitlines()
+            if line.startswith("| issue-")
+        ]
+        self.assertEqual(len(rows), 5)
+        self.assertTrue(rows[0].startswith("| issue-01 | p01 |"))
+        self.assertTrue(rows[3].startswith("| issue-01 | p03 |"))
+        self.assertIn("Character: Testa age", rows[4])
+        self.assertIn("| issue-01 | p02 |", rows[4])
+        self.assertIn("30", rows[4])
+        self.assertIn("55", rows[4])
+        self.assertIn("Correct the record, or redraw the panel?", rows[4])
+        self.assertIn("Small: change the text record", rows[4])
+        self.assertIn("Large: draw the panel again", rows[4])
+        self.assertLess(
+            md.index("| issue-01 | p03 |"), md.index("Character: Testa age")
+        )
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+        self.assertIn("OK:", checked.stdout)
+
+    def test_check_fails_when_character_check_is_stale(self):
+        root = self.make_character_repo()
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        path = root / CHARACTER_JSON_REL
+        path.write_text(
+            path.read_text(encoding="utf-8") + "\nold line\n",
+            encoding="utf-8",
+        )
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 1, checked.stdout + checked.stderr)
+        self.assertIn(
+            "character check report is stale against the records",
+            checked.stdout,
+        )
+
+    def test_check_fails_when_answer_names_a_bad_character_field(self):
+        root = self.make_character_repo()
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        (root / ANSWERS_REL).write_text(
+            json.dumps(
+                {
+                    "answers": [
+                        {
+                            "character": "Testa",
+                            "field": "eyes",
+                            "choice": "redraw",
+                        }
+                    ]
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 1, checked.stdout + checked.stderr)
+        self.assertIn("Error:", checked.stdout)
+        self.assertIn("field 'eyes'", checked.stdout)
+        self.assertIn("not in the queue", checked.stdout)
+
+    def test_check_fails_when_answer_names_a_removed_character_row(self):
+        root = self.make_character_repo()
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        (root / ANSWERS_REL).write_text(
+            json.dumps(
+                {
+                    "answers": [
+                        {
+                            "character": "Testa",
+                            "field": "age",
+                            "choice": "redraw",
+                        }
+                    ]
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+        review_path = root / "docs" / "art-review" / "issue-01.json"
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        review["records"][1]["camera_notes"] = "Testa waits in the rain."
+        review_path.write_text(json.dumps(review, indent=1), encoding="utf-8")
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 1, checked.stdout + checked.stderr)
+        self.assertIn("Error:", checked.stdout)
+        self.assertIn("character 'Testa'", checked.stdout)
+        self.assertIn("not in the queue", checked.stdout)
 
     def test_check_fails_when_decision_page_is_stale_against_queue(self):
         root = self.make_repo()

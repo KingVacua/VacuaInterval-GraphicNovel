@@ -363,3 +363,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-162): compare a named character in a panel record against one canon sheet, treat the sheet as the only source, flag only stated or implied disagreement, and report silence as unstated. Add a matching panel, a mismatching panel and an unstated panel to the tests, then rebuild the report with `--write` and run `--check`.
 
 Status: closed.
+
+## 2026-12-29 - scene and character art decisions lived on two pages (K-163) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-29
+
+Symptom: the 35 scene fault rows were on `docs/art-review/art-decisions.md`, but the 16 character fact rows were only in `docs/art-review/art-character-check.md`. Jermont had to answer on two pages. The answers file and `scripts/art_decisions_report.py` only knew issue and fault rows, so character rows had no choice, no group answer and no open-row report.
+
+Cause (K-163): the decisions page was built from the repair queue alone, and the answer schema had one row shape. The character check wrote a separate report with no link to the page or the answers. A guard that checked the queue and page without the character report could also miss a stale character check or an answer that named a removed character row.
+
+Evidence: `scripts/art_repair_queue.py --write` now writes the repair queue, the character check report and the single `docs/art-review/art-decisions.md`. The page has 35 scene fault rows first and 16 character fact rows after, each with the plain question, the brief or sheet value, the panel value and the cost of each choice. `scripts/art_decisions_report.py` prints 51 open rows grouped by issue and accepts character and field answers; one `character: Vacua`, `field: hair` answer covers all 11 Vacua hair rows. `scripts/art_repair_queue.py --check` fails when the queue, character check or page is stale, or when an answer names a missing row; a character answer with field `eyes` is refused.
+
+Fixed by: added shared row building and answer checking for scene and character rows in `scripts/art_decisions_report.py`, with a row `kind` of `scene_fault` or `character_fact`, the same `correct_record` or `redraw` choice, and character plus field group matching. Updated `scripts/art_repair_queue.py` to build one page from both sources and one stale guard that checks the queue, character report, page and answers. Added tests for a character group answer, a bad character field, a removed character row, a stale page and a stale character check. Kept the `panel art` gate at 15 checks with no check removed or weakened. No art, record or canon was changed.
+
+Did not work: No separate failed attempt was recorded; the fixture tests and refreshed page closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-163): keep all art decision rows on one generated page from the queue and character check, and check the page, both sources and the answers in one guard against the current records. Accept both scene and character row shapes in the answer schema, test a whole-group character answer and a bad field, and rebuild with `--write` before `--check`.
+
+Status: closed.
