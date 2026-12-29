@@ -74,9 +74,9 @@ FAULT_TYPES = (
 )
 CHECKABLE_FIELDS = {
     "hair": "fault_checks.hair or hair colour in proportions_notes, anatomy_notes or camera_notes",
-    "light": "fault_checks.light or time of day in camera_notes",
+    "light": "fault_checks.light or record text that agrees with the scene brief vibes.light",
     "blood": "fault_checks.blood or blood amount in anatomy_notes or camera_notes",
-    "lid_pattern": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
+    "lid_pattern": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field",
     "arm_hand_pose": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose",
     "strap": "fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes",
     "age": "fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose)",
@@ -101,6 +101,54 @@ BLOOD_AMOUNT_RE = re.compile(
 )
 LID_WORD_RE = re.compile(r"\b(lid|lidded)\b|\biron well\b|\bwell lid\b", re.I)
 HORN_RE = re.compile(r"\bhorn(?:-shaped)?\b", re.I)
+LIGHT_SOURCE_DEFS = (
+    ("streetlamp", r"street\s*lamp|streetlamp|street\s*light"),
+    ("flashlight", r"flashlight"),
+    ("bulb", r"\bbulbs?\b"),
+    ("candle", r"\bcandles?\b"),
+    ("moon", r"moonlight|\bmoon\b"),
+    ("window", r"(?:cold|gray|grey|moon|lighted)\s+window|window\s+(?:glow|light)"),
+    ("lamp", r"\blamps?\b"),
+    ("jar_ruby", r"jars?\s+of[^.;]{0,30}light|ruby\s+(?:point|glow|light|gleam)"),
+)
+LIGHT_TIME_RE = re.compile(
+    r"\b(dawn|dusk|night|morning|evening|twilight|daylight|midday|"
+    r"sunset|sunrise|midnight)\b",
+    re.I,
+)
+LIGHT_COMPAT = {
+    "lamp": {"lamp"},
+    "streetlamp": {"streetlamp", "lamp"},
+    "flashlight": {"flashlight"},
+    "bulb": {"bulb"},
+    "candle": {"candle"},
+    "window": {"window", "moon"},
+    "moon": {"moon", "window"},
+    "jar_ruby": {"jar_ruby"},
+    "practical": {
+        "lamp", "streetlamp", "flashlight", "bulb", "candle",
+        "window", "moon", "jar_ruby",
+    },
+}
+LIGHT_RECORD_FIELDS = (
+    "camera_notes",
+    "anatomy_notes",
+    "proportions_notes",
+    "staging",
+    "action",
+    "location",
+    "script_shot",
+)
+LID_PATTERN_CLAIM_RE = re.compile(
+    r"\biron[-\s]?lidded\s+well\b|\biron\s+well\s+lid\b|\bwell\s+lid\b",
+    re.I,
+)
+LID_PATTERN_WORD_RE = re.compile(r"\b(horn(?:-shaped)?|barred)\b", re.I)
+LID_CONTRADICTION_RE = re.compile(
+    r"\b(?:radial\s+bars?|straight\s+bars?|iron\s+bars?|bars?\s+instead)\b",
+    re.I,
+)
+LID_RECORD_FIELDS = ("proportions_notes", "anatomy_notes", "camera_notes")
 HAND_WORD_RE = re.compile(
     r"\b(fist|fists|palm|palms|fingers?|forearm|arms?|hands?|grip|grips|"
     r"gripping|wrist|wrists|knuckles?)\b",
@@ -361,6 +409,102 @@ def hand_text_asserts(text, descriptors):
     return True
 
 
+def light_sources(text):
+    lowered = clean(text).lower()
+    found = set()
+    for name, pattern in LIGHT_SOURCE_DEFS:
+        if re.search(pattern, lowered):
+            found.add(name)
+    if re.search(r"\bpractical source\b", lowered):
+        found.add("practical")
+    return found
+
+
+def light_times(text):
+    return {match.group(1).lower() for match in LIGHT_TIME_RE.finditer(text or "")}
+
+
+def stated_light_claim(brief):
+    """Return the one stated light field of the scene brief, vibes.light."""
+    vibes = brief.get("vibes") if isinstance(brief, dict) else None
+    light = clean(vibes.get("light")) if isinstance(vibes, dict) else ""
+    if not light:
+        return None
+    return {
+        "detail": light,
+        "sources": sorted(light_sources(light)),
+        "times": sorted(light_times(light)),
+    }
+
+
+def light_allowed(claim):
+    allowed = set()
+    for source in claim.get("sources") or []:
+        allowed |= LIGHT_COMPAT.get(source, {source})
+    return allowed
+
+
+def light_disagrees(text, claim, require_assert=False):
+    """True when a text states a light that conflicts with the stated light."""
+    sources = light_sources(text)
+    times = light_times(text)
+    stated_sources = set(claim.get("sources") or [])
+    stated_times = set(claim.get("times") or [])
+    allowed = light_allowed(claim)
+    if stated_sources:
+        if sources:
+            if not (sources & allowed):
+                return True
+            if require_assert and (sources - allowed):
+                return True
+        elif require_assert:
+            return True
+    elif require_assert and stated_times and not times:
+        return True
+    if stated_times:
+        if times:
+            if not (times & stated_times):
+                return True
+            if require_assert and (stated_times - times):
+                return True
+        elif require_assert:
+            return True
+    return False
+
+
+def stated_lid_claim(brief):
+    """Return the one stated iron well lid pattern of the scene brief."""
+    text = brief_text(brief)
+    if not LID_PATTERN_CLAIM_RE.search(text):
+        return None
+    words = sorted(
+        {match.group(1).lower() for match in LID_PATTERN_WORD_RE.finditer(text)}
+    )
+    if not words:
+        return None
+    return {
+        "detail": "iron well lid pattern (" + ", ".join(words) + ")",
+        "pattern": "horn",
+    }
+
+
+def lid_record_asserts(record, claim):
+    """Compare each record field against the one stated lid pattern."""
+    asserted = False
+    for key in LID_RECORD_FIELDS:
+        value = record.get(key)
+        if not isinstance(value, str) or not clean(value):
+            continue
+        text = clean(value)
+        if LID_CONTRADICTION_RE.search(text) and not HORN_RE.search(text):
+            return False
+        if HORN_RE.search(text) and re.search(
+            r"\b(lid|well|relief|pattern|motif)\b", text, re.I
+        ):
+            asserted = True
+    return asserted
+
+
 def claims_from_brief(brief):
     """Return {fault_type: detail} for each fault fact the brief claims."""
     text = brief_text(brief)
@@ -369,13 +513,14 @@ def claims_from_brief(brief):
     if HAIR_WORD_RE.search(text):
         colours = sorted(set(hair_asserts(text)))
         claims["hair"] = {"detail": "hair", "colours": colours}
-    light_words = sorted({m.group(1).lower() for m in LIGHT_WORD_RE.finditer(text)})
-    if light_words:
-        claims["light"] = {"detail": ", ".join(light_words), "words": light_words}
+    light_claim = stated_light_claim(brief)
+    if light_claim:
+        claims["light"] = light_claim
     if BLOOD_WORD_RE.search(text):
         claims["blood"] = {"detail": "blood", "amount": "pool, puddle or spread"}
-    if LID_WORD_RE.search(text):
-        claims["lid_pattern"] = {"detail": "well lid", "pattern": "horn shape"}
+    lid_claim = stated_lid_claim(brief)
+    if lid_claim:
+        claims["lid_pattern"] = lid_claim
     hand_match = HAND_WORD_RE.search(body)
     if hand_match:
         claims["arm_hand_pose"] = {
@@ -431,7 +576,7 @@ def field_asserts(fault_type, value, claim):
             return False
         return True
     if fault_type == "light":
-        return not light_asserts(text, claim.get("words") or [])
+        return not light_disagrees(text, claim, require_assert=True)
     if fault_type == "blood":
         return bool(BLOOD_AMOUNT_RE.search(text))
     if fault_type == "lid_pattern":
@@ -463,16 +608,13 @@ def record_asserts(fault_type, record, pose, claim):
             return False
         return True
     if fault_type == "light":
-        text = record_text(record, ("camera_notes",))
-        return not light_asserts(text, claim.get("words") or [])
+        text = record_text(record, LIGHT_RECORD_FIELDS)
+        return not light_disagrees(text, claim, require_assert=False)
     if fault_type == "blood":
         text = record_text(record, ("anatomy_notes", "camera_notes"))
         return bool(BLOOD_AMOUNT_RE.search(text))
     if fault_type == "lid_pattern":
-        text = record_text(
-            record, ("proportions_notes", "anatomy_notes", "camera_notes")
-        )
-        return bool(HORN_RE.search(text))
+        return lid_record_asserts(record, claim)
     if fault_type == "arm_hand_pose":
         figures = pose.get("figures") if isinstance(pose, dict) else None
         if not isinstance(figures, list):

@@ -12,9 +12,9 @@
   ],
   "totals": {
     "hair": 1,
-    "light": 56,
+    "light": 4,
     "blood": 3,
-    "lid_pattern": 5,
+    "lid_pattern": 3,
     "arm_hand_pose": 22,
     "strap": 1,
     "age": 1
@@ -38,567 +38,47 @@
     },
     {
       "fault": "light",
-      "count": 56,
+      "count": 4,
       "rows": [
         {
-          "issue": "issue-01",
-          "panel": "p01",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "High wide from the deck threshold; rebar cuts the sky and the crew sits low in the frame.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p02",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Over-the-shoulder medium close, the foreman's shoulder wiping across the foreground.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p03",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Tight insert high on the post; the sheet flaps across the lens.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p04",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide from behind him, the crew small at the far shed and the town blue below.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p09",
-          "fault": "light",
-          "brief_claim": "dusk",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide eye level down the market street; shutters and puddles lead the eye after him.",
-          "smallest_fix": "Correct the record: assert dusk in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p10",
-          "fault": "light",
-          "brief_claim": "dusk",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Over-the-shoulder from the passing car, headlights raking across the wet street.",
-          "smallest_fix": "Correct the record: assert dusk in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p11",
-          "fault": "light",
-          "brief_claim": "dusk",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close low on the headlights, one lamp dying at a time and the street dark behind.",
-          "smallest_fix": "Correct the record: assert dusk in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p12",
-          "fault": "light",
-          "brief_claim": "dusk",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close low on the forearm, the streetlamp low behind it.",
-          "smallest_fix": "Correct the record: assert dusk in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p13",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide three-quarter in the dripping pines; the flashlight beam cuts a narrow tunnel through the mist.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p14",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Low medium from the ferns low with the cub, rain-beaded fur filling the frame.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p15",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium close eye level at ground height, flashlight glow between the hand and the cub.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p16",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "High wide looking down into the ravine; the well is a dark circle below him.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p17",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Extreme wide low on the ridge, the house crushing the top of the frame and the van small below.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p18",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium wide low angle, the gray coats towering over the lens on the wet drive.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p19",
-          "fault": "light",
-          "brief_claim": "dusk",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium in profile along the porch rail, the suitcase splitting the two figures.",
-          "smallest_fix": "Correct the record: assert dusk in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p20",
-          "fault": "light",
-          "brief_claim": "dusk",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Over-the-shoulder from behind on the closing porch door; the full mug tips in the foreground.",
-          "smallest_fix": "Correct the record: assert dusk in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p25",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide low on the gravel road, the runner small against the black pines and one far lamp.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p26",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium from behind him, the gray coats closing across the wet road.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p27",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close three-quarter on his turning head, the dark pines soft behind him.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p28",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Low medium grazing the gravel, boots and reaching hand filling the frame.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p29",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium wide low angle, the coats standing over him and crushing the frame.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p30",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close high on the eyes over the cloth, one gold seam at the sleeve edge.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p31",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide eye level at the van, red tail light the one warm point in the frame.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p32",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close low on the glove in the gravel, the empty road soft behind it.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p33",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide high across the wet yard, the lamp pooling under the van and the door dark behind her.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p34",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium low by the van step, Vharia's back half turned and the linens tight in the foreground.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p35",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close three-quarter just off the doorway, the hooded figure soft in the background.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p40",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Extreme close on Nephra's lifting face, then the frame cuts to the bright ruby below.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p41",
-          "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide low along the steaming deck, the crew in a line and the empty hook off centre.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p42",
-          "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium low at the post, the gloves lifted into the light with the crew soft behind.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p43",
-          "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close overhead on the notebook, the rain pooling in the pencil lines.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p44",
-          "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide eye level through the greasy window, the booth and the empty chair opposite her.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p45",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide high on the cliff terrace, Marrow small against the rail and the valley far below.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p46",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close low across the table, the cup and the smudge sharp with the clouds behind.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p47",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium three-quarter across the table, her face kind and his half turned away.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p48",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Final held wide on the cliff edge, the halberd behind her and the town small in the mist below.",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p02",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "matches declared close / high / 85mm; bed bars upper left, warm bulb top centre",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p03",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "matches declared point of view / low / 50mm; cot bars foreground, bulb and hatch above",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p04",
-          "fault": "light",
-          "brief_claim": "morning, night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "matches declared close / three-quarter / 85mm; one warm light on the cheek, dark green wall behind",
-          "smallest_fix": "Correct the record: assert morning, night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p07",
-          "fault": "light",
-          "brief_claim": "morning, night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "matches declared close / three-quarter / 85mm; Marrow centred, jar raised at chest, one practical light on the cheek, far half of face in shadow",
-          "smallest_fix": "Correct the record: assert morning, night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p09",
-          "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at eye level with a 35mm lens; bunk rail close off centre, window light behind, far bunks and roof beams in heavy black.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
-        },
-        {
           "issue": "issue-02",
           "panel": "p10",
           "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
+          "brief_claim": "one cold window, the far bunks in shadow",
+          "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light",
           "record_field": "camera_notes",
           "record_value": "Medium at a low angle with a 50mm lens; bunk rail cropped at the frame edge, both faces above the paper, one warm lamp small behind.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
+          "smallest_fix": "Correct the record: assert one cold window, the far bunks in shadow in camera_notes."
         },
         {
           "issue": "issue-02",
-          "panel": "p11",
+          "panel": "p23",
           "fault": "light",
-          "brief_claim": "morning",
-          "missing": "fault_checks.light or time of day in camera_notes",
+          "brief_claim": "one gold lamp over the bench, deep brown shadow behind",
+          "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light",
           "record_field": "camera_notes",
-          "record_value": "Close at eye level with an 85mm lens; the tearing corner and two grips sharp, faces out of frame, beams and window soft in heavy black.",
-          "smallest_fix": "Correct the record: assert morning in camera_notes."
+          "record_value": "Two-shot at eye level with a 50mm lens; the dark doorway at left, the flashlight beam cutting across the gold kitchen to Helena and the cub on the steel counter.",
+          "smallest_fix": "Correct the record: assert one gold lamp over the bench, deep brown shadow behind in camera_notes."
         },
         {
           "issue": "issue-02",
-          "panel": "p13",
+          "panel": "p27",
           "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
+          "brief_claim": "one caged bulb, the corridor end deep in shadow",
+          "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light",
           "record_field": "camera_notes",
-          "record_value": "Wide at a high angle with a 24mm lens; wet gravel foreground, van and ramp under the one amber door lamp, yard wall and pines in black.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
+          "record_value": "Close at a high angle with an 85mm lens looking down the narrow stone stair; her palm on the old white and green tile wall, lamp held low, huge shadow climbing the tile ahead, b...",
+          "smallest_fix": "Correct the record: assert one caged bulb, the corridor end deep in shadow in camera_notes."
         },
         {
-          "issue": "issue-02",
-          "panel": "p14",
+          "issue": "issue-03",
+          "panel": "p01",
           "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
+          "brief_claim": "one guttering wall candle, the far end lost in black",
+          "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light",
           "record_field": "camera_notes",
-          "record_value": "Medium at a low angle with a 50mm lens; crate tipping near the lens, rain streaking past the amber lamp, van and wall dark behind.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p15",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close in three-quarter view with an 85mm lens; warm amber door lamp on Vharia's face, rain cold and black behind.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p16",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at a high angle with a 35mm lens; wet gravel foreground, Helena alone under the amber lamp, red tail lights fading across the yard.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p17",
-          "fault": "light",
-          "brief_claim": "dusk, night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at a high angle with a 24mm lens; wet rock foreground, five figures small in the ravine, half-sunk stone dwelling at right with one amber lamp, black pines in mist.",
-          "smallest_fix": "Correct the record: assert dusk, night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p19",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close at a low angle with an 85mm lens; the wet cub sharp among ferns, dark pines and mist soft behind, heavy black edges.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p20",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close in three-quarter view with an 85mm lens; Helena half turned against wet rock and black pines, rain on her face and coat, one faint lamp glow far behind.",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p25",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at a high angle with a 35mm lens looking down the long green tiled corridor; doors along the walls, one ajar door spilling a warm amber line across the tile, the far end in...",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p26",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at a high angle with a 35mm lens from the office doorway; bare walls, plain desk with lifting papers, one warm lamp on the floor beside the rug turned back from the narrow...",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p36",
-          "fault": "light",
-          "brief_claim": "dawn",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at an overhead angle with a 35mm lens looking down into Nephra's sparse office; bare ivory plaster walls, plain wooden desk with one warm lamp glowing, worn rug, the stair...",
-          "smallest_fix": "Correct the record: assert dawn in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p37",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Wide at a high angle with a 35mm lens across Helena's small room at Greylock House; gray walls, narrow bed with a rough blanket, wooden chair, cold moonlight through the window...",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p38",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close at a low angle with an 85mm lens on the rough grey blanket; a dark red ruby pendant on its thin chain lies in cold moonlight, Helena's open hand hovering above it and pull...",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
-        },
-        {
-          "issue": "issue-02",
-          "panel": "p39",
-          "fault": "light",
-          "brief_claim": "night",
-          "missing": "fault_checks.light or time of day in camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Medium at a low angle with a 50mm lens in the deep blue dark of Helena's small room; she sits curled on the floorboards, back to the gray wall, knees up, boots on, a cold moonli...",
-          "smallest_fix": "Correct the record: assert night in camera_notes."
+          "record_value": "Wide at a high angle with a 35mm lens looking down the long green tiled corridor under Greylock House at night; iron door handle close at the frame edge, six shut doors along th...",
+          "smallest_fix": "Correct the record: assert one guttering wall candle, the far end lost in black in camera_notes."
         }
       ]
     },
@@ -640,57 +120,37 @@
     },
     {
       "fault": "lid_pattern",
-      "count": 5,
+      "count": 3,
       "rows": [
-        {
-          "issue": "issue-01",
-          "panel": "p16",
-          "fault": "lid_pattern",
-          "brief_claim": "well lid",
-          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "High wide looking down into the ravine; the well is a dark circle below him.",
-          "smallest_fix": "Correct the record: assert well lid in camera_notes."
-        },
-        {
-          "issue": "issue-01",
-          "panel": "p24",
-          "fault": "lid_pattern",
-          "brief_claim": "well lid",
-          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
-          "record_field": "camera_notes",
-          "record_value": "Close high over the stone table, the ruby swinging into the centre of the frame.",
-          "smallest_fix": "Correct the record: assert well lid in camera_notes."
-        },
         {
           "issue": "issue-02",
           "panel": "p18",
           "fault": "lid_pattern",
-          "brief_claim": "well lid",
-          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
+          "brief_claim": "iron well lid pattern (barred)",
+          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field",
           "record_field": "camera_notes",
           "record_value": "Medium at eye level with a 50mm lens; iron-lidded well centred low, two gray coats against the mossy wall at left, Vharia at the doorway right, one amber lamp on the floor.",
-          "smallest_fix": "Correct the record: assert well lid in camera_notes."
+          "smallest_fix": "Correct the record: assert iron well lid pattern (barred) in camera_notes."
         },
         {
           "issue": "issue-03",
           "panel": "p26",
           "fault": "lid_pattern",
-          "brief_claim": "well lid",
-          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
+          "brief_claim": "iron well lid pattern (barred)",
+          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field",
           "record_field": "camera_notes",
           "record_value": "Medium at a low angle with a 50mm lens inside the round mossy stone room; Vharia crouches by a small dark red spot of blood on the wet stone, her right hand lifted from it towar...",
-          "smallest_fix": "Correct the record: assert well lid in camera_notes."
+          "smallest_fix": "Correct the record: assert iron well lid pattern (barred) in camera_notes."
         },
         {
           "issue": "issue-03",
           "panel": "p32",
           "fault": "lid_pattern",
-          "brief_claim": "well lid",
-          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
+          "brief_claim": "iron well lid pattern (barred)",
+          "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field",
           "record_field": "camera_notes",
           "record_value": "Medium at a low angle with a 50mm lens inside the round mossy stone room; Vacua kneels low on one knee on the wet stone with both palms flat, head down, shoulders heaving, while...",
-          "smallest_fix": "Correct the record: assert well lid in camera_notes."
+          "smallest_fix": "Correct the record: assert iron well lid pattern (barred) in camera_notes."
         }
       ]
     },

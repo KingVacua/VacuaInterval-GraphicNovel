@@ -16,9 +16,9 @@
   ],
   "checkable_fields": {
     "hair": "fault_checks.hair or hair colour in proportions_notes, anatomy_notes or camera_notes",
-    "light": "fault_checks.light or time of day in camera_notes",
+    "light": "fault_checks.light or record text that agrees with the scene brief vibes.light",
     "blood": "fault_checks.blood or blood amount in anatomy_notes or camera_notes",
-    "lid_pattern": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
+    "lid_pattern": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field",
     "arm_hand_pose": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose",
     "strap": "fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes",
     "age": "fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose)"
@@ -27,12 +27,12 @@
     {
       "issue": "issue-01",
       "drawn": 48,
-      "flagged": 49,
+      "flagged": 11,
       "counts": {
         "hair": 0,
-        "light": 36,
+        "light": 0,
         "blood": 1,
-        "lid_pattern": 2,
+        "lid_pattern": 0,
         "arm_hand_pose": 10,
         "strap": 0,
         "age": 0
@@ -41,10 +41,10 @@
     {
       "issue": "issue-02",
       "drawn": 40,
-      "flagged": 25,
+      "flagged": 8,
       "counts": {
         "hair": 0,
-        "light": 20,
+        "light": 3,
         "blood": 0,
         "lid_pattern": 1,
         "arm_hand_pose": 4,
@@ -55,10 +55,10 @@
     {
       "issue": "issue-03",
       "drawn": 36,
-      "flagged": 15,
+      "flagged": 16,
       "counts": {
         "hair": 1,
-        "light": 0,
+        "light": 1,
         "blood": 2,
         "lid_pattern": 2,
         "arm_hand_pose": 8,
@@ -69,9 +69,9 @@
   ],
   "totals": {
     "hair": 1,
-    "light": 56,
+    "light": 4,
     "blood": 3,
-    "lid_pattern": 5,
+    "lid_pattern": 3,
     "arm_hand_pose": 22,
     "strap": 1,
     "age": 1
@@ -79,38 +79,10 @@
   "flagged": [
     {
       "issue": "issue-01",
-      "panel": "p01",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p02",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p03",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
       "panel": "p03",
       "fault": "arm_hand_pose",
       "brief_claim": "grip",
       "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p04",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
     },
     {
       "issue": "issue-01",
@@ -128,101 +100,10 @@
     },
     {
       "issue": "issue-01",
-      "panel": "p09",
-      "fault": "light",
-      "brief_claim": "dusk",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p10",
-      "fault": "light",
-      "brief_claim": "dusk",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p11",
-      "fault": "light",
-      "brief_claim": "dusk",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p12",
-      "fault": "light",
-      "brief_claim": "dusk",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p13",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p14",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p15",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p16",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p16",
-      "fault": "lid_pattern",
-      "brief_claim": "well lid",
-      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p17",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p18",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p19",
-      "fault": "light",
-      "brief_claim": "dusk",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
       "panel": "p19",
       "fault": "arm_hand_pose",
       "brief_claim": "grips",
       "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p20",
-      "fault": "light",
-      "brief_claim": "dusk",
-      "missing": "fault_checks.light or time of day in camera_notes"
     },
     {
       "issue": "issue-01",
@@ -233,41 +114,6 @@
     },
     {
       "issue": "issue-01",
-      "panel": "p24",
-      "fault": "lid_pattern",
-      "brief_claim": "well lid",
-      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p25",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p26",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p27",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p28",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
       "panel": "p28",
       "fault": "arm_hand_pose",
       "brief_claim": "hand",
@@ -275,52 +121,10 @@
     },
     {
       "issue": "issue-01",
-      "panel": "p29",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p30",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
       "panel": "p30",
       "fault": "arm_hand_pose",
       "brief_claim": "hand",
       "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p31",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p32",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p33",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p34",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
     },
     {
       "issue": "issue-01",
@@ -331,13 +135,6 @@
     },
     {
       "issue": "issue-01",
-      "panel": "p35",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
       "panel": "p39",
       "fault": "arm_hand_pose",
       "brief_claim": "hand",
@@ -345,52 +142,10 @@
     },
     {
       "issue": "issue-01",
-      "panel": "p40",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p41",
-      "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p42",
-      "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
       "panel": "p42",
       "fault": "arm_hand_pose",
       "brief_claim": "hand",
       "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p43",
-      "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p44",
-      "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p45",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
     },
     {
       "issue": "issue-01",
@@ -400,144 +155,32 @@
       "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
-      "issue": "issue-01",
-      "panel": "p46",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p47",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-01",
-      "panel": "p48",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p02",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p03",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p04",
-      "fault": "light",
-      "brief_claim": "morning, night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p07",
-      "fault": "light",
-      "brief_claim": "morning, night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p09",
-      "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
       "issue": "issue-02",
       "panel": "p10",
       "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p11",
-      "fault": "light",
-      "brief_claim": "morning",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p13",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p14",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p15",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p16",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p17",
-      "fault": "light",
-      "brief_claim": "dusk, night",
-      "missing": "fault_checks.light or time of day in camera_notes"
+      "brief_claim": "one cold window, the far bunks in shadow",
+      "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light"
     },
     {
       "issue": "issue-02",
       "panel": "p18",
       "fault": "lid_pattern",
-      "brief_claim": "well lid",
-      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes"
+      "brief_claim": "iron well lid pattern (barred)",
+      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field"
     },
     {
       "issue": "issue-02",
-      "panel": "p19",
+      "panel": "p23",
       "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
+      "brief_claim": "one gold lamp over the bench, deep brown shadow behind",
+      "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light"
     },
     {
       "issue": "issue-02",
-      "panel": "p20",
+      "panel": "p27",
       "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p25",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p26",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
+      "brief_claim": "one caged bulb, the corridor end deep in shadow",
+      "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light"
     },
     {
       "issue": "issue-02",
@@ -562,38 +205,17 @@
     },
     {
       "issue": "issue-02",
-      "panel": "p36",
-      "fault": "light",
-      "brief_claim": "dawn",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p37",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
       "panel": "p37",
       "fault": "arm_hand_pose",
       "brief_claim": "palms",
       "missing": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose"
     },
     {
-      "issue": "issue-02",
-      "panel": "p38",
+      "issue": "issue-03",
+      "panel": "p01",
       "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
-    },
-    {
-      "issue": "issue-02",
-      "panel": "p39",
-      "fault": "light",
-      "brief_claim": "night",
-      "missing": "fault_checks.light or time of day in camera_notes"
+      "brief_claim": "one guttering wall candle, the far end lost in black",
+      "missing": "fault_checks.light or record text that agrees with the scene brief vibes.light"
     },
     {
       "issue": "issue-03",
@@ -662,8 +284,8 @@
       "issue": "issue-03",
       "panel": "p26",
       "fault": "lid_pattern",
-      "brief_claim": "well lid",
-      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes"
+      "brief_claim": "iron well lid pattern (barred)",
+      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field"
     },
     {
       "issue": "issue-03",
@@ -683,8 +305,8 @@
       "issue": "issue-03",
       "panel": "p32",
       "fault": "lid_pattern",
-      "brief_claim": "well lid",
-      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes"
+      "brief_claim": "iron well lid pattern (barred)",
+      "missing": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes, checked field by field"
     },
     {
       "issue": "issue-03",
