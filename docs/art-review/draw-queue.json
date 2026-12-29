@@ -10,469 +10,13 @@
     },
     {
       "issue": "issue-03",
-      "missing": 33,
-      "ready": 29,
-      "drawn": 7,
+      "missing": 25,
+      "ready": 21,
+      "drawn": 15,
       "waiting": 4
     }
   ],
   "ready": [
-    {
-      "issue": "issue-03",
-      "page": 3,
-      "panel": "p09",
-      "panel_number": 1,
-      "image_file": "issue-03_p09_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "wide",
-      "angle": "overhead",
-      "lens": "24mm",
-      "scene": {
-        "essentials": "Wide at overhead, 24mm lens. Location: Corridor below Greylock House. Action: Vacua shuffles along the corridor with one palm flat on the tile wall while Helena walks close behind with the lantern low, and the bulb above them shudders once. Feeling: tension, shown in palm sliding on the wall, shoulders hunched, her head turning at every sound.",
-        "essences": {
-          "emotion": "tension",
-          "body_signal": "palm sliding on the wall, shoulders hunched, her head turning at every sound",
-          "sensory": "green tile, six doors, one caged bulb over the glass wall"
-        },
-        "vibes": {
-          "light": "one caged bulb, the far end of the corridor black",
-          "weather": "cold still underground air",
-          "palette": [
-            "green tile",
-            "cold gray",
-            "lamp amber"
-          ],
-          "texture": "worn tile, painted brick, cold glass",
-          "sound": "bulb hum, soft footsteps, a closing door"
-        },
-        "depths": {
-          "foreground": "tile wall close to the lens, slightly off centre",
-          "middle_ground": "six doors at mid distance against the bulb",
-          "background": "corridor dark cold in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p09: Corridor below Greylock House; Vacua shuffles along the corridor with one palm flat on the tile wall while Helena walks close behind with the lantern low, and the bulb above them shudders once. Feeling: tension."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 3,
-      "panel": "p10",
-      "panel_number": 2,
-      "image_file": "issue-03_p10_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "medium",
-      "angle": "eye level",
-      "lens": "50mm",
-      "scene": {
-        "essentials": "Medium at eye level, 50mm lens. Location: Corridor below Greylock House. Action: Helena throws her arm out and stops Vacua dead at the corner as a gray coat crosses the far end; they press flat to the wall and barely breathe until the footsteps fade. Feeling: terror, shown in palm raised flat to stop him, backs to the wall, eyes wide tracking the coat.",
-        "essences": {
-          "emotion": "terror",
-          "body_signal": "palm raised flat to stop him, backs to the wall, eyes wide tracking the coat",
-          "sensory": "green tile, six doors, one caged bulb over the glass wall"
-        },
-        "vibes": {
-          "light": "one caged bulb, the far end of the corridor black",
-          "weather": "cold still underground air",
-          "palette": [
-            "green tile",
-            "cold gray",
-            "lamp amber"
-          ],
-          "texture": "worn tile, painted brick, cold glass",
-          "sound": "bulb hum, soft footsteps, a closing door"
-        },
-        "depths": {
-          "foreground": "tile wall close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "six doors at mid distance against the bulb, softened by the haze",
-          "background": "corridor dark cold in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p10: Corridor below Greylock House; Helena throws her arm out and stops Vacua dead at the corner as a gray coat crosses the far end; they press flat to the wall and barely breathe until the footsteps fade. Feeling: terror."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 3,
-      "panel": "p11",
-      "panel_number": 3,
-      "image_file": "issue-03_p11_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "close",
-      "angle": "three-quarter",
-      "lens": "85mm",
-      "scene": {
-        "essentials": "Close at three-quarter, 85mm lens. Location: Greylock side yard in rain. Action: Helena clamps her hand on Vacua's arm, drives the service door open with her shoulder and pulls him through into the cold rain as the lock snaps. Feeling: recklessness, shown in hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step.",
-        "essences": {
-          "emotion": "recklessness",
-          "body_signal": "hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step",
-          "sensory": "wet gravel yard, a service door under one lamp, a van nose out"
-        },
-        "vibes": {
-          "light": "one door lamp, the yard wall and pines black beyond",
-          "weather": "night rain, cold wind around the wall",
-          "palette": [
-            "cold blue-grey",
-            "wet green",
-            "lamp amber"
-          ],
-          "texture": "wet gravel, streaming rain, cold steel",
-          "sound": "rain on metal, gravel under boots, idling engine"
-        },
-        "depths": {
-          "foreground": "wet gravel close to the lens, slightly off centre",
-          "middle_ground": "van door at mid distance against the lamp",
-          "background": "yard wall cold in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p11: Greylock side yard in rain; Helena clamps her hand on Vacua's arm, drives the service door open with her shoulder and pulls him through into the cold rain as the lock snaps. Feeling: recklessness."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 3,
-      "panel": "p12",
-      "panel_number": 4,
-      "image_file": "issue-03_p12_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "wide",
-      "angle": "low",
-      "lens": "35mm",
-      "scene": {
-        "essentials": "Wide at low, 35mm lens. Location: Greylock side yard in rain. Action: Helena shoves Vacua up into the passenger seat of the dark van and slams the door with the heel of her hand; rain hammers the gravel as she dives round the hood. Feeling: haste, shown in hand flat on the van door, hair plastered to her face, legs driving through rain.",
-        "essences": {
-          "emotion": "haste",
-          "body_signal": "hand flat on the van door, hair plastered to her face, legs driving through rain",
-          "sensory": "wet gravel yard, a service door under one lamp, a van nose out"
-        },
-        "vibes": {
-          "light": "one door lamp, the yard wall and pines black beyond",
-          "weather": "night rain, cold wind around the wall",
-          "palette": [
-            "cold blue-grey",
-            "wet green",
-            "lamp amber"
-          ],
-          "texture": "wet gravel, streaming rain, cold steel",
-          "sound": "rain on metal, gravel under boots, idling engine"
-        },
-        "depths": {
-          "foreground": "wet gravel close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "van door at mid distance against the lamp, softened by the haze",
-          "background": "yard wall cold in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p12: Greylock side yard in rain; Helena shoves Vacua up into the passenger seat of the dark van and slams the door with the heel of her hand; rain hammers the gravel as she dives round the hood. Feeling: haste."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 4,
-      "panel": "p13",
-      "panel_number": 1,
-      "image_file": "issue-03_p13_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "wide",
-      "angle": "low",
-      "lens": "35mm",
-      "scene": {
-        "essentials": "Wide at low, 35mm lens. Location: Rennick's back alley in rain. Action: Helena hauls Vacua up the wet alley with his arm across her shoulders and drives her shoulder into the back door of Rennick's. Feeling: desperation, shown in shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles.",
-        "essences": {
-          "emotion": "desperation",
-          "body_signal": "shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles",
-          "sensory": "wet cobbles, a crate of folded linens, rain sheeting off a wall lamp"
-        },
-        "vibes": {
-          "light": "one wall lamp over the door, alley end lost in shadow",
-          "weather": "steady cold rain, wind in the wires",
-          "palette": [
-            "wet slate",
-            "cold blue",
-            "sodium amber"
-          ],
-          "texture": "soaked cloth, slick stone, rusted drain",
-          "sound": "rain drum, dripping gutter, a distant bell"
-        },
-        "depths": {
-          "foreground": "rain-beaded crate edge close to the lens, slightly off centre",
-          "middle_ground": "cobbles at mid distance against the wall lamp",
-          "background": "alley mouth cold in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p13: Rennick's back alley in rain; Helena hauls Vacua up the wet alley with his arm across her shoulders and drives her shoulder into the back door of Rennick's. Feeling: desperation."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 4,
-      "panel": "p14",
-      "panel_number": 2,
-      "image_file": "issue-03_p14_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "wide",
-      "angle": "low",
-      "lens": "35mm",
-      "scene": {
-        "essentials": "Wide at low, 35mm lens. Location: Rennick's dining room. Action: Helena lowers Vacua into the chair nearest the stove and yanks the blind shut; behind them Thomas's chair stands empty at the end of the long table, one place still set. Feeling: grief, shown in hands guiding him down, arm stretched to the blind, head bowed.",
-        "essences": {
-          "emotion": "grief",
-          "body_signal": "hands guiding him down, arm stretched to the blind, head bowed",
-          "sensory": "a long worn table, one place still set, dark wood and a cold stove"
-        },
-        "vibes": {
-          "light": "one small lamp over the stove, the empty chair lost in shadow",
-          "weather": "still interior air, night rain on the window",
-          "palette": [
-            "warm gold",
-            "dark umber",
-            "cold gray"
-          ],
-          "texture": "worn vinyl, dark wood, starched cloth",
-          "sound": "clock tick, rain on glass, chair creak"
-        },
-        "depths": {
-          "foreground": "table edge close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "empty chair at mid distance against the lamp, softened by the haze",
-          "background": "far wall cold in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p14: Rennick's dining room; Helena lowers Vacua into the chair nearest the stove and yanks the blind shut; behind them Thomas's chair stands empty at the end of the long table, one place still set. Feeling: grief."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 4,
-      "panel": "p15",
-      "panel_number": 3,
-      "image_file": "issue-03_p15_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "medium",
-      "angle": "low",
-      "lens": "50mm",
-      "scene": {
-        "essentials": "Medium at low, 50mm lens. Location: Rennick's kitchen at four in the morning. Action: Helena kneels beside Vacua with a basin of water and wipes the dust from his forearm with a towel; under the tattoo the mark is pale and cold. Feeling: tenderness, shown in towel moving gently over his arm, head bent close, his fingers still.",
-        "essences": {
-          "emotion": "tenderness",
-          "body_signal": "towel moving gently over his arm, head bent close, his fingers still",
-          "sensory": "half-empty mugs, a stove pot, blinds down over the window"
-        },
-        "vibes": {
-          "light": "one stove lamp, warm pool on the table and dark corners",
-          "weather": "cold dark morning, rain soft on the blinds",
-          "palette": [
-            "warm gold",
-            "dark umber",
-            "cold gray"
-          ],
-          "texture": "worn vinyl, chipped mug, damp cloth",
-          "sound": "kettle tick, spoon scrape, low voices"
-        },
-        "depths": {
-          "foreground": "mug rim close to the lens, slightly off centre",
-          "middle_ground": "table at mid distance against the stove lamp",
-          "background": "doorway cold in the darkest zone beyond"
-        },
-        "continuity_carry": "Carry from p15: Rennick's kitchen at four in the morning; Helena kneels beside Vacua with a basin of water and wipes the dust from his forearm with a towel; under the tattoo the mark is pale and cold. Feeling: tenderness."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
-    {
-      "issue": "issue-03",
-      "page": 4,
-      "panel": "p16",
-      "panel_number": 4,
-      "image_file": "issue-03_p16_inks.png",
-      "width": 1048,
-      "height": 786,
-      "status": "ready",
-      "waiting_on": null,
-      "drawn": false,
-      "drawn_width": null,
-      "drawn_height": null,
-      "actual_width": null,
-      "actual_height": null,
-      "drawn_file": null,
-      "shot": "close",
-      "angle": "three-quarter",
-      "lens": "85mm",
-      "scene": {
-        "essentials": "Close at three-quarter, 85mm lens. Location: Rennick's kitchen at four in the morning. Action: Denise appears in the kitchen doorway fully dressed, takes in the man at her table and the blood on her daughter's sleeve, then steps into the room with her chin up. Feeling: steel, shown in back straight in the doorway, hands loose at her sides, eyes clear and steady.",
-        "essences": {
-          "emotion": "steel",
-          "body_signal": "back straight in the doorway, hands loose at her sides, eyes clear and steady",
-          "sensory": "half-empty mugs, a stove pot, blinds down over the window"
-        },
-        "vibes": {
-          "light": "one stove lamp, warm pool on the table and dark corners",
-          "weather": "cold dark morning, rain soft on the blinds",
-          "palette": [
-            "warm gold",
-            "dark umber",
-            "cold gray"
-          ],
-          "texture": "worn vinyl, chipped mug, damp cloth",
-          "sound": "kettle tick, spoon scrape, low voices"
-        },
-        "depths": {
-          "foreground": "mug rim close to the lens, slightly off centre, half cropped by the frame edge",
-          "middle_ground": "table at mid distance against the stove lamp, softened by the haze",
-          "background": "doorway cold in the darkest zone beyond, one tone deeper"
-        },
-        "continuity_carry": "Carry from p16: Rennick's kitchen at four in the morning; Denise appears in the kitchen doorway fully dressed, takes in the man at her table and the blood on her daughter's sleeve, then steps into the room with her chin up. Feeling: steel."
-      },
-      "photo_real_look": {
-        "source": "docs/SERIES-BIBLE.md",
-        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
-        "rules": [
-          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
-          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
-          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
-          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
-          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
-          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
-        ]
-      }
-    },
     {
       "issue": "issue-03",
       "page": 5,
@@ -4337,6 +3881,462 @@
           "background": "shelf wall cold in the darkest zone beyond, one tone deeper, in the ruby room below greylock house"
         },
         "continuity_carry": "Carry from p08: Ruby Room below Greylock House; Vacua pushes himself up off the chair and staggers half a step toward the lantern; Helena's open hand comes out to steady him without touching his chest. Feeling: tenderness."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": "p09",
+      "panel_number": 1,
+      "image_file": "issue-03_p09_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p09_inks.png",
+      "shot": "wide",
+      "angle": "overhead",
+      "lens": "24mm",
+      "scene": {
+        "essentials": "Wide at overhead, 24mm lens. Location: Corridor below Greylock House. Action: Vacua shuffles along the corridor with one palm flat on the tile wall while Helena walks close behind with the lantern low, and the bulb above them shudders once. Feeling: tension, shown in palm sliding on the wall, shoulders hunched, her head turning at every sound.",
+        "essences": {
+          "emotion": "tension",
+          "body_signal": "palm sliding on the wall, shoulders hunched, her head turning at every sound",
+          "sensory": "green tile, six doors, one caged bulb over the glass wall"
+        },
+        "vibes": {
+          "light": "one caged bulb, the far end of the corridor black",
+          "weather": "cold still underground air",
+          "palette": [
+            "green tile",
+            "cold gray",
+            "lamp amber"
+          ],
+          "texture": "worn tile, painted brick, cold glass",
+          "sound": "bulb hum, soft footsteps, a closing door"
+        },
+        "depths": {
+          "foreground": "tile wall close to the lens, slightly off centre",
+          "middle_ground": "six doors at mid distance against the bulb",
+          "background": "corridor dark cold in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p09: Corridor below Greylock House; Vacua shuffles along the corridor with one palm flat on the tile wall while Helena walks close behind with the lantern low, and the bulb above them shudders once. Feeling: tension."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": "p10",
+      "panel_number": 2,
+      "image_file": "issue-03_p10_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p10_inks.png",
+      "shot": "medium",
+      "angle": "eye level",
+      "lens": "50mm",
+      "scene": {
+        "essentials": "Medium at eye level, 50mm lens. Location: Corridor below Greylock House. Action: Helena throws her arm out and stops Vacua dead at the corner as a gray coat crosses the far end; they press flat to the wall and barely breathe until the footsteps fade. Feeling: terror, shown in palm raised flat to stop him, backs to the wall, eyes wide tracking the coat.",
+        "essences": {
+          "emotion": "terror",
+          "body_signal": "palm raised flat to stop him, backs to the wall, eyes wide tracking the coat",
+          "sensory": "green tile, six doors, one caged bulb over the glass wall"
+        },
+        "vibes": {
+          "light": "one caged bulb, the far end of the corridor black",
+          "weather": "cold still underground air",
+          "palette": [
+            "green tile",
+            "cold gray",
+            "lamp amber"
+          ],
+          "texture": "worn tile, painted brick, cold glass",
+          "sound": "bulb hum, soft footsteps, a closing door"
+        },
+        "depths": {
+          "foreground": "tile wall close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "six doors at mid distance against the bulb, softened by the haze",
+          "background": "corridor dark cold in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p10: Corridor below Greylock House; Helena throws her arm out and stops Vacua dead at the corner as a gray coat crosses the far end; they press flat to the wall and barely breathe until the footsteps fade. Feeling: terror."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": "p11",
+      "panel_number": 3,
+      "image_file": "issue-03_p11_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p11_inks.png",
+      "shot": "close",
+      "angle": "three-quarter",
+      "lens": "85mm",
+      "scene": {
+        "essentials": "Close at three-quarter, 85mm lens. Location: Greylock side yard in rain. Action: Helena clamps her hand on Vacua's arm, drives the service door open with her shoulder and pulls him through into the cold rain as the lock snaps. Feeling: recklessness, shown in hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step.",
+        "essences": {
+          "emotion": "recklessness",
+          "body_signal": "hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step",
+          "sensory": "wet gravel yard, a service door under one lamp, a van nose out"
+        },
+        "vibes": {
+          "light": "one door lamp, the yard wall and pines black beyond",
+          "weather": "night rain, cold wind around the wall",
+          "palette": [
+            "cold blue-grey",
+            "wet green",
+            "lamp amber"
+          ],
+          "texture": "wet gravel, streaming rain, cold steel",
+          "sound": "rain on metal, gravel under boots, idling engine"
+        },
+        "depths": {
+          "foreground": "wet gravel close to the lens, slightly off centre",
+          "middle_ground": "van door at mid distance against the lamp",
+          "background": "yard wall cold in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p11: Greylock side yard in rain; Helena clamps her hand on Vacua's arm, drives the service door open with her shoulder and pulls him through into the cold rain as the lock snaps. Feeling: recklessness."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 3,
+      "panel": "p12",
+      "panel_number": 4,
+      "image_file": "issue-03_p12_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p12_inks.png",
+      "shot": "wide",
+      "angle": "low",
+      "lens": "35mm",
+      "scene": {
+        "essentials": "Wide at low, 35mm lens. Location: Greylock side yard in rain. Action: Helena shoves Vacua up into the passenger seat of the dark van and slams the door with the heel of her hand; rain hammers the gravel as she dives round the hood. Feeling: haste, shown in hand flat on the van door, hair plastered to her face, legs driving through rain.",
+        "essences": {
+          "emotion": "haste",
+          "body_signal": "hand flat on the van door, hair plastered to her face, legs driving through rain",
+          "sensory": "wet gravel yard, a service door under one lamp, a van nose out"
+        },
+        "vibes": {
+          "light": "one door lamp, the yard wall and pines black beyond",
+          "weather": "night rain, cold wind around the wall",
+          "palette": [
+            "cold blue-grey",
+            "wet green",
+            "lamp amber"
+          ],
+          "texture": "wet gravel, streaming rain, cold steel",
+          "sound": "rain on metal, gravel under boots, idling engine"
+        },
+        "depths": {
+          "foreground": "wet gravel close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "van door at mid distance against the lamp, softened by the haze",
+          "background": "yard wall cold in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p12: Greylock side yard in rain; Helena shoves Vacua up into the passenger seat of the dark van and slams the door with the heel of her hand; rain hammers the gravel as she dives round the hood. Feeling: haste."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": "p13",
+      "panel_number": 1,
+      "image_file": "issue-03_p13_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p13_inks.png",
+      "shot": "wide",
+      "angle": "low",
+      "lens": "35mm",
+      "scene": {
+        "essentials": "Wide at low, 35mm lens. Location: Rennick's back alley in rain. Action: Helena hauls Vacua up the wet alley with his arm across her shoulders and drives her shoulder into the back door of Rennick's. Feeling: desperation, shown in shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles.",
+        "essences": {
+          "emotion": "desperation",
+          "body_signal": "shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles",
+          "sensory": "wet cobbles, a crate of folded linens, rain sheeting off a wall lamp"
+        },
+        "vibes": {
+          "light": "one wall lamp over the door, alley end lost in shadow",
+          "weather": "steady cold rain, wind in the wires",
+          "palette": [
+            "wet slate",
+            "cold blue",
+            "sodium amber"
+          ],
+          "texture": "soaked cloth, slick stone, rusted drain",
+          "sound": "rain drum, dripping gutter, a distant bell"
+        },
+        "depths": {
+          "foreground": "rain-beaded crate edge close to the lens, slightly off centre",
+          "middle_ground": "cobbles at mid distance against the wall lamp",
+          "background": "alley mouth cold in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p13: Rennick's back alley in rain; Helena hauls Vacua up the wet alley with his arm across her shoulders and drives her shoulder into the back door of Rennick's. Feeling: desperation."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": "p14",
+      "panel_number": 2,
+      "image_file": "issue-03_p14_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p14_inks.png",
+      "shot": "wide",
+      "angle": "low",
+      "lens": "35mm",
+      "scene": {
+        "essentials": "Wide at low, 35mm lens. Location: Rennick's dining room. Action: Helena lowers Vacua into the chair nearest the stove and yanks the blind shut; behind them Thomas's chair stands empty at the end of the long table, one place still set. Feeling: grief, shown in hands guiding him down, arm stretched to the blind, head bowed.",
+        "essences": {
+          "emotion": "grief",
+          "body_signal": "hands guiding him down, arm stretched to the blind, head bowed",
+          "sensory": "a long worn table, one place still set, dark wood and a cold stove"
+        },
+        "vibes": {
+          "light": "one small lamp over the stove, the empty chair lost in shadow",
+          "weather": "still interior air, night rain on the window",
+          "palette": [
+            "warm gold",
+            "dark umber",
+            "cold gray"
+          ],
+          "texture": "worn vinyl, dark wood, starched cloth",
+          "sound": "clock tick, rain on glass, chair creak"
+        },
+        "depths": {
+          "foreground": "table edge close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "empty chair at mid distance against the lamp, softened by the haze",
+          "background": "far wall cold in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p14: Rennick's dining room; Helena lowers Vacua into the chair nearest the stove and yanks the blind shut; behind them Thomas's chair stands empty at the end of the long table, one place still set. Feeling: grief."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": "p15",
+      "panel_number": 3,
+      "image_file": "issue-03_p15_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p15_inks.png",
+      "shot": "medium",
+      "angle": "low",
+      "lens": "50mm",
+      "scene": {
+        "essentials": "Medium at low, 50mm lens. Location: Rennick's kitchen at four in the morning. Action: Helena kneels beside Vacua with a basin of water and wipes the dust from his forearm with a towel; under the tattoo the mark is pale and cold. Feeling: tenderness, shown in towel moving gently over his arm, head bent close, his fingers still.",
+        "essences": {
+          "emotion": "tenderness",
+          "body_signal": "towel moving gently over his arm, head bent close, his fingers still",
+          "sensory": "half-empty mugs, a stove pot, blinds down over the window"
+        },
+        "vibes": {
+          "light": "one stove lamp, warm pool on the table and dark corners",
+          "weather": "cold dark morning, rain soft on the blinds",
+          "palette": [
+            "warm gold",
+            "dark umber",
+            "cold gray"
+          ],
+          "texture": "worn vinyl, chipped mug, damp cloth",
+          "sound": "kettle tick, spoon scrape, low voices"
+        },
+        "depths": {
+          "foreground": "mug rim close to the lens, slightly off centre",
+          "middle_ground": "table at mid distance against the stove lamp",
+          "background": "doorway cold in the darkest zone beyond"
+        },
+        "continuity_carry": "Carry from p15: Rennick's kitchen at four in the morning; Helena kneels beside Vacua with a basin of water and wipes the dust from his forearm with a towel; under the tattoo the mark is pale and cold. Feeling: tenderness."
+      },
+      "photo_real_look": {
+        "source": "docs/SERIES-BIBLE.md",
+        "heading": "Look and light: photo-real, eerie, forever (Jermont's rule, 2026-12-24 23:06 CT)",
+        "rules": [
+          "The Unacceptable graphic novel is photo-realistic, always, in every issue and every panel. It is a fixed rule of the series and is never changed. No ink-line comic look, no cartoon rendering, no anime. Each panel reads as a photograph taken on set: real skin, real fabric, real wet concrete, real lens depth of field, real film grain.",
+          "Every scene carries an eerie darkness. It is the series' own flavour and it is built from the story, not sprinkled on top. Eerie comes from the ordinary being slightly wrong: a lamp lit in a room that should be dark, a doorway darker than the room around it, wet ground reflecting a light that is not there, a ruby glint where no one is standing, a face that is too calm. Darkness holds the frame edges; light is small, sourced and local (one door lamp, one caged bulb, one flashlight, one sodium work lamp).",
+          "Palette: cold blue-grey and wet green for the world, one warm point per frame, ruby red only where canon allows red. No glow on faces, no ray bursts, no glowing eyes.",
+          "Build from this in art, in the scene engine and in the writing: the scene brief names one eerie detail in the background, one small light source, and where the shadow pools. The obvious reading of a room is the wrong one.",
+          "The five panels redrawn on 2026-12-24 for the body check must be drawn photo-real like the rest. Any panel whose surface stops reading as a photograph is redrawn.",
+          "Direction method for all scenes: `cinematic-direction.md` (fourteen rules from popular fantasy cinema, plus the issue-01 re-direction and the direction for issues 02 and 03)."
+        ]
+      }
+    },
+    {
+      "issue": "issue-03",
+      "page": 4,
+      "panel": "p16",
+      "panel_number": 4,
+      "image_file": "issue-03_p16_inks.png",
+      "width": 1048,
+      "height": 786,
+      "status": "drawn",
+      "waiting_on": null,
+      "drawn": true,
+      "drawn_width": 1048,
+      "drawn_height": 786,
+      "actual_width": 1048,
+      "actual_height": 786,
+      "drawn_file": "panels/issue-03/issue-03_p16_inks.png",
+      "shot": "close",
+      "angle": "three-quarter",
+      "lens": "85mm",
+      "scene": {
+        "essentials": "Close at three-quarter, 85mm lens. Location: Rennick's kitchen at four in the morning. Action: Denise appears in the kitchen doorway fully dressed, takes in the man at her table and the blood on her daughter's sleeve, then steps into the room with her chin up. Feeling: steel, shown in back straight in the doorway, hands loose at her sides, eyes clear and steady.",
+        "essences": {
+          "emotion": "steel",
+          "body_signal": "back straight in the doorway, hands loose at her sides, eyes clear and steady",
+          "sensory": "half-empty mugs, a stove pot, blinds down over the window"
+        },
+        "vibes": {
+          "light": "one stove lamp, warm pool on the table and dark corners",
+          "weather": "cold dark morning, rain soft on the blinds",
+          "palette": [
+            "warm gold",
+            "dark umber",
+            "cold gray"
+          ],
+          "texture": "worn vinyl, chipped mug, damp cloth",
+          "sound": "kettle tick, spoon scrape, low voices"
+        },
+        "depths": {
+          "foreground": "mug rim close to the lens, slightly off centre, half cropped by the frame edge",
+          "middle_ground": "table at mid distance against the stove lamp, softened by the haze",
+          "background": "doorway cold in the darkest zone beyond, one tone deeper"
+        },
+        "continuity_carry": "Carry from p16: Rennick's kitchen at four in the morning; Denise appears in the kitchen doorway fully dressed, takes in the man at her table and the blood on her daughter's sleeve, then steps into the room with her chin up. Feeling: steel."
       },
       "photo_real_look": {
         "source": "docs/SERIES-BIBLE.md",

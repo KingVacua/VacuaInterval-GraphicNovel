@@ -106,14 +106,14 @@ out of date.
 | issue-03 | 2 | p06 | 1048 x 786 | missing |
 | issue-03 | 2 | p07 | 1048 x 786 | present |
 | issue-03 | 2 | p08 | 1048 x 786 | present |
-| issue-03 | 3 | p09 | 1048 x 786 | missing |
-| issue-03 | 3 | p10 | 1048 x 786 | missing |
-| issue-03 | 3 | p11 | 1048 x 786 | missing |
-| issue-03 | 3 | p12 | 1048 x 786 | missing |
-| issue-03 | 4 | p13 | 1048 x 786 | missing |
-| issue-03 | 4 | p14 | 1048 x 786 | missing |
-| issue-03 | 4 | p15 | 1048 x 786 | missing |
-| issue-03 | 4 | p16 | 1048 x 786 | missing |
+| issue-03 | 3 | p09 | 1048 x 786 | present |
+| issue-03 | 3 | p10 | 1048 x 786 | present |
+| issue-03 | 3 | p11 | 1048 x 786 | present |
+| issue-03 | 3 | p12 | 1048 x 786 | present |
+| issue-03 | 4 | p13 | 1048 x 786 | present |
+| issue-03 | 4 | p14 | 1048 x 786 | present |
+| issue-03 | 4 | p15 | 1048 x 786 | present |
+| issue-03 | 4 | p16 | 1048 x 786 | present |
 | issue-03 | 5 | p17 | 1048 x 786 | missing |
 | issue-03 | 5 | p18 | 1048 x 786 | missing |
 | issue-03 | 5 | p19 | 1048 x 786 | missing |
@@ -145,5 +145,5 @@ out of date.
 | --- | --- |
 | issue-01 | 0 |
 | issue-02 | 0 |
-| issue-03 | 33 |
-| Total | 33 |
+| issue-03 | 25 |
+| Total | 25 |

@@ -356,45 +356,51 @@
     {
      "who": "Vacua",
      "posture": "walk",
-     "support": "tile floor, one hand on wall",
-     "joints": {},
+     "support": "boots on the green tile, shoulder close to the tile wall",
+     "joints": {
+      "spine_flex": 15,
+      "shoulder_flex": 20,
+      "elbow_flex": 25
+     },
      "hands": {
-      "right": "on wall",
-      "left": "at his side for balance"
+      "right": "hand loose at his side beside the tile wall",
+      "left": "hanging at his side"
      },
      "contact": [
-      "right palm on tile wall",
-      "boots on tile"
+      "boots on green tile"
      ],
-     "gaze": "ahead along corridor",
-     "reason": "Vacua in frame: the two of them small in the long corridor; the escape is a tight private pair."
+     "gaze": "down the corridor ahead"
     },
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "tile floor",
-     "joints": {},
+     "support": "boots on the green tile close behind him",
+     "joints": {
+      "shoulder_flex": 25,
+      "elbow_flex": 60
+     },
      "hands": {
-      "right": "lantern held low behind her",
+      "right": "holding the lantern low at her side",
       "left": "at her side"
      },
      "contact": [
-      "lantern in hand",
-      "boots on tile"
+      "boots on green tile",
+      "lantern in right hand"
      ],
-     "gaze": "ahead along corridor",
-     "reason": "Helena in frame: the two of them small in the long corridor; the escape is a tight private pair."
+     "gaze": "turning at every sound down the corridor"
     }
    ],
    "action": "vacua shuffles along the corridor with one palm",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vacua shuffles along the corridor with one palm. Feeling: tension, shown in palm sliding on the wall, shoulders hunched, her head turning at every sound.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Script 03 p09: \"He walks with one hand on the tiles\"; the right palm is on the wall, so the left hangs free for balance.",
     "figures[1].hands.left": "Art choice: script 03 p09 has Helena carry the lantern low behind her in the right hand; left rests at her side."
-   }
+   },
+   "image_sha256": "2b6ec532e477698303cc9f9bbe14b48adc19d3b7aae073b76288bd57debbc85f",
+   "image_file": "panels/issue-03/issue-03_p09_inks.png"
   },
   {
    "panel": "p10",
@@ -402,61 +408,54 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "feet on tile at corner",
-     "joints": {},
+     "support": "back flat to the green tile wall at the corridor corner",
+     "joints": {
+      "shoulder_flex": 70,
+      "elbow_flex": 20
+     },
      "hands": {
-      "right": "raised palm out to stop",
-      "left": "at her side"
+      "right": "open palm raised toward Vacua to stop him",
+      "left": "back against the tile wall"
      },
      "contact": [
-      "boots on tile"
+      "back on the tile wall",
+      "boots on green tile"
      ],
-     "gaze": "at gray coat at far end",
-     "reason": "Helena in frame: three figures but the coat never sees them; the scare is private between the two."
+     "gaze": "wide on the blurred grey coat at the far end"
     },
     {
      "who": "Vacua",
      "posture": "stand",
-     "support": "feet on tile",
-     "joints": {},
+     "support": "back to the tile wall, stopped dead at the corner",
+     "joints": {
+      "shoulder_flex": 10,
+      "elbow_flex": 20
+     },
      "hands": {
-      "right": "braced on the tiled wall",
-      "left": "at his side"
+      "right": "loose at his side",
+      "left": "loose at his side"
      },
      "contact": [
-      "boots on tile"
+      "back on the tile wall",
+      "boots on green tile"
      ],
-     "gaze": "at Helena",
-     "reason": "Vacua in frame: three figures but the coat never sees them; the scare is private between the two."
-    },
-    {
-     "who": "gray coat",
-     "posture": "walk",
-     "support": "footsteps on tile",
-     "joints": {},
-     "hands": {
-      "right": "at her side",
-      "left": "at her side"
-     },
-     "contact": [
-      "boots on tile"
-     ],
-     "gaze": "ahead, does not look down corridor",
-     "reason": "gray coat in frame: three figures but the coat never sees them; the scare is private between the two."
+     "gaze": "wide on the blurred grey coat at the far end"
     }
    ],
    "action": "helena throws her arm out and stops vacua",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena throws her arm out and stops vacua. Feeling: terror, shown in palm raised flat to stop him, backs to the wall, eyes wide tracking the coat.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p10 has Helena's right hand raised palm out to stop; left rests at her side.",
     "figures[1].hands.right": "Art choice: script 03 p10 has the pair wait at the corner; Vacua bracing a hand on the tile wall is the plain waiting pose.",
     "figures[1].hands.left": "Art choice: script 03 p10 has the pair wait at the corner; the free left hand rests at his side.",
     "figures[2].hands.right": "Art choice: script 03 p10: \"A gray coat passes at the far end\"; hands at the side are the plain walking pose.",
     "figures[2].hands.left": "Art choice: script 03 p10: \"A gray coat passes at the far end\"; hands at the side are the plain walking pose."
-   }
+   },
+   "image_sha256": "db4c0499b568a7c4e3ed029e731a31a75e21e3e52ce31b0cf58b70464911a427",
+   "image_file": "panels/issue-03/issue-03_p10_inks.png"
   },
   {
    "panel": "p11",
@@ -464,40 +463,45 @@
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "feet moving through service doorway",
-     "joints": {},
+     "support": "boots skidding on the wet step as she drives the service door open",
+     "joints": {
+      "shoulder_flex": 45,
+      "elbow_flex": 30
+     },
      "hands": {
-      "right": "gripping Vacua's arm",
-      "left": "pushing the service door open"
+      "right": "hand on the steel service door as she pushes it open",
+      "left": "arm held back to pull Vacua through"
      },
      "contact": [
-      "right hand on Vacua's arm"
+      "boots on the wet step",
+      "hand on the service door"
      ],
-     "gaze": "ahead through the doorway toward the yard",
-     "reason": "Helena in frame: the two of them alone at the door; the first touch is a private dare."
+     "gaze": "into the rain ahead"
     },
     {
      "who": "Vacua",
      "posture": "walk",
-     "support": "feet moving through service door",
-     "joints": {},
+     "support": "boots on the wet step behind her",
+     "joints": {
+      "spine_flex": 10,
+      "shoulder_flex": 15,
+      "elbow_flex": 35
+     },
      "hands": {
-      "right": "at his side",
-      "left": "at his side"
+      "right": "arm at his side",
+      "left": "arm at his side"
      },
      "contact": [
-      "Helena's hand on his arm",
-      "boots on floor"
+      "boots on the wet step"
      ],
-     "gaze": "ahead through the service doorway",
-     "reason": "Vacua in frame: the two of them alone at the door; the first touch is a private dare."
+     "gaze": "on Helena and the open door"
     }
    ],
    "action": "helena clamps her hand on vacua's arm, drives",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena clamps her hand on vacua's arm, drives. Feeling: recklessness, shown in hand locked on his sleeve, shoulder shoved into the door, feet skidding on the step.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "story_reason": "Script action: She pulls him through a service door.",
    "fact_reasons": {
     "figures[0].posture": "Script 03 p11: \"She pulls him through a service door\".",
@@ -507,196 +511,233 @@
     "figures[1].hands.right": "Art choice: script 03 p11 is a close on Helena's hand on his arm pulling him through the door; his hands are free at his sides.",
     "figures[1].hands.left": "Art choice: script 03 p11 is a close on Helena's hand on his arm pulling him through the door; his hands are free at his sides.",
     "figures[1].gaze": "Art choice: script 03 p11 pulls him through a service door toward the yard; eyes ahead through the doorway are the plain physical line."
-   }
+   },
+   "image_sha256": "102465aaf6714b469e244e54774e4f2c9fd37318b71d57989a20537492b1172c",
+   "image_file": "panels/issue-03/issue-03_p11_inks.png"
   },
   {
    "panel": "p12",
    "figures": [
     {
      "who": "Helena",
-     "posture": "carry",
-     "support": "wet gravel by van",
-     "joints": {},
+     "posture": "walk",
+     "support": "boots planted on the wet gravel beside the van, legs driving through rain",
+     "joints": {
+      "shoulder_flex": 60,
+      "elbow_flex": 30
+     },
      "hands": {
-      "right": "guiding Vacua",
-      "left": "hand on van door"
+      "right": "flat on the van door, heel of her hand slamming it shut",
+      "left": "at her side"
      },
      "contact": [
-      "hand on van door",
-      "Vacua's arm",
-      "boots on wet gravel"
+      "boots on wet gravel",
+      "right palm on the van door"
      ],
-     "gaze": "at van door",
-     "reason": "Helena in frame: two figures and one van in the empty yard; the theft is theirs alone."
+     "gaze": "toward the van and the yard"
     },
     {
      "who": "Vacua",
-     "posture": "walk",
-     "support": "wet gravel then van step",
-     "joints": {},
+     "posture": "sit",
+     "support": "seated in the passenger seat of the dark van",
+     "joints": {
+      "spine_flex": 20,
+      "shoulder_flex": 30,
+      "elbow_flex": 70
+     },
      "hands": {
-      "right": "braced on the open van door",
-      "left": "at his side"
+      "right": "on the open door edge",
+      "left": "resting on the seat"
      },
      "contact": [
-      "boots on gravel",
-      "body in van"
+      "seated in passenger seat",
+      "boots on the van step"
      ],
-     "gaze": "into the van's passenger side",
-     "reason": "Vacua in frame: two figures and one van in the empty yard; the theft is theirs alone."
+     "gaze": "toward Helena"
     }
    ],
    "action": "helena shoves vacua up into the passenger seat",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena shoves vacua up into the passenger seat. Feeling: haste, shown in hand flat on the van door, hair plastered to her face, legs driving through rain.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[1].hands.right": "Art choice: script 03 p12: \"She gets him into the passenger side\"; bracing a hand on the open van door is the plain climbing support.",
     "figures[1].hands.left": "Art choice: script 03 p12: \"She gets him into the passenger side\"; the free left hand rests at his side.",
     "figures[1].gaze": "Art choice: script 03 p12: \"She gets him into the passenger side\"; eyes into the van are the plain line of movement."
-   }
+   },
+   "image_sha256": "9fd7f53fd21a382ec892b81b2283052341e997347f72d6eefa454162cd21a028",
+   "image_file": "panels/issue-03/issue-03_p12_inks.png"
   },
   {
    "panel": "p13",
    "figures": [
     {
      "who": "Helena",
-     "posture": "carry",
-     "support": "wet step",
-     "joints": {},
+     "posture": "walk",
+     "support": "boots sliding on wet cobbles, shoulder braced into the back door of Rennick's",
+     "joints": {
+      "spine_flex": 25,
+      "shoulder_flex": 50,
+      "elbow_flex": 60,
+      "knee_flex": 20
+     },
      "hands": {
-      "right": "shouldering door",
-      "left": "supporting Vacua"
+      "right": "holding the back door edge",
+      "left": "arm tight round Vacua"
      },
      "contact": [
-      "shoulder against door",
-      "Vacua's arm across shoulders",
-      "boots on wet step"
+      "left arm round Vacua",
+      "shoulder on the back door",
+      "boots on wet cobbles"
      ],
-     "gaze": "at door",
-     "reason": "Helena in frame: two figures alone in the dark alley; the hideaway is a private gamble."
+     "gaze": "toward the kitchen door"
     },
     {
      "who": "Vacua",
      "posture": "walk",
-     "support": "wet step, supported",
-     "joints": {},
+     "support": "arm across Helena's shoulders, boots dragging on the wet cobbles",
+     "joints": {
+      "spine_flex": 30,
+      "shoulder_flex": 80,
+      "elbow_flex": 100,
+      "knee_flex": 20
+     },
      "hands": {
       "right": "arm across Helena's shoulders",
-      "left": "hanging at his side"
+      "left": "arm hanging heavy at his side"
      },
      "contact": [
-      "arm across Helena's shoulders",
-      "boots on wet step"
+      "right arm across Helena's shoulders",
+      "boots on wet cobbles"
      ],
-     "gaze": "toward the back door ahead",
-     "reason": "Vacua in frame: two figures alone in the dark alley; the hideaway is a private gamble."
+     "gaze": "down toward the door"
     }
    ],
    "action": "helena hauls vacua up the wet alley with",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena hauls vacua up the wet alley with. Feeling: desperation, shown in shoulder hunched into the door, arm tight round Vacua, boots sliding on wet cobbles.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[1].hands.left": "Script 03 p13: \"Helena shoulders the door with Vacua's arm across her shoulders\"; the other arm hangs free at his side.",
     "figures[1].gaze": "Art choice: script 03 p13 places them at Rennick's back door; eyes toward the door are the plain line of movement."
-   }
+   },
+   "image_sha256": "c11f97ff2e0589b9ac1b433aab3206adafbba61bf50d46b5393ba1537aa1c1a0",
+   "image_file": "panels/issue-03/issue-03_p13_inks.png"
   },
   {
    "panel": "p14",
    "figures": [
     {
      "who": "Helena",
-     "posture": "carry",
-     "support": "kitchen floor",
-     "joints": {},
+     "posture": "lean",
+     "support": "boots on the dark wood floor beside the wooden chair near the stove",
+     "joints": {
+      "spine_flex": 20,
+      "shoulder_flex": 80,
+      "elbow_flex": 15
+     },
      "hands": {
-      "right": "guiding Vacua to chair",
-      "left": "pulling blind"
+      "right": "palm on Vacua's shoulder easing him down",
+      "left": "arm stretched to pull the window blind shut"
      },
      "contact": [
-      "hands on Vacua's arm",
-      "hand on blind",
+      "right hand on Vacua's shoulder",
       "boots on floor"
      ],
-     "gaze": "at the chair then blind",
-     "reason": "Helena in frame: the room holds the memory of Thomas; the empty chair makes the loss public to the reader alone."
+     "gaze": "toward the window blind"
     },
     {
      "who": "Vacua",
      "posture": "sit",
-     "support": "chair nearest stove",
-     "joints": {},
+     "support": "lowered into the wooden chair beside the warm stove",
+     "joints": {
+      "spine_flex": 25,
+      "hip_flex": 90,
+      "knee_flex": 90,
+      "shoulder_flex": 15,
+      "elbow_flex": 60
+     },
      "hands": {
       "right": "resting on his thigh",
-      "left": "resting on his thigh"
+      "left": "resting on the chair"
      },
      "contact": [
-      "seat in chair"
+      "seated in the chair",
+      "boots on floor"
      ],
-     "gaze": "toward Helena at the blind",
-     "reason": "Vacua in frame: the room holds the memory of Thomas; the empty chair makes the loss public to the reader alone."
+     "gaze": "up toward Helena"
     }
    ],
    "action": "helena lowers vacua into the chair nearest the",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena lowers vacua into the chair nearest the. Feeling: grief, shown in hands guiding him down, arm stretched to the blind, head bowed.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[1].hands.right": "Art choice: script 03 p14: \"She sets Vacua in the chair nearest the stove\"; hands resting on his thighs are the plain seated pose.",
     "figures[1].hands.left": "Art choice: script 03 p14: \"She sets Vacua in the chair nearest the stove\"; hands resting on his thighs are the plain seated pose.",
     "figures[1].gaze": "Art choice: script 03 p14 has Helena set him in the chair and pull the blind; eyes toward her at the blind are the plain line."
-   }
+   },
+   "image_sha256": "47d61de8a838625f081f718ab7a6f54e96dbcdfce5ee3dbecd9f887d165957e4",
+   "image_file": "panels/issue-03/issue-03_p14_inks.png"
   },
   {
    "panel": "p15",
    "figures": [
     {
      "who": "Helena",
-     "posture": "kneel",
-     "support": "knees on kitchen floor",
-     "joints": {},
+     "posture": "lean",
+     "support": "boots on the kitchen floor beside his chair, leaning over the worn table edge",
+     "joints": {
+      "spine_flex": 35,
+      "shoulder_flex": 55,
+      "elbow_flex": 80,
+      "wrist_flex": 20
+     },
      "hands": {
-      "right": "towel wiping Vacua's forearm",
-      "left": "steadying basin"
+      "right": "pressing the white towel gently over his forearm",
+      "left": "holding the towel at his wrist"
      },
      "contact": [
-      "towel on Vacua's forearm",
-      "basin in hand",
-      "knees on floor"
+      "hands on his forearm",
+      "forearms on the table",
+      "boots on floor"
      ],
-     "gaze": "at his forearm",
-     "reason": "Helena in frame: the two of them low by the table; the care is a private, quiet thing."
+     "gaze": "down on his tattooed forearm"
     },
     {
      "who": "Vacua",
      "posture": "sit",
-     "support": "chair",
-     "joints": {},
+     "support": "seated at the worn kitchen table",
+     "joints": {
+      "spine_flex": 20,
+      "shoulder_flex": 35,
+      "elbow_flex": 95
+     },
      "hands": {
-      "right": "resting on the chair arm",
-      "left": "sleeve pushed up, forearm in her hands"
+      "right": "forearm resting on the table under the towel, fingers still",
+      "left": "resting on the table"
      },
      "contact": [
-      "seat in chair",
-      "left forearm in Helena's hands"
+      "right forearm on table",
+      "seated at table"
      ],
-     "gaze": "down at his left forearm",
-     "reason": "Vacua in frame: the two of them low by the table; the care is a private, quiet thing."
+     "gaze": "down on his forearm"
     }
    ],
    "action": "helena kneels beside vacua with a basin of",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena kneels beside vacua with a basin of. Feeling: tenderness, shown in towel moving gently over his arm, head bent close, his fingers still.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[1].hands.right": "Art choice: script 03 p15 gives his left forearm to Helena's towel; the right hand rests on the chair arm.",
     "figures[1].gaze": "Script 03 p15: \"She wipes the dust from his forearm\"; dialogue: \"It's gone cold.\""
-   }
+   },
+   "image_sha256": "b8c0df90b379f068b10a7ebc7a251cc445f01c32f82eb86f9de57431aeaab220",
+   "image_file": "panels/issue-03/issue-03_p15_inks.png"
   },
   {
    "panel": "p16",
@@ -704,28 +745,33 @@
     {
      "who": "Denise",
      "posture": "stand",
-     "support": "feet in kitchen doorway",
-     "joints": {},
+     "support": "both feet in the kitchen doorway",
+     "joints": {
+      "spine_flex": 2,
+      "shoulder_flex": 5,
+      "elbow_flex": 10
+     },
      "hands": {
-      "right": "at her side",
-      "left": "at her side"
+      "right": "loose at her side",
+      "left": "loose at her side"
      },
      "contact": [
-      "boots on floor"
+      "boots on kitchen floor"
      ],
-     "gaze": "at Vacua then Helena",
-     "reason": "Denise in frame: Denise alone in the doorway; the judgment and the welcome are hers to give."
+     "gaze": "clear and steady into the room"
     }
    ],
    "action": "denise appears in the kitchen doorway fully dressed",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: denise appears in the kitchen doorway fully dressed. Feeling: steel, shown in back straight in the doorway, hands loose at her sides, eyes clear and steady.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 03 p16 is a close on Denise in the kitchen doorway, dressed and unafraid; hands at her sides are the plain stance.",
     "figures[0].hands.left": "Art choice: script 03 p16 is a close on Denise in the kitchen doorway, dressed and unafraid; hands at her sides are the plain stance."
-   }
+   },
+   "image_sha256": "419d2e8b339e23dcebe3b99dc18c05d0e3aba6dc3d361fca0a673cc693b58c90",
+   "image_file": "panels/issue-03/issue-03_p16_inks.png"
   },
   {
    "panel": "p17",
