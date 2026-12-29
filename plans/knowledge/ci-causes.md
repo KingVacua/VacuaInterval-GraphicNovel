@@ -263,3 +263,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-157): after landing drawn panels with intake, rebuild the art drift report and the missing-panels report before opening the PR; do not treat the intake check line alone as the panel art gate; compare every image with its declared shot and angle before landing because the checks read records, not picture content.
 
 Status: closed.
+
+## 2026-12-29 - panel records did not assert the fault facts the briefs claimed (K-158) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-29
+
+Symptom: drawn panels showed faults the written records did not catch: grey hair on Vharia where the character rule says dark hair, dusk light where the brief says deep night, blood that reads as a small dark mark, an iron well lid that reads as radial bars instead of a horn shape, arms and hands that drift from the recorded pose, a padded strap that reads as a flat band, and faces that read older than the stated age.
+
+Cause (K-158): the sidecar record had no checkable field for those facts. `proportions_notes`, `anatomy_notes` and `camera_notes` were free text, the pose record only held `figures[].hands`, and nothing compared a fact claimed in the scene brief with a field that asserted it. A record could pass intake, review and drift while never stating the hair colour, the time of day, the blood amount, the lid pattern, the hand pose, the strap padding or the stated age that the brief claimed.
+
+Evidence: `scripts/art_intake.py --check` and `scripts/art_drift.py --check` passed on all 124 drawn panels, yet the new scan flags panels where the brief claims a fault fact and no checkable field asserts it.
+
+Fixed by: added `scripts/art_record_fault_scan.py` with a fixed checkable field for each of the seven fault types (`fault_checks.<type>` or the matching record field), a report at `docs/art-review/art-fault-scan.json` and `.md`, a `--check` mode and tests for each fault type, a good record and an unreadable record. The `--check` mode runs in the `panel art` gate of `scripts/check_all.py`; the gate stays at 15 checks.
+
+Did not work: No separate failed attempt was recorded; the new scan closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-158): give every fault fact the brief can claim a checkable record field, assert hair colour, time of day, blood amount, lid pattern, hand pose, strap padding and stated age when the brief claims them, and run the art record fault scan before landing panels; read the report because the check never fails on picture content and a missing field is a reported flag, not a check failure.
+
+Status: closed.
