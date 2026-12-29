@@ -99,9 +99,9 @@ Each fault type reads a fixed field:
 | Fault type | Brief claim | Checkable record field |
 | --- | --- | --- |
 | hair | brief names hair | `fault_checks.hair`, or a hair colour in `proportions_notes`, `anatomy_notes` or `camera_notes` |
-| light | brief names a time of day | `fault_checks.light`, or the time of day in `camera_notes` |
+| light | the scene brief states a light in `vibes.light` | `fault_checks.light`, or record text (`camera_notes`, `anatomy_notes`, `proportions_notes`, `staging`, `action`, `location`, `script_shot`) that does not state a conflicting light source or time of day; a panel is flagged only when the record disagrees with the scene's stated light |
 | blood | brief names blood | `fault_checks.blood`, or a blood amount (pool, puddle, spread) in `anatomy_notes` or `camera_notes` |
-| lid_pattern | brief names a well lid | `fault_checks.lid_pattern`, or the horn shape in `proportions_notes`, `anatomy_notes` or `camera_notes` |
+| lid_pattern | the scene brief states the iron well lid pattern (horn or barred) | `fault_checks.lid_pattern`, or the horn shape in `proportions_notes`, `anatomy_notes` or `camera_notes`, compared field by field; a field that says radial bars without the horn shape is a mismatch |
 | arm_hand_pose | brief names an arm or hand pose | `fault_checks.arm_hand_pose`, or `figures[].hands` in the pose record that asserts every hand detail in the brief and in `anatomy_notes` (palm up, fist, open, grip, flat, spread) |
 | strap | brief names a strap or padding | `fault_checks.strap`, or a padded strap or cuff in `proportions_notes`, `anatomy_notes` or `camera_notes` |
 | age | brief or record prose states an age | `fault_checks.age`, or the stated age in `proportions_notes` or `anatomy_notes` (an age in `camera_notes` alone is a claim, not an assertion) |
@@ -111,6 +111,17 @@ for example `{"hair": "dark hair", "light": "deep night", "age": "reads 29"}`.
 The scan reads the landed sidecar fields in the review record, the pose
 record and the scene brief. It never reads picture pixels and never changes
 art.
+
+Before K-160 the light rule read every time word in the whole brief and
+checked only `camera_notes`. It flagged 56 panels for light (issue-01 36,
+issue-02 20, issue-03 0) and the lid rule flagged 5 panels (issue-01 2,
+issue-02 1, issue-03 2), including a box lid and a well with no stated
+pattern. The light rule now compares each record against the one stated
+light in the scene brief `vibes.light`; the lid rule compares each record
+field against the one stated lid pattern in the scene brief. After the
+change light flags 4 panels (issue-02 p10, p23, p27; issue-03 p01) and
+lid_pattern flags 3 panels (issue-02 p18; issue-03 p26, p32). Total flags
+drop from 89 to 35.
 
 Run `python scripts/art_record_fault_scan.py --check` to fail when a record
 itself carries a fault claim field that does not assert the matching brief
@@ -132,8 +143,15 @@ are grouped by fault so one pass can take one fault at a time. The queue
 reads the scan result in `docs/art-review/art-fault-scan.json` and the
 landed records only; it never changes art.
 
+The same run also writes `docs/art-review/art-decisions.md`, the page for
+Jermont. It has one short row per flagged panel, ordered by issue and then
+panel, in plain words. Each row says what is wrong, asks whether to correct
+the record or redraw the panel, and gives the work each choice costs.
+
 Run `python scripts/art_repair_queue.py --check` to fail when the queue
-files are missing or stale against the scan. Rebuild the scan with
+files are missing or stale against the scan, or when
+`docs/art-review/art-decisions.md` is missing or stale against the queue.
+Rebuild the scan with
 `python scripts/art_record_fault_scan.py` and the queue with
 `python scripts/art_repair_queue.py` after any record change. The check runs
 in the `panel art` gate of `scripts/check_all.py`, which keeps the gate at

@@ -10,9 +10,9 @@ fix: correct the record or redraw the panel. It never changes art.
 ## Totals
 
 - hair: 1
-- light: 56
+- light: 4
 - blood: 3
-- lid_pattern: 5
+- lid_pattern: 3
 - arm_hand_pose: 22
 - strap: 1
 - age: 1
@@ -23,66 +23,14 @@ fix: correct the record or redraw the panel. It never changes art.
 | --- | --- | --- | --- | --- | --- | --- |
 | issue-03 | p12 | hair | hair | anatomy_notes | Helena drives her hand flat on the van door with her hair plastered to her face and legs braced on the wet gravel; Vacua climbs into the passenger seat with a lean young frame a... | Correct the record: assert hair in anatomy_notes. |
 
-## light (56)
+## light (4)
 
 | Issue | Panel | Fault | Brief claim | Record field | Record value | Smallest fix |
 | --- | --- | --- | --- | --- | --- | --- |
-| issue-01 | p01 | light | dawn | camera_notes | High wide from the deck threshold; rebar cuts the sky and the crew sits low in the frame. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p02 | light | dawn | camera_notes | Over-the-shoulder medium close, the foreman's shoulder wiping across the foreground. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p03 | light | dawn | camera_notes | Tight insert high on the post; the sheet flaps across the lens. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p04 | light | dawn | camera_notes | Wide from behind him, the crew small at the far shed and the town blue below. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p09 | light | dusk | camera_notes | Wide eye level down the market street; shutters and puddles lead the eye after him. | Correct the record: assert dusk in camera_notes. |
-| issue-01 | p10 | light | dusk | camera_notes | Over-the-shoulder from the passing car, headlights raking across the wet street. | Correct the record: assert dusk in camera_notes. |
-| issue-01 | p11 | light | dusk | camera_notes | Close low on the headlights, one lamp dying at a time and the street dark behind. | Correct the record: assert dusk in camera_notes. |
-| issue-01 | p12 | light | dusk | camera_notes | Close low on the forearm, the streetlamp low behind it. | Correct the record: assert dusk in camera_notes. |
-| issue-01 | p13 | light | night | camera_notes | Wide three-quarter in the dripping pines; the flashlight beam cuts a narrow tunnel through the mist. | Correct the record: assert night in camera_notes. |
-| issue-01 | p14 | light | night | camera_notes | Low medium from the ferns low with the cub, rain-beaded fur filling the frame. | Correct the record: assert night in camera_notes. |
-| issue-01 | p15 | light | night | camera_notes | Medium close eye level at ground height, flashlight glow between the hand and the cub. | Correct the record: assert night in camera_notes. |
-| issue-01 | p16 | light | night | camera_notes | High wide looking down into the ravine; the well is a dark circle below him. | Correct the record: assert night in camera_notes. |
-| issue-01 | p17 | light | night | camera_notes | Extreme wide low on the ridge, the house crushing the top of the frame and the van small below. | Correct the record: assert night in camera_notes. |
-| issue-01 | p18 | light | night | camera_notes | Medium wide low angle, the gray coats towering over the lens on the wet drive. | Correct the record: assert night in camera_notes. |
-| issue-01 | p19 | light | dusk | camera_notes | Medium in profile along the porch rail, the suitcase splitting the two figures. | Correct the record: assert dusk in camera_notes. |
-| issue-01 | p20 | light | dusk | camera_notes | Over-the-shoulder from behind on the closing porch door; the full mug tips in the foreground. | Correct the record: assert dusk in camera_notes. |
-| issue-01 | p25 | light | night | camera_notes | Wide low on the gravel road, the runner small against the black pines and one far lamp. | Correct the record: assert night in camera_notes. |
-| issue-01 | p26 | light | night | camera_notes | Medium from behind him, the gray coats closing across the wet road. | Correct the record: assert night in camera_notes. |
-| issue-01 | p27 | light | night | camera_notes | Close three-quarter on his turning head, the dark pines soft behind him. | Correct the record: assert night in camera_notes. |
-| issue-01 | p28 | light | night | camera_notes | Low medium grazing the gravel, boots and reaching hand filling the frame. | Correct the record: assert night in camera_notes. |
-| issue-01 | p29 | light | night | camera_notes | Medium wide low angle, the coats standing over him and crushing the frame. | Correct the record: assert night in camera_notes. |
-| issue-01 | p30 | light | night | camera_notes | Close high on the eyes over the cloth, one gold seam at the sleeve edge. | Correct the record: assert night in camera_notes. |
-| issue-01 | p31 | light | night | camera_notes | Wide eye level at the van, red tail light the one warm point in the frame. | Correct the record: assert night in camera_notes. |
-| issue-01 | p32 | light | night | camera_notes | Close low on the glove in the gravel, the empty road soft behind it. | Correct the record: assert night in camera_notes. |
-| issue-01 | p33 | light | night | camera_notes | Wide high across the wet yard, the lamp pooling under the van and the door dark behind her. | Correct the record: assert night in camera_notes. |
-| issue-01 | p34 | light | night | camera_notes | Medium low by the van step, Vharia's back half turned and the linens tight in the foreground. | Correct the record: assert night in camera_notes. |
-| issue-01 | p35 | light | night | camera_notes | Close three-quarter just off the doorway, the hooded figure soft in the background. | Correct the record: assert night in camera_notes. |
-| issue-01 | p40 | light | dawn | camera_notes | Extreme close on Nephra's lifting face, then the frame cuts to the bright ruby below. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p41 | light | morning | camera_notes | Wide low along the steaming deck, the crew in a line and the empty hook off centre. | Correct the record: assert morning in camera_notes. |
-| issue-01 | p42 | light | morning | camera_notes | Medium low at the post, the gloves lifted into the light with the crew soft behind. | Correct the record: assert morning in camera_notes. |
-| issue-01 | p43 | light | morning | camera_notes | Close overhead on the notebook, the rain pooling in the pencil lines. | Correct the record: assert morning in camera_notes. |
-| issue-01 | p44 | light | morning | camera_notes | Wide eye level through the greasy window, the booth and the empty chair opposite her. | Correct the record: assert morning in camera_notes. |
-| issue-01 | p45 | light | dawn | camera_notes | Wide high on the cliff terrace, Marrow small against the rail and the valley far below. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p46 | light | dawn | camera_notes | Close low across the table, the cup and the smudge sharp with the clouds behind. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p47 | light | dawn | camera_notes | Medium three-quarter across the table, her face kind and his half turned away. | Correct the record: assert dawn in camera_notes. |
-| issue-01 | p48 | light | dawn | camera_notes | Final held wide on the cliff edge, the halberd behind her and the town small in the mist below. | Correct the record: assert dawn in camera_notes. |
-| issue-02 | p02 | light | night | camera_notes | matches declared close / high / 85mm; bed bars upper left, warm bulb top centre | Correct the record: assert night in camera_notes. |
-| issue-02 | p03 | light | night | camera_notes | matches declared point of view / low / 50mm; cot bars foreground, bulb and hatch above | Correct the record: assert night in camera_notes. |
-| issue-02 | p04 | light | morning, night | camera_notes | matches declared close / three-quarter / 85mm; one warm light on the cheek, dark green wall behind | Correct the record: assert morning, night in camera_notes. |
-| issue-02 | p07 | light | morning, night | camera_notes | matches declared close / three-quarter / 85mm; Marrow centred, jar raised at chest, one practical light on the cheek, far half of face in shadow | Correct the record: assert morning, night in camera_notes. |
-| issue-02 | p09 | light | morning | camera_notes | Wide at eye level with a 35mm lens; bunk rail close off centre, window light behind, far bunks and roof beams in heavy black. | Correct the record: assert morning in camera_notes. |
-| issue-02 | p10 | light | morning | camera_notes | Medium at a low angle with a 50mm lens; bunk rail cropped at the frame edge, both faces above the paper, one warm lamp small behind. | Correct the record: assert morning in camera_notes. |
-| issue-02 | p11 | light | morning | camera_notes | Close at eye level with an 85mm lens; the tearing corner and two grips sharp, faces out of frame, beams and window soft in heavy black. | Correct the record: assert morning in camera_notes. |
-| issue-02 | p13 | light | night | camera_notes | Wide at a high angle with a 24mm lens; wet gravel foreground, van and ramp under the one amber door lamp, yard wall and pines in black. | Correct the record: assert night in camera_notes. |
-| issue-02 | p14 | light | night | camera_notes | Medium at a low angle with a 50mm lens; crate tipping near the lens, rain streaking past the amber lamp, van and wall dark behind. | Correct the record: assert night in camera_notes. |
-| issue-02 | p15 | light | night | camera_notes | Close in three-quarter view with an 85mm lens; warm amber door lamp on Vharia's face, rain cold and black behind. | Correct the record: assert night in camera_notes. |
-| issue-02 | p16 | light | night | camera_notes | Wide at a high angle with a 35mm lens; wet gravel foreground, Helena alone under the amber lamp, red tail lights fading across the yard. | Correct the record: assert night in camera_notes. |
-| issue-02 | p17 | light | dusk, night | camera_notes | Wide at a high angle with a 24mm lens; wet rock foreground, five figures small in the ravine, half-sunk stone dwelling at right with one amber lamp, black pines in mist. | Correct the record: assert dusk, night in camera_notes. |
-| issue-02 | p19 | light | night | camera_notes | Close at a low angle with an 85mm lens; the wet cub sharp among ferns, dark pines and mist soft behind, heavy black edges. | Correct the record: assert night in camera_notes. |
-| issue-02 | p20 | light | night | camera_notes | Close in three-quarter view with an 85mm lens; Helena half turned against wet rock and black pines, rain on her face and coat, one faint lamp glow far behind. | Correct the record: assert night in camera_notes. |
-| issue-02 | p25 | light | night | camera_notes | Wide at a high angle with a 35mm lens looking down the long green tiled corridor; doors along the walls, one ajar door spilling a warm amber line across the tile, the far end in... | Correct the record: assert night in camera_notes. |
-| issue-02 | p26 | light | dawn | camera_notes | Wide at a high angle with a 35mm lens from the office doorway; bare walls, plain desk with lifting papers, one warm lamp on the floor beside the rug turned back from the narrow... | Correct the record: assert dawn in camera_notes. |
-| issue-02 | p36 | light | dawn | camera_notes | Wide at an overhead angle with a 35mm lens looking down into Nephra's sparse office; bare ivory plaster walls, plain wooden desk with one warm lamp glowing, worn rug, the stair... | Correct the record: assert dawn in camera_notes. |
-| issue-02 | p37 | light | night | camera_notes | Wide at a high angle with a 35mm lens across Helena's small room at Greylock House; gray walls, narrow bed with a rough blanket, wooden chair, cold moonlight through the window... | Correct the record: assert night in camera_notes. |
-| issue-02 | p38 | light | night | camera_notes | Close at a low angle with an 85mm lens on the rough grey blanket; a dark red ruby pendant on its thin chain lies in cold moonlight, Helena's open hand hovering above it and pull... | Correct the record: assert night in camera_notes. |
-| issue-02 | p39 | light | night | camera_notes | Medium at a low angle with a 50mm lens in the deep blue dark of Helena's small room; she sits curled on the floorboards, back to the gray wall, knees up, boots on, a cold moonli... | Correct the record: assert night in camera_notes. |
+| issue-02 | p10 | light | one cold window, the far bunks in shadow | camera_notes | Medium at a low angle with a 50mm lens; bunk rail cropped at the frame edge, both faces above the paper, one warm lamp small behind. | Correct the record: assert one cold window, the far bunks in shadow in camera_notes. |
+| issue-02 | p23 | light | one gold lamp over the bench, deep brown shadow behind | camera_notes | Two-shot at eye level with a 50mm lens; the dark doorway at left, the flashlight beam cutting across the gold kitchen to Helena and the cub on the steel counter. | Correct the record: assert one gold lamp over the bench, deep brown shadow behind in camera_notes. |
+| issue-02 | p27 | light | one caged bulb, the corridor end deep in shadow | camera_notes | Close at a high angle with an 85mm lens looking down the narrow stone stair; her palm on the old white and green tile wall, lamp held low, huge shadow climbing the tile ahead, b... | Correct the record: assert one caged bulb, the corridor end deep in shadow in camera_notes. |
+| issue-03 | p01 | light | one guttering wall candle, the far end lost in black | camera_notes | Wide at a high angle with a 35mm lens looking down the long green tiled corridor under Greylock House at night; iron door handle close at the frame edge, six shut doors along th... | Correct the record: assert one guttering wall candle, the far end lost in black in camera_notes. |
 
 ## blood (3)
 
@@ -92,15 +40,13 @@ fix: correct the record or redraw the panel. It never changes art.
 | issue-03 | p16 | blood | blood | anatomy_notes | Denise stands with her back straight, chin up and hands loose at her sides, fully dressed in a dark blouse and cardigan; her eyes are clear and steady with steel calm, no fear. | Correct the record: assert blood in anatomy_notes. |
 | issue-03 | p26 | blood | blood | camera_notes | Medium at a low angle with a 50mm lens inside the round mossy stone room; Vharia crouches by a small dark red spot of blood on the wet stone, her right hand lifted from it towar... | Correct the record: assert blood in camera_notes. |
 
-## lid_pattern (5)
+## lid_pattern (3)
 
 | Issue | Panel | Fault | Brief claim | Record field | Record value | Smallest fix |
 | --- | --- | --- | --- | --- | --- | --- |
-| issue-01 | p16 | lid_pattern | well lid | camera_notes | High wide looking down into the ravine; the well is a dark circle below him. | Correct the record: assert well lid in camera_notes. |
-| issue-01 | p24 | lid_pattern | well lid | camera_notes | Close high over the stone table, the ruby swinging into the centre of the frame. | Correct the record: assert well lid in camera_notes. |
-| issue-02 | p18 | lid_pattern | well lid | camera_notes | Medium at eye level with a 50mm lens; iron-lidded well centred low, two gray coats against the mossy wall at left, Vharia at the doorway right, one amber lamp on the floor. | Correct the record: assert well lid in camera_notes. |
-| issue-03 | p26 | lid_pattern | well lid | camera_notes | Medium at a low angle with a 50mm lens inside the round mossy stone room; Vharia crouches by a small dark red spot of blood on the wet stone, her right hand lifted from it towar... | Correct the record: assert well lid in camera_notes. |
-| issue-03 | p32 | lid_pattern | well lid | camera_notes | Medium at a low angle with a 50mm lens inside the round mossy stone room; Vacua kneels low on one knee on the wet stone with both palms flat, head down, shoulders heaving, while... | Correct the record: assert well lid in camera_notes. |
+| issue-02 | p18 | lid_pattern | iron well lid pattern (barred) | camera_notes | Medium at eye level with a 50mm lens; iron-lidded well centred low, two gray coats against the mossy wall at left, Vharia at the doorway right, one amber lamp on the floor. | Correct the record: assert iron well lid pattern (barred) in camera_notes. |
+| issue-03 | p26 | lid_pattern | iron well lid pattern (barred) | camera_notes | Medium at a low angle with a 50mm lens inside the round mossy stone room; Vharia crouches by a small dark red spot of blood on the wet stone, her right hand lifted from it towar... | Correct the record: assert iron well lid pattern (barred) in camera_notes. |
+| issue-03 | p32 | lid_pattern | iron well lid pattern (barred) | camera_notes | Medium at a low angle with a 50mm lens inside the round mossy stone room; Vacua kneels low on one knee on the wet stone with both palms flat, head down, shoulders heaving, while... | Correct the record: assert iron well lid pattern (barred) in camera_notes. |
 
 ## arm_hand_pose (22)
 

@@ -12,6 +12,7 @@ TOOL = REPO / "scripts" / "art_repair_queue.py"
 SCAN_REL = Path("docs") / "art-review" / "art-fault-scan.json"
 JSON_REL = Path("docs") / "art-review" / "art-repair-queue.json"
 MD_REL = Path("docs") / "art-review" / "art-repair-queue.md"
+DECISIONS_REL = Path("docs") / "art-review" / "art-decisions.md"
 
 
 def make_scan(flagged):
@@ -136,6 +137,7 @@ class TestArtRepairQueue(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue((root / JSON_REL).is_file())
         self.assertTrue((root / MD_REL).is_file())
+        self.assertTrue((root / DECISIONS_REL).is_file())
         data = json.loads((root / JSON_REL).read_text(encoding="utf-8"))
         self.assertEqual(data["source"], SCAN_REL.as_posix())
         self.assertEqual(data["totals"]["light"], 1)
@@ -176,6 +178,45 @@ class TestArtRepairQueue(unittest.TestCase):
         checked = self.run_tool(root, "--check")
         self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
         self.assertIn("OK:", checked.stdout)
+
+    def test_decisions_page_is_ordered_and_has_costs(self):
+        root = self.make_repo()
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        md = (root / DECISIONS_REL).read_text(encoding="utf-8")
+        rows = [
+            line for line in md.splitlines()
+            if line.startswith("| issue-")
+        ]
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(rows[0].startswith("| issue-01 | p01 |"))
+        self.assertTrue(rows[1].startswith("| issue-01 | p02 |"))
+        self.assertTrue(rows[2].startswith("| issue-01 | p03 |"))
+        self.assertTrue(rows[3].startswith("| issue-01 | p03 |"))
+        for row in rows:
+            self.assertIn("Correct the record, or redraw the panel?", row)
+            self.assertIn("Cost if you correct the record", md)
+            self.assertIn("Small: change the text record", row)
+            self.assertIn("Large: draw the panel again", row)
+
+    def test_check_fails_when_decision_page_is_stale_against_queue(self):
+        root = self.make_repo()
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        path = root / DECISIONS_REL
+        path.write_text(
+            path.read_text(encoding="utf-8") + "\nold line\n",
+            encoding="utf-8",
+        )
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 1, checked.stdout + checked.stderr)
+        self.assertIn("decision page is stale against the queue", checked.stdout)
+
+    def test_check_fails_when_decision_page_is_missing(self):
+        root = self.make_repo()
+        self.assertEqual(self.run_tool(root, "--write").returncode, 0)
+        (root / DECISIONS_REL).unlink()
+        checked = self.run_tool(root, "--check")
+        self.assertEqual(checked.returncode, 1, checked.stdout + checked.stderr)
+        self.assertIn("decision page is stale against the queue", checked.stdout)
 
     def test_check_fails_when_queue_is_stale_against_scan(self):
         root = self.make_repo()

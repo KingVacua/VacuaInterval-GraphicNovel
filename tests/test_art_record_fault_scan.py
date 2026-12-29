@@ -132,12 +132,27 @@ class TestArtRecordFaultScan(unittest.TestCase):
         self.assertIn("hair", self.faults(data))
         self.assertIn("fault_checks.hair", data["flagged"][0]["missing"])
 
-    def test_light_claim_without_assertion_is_flagged(self):
+    def test_light_true_mismatch_is_flagged(self):
         root = self.make_repo()
-        brief = make_brief("p01", weather="deep night rain")
-        record = make_record("p01", camera="The deck sits under one lamp.")
+        brief = make_brief(
+            "p01", light="one caged bulb, the corridor end deep in shadow"
+        )
+        record = make_record(
+            "p01", camera="The deck sits under one warm lamp."
+        )
         data, _ = self.scan(root, brief, record)
         self.assertIn("light", self.faults(data))
+
+    def test_light_matching_pair_passes(self):
+        root = self.make_repo()
+        brief = make_brief(
+            "p01", light="one caged bulb, the corridor end deep in shadow"
+        )
+        record = make_record(
+            "p01", camera="The deck sits under one caged bulb."
+        )
+        data, _ = self.scan(root, brief, record)
+        self.assertNotIn("light", self.faults(data))
 
     def test_blood_claim_without_assertion_is_flagged(self):
         root = self.make_repo()
@@ -146,12 +161,32 @@ class TestArtRecordFaultScan(unittest.TestCase):
         data, _ = self.scan(root, brief, record)
         self.assertIn("blood", self.faults(data))
 
-    def test_lid_pattern_claim_without_assertion_is_flagged(self):
+    def test_lid_pattern_true_mismatch_is_flagged(self):
         root = self.make_repo()
-        brief = make_brief("p01", action="The iron well lid sits in shadow.")
-        record = make_record("p01", camera="The iron lid sits at frame edge.")
+        brief = make_brief(
+            "p01", action="The iron well lid shows a barred horn pattern."
+        )
+        record = make_record(
+            "p01",
+            camera="The iron well lid shows radial bars at the frame edge.",
+        )
         data, _ = self.scan(root, brief, record)
         self.assertIn("lid_pattern", self.faults(data))
+
+    def test_lid_pattern_matching_pair_passes(self):
+        root = self.make_repo()
+        brief = make_brief(
+            "p01", action="The iron well lid shows a barred horn pattern."
+        )
+        record = make_record(
+            "p01",
+            camera=(
+                "The iron well lid shows a raised curved horn-shaped relief, "
+                "not radial bars."
+            ),
+        )
+        data, _ = self.scan(root, brief, record)
+        self.assertNotIn("lid_pattern", self.faults(data))
 
     def test_arm_hand_pose_claim_without_assertion_is_flagged(self):
         root = self.make_repo()
@@ -238,7 +273,7 @@ class TestArtRecordFaultScan(unittest.TestCase):
             "p01",
             fault_checks={
                 "hair": "dark hair",
-                "light": "deep night",
+                "light": "one lamp in deep night",
                 "blood": "spreading pool on the stone",
                 "lid_pattern": "raised horn-shaped relief on the lid",
                 "arm_hand_pose": "left fist closed at his side",
@@ -304,8 +339,12 @@ class TestArtRecordFaultScan(unittest.TestCase):
 
     def test_check_passes_when_report_only_flags_missing_fields(self):
         root = self.make_repo()
-        brief = make_brief("p01", weather="deep night rain")
-        record = make_record("p01", camera="The deck sits under one lamp.")
+        brief = make_brief(
+            "p01", light="one caged bulb, the corridor end deep in shadow"
+        )
+        record = make_record(
+            "p01", camera="The deck sits under one warm lamp."
+        )
         data, _ = self.scan(root, brief, record)
         self.assertIn("light", self.faults(data))
         checked = self.run_tool(root, "--check")
@@ -317,10 +356,18 @@ class TestArtRecordFaultScan(unittest.TestCase):
             root,
             "issue-01",
             [
-                make_brief("p01", weather="deep night rain"),
+                make_brief(
+                    "p01",
+                    light="one caged bulb, the corridor end deep in shadow",
+                ),
                 make_brief("p02", action="Blood shines on the stone."),
             ],
-            [make_record("p01"), make_record("p02")],
+            [
+                make_record(
+                    "p01", camera="The deck sits under one warm lamp."
+                ),
+                make_record("p02"),
+            ],
             [make_pose("p01"), make_pose("p02")],
         )
         self.write_issue(
