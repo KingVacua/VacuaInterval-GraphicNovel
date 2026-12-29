@@ -646,6 +646,63 @@ def record_asserts(fault_type, record, pose, claim):
     return False
 
 
+def fault_record_field(record, fault_type, claim):
+    """Return the record field that should state the brief fact."""
+    if isinstance(record, dict):
+        checks = record.get("fault_checks")
+        if isinstance(checks, dict) and fault_type in checks:
+            return f"fault_checks.{fault_type}"
+    if fault_type == "light":
+        if isinstance(record, dict):
+            for key in LIGHT_RECORD_FIELDS:
+                value = record.get(key)
+                if (
+                    isinstance(value, str)
+                    and clean(value)
+                    and light_disagrees(value, claim, require_assert=False)
+                ):
+                    return key
+        return "camera_notes"
+    if fault_type == "arm_hand_pose":
+        return "poses figures[].hands"
+    return {
+        "hair": "proportions_notes",
+        "blood": "anatomy_notes",
+        "lid_pattern": "camera_notes",
+        "strap": "proportions_notes",
+        "age": "proportions_notes",
+    }.get(fault_type, "record")
+
+
+def record_fault_issues(record, pose, brief):
+    """Return the scan issues for one record against its scene brief.
+
+    This is the single rule check used by both the report scan and the
+    panel intake gate.
+    """
+    claims = claims_from_brief(brief)
+    if "age" not in claims:
+        age_claim = age_claim_from_record(record)
+        if age_claim:
+            claims["age"] = age_claim
+    issues = []
+    for fault_type in FAULT_TYPES:
+        claim = claims.get(fault_type)
+        if claim is None:
+            continue
+        if record_asserts(fault_type, record, pose, claim):
+            continue
+        issues.append(
+            {
+                "fault": fault_type,
+                "brief_claim": claim["detail"],
+                "missing": CHECKABLE_FIELDS[fault_type],
+                "field": fault_record_field(record, fault_type, claim),
+            }
+        )
+    return issues
+
+
 def load_issue_records(root, issue, unparsed):
     rel = REVIEW_DIR / f"{issue}.json"
     errors = []
@@ -785,27 +842,17 @@ def build_report(root):
                     )
                     continue
                 pose = poses.get(panel_id) if isinstance(poses, dict) else None
-                claims = claims_from_brief(brief)
-                if "age" not in claims:
-                    age_claim = age_claim_from_record(record)
-                    if age_claim:
-                        claims["age"] = age_claim
-                for fault_type in FAULT_TYPES:
-                    claim = claims.get(fault_type)
-                    if claim is None:
-                        continue
-                    if record_asserts(fault_type, record, pose, claim):
-                        continue
+                for item in record_fault_issues(record, pose, brief):
+                    fault_type = item["fault"]
                     counts[fault_type] += 1
                     totals[fault_type] += 1
-                    missing = CHECKABLE_FIELDS[fault_type]
                     flagged.append(
                         {
                             "issue": issue,
                             "panel": panel_id,
                             "fault": fault_type,
-                            "brief_claim": claim["detail"],
-                            "missing": missing,
+                            "brief_claim": item["brief_claim"],
+                            "missing": item["missing"],
                         }
                     )
         issue_rows.append(

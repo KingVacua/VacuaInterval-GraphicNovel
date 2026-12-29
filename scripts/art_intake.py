@@ -14,7 +14,9 @@ rebuilds docs/art-review/draw-queue.json and .md, and prints the issue progress
 line read back from the queue on disk.
 
 --check refuses a drawn panel with a missing or unset record, a wrong-size
-image, or a draw queue that is stale against disk. It never edits story text,
+image, or a draw queue that is stale against disk. Landing a panel refuses a
+record that scripts/art_record_fault_scan.py would flag against the scene
+brief, using the same rule check as the scan. It never edits story text,
 scene briefs, canon or panel descriptions.
 """
 import datetime
@@ -33,6 +35,7 @@ if str(SCRIPT_DIR) not in sys.path:
 import art_check  # noqa: E402
 import art_drift  # noqa: E402
 import art_queue  # noqa: E402
+import art_record_fault_scan  # noqa: E402
 import art_review  # noqa: E402
 import panel_spec  # noqa: E402
 import safe_write  # noqa: E402
@@ -763,6 +766,18 @@ def land_panel(root, args):
         new_hash,
         brief,
     )
+    if isinstance(brief, dict):
+        problems = art_record_fault_scan.record_fault_issues(
+            review_record, pose_record, brief
+        )
+        if problems:
+            first = problems[0]
+            raise IntakeError(
+                f"{issue} {panel_id}: record refused; the fault scan would "
+                f"flag {first['fault']}: {first['field']} does not match the "
+                "scene brief stated value "
+                f"'{first['brief_claim']}'"
+            )
     if panel_id in review_by_panel:
         review_records[
             review_records.index(review_by_panel[panel_id])

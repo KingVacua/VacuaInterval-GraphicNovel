@@ -316,6 +316,37 @@ class TestArtIntake(unittest.TestCase):
     def load(self, path):
         return json.loads(path.read_text(encoding="utf-8"))
 
+    def test_clean_record_passes_intake_with_stated_light(self):
+        data = self.sidecar_data()
+        data["camera_note"] = "wide view under one work lamp"
+        self.write_sidecar(data)
+        self.write_image()
+        result = self.land()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        review = self.load(self.review_path)
+        record = next(r for r in review["records"] if r["panel"] == "p01")
+        self.assertEqual(record["camera_notes"], "wide view under one work lamp")
+        self.assertEqual(record["result"], "pass")
+
+    def test_record_with_light_disagreeing_with_brief_is_refused(self):
+        data = self.sidecar_data()
+        data["camera_note"] = "a bright flashlight beam cuts the dark"
+        self.write_sidecar(data)
+        self.write_image()
+        result = self.land()
+        self.assert_plain_refusal(
+            result,
+            "issue-02 p01",
+            "record refused",
+            "light",
+            "camera_notes",
+            "one work lamp",
+        )
+        self.assertFalse(self.target.exists())
+        review = self.load(self.review_path)
+        record = next(r for r in review["records"] if r["panel"] == "p01")
+        self.assertEqual(record["result"], "unset")
+
     def test_happy_path_writes_image_both_records_queue_and_progress(self):
         self.write_sidecar()
         self.write_image()

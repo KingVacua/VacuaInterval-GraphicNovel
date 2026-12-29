@@ -157,6 +157,30 @@ Rebuild the scan with
 in the `panel art` gate of `scripts/check_all.py`, which keeps the gate at
 15 checks.
 
+## New panels are checked at intake
+
+`python scripts/art_intake.py` now runs the same seven rules as the fault
+scan on the record it is about to write, through the shared function in
+`scripts/art_record_fault_scan.py`. It refuses the panel with a plain
+message that names the record field and the scene brief stated value when
+any rule would flag the new record. No copy of the rules lives in the
+intake tool. Existing records are not changed by this check.
+
+## Answers by group
+
+Write answers in `docs/art-review/art-decisions-answers.json`. Each entry
+names `issue`, `fault`, `choice` (`correct_record` or `redraw`), and an
+optional `panels` list. With no `panels` list, one entry covers every
+flagged row for that issue and fault. A row with no matching entry stays
+open. This file is read only; no answer changes art or records yet.
+
+Run `python scripts/art_decisions_report.py` to print the answered rows,
+the open rows, and the count of each choice per issue. Run
+`python scripts/art_decisions_report.py --check` to fail when an answer
+names an issue, panel or fault that is not in the queue, uses another
+choice, or answers a row more than once. The check runs in the `panel art`
+gate of `scripts/check_all.py`; the gate stays at 15 checks.
+
 The story briefs in `scenes/` and the panel descriptions in `script/` are
 Jermont's. These tools only read them. They never edit `scenes/`, `script/`,
 canon or any drawn picture.
