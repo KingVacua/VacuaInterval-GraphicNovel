@@ -1144,8 +1144,7 @@
       "lamp in right hand",
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling",
-     "reason": "Vharia in frame: the five-strong file makes the pursuit a public gang on the dark trail."
+     "gaze": "ahead at dwelling"
     },
     {
      "who": "gray coat 1",
@@ -1159,8 +1158,7 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling",
-     "reason": "gray coat 1 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
+     "gaze": "ahead at dwelling"
     },
     {
      "who": "gray coat 2",
@@ -1174,8 +1172,7 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling",
-     "reason": "gray coat 2 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
+     "gaze": "ahead at dwelling"
     },
     {
      "who": "gray coat 3",
@@ -1189,8 +1186,7 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling",
-     "reason": "gray coat 3 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
+     "gaze": "ahead at dwelling"
     },
     {
      "who": "gray coat 4",
@@ -1204,15 +1200,14 @@
      "contact": [
       "boots on wet trail"
      ],
-     "gaze": "ahead at dwelling",
-     "reason": "gray coat 4 in frame: the five-strong file makes the pursuit a public gang on the dark trail."
+     "gaze": "ahead at dwelling"
     }
    ],
    "action": "vharia leads four gray coats down the ravine",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia leads four gray coats down the ravine. Feeling: menace, shown in lamp held high, body leaning into the rain, coats hunched behind her.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p25 has Vharia come down the trail with the lamp in her right hand; left rests at her side.",
     "figures[1].hands.right": "Art choice: script 03 p25: \"Vharia Senn comes down the trail with four coats and a lamp\"; walking hands at the sides are the plain pose.",
@@ -1223,7 +1218,9 @@
     "figures[3].hands.left": "Art choice: script 03 p25: \"Vharia Senn comes down the trail with four coats and a lamp\"; walking hands at the sides are the plain pose.",
     "figures[4].hands.right": "Art choice: script 03 p25: \"Vharia Senn comes down the trail with four coats and a lamp\"; walking hands at the sides are the plain pose.",
     "figures[4].hands.left": "Art choice: script 03 p25: \"Vharia Senn comes down the trail with four coats and a lamp\"; walking hands at the sides are the plain pose."
-   }
+   },
+   "image_sha256": "1f775b11a5bb7212ad622cf7c7be22e9939086150dd50c52dd772cf34b8a5cdb",
+   "image_file": "panels/issue-03/issue-03_p25_inks.png"
   },
   {
    "panel": "p26",
@@ -1241,8 +1238,7 @@
       "boots on stone",
       "crouch on stone floor"
      ],
-     "gaze": "at blood on stone",
-     "reason": "Vharia in frame: the whole gang crowds the room; the discovery turns public and dangerous."
+     "gaze": "at blood on stone"
     },
     {
      "who": "gray coat 1",
@@ -1257,8 +1253,7 @@
       "lamp in hand",
       "boots on stone"
      ],
-     "gaze": "scanning the room",
-     "reason": "gray coat 1 in frame: the whole gang crowds the room; the discovery turns public and dangerous."
+     "gaze": "scanning the room"
     },
     {
      "who": "gray coat 2",
@@ -1272,22 +1267,23 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "scanning the room",
-     "reason": "gray coat 2 in frame: the whole gang crowds the room; the discovery turns public and dangerous."
+     "gaze": "scanning the room"
     }
    ],
    "action": "vharia crouches by a spot of blood on",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia crouches by a spot of blood on. Feeling: fury, shown in crouched low, fingers held up to the lamp, jaw working; coats braced wide.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 03 p26: \"Vharia crouches by a spot of blood on the stone, still tacky\" does not say she touches it; hovering preserves the visible spot.",
     "figures[0].hands.left": "Art choice: script 03 p26: \"Vharia crouches by a spot of blood\"; Body-pose-rules §3.2 braces a crouch with feet and knee or hand.",
     "figures[1].hands.left": "Art choice: script 03 p26 has gray coat 1 holding a lamp low in her right hand; left rests at her side.",
     "figures[2].hands.right": "Script 03 p26: \"The coats spread out, lamps low\"; gray coat 2 carries one of the low lamps.",
     "figures[2].hands.left": "Art choice: script 03 p26 has gray coat 2 holding a lamp low in her right hand; left rests at her side."
-   }
+   },
+   "image_sha256": "5f4f81f8bd07d4b8c99bc2b025c9f35cd4f340d8d8e39847611dbe551175ec48",
+   "image_file": "panels/issue-03/issue-03_p26_inks.png"
   },
   {
    "panel": "p27",
@@ -1304,20 +1300,21 @@
      "contact": [
       "right glove on iron lid"
      ],
-     "gaze": "at well lid",
-     "reason": "Vharia in frame: Vharia alone at the lid; the unease is private and unexplained."
+     "gaze": "at well lid"
     }
    ],
    "action": "vharia drags her wet glove across the iron",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia drags her wet glove across the iron. Feeling: unease, shown in gloved palm flat on cold iron, head bent close, shoulders rigid.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Script 03 p26: \"Vharia crouches by a spot of blood\"; p27 continues close on the well lid with no position change stated.",
     "figures[0].support": "Script 03 p26: \"Vharia crouches\"; Body-pose-rules §3.2 puts crouch weight on feet and the ground with a knee or hand.",
     "figures[0].hands.left": "Art choice: script 03 p27 gives Vharia's right gloved hand the wipe across the lid; left braces on her knee."
-   }
+   },
+   "image_sha256": "47c6905080ec277edd74fb512b14c588e9fbc5c4737d5d82531e0e2c4029124d",
+   "image_file": "panels/issue-03/issue-03_p27_inks.png"
   },
   {
    "panel": "p28",
@@ -1328,15 +1325,14 @@
      "support": "feet on stone at room mouth",
      "joints": {},
      "hands": {
-      "right": "arm back to hold Vacua",
-      "left": "at her side, fist closed"
+      "right": "arm flung back to hold Vacua",
+      "left": "arm flung wide, fist closed"
      },
      "contact": [
       "right arm back against Vacua",
       "boots on stone"
      ],
-     "gaze": "at the coats",
-     "reason": "Helena in frame: the coats form a public ring while the two figures are pressed together inside it."
+     "gaze": "chin lifted at Vharia and the coats"
     },
     {
      "who": "Vacua",
@@ -1351,8 +1347,7 @@
       "boots on stone",
       "Helena's arm holding him"
      ],
-     "gaze": "toward Vharia and coats",
-     "reason": "Vacua in frame: the coats form a public ring while the two figures are pressed together inside it."
+     "gaze": "up toward Helena and the coats"
     },
     {
      "who": "Vharia",
@@ -1366,8 +1361,7 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena",
-     "reason": "Vharia in frame: the coats form a public ring while the two figures are pressed together inside it."
+     "gaze": "at Helena"
     },
     {
      "who": "gray coat 1",
@@ -1381,8 +1375,7 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua",
-     "reason": "gray coat 1 in frame: the coats form a public ring while the two figures are pressed together inside it."
+     "gaze": "at Helena and Vacua"
     },
     {
      "who": "gray coat 2",
@@ -1396,15 +1389,29 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua",
-     "reason": "gray coat 2 in frame: the coats form a public ring while the two figures are pressed together inside it."
+     "gaze": "at Helena and Vacua"
+    },
+    {
+     "who": "gray coat 3",
+     "posture": "stand",
+     "support": "stone floor",
+     "joints": {},
+     "hands": {
+      "right": "lamp raised in hand",
+      "left": "at her side"
+     },
+     "contact": [
+      "lamp in hand",
+      "boots on stone"
+     ],
+     "gaze": "at Helena and Vacua"
     }
    ],
    "action": "helena plants herself at the mouth of the",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena plants herself at the mouth of the. Feeling: defiance, shown in feet planted wide, arm back against Vacua, chin lifted at the lamps.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p28 has Helena's right arm back to hold Vacua; left at her side with a closed fist is the plain protective stance.",
     "figures[1].hands.right": "Art choice: script 03 p28 places Vacua behind Helena with her arm holding him; his hands rest at his sides.",
@@ -1415,7 +1422,9 @@
     "figures[3].hands.left": "Art choice: script 03 p28 shows two shapes at the room mouth backlit; the coats' hands at their sides are the plain stance.",
     "figures[4].hands.right": "Art choice: script 03 p28 shows two shapes at the room mouth backlit; the coats' hands at their sides are the plain stance.",
     "figures[4].hands.left": "Art choice: script 03 p28 shows two shapes at the room mouth backlit; the coats' hands at their sides are the plain stance."
-   }
+   },
+   "image_sha256": "f4ed16bd7d1e3374604efa4461594a335cfd8a18892b54f91f290819247a7459",
+   "image_file": "panels/issue-03/issue-03_p28_inks.png"
   },
   {
    "panel": "p29",
@@ -1432,18 +1441,19 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at Helena",
-     "reason": "Vharia in frame: Vharia alone facing Helena; the offer is a private, unarmed plea."
+     "gaze": "at Helena"
     }
    ],
    "action": "vharia stops in front of helena, lets her",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia stops in front of helena, lets her. Feeling: sorrow, shown in hand offered palm up, shoulders loose, face open and patient, rain in her hair.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p29: \"She holds one hand out to Helena, palm up\"; the right hand makes the offer, so the left rests at her side."
-   }
+   },
+   "image_sha256": "a29433efbef5999e7dc0132e97350ccd10ff049d36fc9ba8610609e5b37788ec",
+   "image_file": "panels/issue-03/issue-03_p29_inks.png"
   },
   {
    "panel": "p30",
@@ -1458,19 +1468,20 @@
       "left": "not in frame"
      },
      "contact": [],
-     "gaze": "at Vharia",
-     "reason": "Helena in frame: her face alone; the refusal is a private hardening."
+     "gaze": "at Vharia"
     }
    ],
    "action": "helena stares at the offered hand and does",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena stares at the offered hand and does. Feeling: contempt, shown in jaw set, chin lifted, eyes hard, hands closed at her sides.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Script 03 p28: \"Helena stands between Vacua and the coats\"; p30 is a close on her face with no posture change.",
     "figures[0].support": "Script 03 p28: \"Helena stands between Vacua and the coats\"; p30 keeps her standing on the wet stone."
-   }
+   },
+   "image_sha256": "574203d4ebf93e1b9a79ef290790fc6764a75edbb98e1dd4633e2f63408faf0d",
+   "image_file": "panels/issue-03/issue-03_p30_inks.png"
   },
   {
    "panel": "p31",
@@ -1487,8 +1498,7 @@
      "contact": [
       "boots on wet stone"
      ],
-     "gaze": "at Helena",
-     "reason": "Vharia in frame: the group closes into a public wall while Vharia stands at its point."
+     "gaze": "at Helena"
     },
     {
      "who": "gray coat 1",
@@ -1503,8 +1513,7 @@
       "padded strap in hands",
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua",
-     "reason": "gray coat 1 in frame: the group closes into a public wall while Vharia stands at its point."
+     "gaze": "at Helena and Vacua"
     },
     {
      "who": "gray coat 2",
@@ -1518,20 +1527,21 @@
      "contact": [
       "boots on stone"
      ],
-     "gaze": "at Helena and Vacua",
-     "reason": "gray coat 2 in frame: the group closes into a public wall while Vharia stands at its point."
+     "gaze": "at Helena and Vacua"
     }
    ],
    "action": "vharia's face closes and her offered hand drops",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vharia's face closes and her offered hand drops. Feeling: threat, shown in hand falling to her side, chin dipping, coats closing with strap stretched tight.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p31 has Vharia's right hand come down; left rests at her side.",
     "figures[2].hands.right": "Art choice: script 03 p31: \"the coats close in, one of them holding a padded strap\"; gray coat 2's hands at her sides are the plain closing-in pose.",
     "figures[2].hands.left": "Art choice: script 03 p31: \"the coats close in, one of them holding a padded strap\"; gray coat 2's hands at her sides are the plain closing-in pose."
-   }
+   },
+   "image_sha256": "ce544cec1ee8aada3773245b9fafbff3f659dd78466af9b07fc3646e36ef9aa3",
+   "image_file": "panels/issue-03/issue-03_p31_inks.png"
   },
   {
    "panel": "p32",
@@ -1550,8 +1560,7 @@
       "left palm on stone",
       "right knee on stone"
      ],
-     "gaze": "down at stone",
-     "reason": "Vacua in frame: the coats ring them, but the stand is made small and tight between one man and one cub."
+     "gaze": "down at stone"
     },
     {
      "who": "Rhoric",
@@ -1565,15 +1574,16 @@
      "contact": [
       "paws on wet stone"
      ],
-     "gaze": "at the coats",
-     "reason": "Rhoric in frame: the coats ring them, but the stand is made small and tight between one man and one cub."
+     "gaze": "at the coats"
     }
    ],
    "action": "vacua drops to one knee on the wet",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vacua drops to one knee on the wet. Feeling: resolve, shown in kneeling low, palms flat, head down, breath hard; cub standing over him, back arched.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "9ff518157a508a4aa553266ac9b405f833344d2399b5bf813b751dcc923c518b",
+   "image_file": "panels/issue-03/issue-03_p32_inks.png"
   },
   {
    "panel": "p33",
