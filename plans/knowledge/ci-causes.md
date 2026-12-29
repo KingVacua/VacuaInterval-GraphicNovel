@@ -283,3 +283,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-158): give every fault fact the brief can claim a checkable record field, assert hair colour, time of day, blood amount, lid pattern, hand pose, strap padding and stated age when the brief claims them, and run the art record fault scan before landing panels; read the report because the check never fails on picture content and a missing field is a reported flag, not a check failure.
 
 Status: closed.
+
+## 2026-12-29 - pose and age rules read fields that never carried the fact (K-159) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-29
+
+Symptom: the art record fault scan reported 0 flags for arm_hand_pose and 0 for age, yet issue-03 p33 had a hand open palm up while rain fell and issue-03 p38 showed Vharia older than her forties. The two rules matched nothing, and the scan output had no way to turn flags into repair work.
+
+Cause (K-159): the arm_hand_pose rule accepted any non-empty `figures[].hands` value, so a pose record that said `hand open` passed even when `anatomy_notes` said `hand open palm up`. The age rule looked for an age claim in the scene brief only, but the age claim lived in the review record's `camera_notes` (`in her forties`), which was not an assertion field. The scan report also had no repair queue, so each fault still had to be sorted by hand.
+
+Evidence: issue-03 p33 and p38 produced no scan flag before the fix; after the fix p33 is flagged for arm_hand_pose and p38 is flagged for age, with fixture tests for both mismatches.
+
+Fixed by: the arm_hand_pose rule now reads the pose record `figures[].hands` and requires it to assert every hand detail claimed in the brief and in `anatomy_notes`. The age rule now also reads age claims from the record prose (`camera_notes`, `proportions_notes`, `anatomy_notes`) and still requires the asserted age in `proportions_notes` or `anatomy_notes` or in `fault_checks.age`. Added `scripts/art_repair_queue.py` to write `docs/art-review/art-repair-queue.json` and `docs/art-review/art-repair-queue.md` grouped by fault, with a `--check` mode in the `panel art` gate (gate stays at 15), tests, and docs.
+
+Did not work: No separate failed attempt was recorded; the fixture tests and refreshed scan reports closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-159): make a fault rule read the field that actually carries the fact, not just any non-empty field, and check the rule with a mismatch fixture before trusting a zero count. After the scan changes, rebuild the scan report and the repair queue and run both `--check` modes so the queue stays current with the scan.
+
+Status: closed.

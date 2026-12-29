@@ -174,6 +174,55 @@ class TestArtRecordFaultScan(unittest.TestCase):
         data, _ = self.scan(root, brief, record)
         self.assertIn("age", self.faults(data))
 
+    def test_pose_mismatch_fixture_is_flagged(self):
+        root = self.make_repo()
+        brief = make_brief(
+            "p01",
+            body_signal=(
+                "forearm flat on wet stone, hand open, tendons rising "
+                "as the light leaves"
+            ),
+        )
+        record = make_record(
+            "p01",
+            anatomy=(
+                "Vacua's left forearm lies flat on the wet stone, hand "
+                "open palm up, fingers relaxed, tendons rising."
+            ),
+        )
+        pose = make_pose(
+            "p01",
+            [
+                {
+                    "who": "Vacua",
+                    "posture": "kneel",
+                    "support": "one knee on wet stone",
+                    "joints": {},
+                    "hands": {
+                        "right": "palm flat on wet stone",
+                        "left": "forearm flat on wet stone, hand open",
+                    },
+                    "contact": ["left forearm on wet stone"],
+                    "gaze": "down",
+                }
+            ],
+        )
+        data, _ = self.scan(root, brief, record, [pose])
+        self.assertIn("arm_hand_pose", self.faults(data))
+
+    def test_age_mismatch_fixture_is_flagged(self):
+        root = self.make_repo()
+        brief = make_brief("p01")
+        record = make_record(
+            "p01",
+            camera=(
+                "Vharia, a gaunt woman in her forties with wet dark hair "
+                "pulled back, faces Helena in the rain."
+            ),
+        )
+        data, _ = self.scan(root, brief, record)
+        self.assertIn("age", self.faults(data))
+
     def test_good_record_asserting_all_facts_passes(self):
         root = self.make_repo()
         brief = make_brief(

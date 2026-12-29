@@ -77,9 +77,9 @@ CHECKABLE_FIELDS = {
     "light": "fault_checks.light or time of day in camera_notes",
     "blood": "fault_checks.blood or blood amount in anatomy_notes or camera_notes",
     "lid_pattern": "fault_checks.lid_pattern or horn shape in proportions_notes, anatomy_notes or camera_notes",
-    "arm_hand_pose": "fault_checks.arm_hand_pose or hands in the pose record figures",
+    "arm_hand_pose": "fault_checks.arm_hand_pose or pose record figures[].hands matching the brief and anatomy hand pose",
     "strap": "fault_checks.strap or padded strap in proportions_notes, anatomy_notes or camera_notes",
-    "age": "fault_checks.age or stated age in proportions_notes or anatomy_notes",
+    "age": "fault_checks.age or stated age in proportions_notes or anatomy_notes (age claimed in the brief or record prose)",
 }
 
 HAIR_WORD_RE = re.compile(r"\bhair\b", re.I)
@@ -135,6 +135,38 @@ DECADE_DIGITS = {
     "sixties": "60",
     "seventies": "70",
     "eighties": "80",
+}
+HAND_SENTENCE_RE = re.compile(
+    r"\b(hands?|palms?|fists?|fingers?|forearms?|wrists?|grips?|gripping|"
+    r"knuckles?)\b",
+    re.I,
+)
+PALM_ORIENT_RE = re.compile(
+    r"\bpalms?\s+(up|down|out|open|flat|spread)\b", re.I
+)
+OPEN_HAND_RE = re.compile(
+    r"\b(?:open\s+hands?|hands?\s+open|open\s+palms?|palms?\s+open)\b", re.I
+)
+FIST_RE = re.compile(r"\b(?:fists?|clench(?:ed|es|ing)?)\b", re.I)
+CLOSED_HAND_RE = re.compile(
+    r"\b(?:hands?|fingers?)\s+clos(?:e|ed|ing)\b", re.I
+)
+GRIP_RE = re.compile(r"\bgrip(?:s|ping|ped)?\b", re.I)
+FLAT_RE = re.compile(r"\bflat\b", re.I)
+SPREAD_RE = re.compile(r"\bspread(?:s|ing)?\b", re.I)
+HAND_DESC_PATTERNS = {
+    "palm up": r"\bpalms?[-\s]+up\b",
+    "palm down": r"\bpalms?[-\s]+down\b",
+    "palm out": r"\bpalms?[-\s]+out\b",
+    "palm open": r"\bpalms?[-\s]+open\b|\bopen\s+palms?\b",
+    "palm flat": r"\bpalms?[-\s]+flat\b",
+    "palm spread": r"\bpalms?[-\s]+spread\b",
+    "open": r"\bopen\b",
+    "fist": r"\bfists?\b|\bclench",
+    "closed": r"\bclos(?:e|ed)\b|\bfists?\b|\bclench",
+    "grip": r"\bgrip",
+    "flat": r"\bflat\b",
+    "spread": r"\bspread\b|\bsplay",
 }
 
 
@@ -261,6 +293,74 @@ def age_asserts(text, expected):
     return True
 
 
+def expected_ages(age_matches):
+    expected = []
+    for raw in age_matches:
+        item = raw.lower()
+        match = re.search(r"\d{1,2}", item)
+        if item in DECADE_DIGITS:
+            expected.append(item)
+        elif item in ("20s", "30s", "40s", "50s", "60s", "70s", "80s"):
+            expected.append(DECADE_DIGITS.get(item, item))
+        elif match:
+            expected.append(match.group(0))
+    return expected
+
+
+def age_claim_from_record(record):
+    parts = [
+        clean(record.get(key))
+        for key in ("camera_notes", "proportions_notes", "anatomy_notes")
+        if isinstance(record.get(key), str)
+    ]
+    text = " ".join(parts)
+    matches = AGE_CLAIM_RE.findall(text)
+    if not matches:
+        return None
+    return {
+        "detail": "record prose: " + ", ".join(matches),
+        "expected": expected_ages(matches),
+    }
+
+
+def hand_descriptors(text):
+    """Return the hand pose details a text states (palm up, fist, open)."""
+    found = set()
+    for sentence in re.split(r"[.;]", text or ""):
+        if not HAND_SENTENCE_RE.search(sentence):
+            continue
+        lowered = sentence.lower()
+
+        def add(descriptor, start):
+            before = lowered[max(0, start - 14):start]
+            if re.search(r"\b(?:no|not|never|without)\s+$", before):
+                return
+            found.add(descriptor)
+
+        for match in PALM_ORIENT_RE.finditer(lowered):
+            add("palm " + match.group(1), match.start())
+        for regex, descriptor in (
+            (OPEN_HAND_RE, "open"),
+            (FIST_RE, "fist"),
+            (CLOSED_HAND_RE, "closed"),
+            (GRIP_RE, "grip"),
+            (FLAT_RE, "flat"),
+            (SPREAD_RE, "spread"),
+        ):
+            match = regex.search(lowered)
+            if match:
+                add(descriptor, match.start())
+    return found
+
+
+def hand_text_asserts(text, descriptors):
+    for descriptor in sorted(descriptors):
+        pattern = HAND_DESC_PATTERNS.get(descriptor)
+        if pattern and not re.search(pattern, text, re.I):
+            return False
+    return True
+
+
 def claims_from_brief(brief):
     """Return {fault_type: detail} for each fault fact the brief claims."""
     text = brief_text(brief)
@@ -278,23 +378,19 @@ def claims_from_brief(brief):
         claims["lid_pattern"] = {"detail": "well lid", "pattern": "horn shape"}
     hand_match = HAND_WORD_RE.search(body)
     if hand_match:
-        claims["arm_hand_pose"] = {"detail": hand_match.group(1).lower()}
+        claims["arm_hand_pose"] = {
+            "detail": hand_match.group(1).lower(),
+            "text": body,
+        }
     strap_match = STRAP_WORD_RE.search(text)
     if strap_match:
         claims["strap"] = {"detail": strap_match.group(1).lower()}
     age_matches = AGE_CLAIM_RE.findall(text)
     if age_matches:
-        expected = []
-        for raw in age_matches:
-            item = raw.lower()
-            match = re.search(r"\d{1,2}", item)
-            if item in DECADE_DIGITS:
-                expected.append(item)
-            elif item in ("20s", "30s", "40s", "50s", "60s", "70s", "80s"):
-                expected.append(DECADE_DIGITS.get(item, item))
-            elif match:
-                expected.append(match.group(0))
-        claims["age"] = {"detail": ", ".join(age_matches), "expected": expected}
+        claims["age"] = {
+            "detail": ", ".join(age_matches),
+            "expected": expected_ages(age_matches),
+        }
     return claims
 
 
@@ -381,11 +477,22 @@ def record_asserts(fault_type, record, pose, claim):
         figures = pose.get("figures") if isinstance(pose, dict) else None
         if not isinstance(figures, list):
             return False
+        hand_texts = []
         for figure in figures:
-            hands = figure.get("hands") if isinstance(figure, dict) else None
-            if isinstance(hands, dict) and any(clean(v) for v in hands.values()):
-                return True
-        return False
+            if not isinstance(figure, dict):
+                continue
+            hands = figure.get("hands")
+            if not isinstance(hands, dict):
+                continue
+            for value in hands.values():
+                if clean(value):
+                    hand_texts.append(clean(value))
+        if not hand_texts:
+            return False
+        pose_text = " ".join(hand_texts)
+        descriptors = hand_descriptors(claim.get("text", ""))
+        descriptors |= hand_descriptors(clean(record.get("anatomy_notes")))
+        return hand_text_asserts(pose_text, descriptors)
     if fault_type == "strap":
         text = record_text(
             record, ("proportions_notes", "anatomy_notes", "camera_notes")
@@ -537,6 +644,10 @@ def build_report(root):
                     continue
                 pose = poses.get(panel_id) if isinstance(poses, dict) else None
                 claims = claims_from_brief(brief)
+                if "age" not in claims:
+                    age_claim = age_claim_from_record(record)
+                    if age_claim:
+                        claims["age"] = age_claim
                 for fault_type in FAULT_TYPES:
                     claim = claims.get(fault_type)
                     if claim is None:
