@@ -15,10 +15,10 @@ of date with the data. Drift alone never fails the check.
 | --- | --- | --- | --- | --- |
 | issue-01 | 48 | 0 | 48 | 0 |
 | issue-02 | 40 | 40 | 0 | 0 |
-| issue-03 | 0 | 0 | 0 | 0 |
+| issue-03 | 7 | 7 | 0 | 0 |
 
 ```
-OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 40 drift 0 unchecked 0; issue-03 drawn 0 drift 0 unchecked 0
+OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 40 drift 0 unchecked 0; issue-03 drawn 7 drift 0 unchecked 0
 ```
 
 ## issue-01
@@ -623,9 +623,54 @@ OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 40 drift 0 unchecked 
 
 ## issue-03
 
-- Drawn: 0
-- Clean: 0
+- Drawn: 7
+- Clean: 7
 - Drift: 0
 - Unchecked: 0
 
-No drawn panels.
+| Panel | Status | Review date | Brief changed | Differences |
+| --- | --- | --- | --- | --- |
+| p01 | clean | 2026-12-29 | 2026-12-28 | none |
+| p02 | clean | 2026-12-29 | 2026-12-28 | none |
+| p03 | clean | 2026-12-29 | 2026-12-28 | none |
+| p04 | clean | 2026-12-29 | 2026-12-28 | none |
+| p05 | clean | 2026-12-29 | 2026-12-28 | none |
+| p07 | clean | 2026-12-29 | 2026-12-28 | none |
+| p08 | clean | 2026-12-29 | 2026-12-28 | none |
+
+### Panel details
+
+- **p01**: clean
+  - Image: `panels/issue-03/issue-03_p01_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28
+
+- **p02**: clean
+  - Image: `panels/issue-03/issue-03_p02_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28
+
+- **p03**: clean
+  - Image: `panels/issue-03/issue-03_p03_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28
+
+- **p04**: clean
+  - Image: `panels/issue-03/issue-03_p04_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28
+
+- **p05**: clean
+  - Image: `panels/issue-03/issue-03_p05_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28
+
+- **p07**: clean
+  - Image: `panels/issue-03/issue-03_p07_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28
+
+- **p08**: clean
+  - Image: `panels/issue-03/issue-03_p08_inks.png`
+  - Review date: 2026-12-29
+  - Scene brief changed: 2026-12-28

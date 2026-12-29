@@ -10,60 +10,72 @@
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "stone and tile stair",
-     "joints": {},
+     "support": "boots on the worn stair at the corridor mouth, back flat to the green tile wall",
+     "joints": {
+      "shoulder_flex": 20,
+      "elbow_flex": 95,
+      "neck_turn": 40
+     },
      "hands": {
-      "right": "key in fist",
-      "left": "at her side"
+      "right": "fist clenched round the old key at her side, white knuckles",
+      "left": "palm pressed back against the wall"
      },
      "contact": [
-      "boots on stair",
-      "key in right hand"
+      "back against the green tile wall",
+      "boots on the stone floor",
+      "key in right fist"
      ],
-     "gaze": "ahead down the corridor",
-     "reason": "Helena in frame: Helena alone in the deep-night corridor; the fear is entirely hers."
+     "gaze": "scanning the shut doors down the corridor"
     }
    ],
    "action": "helena creeps down the last stair into the",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena creeps down the last stair into the. Feeling: fear, shown in key gripped in white knuckles, back flat to the wall, eyes scanning the doors.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Script 03 p01: \"Helena comes down the stair with no lamp this time. A key in her fist\"; the left hand is free and rests at her side."
-   }
+   },
+   "image_sha256": "33acf9cf5668ace92b15c742fb1a8b65e170e29e94eeacbec450a4d28c0ae6fe",
+   "image_file": "panels/issue-03/issue-03_p01_inks.png"
   },
   {
    "panel": "p02",
    "figures": [
     {
      "who": "Helena",
-     "posture": "stand",
-     "support": "both feet on stone floor before the iron door",
-     "joints": {},
+     "posture": "lean",
+     "support": "boots on the green tile, leaning to the iron door",
+     "joints": {
+      "shoulder_flex": 60,
+      "elbow_flex": 45,
+      "wrist_flex": 20
+     },
      "hands": {
-      "right": "key in lock, shaking",
-      "left": "braced on the iron door beside the lock"
+      "right": "turning the worn old key in the brass lock plate",
+      "left": "palm braced flat on the iron beside the lock"
      },
      "contact": [
-      "right hand on key",
-      "key in iron door"
+      "right hand on the key in the lock",
+      "left palm on the iron door edge",
+      "boots on green tile"
      ],
-     "gaze": "at the lock",
-     "reason": "Helena in frame: her hands alone at the lock; the dread is private."
+     "gaze": "on the key and brass plate"
     }
    ],
    "action": "the key scrapes into the brass plate and",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the key scrapes into the brass plate and. Feeling: dread, shown in hand trembling on the key, other palm bracing the iron, breath held.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "story_reason": "Script action: The key goes in. Her hand shakes and she lets it.",
    "fact_reasons": {
     "figures[0].posture": "Art choice: script 03 p02 is a close on the iron door, plate and key; standing before the door is the plain body pose outside the close frame.",
     "figures[0].support": "Art choice: script 03 p02 places her at the iron door; standing on the stone floor follows Body-pose-rules §3.1.",
     "figures[0].hands.left": "Art choice: script 03 p02: \"Her hand shakes and she lets it\"; bracing the free left hand on the door beside the lock is the plain support."
-   }
+   },
+   "image_sha256": "a2d693605f824bfd9c11cf7a0b606119fe35453f09486e2ebe12ab613cf58961",
+   "image_file": "panels/issue-03/issue-03_p02_inks.png"
   },
   {
    "panel": "p03",
@@ -71,28 +83,35 @@
     {
      "who": "Helena",
      "posture": "walk",
-     "support": "feet on Ruby Room floor",
-     "joints": {},
+     "support": "boots on the green tile inside the doorway, one knee bent",
+     "joints": {
+      "spine_flex": 25,
+      "knee_flex": 30,
+      "shoulder_flex": 45,
+      "elbow_flex": 35
+     },
      "hands": {
-      "right": "carrying lantern",
-      "left": "at her side"
+      "right": "lowering the lantern by its handle toward the floor",
+      "left": "palm resting on the open iron door"
      },
      "contact": [
+      "boots on green tile",
       "lantern in right hand",
-      "boots on floor"
+      "left palm on the iron door"
      ],
-     "gaze": "into the Ruby Room",
-     "reason": "Helena in frame: Helena alone entering the dark room; the first step in is a private dare."
+     "gaze": "up toward the empty chair"
     }
    ],
    "action": "the iron door swings wide and helena steps",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: the iron door swings wide and helena steps. Feeling: nerve, shown in lantern lowered to the floor, one knee bent, head up toward the chair.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p03 has the right hand carrying and setting down the lantern; left rests at her side."
-   }
+   },
+   "image_sha256": "393ada1184e45aeced3c6a414da941cf32316e255fe4dbf2199acf8e5ebd690b",
+   "image_file": "panels/issue-03/issue-03_p03_inks.png"
   },
   {
    "panel": "p04",
@@ -100,68 +119,82 @@
     {
      "who": "Vacua",
      "posture": "sit",
-     "support": "chair",
-     "joints": {},
+     "support": "seated in the worn leather armchair, cuffed wrists loose in his lap",
+     "joints": {
+      "spine_flex": 10,
+      "shoulder_flex": 20,
+      "elbow_flex": 90
+     },
      "hands": {
-      "right": "restrained at padded cuff",
-      "left": "restrained at padded cuff"
+      "right": "loose in the leather cuff across his lap",
+      "left": "loose in the leather cuff across his lap"
      },
      "contact": [
-      "seat in chair",
-      "wrists in padded cuffs"
+      "seated in the leather armchair",
+      "wrists in the leather cuffs",
+      "boots on the floor"
      ],
-     "gaze": "at Helena",
-     "reason": "Vacua in frame: Vacua alone in the close frame; the hope is a private flicker before words come."
+     "gaze": "clear and raised on Helena"
     }
    ],
    "action": "vacua's head lifts slowly from the chair as",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vacua's head lifts slowly from the chair as. Feeling: hope, shown in head raised, eyes clear on her, wrists loose in the cuffs, mouth shut.",
-   "reviewer": "unset",
-   "date": "unset",
-   "story_reason": "Script action: He looks at her. He does not speak."
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "story_reason": "Script action: He looks at her. He does not speak.",
+   "image_sha256": "71935c5cd221e75cded9380c92ff74366de7fd9c73533aea5491404a8f897cf5",
+   "image_file": "panels/issue-03/issue-03_p04_inks.png"
   },
   {
    "panel": "p05",
    "figures": [
     {
      "who": "Helena",
-     "posture": "lean",
-     "support": "feet on floor, bent to cuff",
-     "joints": {},
+     "posture": "kneel",
+     "support": "knees on the green tile beside the worn leather armchair",
+     "joints": {
+      "spine_flex": 35,
+      "shoulder_flex": 60,
+      "elbow_flex": 65
+     },
      "hands": {
-      "right": "pulling strap free",
-      "left": "holding cuff"
+      "right": "hauling the strap through the leather buckle at Vacua's wrist",
+      "left": "gripping the worn leather cuff"
      },
      "contact": [
-      "hands on wrist cuff",
-      "strap"
+      "knees on green tile",
+      "hands on Vacua's wrist cuff",
+      "buckle in her fingers"
      ],
-     "gaze": "at buckle",
-     "reason": "Helena in frame: two figures close at the chair; the freeing is a private rescue."
+     "gaze": "down on the cuff"
     },
     {
      "who": "Vacua",
      "posture": "sit",
-     "support": "chair",
-     "joints": {},
+     "support": "seated in the worn leather armchair, right arm held out over the chair arm",
+     "joints": {
+      "shoulder_flex": 30,
+      "elbow_flex": 80
+     },
      "hands": {
-      "right": "restrained at other cuff",
-      "left": "wrist freed, hand flexing"
+      "right": "wrist held out, raw red band showing where the strap came off",
+      "left": "resting loose on the chair arm"
      },
      "contact": [
-      "seat in chair",
-      "left wrist in cuff"
+      "seated in the chair",
+      "right wrist in Helena's hands"
      ],
-     "gaze": "at Helena",
-     "reason": "Vacua in frame: two figures close at the chair; the freeing is a private rescue."
+     "gaze": "down on his wrist"
     }
    ],
    "action": "helena drops to her knees at the chair",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena drops to her knees at the chair. Feeling: fierceness, shown in bent low over the cuff, jaw set, hands quick and sure on the buckle.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "f180c95877d315aef56b6768a6e7784f818771294e1984c129cf1229737391de",
+   "image_file": "panels/issue-03/issue-03_p05_inks.png"
   },
   {
    "panel": "p06",
@@ -213,89 +246,109 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "feet on floor",
-     "joints": {},
+     "support": "both boots on the green tile, braced before the green stone wall",
+     "joints": {
+      "spine_flex": 10,
+      "shoulder_flex": 95,
+      "elbow_flex": 40
+     },
      "hands": {
-      "right": "lifting iron frame",
-      "left": "lifting iron frame"
+      "right": "braced against the heavy iron frame at the wall",
+      "left": "braced against the iron frame"
      },
      "contact": [
-      "iron frame in hands",
-      "boots on floor"
+      "both boots on green tile",
+      "both hands on the iron frame"
      ],
-     "gaze": "at the iron frame",
-     "reason": "Helena in frame: two small figures in the big room; the release is shared and exposed on the wide frame."
+     "gaze": "on the iron frame as it settles"
     },
     {
      "who": "Vacua",
      "posture": "sit",
-     "support": "chair",
-     "joints": {},
+     "support": "slumped in the worn leather armchair under the curved brass arc",
+     "joints": {
+      "spine_flex": 20,
+      "shoulder_flex": 15,
+      "elbow_flex": 80
+     },
      "hands": {
-      "right": "resting on the chair arm",
-      "left": "forearm freed of frame"
+      "right": "loose on the chair arm",
+      "left": "loose on the chair arm"
      },
      "contact": [
-      "seat in chair",
-      "left forearm free of frame"
+      "seated in the leather armchair",
+      "boots on green tile"
      ],
-     "gaze": "at Helena",
-     "reason": "Vacua in frame: two small figures in the big room; the release is shared and exposed on the wide frame."
+     "gaze": "watching Helena at the wall"
     }
    ],
    "action": "helena heaves the iron frame off his forearm",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena heaves the iron frame off his forearm. Feeling: relief, shown in arms braced under the frame, back straight, breath out hard as she sets it down.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "story_reason": "Script action: The ruby in the frame goes dull as it leaves him.",
    "fact_reasons": {
     "figures[1].hands.right": "Art choice: script 03 p07: \"She lifts the iron frame off his forearm\"; the freed left arm is held, so the right hand rests on the chair arm."
-   }
+   },
+   "image_sha256": "bf087d9f690a88838b5b2f03c5389982c1567542c63eb9a0370b68ee6449e400",
+   "image_file": "panels/issue-03/issue-03_p07_inks.png"
   },
   {
    "panel": "p08",
    "figures": [
     {
      "who": "Vacua",
-     "posture": "stand",
-     "support": "chair as he tries to stand",
-     "joints": {},
+     "posture": "lean",
+     "support": "half up out of the worn leather armchair, one hand on the chair arm, boots on the green tile",
+     "joints": {
+      "spine_flex": 25,
+      "hip_flex": 60,
+      "knee_flex": 45,
+      "shoulder_flex": 30,
+      "elbow_flex": 20
+     },
      "hands": {
-      "right": "braced on the chair arm",
-      "left": "braced on the chair arm"
+      "right": "braced flat on the chair arm",
+      "left": "hanging low for balance"
      },
      "contact": [
-      "seat or edge of chair"
+      "right hand on the chair arm",
+      "boots on green tile"
      ],
-     "gaze": "at Helena",
-     "reason": "Vacua in frame: the two faces and one lantern; the first care between them is private."
+     "gaze": "toward Helena"
     },
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "feet on floor",
-     "joints": {},
+     "support": "both boots on the green tile before him",
+     "joints": {
+      "shoulder_flex": 75,
+      "elbow_flex": 15
+     },
      "hands": {
-      "right": "out, not touching him",
+      "right": "open palm held out toward him without touching his chest",
       "left": "at her side"
      },
-     "contact": [],
-     "gaze": "at Vacua",
-     "reason": "Helena in frame: the two faces and one lantern; the first care between them is private."
+     "contact": [
+      "boots on green tile"
+     ],
+     "gaze": "on his face"
     }
    ],
    "action": "vacua pushes himself up off the chair and",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vacua pushes himself up off the chair and. Feeling: tenderness, shown in his hand braced on the chair arm, knees bending, her palm open between them.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Script 03 p08: \"He tries to stand\"; the body rises from the chair rather than staying seated.",
     "figures[0].hands.right": "Art choice: script 03 p08: \"He tries to stand\"; bracing both hands on the chair arms is the plain push-up.",
     "figures[0].hands.left": "Art choice: script 03 p08: \"He tries to stand\"; bracing both hands on the chair arms is the plain push-up.",
     "figures[1].hands.left": "Art choice: script 03 p08 has Helena put her right hand out without touching him; left rests at her side."
-   }
+   },
+   "image_sha256": "f8b0e391b294d7f47ad3bb8dcfdc43972ceb5c0e0465377afe0a290838383adc",
+   "image_file": "panels/issue-03/issue-03_p08_inks.png"
   },
   {
    "panel": "p09",
