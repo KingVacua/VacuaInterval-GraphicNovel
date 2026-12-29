@@ -76,6 +76,50 @@ OK: art intake check passed: 56 drawn panels, 0 problems
   does not match the files on disk. Run the intake command or
   `python scripts/art_queue.py` to rebuild it.
 
+## Record fault scan
+
+The last sets of panels showed faults that the written record did not catch:
+grey hair that should be dark, dusk light that should be deep night, blood
+that reads as a tiny mark, an iron lid that reads as bars instead of a horn
+shape, arms and hands off the pose, a padded strap that reads flat, and a
+face that reads older than its stated age. Each of these facts needs a
+checkable field in the record.
+
+Run `python scripts/art_record_fault_scan.py` to write
+`docs/art-review/art-fault-scan.json` and `docs/art-review/art-fault-scan.md`.
+The scan reads every
+drawn panel record in `docs/art-review/issue-NN.json`, its pose record in
+`poses/issue-NN.json` and its scene brief in `scenes/issue-NN.json`. It flags
+a panel when the brief claims one of the seven fault facts and no checkable
+field asserts it. The report keeps per-issue counts and one line per flagged
+panel with the fault type and the missing field.
+
+Each fault type reads a fixed field:
+
+| Fault type | Brief claim | Checkable record field |
+| --- | --- | --- |
+| hair | brief names hair | `fault_checks.hair`, or a hair colour in `proportions_notes`, `anatomy_notes` or `camera_notes` |
+| light | brief names a time of day | `fault_checks.light`, or the time of day in `camera_notes` |
+| blood | brief names blood | `fault_checks.blood`, or a blood amount (pool, puddle, spread) in `anatomy_notes` or `camera_notes` |
+| lid_pattern | brief names a well lid | `fault_checks.lid_pattern`, or the horn shape in `proportions_notes`, `anatomy_notes` or `camera_notes` |
+| arm_hand_pose | brief names an arm or hand pose | `fault_checks.arm_hand_pose`, or non-empty `hands` in the pose record `figures` |
+| strap | brief names a strap or padding | `fault_checks.strap`, or a padded strap or cuff in `proportions_notes`, `anatomy_notes` or `camera_notes` |
+| age | brief states an age | `fault_checks.age`, or the stated age in `proportions_notes` or `anatomy_notes` |
+
+A record may carry a `fault_checks` object with one entry per fault type,
+for example `{"hair": "dark hair", "light": "deep night", "age": "reads 29"}`.
+The scan reads the landed sidecar fields in the review record, the pose
+record and the scene brief. It never reads picture pixels and never changes
+art.
+
+Run `python scripts/art_record_fault_scan.py --check` to fail when a record
+itself carries a fault claim field that does not assert the matching brief
+fact, for example `fault_checks.hair` set to `grey hair` when the brief says
+dark hair or an empty value. A panel with a missing field is reported by the
+scan report; it is not a check failure. A record the scan cannot parse is
+reported in the report, not failed. The check runs in the `panel art` gate of
+`scripts/check_all.py`, which keeps the gate at 15 checks.
+
 The story briefs in `scenes/` and the panel descriptions in `script/` are
 Jermont's. This tool only reads them. It never edits `scenes/`, `script/`,
 canon or any drawn picture. It writes only the landed panel image, the two
