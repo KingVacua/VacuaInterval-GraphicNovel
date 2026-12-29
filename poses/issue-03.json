@@ -789,8 +789,7 @@
       "seat at table",
       "stethoscope at neck"
      ],
-     "gaze": "at Vacua's ribs then Helena",
-     "reason": "Miller in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
+     "gaze": "at Vacua's ribs then Helena"
     },
     {
      "who": "Vacua",
@@ -804,8 +803,7 @@
      "contact": [
       "seat in chair"
      ],
-     "gaze": "at Miller",
-     "reason": "Vacua in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
+     "gaze": "at Miller"
     },
     {
      "who": "Helena",
@@ -819,8 +817,7 @@
      "contact": [
       "boots on floor"
      ],
-     "gaze": "at Miller and Vacua",
-     "reason": "Helena in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
+     "gaze": "at Miller and Vacua"
     },
     {
      "who": "Denise",
@@ -838,34 +835,14 @@
       "knuckles on table",
       "thighs on the seat"
      ],
-     "gaze": "at Miller and Vacua",
-     "reason": "Denise in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
-    },
-    {
-     "who": "Denise",
-     "posture": "sit",
-     "support": "chair at the table",
-     "joints": {
-      "spine_flex": 6,
-      "elbow_flex_r": 80
-     },
-     "hands": {
-      "right": "knuckles resting on the table",
-      "left": "flat on the table edge"
-     },
-     "contact": [
-      "knuckles on table",
-      "thighs on the seat"
-     ],
-     "gaze": "at Miller and Vacua",
-     "reason": "Denise in frame: four figures crowd the kitchen; worry makes the private room feel public and tight."
+     "gaze": "at Miller and Vacua"
     }
    ],
    "action": "miller leans over vacua's ribs with the stethoscope",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: miller leans over vacua's ribs with the stethoscope. Feeling: anxiety, shown in stethoscope in steady hand, Helena's arms crossed tight, Denise's knuckles on the table.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 03 p17 has Miller at the end of the table with a stethoscope still round his neck; hands resting on the table are plain.",
     "figures[0].hands.left": "Art choice: script 03 p17 has Miller at the end of the table with a stethoscope still round his neck; hands resting on the table are plain.",
@@ -875,7 +852,9 @@
     "figures[2].hands.right": "Art choice: script 03 p17 places Helena standing floor by the stove; hands at her sides are the plain stance.",
     "figures[2].hands.left": "Art choice: script 03 p17 places Helena standing floor by the stove; hands at her sides are the plain stance.",
     "figures[2].gaze": "Art choice: script 03 p17 has Miller look at Vacua's ribs then at Helena; her eyes on the two of them are the plain line."
-   }
+   },
+   "image_sha256": "1a01c74ec5a2ec9befaa25d909abace2acce87b3b8eb5814d429d102638ab7ab",
+   "image_file": "panels/issue-03/issue-03_p17_inks.png"
   },
   {
    "panel": "p18",
@@ -894,15 +873,16 @@
       "pot at stove",
       "boots on floor"
      ],
-     "gaze": "down at pot, back to others",
-     "reason": "Helena in frame: Helena alone with her back turned; the shame is private from the table."
+     "gaze": "down at pot, back to others"
     }
    ],
    "action": "helena stands at the stove with her back",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena stands at the stove with her back. Feeling: shame, shown in shoulders tight, spoon scraping the empty pot, head down.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "7b7df7a9f38c90be3ab46f1f9402b1df6b5c924bb6a53dd16ab454efe7ec5746",
+   "image_file": "panels/issue-03/issue-03_p18_inks.png"
   },
   {
    "panel": "p19",
@@ -913,22 +893,24 @@
      "support": "kitchen chair at table",
      "joints": {},
      "hands": {
-      "right": "around mug",
-      "left": "around mug"
+      "right": "fingers tight round the worn mug on the table",
+      "left": "forearm resting on the table beside the mug"
      },
      "contact": [
-      "mug in hands",
-      "seat in chair"
+      "right hand round the mug",
+      "forearm on table",
+      "seated at table"
      ],
-     "gaze": "at mug, then toward door at the sound",
-     "reason": "Vacua in frame: the hands alone hold the suspense; the visitor is unknown to the room."
+     "gaze": "at mug, then toward door at the sound"
     }
    ],
    "action": "vacua's hands tighten round the worn mug and",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vacua's hands tighten round the worn mug and. Feeling: tension, shown in knuckles white on the mug, breath held, eyes sliding toward the door.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "3cadb67287551c9150ecf3e737c62babf8d9e47132b8a380dcd6bdae1a81baf0",
+   "image_file": "panels/issue-03/issue-03_p19_inks.png"
   },
   {
    "panel": "p20",
@@ -945,8 +927,7 @@
      "contact": [
       "paws on threshold"
      ],
-     "gaze": "at Vacua",
-     "reason": "Rhoric in frame: the full room turns to the doorway; the reunion becomes a shared public moment."
+     "gaze": "at Vacua"
     },
     {
      "who": "Vacua",
@@ -962,21 +943,22 @@
       "right palm open toward Rhoric",
       "boots on floor"
      ],
-     "gaze": "at Rhoric",
-     "reason": "Vacua in frame: the full room turns to the doorway; the reunion becomes a shared public moment."
+     "gaze": "at Rhoric"
     }
    ],
    "action": "vacua shoves the mug onto the table and",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: vacua shoves the mug onto the table and. Feeling: joy, shown in body twisted round in the chair, palm open and reaching, lips parted.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "story_reason": "Script action: Vacua turns. He puts the mug down and holds out his hand, palm open.",
    "fact_reasons": {
     "figures[0].hands.right": "Script 03 p20: \"Rhoric in the doorway, wet to the shoulder\"; pose contact: \"paws on threshold\".",
     "figures[0].hands.left": "Script 03 p20: \"Rhoric in the doorway, wet to the shoulder\"; pose contact: \"paws on threshold\".",
     "figures[1].hands.left": "Art choice: script 03 p20 has Vacua put the mug down and hold out his right hand; left rests at his side."
-   }
+   },
+   "image_sha256": "d262691bb41514a2be7da3eb3c13229f2c0fb1a013ba4f914be6b22ec3914f23",
+   "image_file": "panels/issue-03/issue-03_p20_inks.png"
   },
   {
    "panel": "p21",
@@ -1041,8 +1023,7 @@
       "pot in both hands",
       "boots on floor"
      ],
-     "gaze": "at Rhoric and Vacua",
-     "reason": "Helena in frame: the pair and Helena share the frame; the marvel is witnessed but quiet."
+     "gaze": "at Rhoric and Vacua"
     },
     {
      "who": "Vacua",
@@ -1050,19 +1031,19 @@
      "support": "kitchen chair",
      "joints": {},
      "hands": {
-      "right": "resting on his thigh",
+      "right": "raised, hand resting at his brow",
       "left": "resting on his thigh"
      },
      "contact": [
-      "seat in chair"
+      "seat in chair",
+      "right hand at brow"
      ],
-     "gaze": "at Rhoric",
-     "reason": "Vacua in frame: the pair and Helena share the frame; the marvel is witnessed but quiet."
+     "gaze": "down toward Rhoric"
     },
     {
      "who": "Rhoric",
      "posture": "stand",
-     "support": "kitchen floor",
+     "support": "kitchen floor beside Vacua's knee",
      "joints": {},
      "hands": {
       "right": "forepaw on floor",
@@ -1071,21 +1052,22 @@
      "contact": [
       "paws on floor"
      ],
-     "gaze": "at Vacua",
-     "reason": "Rhoric in frame: the pair and Helena share the frame; the marvel is witnessed but quiet."
+     "gaze": "up at Vacua's hand and face"
     }
    ],
    "action": "helena turns from the stove with both hands",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena turns from the stove with both hands. Feeling: wonder, shown in hands frozen on the pot, lips parted, eyes wide on the pair.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[1].hands.right": "Art choice: script 03 p22 says the pair is behind Helena while she watches; Vacua's hands rest on his thighs.",
     "figures[1].hands.left": "Art choice: script 03 p22 says the pair is behind Helena while she watches; Vacua's hands rest on his thighs.",
     "figures[2].hands.right": "Script 03 p22 places Rhoric standing on the kitchen floor; pose contact: \"paws on floor\".",
     "figures[2].hands.left": "Script 03 p22 places Rhoric standing on the kitchen floor; pose contact: \"paws on floor\"."
-   }
+   },
+   "image_sha256": "ffca69c91bbdff377f99a61766bc47ac2ec473bd266cabc391b91f65ed012c91",
+   "image_file": "panels/issue-03/issue-03_p22_inks.png"
   },
   {
    "panel": "p23",
@@ -1096,25 +1078,26 @@
      "support": "feet at kitchen door, back turned",
      "joints": {},
      "hands": {
-      "right": "keys in hand",
-      "left": "at her side"
+      "right": "raised near the door frame, keys in her grip",
+      "left": "keys dangling at her side"
      },
      "contact": [
-      "keys in right hand",
-      "boots on floor"
+      "keys in hand",
+      "boots on the wet doorway floor"
      ],
-     "gaze": "at door, back to others",
-     "reason": "Denise in frame: Denise alone at the door; her vow is declared without turning to the room."
+     "gaze": "at door, back to others"
     }
    ],
    "action": "denise grabs her keys off the hook, pulls",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: denise grabs her keys off the hook, pulls. Feeling: fierceness, shown in back squared to the room, keys clenched in her fist, chin lifted.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 03 p23 gives Denise keys in her right hand and her back to all; left rests at her side."
-   }
+   },
+   "image_sha256": "e55943dd070f6dfbd0dbee5bb8386c00908917075902d44b99b71cdede0c1408",
+   "image_file": "panels/issue-03/issue-03_p23_inks.png"
   },
   {
    "panel": "p24",
@@ -1131,33 +1114,19 @@
      "contact": [
       "right fingers near the glass"
      ],
-     "gaze": "at the van",
-     "reason": "Helena's reflection in frame: only her reflection in the glass; the watching is a private alarm."
-    },
-    {
-     "who": "Helena's reflection",
-     "posture": "stand",
-     "support": "both feet on Rennick's room floor, seen in the glass",
-     "joints": {},
-     "hands": {
-      "right": "raised near the glass",
-      "left": "down at her side"
-     },
-     "contact": [
-      "right fingers near the glass"
-     ],
-     "gaze": "at the van",
-     "reason": "Helena's reflection in frame: only her reflection in the glass; the watching is a private alarm."
+     "gaze": "at the van"
     }
    ],
    "action": "a black van creeps down the wet street",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: a black van creeps down the wet street. Feeling: fear, shown in reflection's eyes locked on the van, hand raised near the glass, body very still.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "note": "Body-pose-rules §1: \"Every panel that shows a person, or a part of one, gets a pose record and an eye review\"; script 03 p24: \"Helena's reflection in the glass, watching it go\"."
-   }
+   },
+   "image_sha256": "20410a7b2ee7737b8629980296a28eacc22487410393364ee2d1a385d4b48e15",
+   "image_file": "panels/issue-03/issue-03_p24_inks.png"
   },
   {
    "panel": "p25",

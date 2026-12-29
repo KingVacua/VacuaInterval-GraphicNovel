@@ -1243,10 +1243,10 @@
     },
     {
       "issue": "issue-03",
-      "drawn": 15,
+      "drawn": 22,
       "drift": 0,
       "unchecked": 0,
-      "clean": 15,
+      "clean": 22,
       "panels": [
         {
           "panel": "p01",
@@ -1397,9 +1397,79 @@
           "differences": [],
           "issue": "issue-03",
           "image_file": "panels/issue-03/issue-03_p16_inks.png"
+        },
+        {
+          "panel": "p17",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p17_inks.png"
+        },
+        {
+          "panel": "p18",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p18_inks.png"
+        },
+        {
+          "panel": "p19",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p19_inks.png"
+        },
+        {
+          "panel": "p20",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p20_inks.png"
+        },
+        {
+          "panel": "p22",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p22_inks.png"
+        },
+        {
+          "panel": "p23",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p23_inks.png"
+        },
+        {
+          "panel": "p24",
+          "status": "clean",
+          "reason": "clean",
+          "review_date": "2026-12-29",
+          "scene_brief_changed": "2026-12-28",
+          "differences": [],
+          "issue": "issue-03",
+          "image_file": "panels/issue-03/issue-03_p24_inks.png"
         }
       ]
     }
   ],
-  "summary": "OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 40 drift 0 unchecked 0; issue-03 drawn 15 drift 0 unchecked 0"
+  "summary": "OK: issue-01 drawn 48 drift 48 unchecked 0; issue-02 drawn 40 drift 0 unchecked 0; issue-03 drawn 22 drift 0 unchecked 0"
 }
