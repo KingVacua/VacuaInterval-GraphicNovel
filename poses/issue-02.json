@@ -1238,30 +1238,36 @@
    "figures": [
     {
      "who": "Helena",
-     "posture": "stand",
-     "support": "both feet on corridor floor before the wooden stand",
-     "joints": {},
+     "posture": "lean",
+     "support": "both feet on the green tile, leaning over the wooden ledger stand",
+     "joints": {
+      "shoulder_flex": 55,
+      "elbow_flex": 30,
+      "wrist_flex": 20
+     },
      "hands": {
-      "right": "fingertip stopping on line beside VACUA",
-      "left": "braced flat on the wooden stand"
+      "right": "forefinger pressed flat on the ruled ledger line beside the name Vacua",
+      "left": "bracing the edge of the wooden stand"
      },
      "contact": [
-      "right fingertip on ledger page"
+      "right fingertip on the ledger page",
+      "left hand on the wooden stand"
      ],
-     "gaze": "at ledger page",
-     "reason": "Helena in frame: one fingertip alone in frame; the name lands as a private shock."
+     "gaze": "down at the name Vacua under her finger"
     }
    ],
    "action": "her fingertip stops hard on the line beside",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: her fingertip stops hard on the line beside. Feeling: dread, shown in fingertip pressed flat on the ruled line, hand still, shadow over the ink.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Art choice: script 02 p33 is an extreme close on the ledger page; Helena remains standing at the wooden stand as in p32.",
     "figures[0].support": "Art choice: script 02 p33 is an extreme close on the ledger page at the wooden stand; standing on the corridor floor follows p32.",
     "figures[0].hands.left": "Art choice: script 02 p33 gives the right fingertip to the VACUA line; left stays braced on the wooden stand."
-   }
+   },
+   "image_sha256": "9d4f40cc6348a5661058eff29ca91e17aee550a62d89bc29611f2200031e97af",
+   "image_file": "panels/issue-02/issue-02_p33_inks.png"
   },
   {
    "panel": "p34",
@@ -1269,26 +1275,32 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "both feet on corridor tile at the viewing box",
-     "joints": {},
-     "hands": {
-      "right": "not in frame",
-      "left": "not in frame"
+     "support": "both feet on the green tile before the viewing glass",
+     "joints": {
+      "spine_flex": 5,
+      "neck_tilt": 10
      },
-     "contact": [],
-     "gaze": "at iron door behind glass",
-     "reason": "Helena in frame: her face alone; the first doubt is a private crack."
+     "hands": {
+      "right": "at her side, below frame",
+      "left": "at her side, below frame"
+     },
+     "contact": [
+      "boots on green tile"
+     ],
+     "gaze": "lifted from the ledger to the iron door behind the glass"
     }
    ],
    "action": "helena's lips part and her eyes lift from",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena's lips part and her eyes lift from. Feeling: doubt, shown in lips parted, eyes wide and fixed on the iron door, chest lifted with a held breath.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Art choice: script 02 p34 is a close on Helena's face with eyes on the iron door behind the glass; standing at the viewing box is the plain body pose outside the close frame.",
     "figures[0].support": "Art choice: script 02 p34 places her eyes on the iron door behind the glass; standing at the viewing box follows Body-pose-rules §3.1."
-   }
+   },
+   "image_sha256": "172f6baf3b6125e86471fe29550c6e8772a9e212da106d0bceca5377c9e53a95",
+   "image_file": "panels/issue-02/issue-02_p34_inks.png"
   },
   {
    "panel": "p35",
@@ -1296,28 +1308,33 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "corridor floor",
-     "joints": {},
+     "support": "both feet on the green tile before the viewing box",
+     "joints": {
+      "shoulder_flex": 60,
+      "elbow_flex": 110,
+      "neck_flex": 15
+     },
      "hands": {
-      "right": "closing around pendant, then releasing",
-      "left": "at her side"
+      "right": "closed hard around the ruby pendant at her collar until the gem disappears",
+      "left": "loose at her side"
      },
      "contact": [
-      "pendant at collar",
-      "right hand on pendant"
+      "right hand at the pendant on her collar",
+      "boots on green tile"
      ],
-     "gaze": "at pendant",
-     "reason": "Helena in frame: Helena alone with the pendant; the struggle is private at her collar."
+     "gaze": "down on the pendant at her collar"
     }
    ],
    "action": "helena's hand closes slowly round the pendant at",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena's hand closes slowly round the pendant at. Feeling: conflict, shown in fingers closing hard then releasing, jaw tight, eyes down on the pendant.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p35 has the right hand close around the pendant then let it go; left rests at her side."
-   }
+   },
+   "image_sha256": "db2b475bcc22561d5d7c1773df8917ae352d68938adaf7a3ca3bb32b9f14faa3",
+   "image_file": "panels/issue-02/issue-02_p35_inks.png"
   },
   {
    "panel": "p36",
@@ -1325,24 +1342,29 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "top of stair",
-     "joints": {},
+     "support": "both boots on the top step of the narrow stair",
+     "joints": {
+      "shoulder_flex": 5,
+      "elbow_flex": 10,
+      "neck_flex": 20
+     },
      "hands": {
-      "right": "empty at side",
-      "left": "empty at side"
+      "right": "empty and open at her side",
+      "left": "empty and open at her side"
      },
      "contact": [
-      "boots on top stair"
+      "boots on stair step"
      ],
-     "gaze": "back down the stair",
-     "reason": "Helena in frame: Helena alone between the dark stair and the lit office; the choice is hers."
+     "gaze": "back down once into the dark stair"
     }
    ],
    "action": "helena stands at the top of the narrow",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena stands at the top of the narrow. Feeling: resolve, shown in hands open and empty, shoulders squared, one last glance down the stair.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "c780493139d10627f529333979570ee4d2e30547cd45706b4c38cf5a0da84522",
+   "image_file": "panels/issue-02/issue-02_p36_inks.png"
   },
   {
    "panel": "p37",
@@ -1350,25 +1372,33 @@
     {
      "who": "Helena",
      "posture": "sit",
-     "support": "narrow bed",
-     "joints": {},
+     "support": "seated on the edge of the narrow bed, both boots on the floorboards",
+     "joints": {
+      "spine_flex": 5,
+      "hip_flex": 90,
+      "knee_flex": 90,
+      "shoulder_flex": 20,
+      "elbow_flex": 25
+     },
      "hands": {
-      "right": "in lap",
-      "left": "in lap"
+      "right": "palm pressed flat on her right knee",
+      "left": "palm pressed flat on her left knee"
      },
      "contact": [
-      "seat on bed",
-      "hands in lap"
+      "seated on the bed edge",
+      "both palms on her knees",
+      "boots on floorboards"
      ],
-     "gaze": "at the wall",
-     "reason": "Helena in frame: Helena alone in the small room; the sleepless fear is private."
+     "gaze": "unblinking at the gray wall"
     }
    ],
    "action": "helena sits on the edge of the narrow",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena sits on the edge of the narrow. Feeling: dread, shown in palms flat on her knees, spine straight, unblinking eyes on the wall.",
-   "reviewer": "unset",
-   "date": "unset"
+   "reviewer": "buffy",
+   "date": "2026-12-29",
+   "image_sha256": "869f31ef8381367907d660f9c115eac18d87c308a1f341d038968e10c4d1f4dc",
+   "image_file": "panels/issue-02/issue-02_p37_inks.png"
   },
   {
    "panel": "p38",
@@ -1376,28 +1406,33 @@
     {
      "who": "Helena",
      "posture": "sit",
-     "support": "narrow bed",
-     "joints": {},
+     "support": "seated on the edge of the narrow bed beside the blanket",
+     "joints": {
+      "shoulder_flex": 45,
+      "elbow_flex": 70
+     },
      "hands": {
-      "right": "reaching over pendant then withdrawing",
-      "left": "braced on the bed beside her"
+      "right": "open, hovering over the dark ruby pendant, fingers curling back",
+      "left": "knotted in the sheet beside the blanket"
      },
      "contact": [
-      "right hand over pendant on blanket"
+      "right hand hovering above the pendant",
+      "left hand gripping the sheet"
      ],
-     "gaze": "at pendant",
-     "reason": "Helena in frame: her hand and the pendant alone; the pull is a private test."
+     "gaze": "down on the dark ruby pendant"
     }
    ],
    "action": "helena's hand comes down toward the dark ruby",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena's hand comes down toward the dark ruby. Feeling: temptation, shown in hand hovering open over the pendant, fingers curling back, shoulders hunched.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].posture": "Script 02 p37: \"She sits on the bed\"; p39: \"She rolls off the bed\", so she is still sitting on the bed at p38.",
     "figures[0].hands.left": "Art choice: script 02 p38 has the right hand come down over the pendant; left braces on the bed beside her."
-   }
+   },
+   "image_sha256": "1757b2baf8a100c014222619433c19a89fb415a5eac07c2cf4b92a57829880c7",
+   "image_file": "panels/issue-02/issue-02_p38_inks.png"
   },
   {
    "panel": "p39",
@@ -1405,31 +1440,38 @@
     {
      "who": "Helena",
      "posture": "sit",
-     "support": "floor with back to wall",
-     "joints": {},
+     "support": "seated on the wooden floor, back against the gray wall",
+     "joints": {
+      "hip_flex": 110,
+      "knee_flex": 120,
+      "spine_flex": 20,
+      "shoulder_flex": 60,
+      "elbow_flex": 120
+     },
      "hands": {
-      "right": "resting on her right knee",
-      "left": "resting on her left knee"
+      "right": "clasped round her knees",
+      "left": "clasped round her knees"
      },
      "contact": [
-      "back against wall",
-      "seat on floor",
-      "knees raised"
+      "back against the gray wall",
+      "boots on floorboards",
+      "arms round knees"
      ],
-     "gaze": "at the moonlit patch on the floor",
-     "reason": "Helena in frame: Helena alone in the dark; the hard decision is made in private."
+     "gaze": "down on the moonlit patch on the floorboards"
     }
    ],
    "action": "helena slides off the bed and sits on",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena slides off the bed and sits on. Feeling: resolve, shown in knees drawn tight, arms round them, chin on her arms, eyes on the moonlit floor.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.right": "Art choice: script 02 p39 has her sit on the floor with knees up in the dark; hands resting on her knees are the plain pose.",
     "figures[0].hands.left": "Art choice: script 02 p39 has her sit on the floor with knees up in the dark; hands resting on her knees are the plain pose.",
     "figures[0].gaze": "Art choice: script 02 p39: \"The moon moves a hand's width across the floor\"; eyes on the moonlit patch are the plain line."
-   }
+   },
+   "image_sha256": "0791d13052ef8a023813d14002baf9fc1830acf71105e3fb89ef93be3370ff9d",
+   "image_file": "panels/issue-02/issue-02_p39_inks.png"
   },
   {
    "panel": "p40",
@@ -1437,28 +1479,31 @@
     {
      "who": "Helena",
      "posture": "stand",
-     "support": "both feet on wet terrace stone",
-     "joints": {},
+     "support": "both boots on the stone terrace before the closed office door",
+     "joints": {
+      "shoulder_flex": 100,
+      "elbow_flex": 25
+     },
      "hands": {
-      "right": "raised, open, about to knock or not",
+      "right": "raised open, an inch from the wooden door, not knocking",
       "left": "at her side"
      },
      "contact": [
-      "boots on terrace stone",
-      "right hand raised toward door"
+      "boots on stone terrace"
      ],
-     "gaze": "at closed door, face not shown",
-     "reason": "Helena in frame: Helena alone at the door; the last choice is held private from the camera."
+     "gaze": "on the closed door, face not shown"
     }
    ],
    "action": "helena stands before the closed office door at",
-   "result": "unset",
+   "result": "pass",
    "note": "Action: helena stands before the closed office door at. Feeling: resolve, shown in open hand raised an inch from the wood, shoulders squared, face not shown.",
-   "reviewer": "unset",
-   "date": "unset",
+   "reviewer": "buffy",
+   "date": "2026-12-29",
    "fact_reasons": {
     "figures[0].hands.left": "Art choice: script 02 p40 has the right hand raised open at the closed office door; left rests at her side."
-   }
+   },
+   "image_sha256": "8b49697086e91ce3ca8e83f145630470ba128c428c5a6d06bcf7a023e4e80ab0",
+   "image_file": "panels/issue-02/issue-02_p40_inks.png"
   }
  ]
 }
