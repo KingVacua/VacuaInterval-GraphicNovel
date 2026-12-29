@@ -323,3 +323,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-160): compare a panel record against one stated source per scene (the scene brief light field for light, the stated lid pattern for lid_pattern), do not collect claim words from every brief field, and add a true mismatch fixture and a matching pair before trusting the counts. Rebuild the scan and the repair queue after a rule change so the decision page stays current.
 
 Status: closed.
+
+## 2026-12-29 - new records checked only after the fact and answers had no place (K-161) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-29
+
+Symptom: the art record fault scan ran only after a panel image and its records were already written, so a new record could land with one of the seven fault gaps and be caught late. Jermont's 35 decision rows also had no file where one answer could cover a whole issue and fault group, and no report showing which rows were answered or the work each choice added up to per issue.
+
+Cause (K-161): panel landing in `scripts/art_intake.py` checked only record completeness, image size and the draw queue. It did not call the fault scan rules before writing. The decisions page had one row per panel and no input format for group answers, and no check tied answers back to the repair queue.
+
+Evidence: `scripts/art_intake.py` now calls the shared `record_fault_issues` check in `scripts/art_record_fault_scan.py` before it stages any file. A record whose `camera_notes` states a flashlight against the scene brief stated `one work lamp` is refused with the field and stated value named, while a record with the stated light passes. `docs/art-review/art-decisions-answers.json` is read by `scripts/art_decisions_report.py`, which reports 35 open rows now and fails `--check` when an answer names an issue, panel or fault not in the queue.
+
+Fixed by: added the shared per-record check in `scripts/art_record_fault_scan.py`, reused it from both the report scan and `scripts/art_intake.py` so there is no second copy of the rules. Added `docs/art-review/art-decisions-answers.json` as an empty answers list and `scripts/art_decisions_report.py` to print answered rows, open rows and work counts per issue for each choice, with a read-only `--check` in the `panel art` gate of `scripts/check_all.py` (gate stays at 15), tests, and docs. No art or records were changed.
+
+Did not work: No separate failed attempt was recorded; the intake refusal test, matching clean-record test and answers report tests closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-161): run the same scan rule function before a record is written, not only in the after-the-fact report, and refuse with the field and the scene brief stated value. Keep answers in a plain issue and fault group format checked against the queue, and report answered, open and per-issue work counts without applying any answer.
+
+Status: closed.
