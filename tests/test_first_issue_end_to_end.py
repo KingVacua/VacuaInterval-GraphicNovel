@@ -275,6 +275,10 @@ class TestFirstIssueEndToEnd(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         result = self.run_script("scripts/art_drift.py")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = self.run_script("scripts/art_record_fault_scan.py", "--write")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = self.run_script("scripts/art_repair_queue.py", "--write")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.run_git("add", "-A")
 
     def assert_check_fails(self, result, *needles):
