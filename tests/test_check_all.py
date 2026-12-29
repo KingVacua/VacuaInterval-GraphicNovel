@@ -41,6 +41,7 @@ SCRIPT_NAMES = (
     "art_record_fault_scan.py",
     "art_repair_queue.py",
     "art_decisions_report.py",
+    "art_character_check.py",
     "preflight.py",
     "check_write_safety.py",
 )

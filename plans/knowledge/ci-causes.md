@@ -343,3 +343,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-161): run the same scan rule function before a record is written, not only in the after-the-fact report, and refuse with the field and the scene brief stated value. Keep answers in a plain issue and fault group format checked against the queue, and report answered, open and per-issue work counts without applying any answer.
 
 Status: closed.
+
+## 2026-12-29 - records never compared a character against their canon sheet (K-162) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-29
+
+Symptom: the art record fault scan compared each panel record only with its scene brief. It never compared a named character's stated age, hair, build or fixed marks with the canon character sheet, so drift such as Nephra reading older than 36, Vharia reading about 65 or younger than her forties, and Vacua shown with short dark hair instead of a shaved head stayed out of the report.
+
+Cause (K-162): the scan had one rule per scene fact type and no source for character identity across panels. The canon sheets in `canon/CHR-001.md` to `canon/CHR-005.md` state the character facts, but no check read them against `docs/art-review/issue-NN.json`.
+
+Evidence: `scripts/art_character_check.py` reads the sheets and panels for issue-01 to issue-03. It reports 16 flagged rows: 11 Vacua hair rows in issue-03, 2 Nephra age rows in issue-01, and 3 Vharia age rows in issue-01. Fields the panel does not state are reported as unstated, not flagged. `scripts/art_character_check.py --check` fails when the two report files are stale.
+
+Fixed by: added `scripts/art_character_check.py` to write `docs/art-review/art-character-check.json` and `docs/art-review/art-character-check.md`, grouped by character with issue, panel, field, sheet value and panel value, read-only and using the shared safe writer. Added a test fixture with a matching panel, an age mismatch panel and an age-unstated panel, with the unstated panel kept out of the flagged list. Wired `--check` into the `panel art` gate of `scripts/check_all.py` (gate stays at 15), plus wiring lists, template fixtures, docs and tests. No art, record or canon was changed.
+
+Did not work: No separate failed attempt was recorded; the fixture tests and refreshed report closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-162): compare a named character in a panel record against one canon sheet, treat the sheet as the only source, flag only stated or implied disagreement, and report silence as unstated. Add a matching panel, a mismatching panel and an unstated panel to the tests, then rebuild the report with `--write` and run `--check`.
+
+Status: closed.

@@ -1,0 +1,3834 @@
+{
+  "generated_by": "scripts/art_character_check.py",
+  "sources": {
+    "sheets": "canon/CHR-NNN.md",
+    "cast": "docs/SERIES-BIBLE.md",
+    "records": "docs/art-review/issue-NN.json"
+  },
+  "issues": [
+    "issue-01",
+    "issue-02",
+    "issue-03"
+  ],
+  "fields": [
+    "age",
+    "hair",
+    "build",
+    "marks"
+  ],
+  "characters": [
+    {
+      "character": "Vacua",
+      "name": "Vacua",
+      "sheet": "canon/CHR-001.md",
+      "sheet_values": {
+        "age": "29",
+        "hair": "shaved head",
+        "build": "lean and muscular",
+        "marks": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo"
+      },
+      "counts": {
+        "flagged": 11,
+        "unstated": 173,
+        "matched": 44
+      },
+      "rows": [
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p33",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "short dark hair",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p01",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p01",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p01",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p01",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p02",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p02",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p04",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p04",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p04",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p04",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p09",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p09",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p09",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p09",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p10",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p10",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p10",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p10",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p12",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p12",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p12",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p13",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p13",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p13",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p13",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p15",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p15",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p15",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p15",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p16",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p16",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p16",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p16",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p19",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p19",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p19",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p19",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p20",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p20",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p20",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p20",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p25",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p25",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p25",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p25",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p26",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p26",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p26",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p26",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p27",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p27",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p27",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p27",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p29",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p29",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p29",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p29",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p30",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p30",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p30",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p30",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p31",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p31",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p31",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p31",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p32",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p32",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p32",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p32",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p37",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p37",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p37",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p37",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p39",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p39",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p01",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p01",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p01",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p01",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p04",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p04",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p04",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p04",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p33",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p33",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p33",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p33",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p04",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p04",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p05",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p05",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p05",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p05",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p06",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p06",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p06",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p06",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p07",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p07",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p07",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p07",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p08",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p08",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p08",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p08",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p09",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p10",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p10",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p11",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p11",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p12",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p12",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p13",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p13",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p14",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p14",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p15",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p16",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p16",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p16",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p17",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p17",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p17",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p18",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p18",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p18",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p19",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p19",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p19",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p21",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p21",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p21",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p21",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p23",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p23",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p23",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p24",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p24",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p24",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p33",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p36",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p36",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p36",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p36",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p02",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "shaved head",
+          "status": "match"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p02",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "piercings",
+          "status": "match"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p12",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "gold mark; tattoos",
+          "status": "match"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p39",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "bald",
+          "status": "match"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p39",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "tattoos",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p04",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "shaved head",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p04",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean build",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p09",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p09",
+          "field": "hair",
+          "sheet_value": "shaved head",
+          "panel_value": "shaved head",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p09",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean shoulders",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p10",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p10",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p11",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p11",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p12",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p12",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p13",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p13",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p14",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p14",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p15",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p15",
+          "field": "build",
+          "sheet_value": "lean and muscular",
+          "panel_value": "lean young frame",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p15",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "gold mark; tattoos",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p16",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p17",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p18",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p19",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p23",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p24",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "reads 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p33",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p33",
+          "field": "marks",
+          "sheet_value": "piercings in both ears; tattoos on both forearms; fleur-de-lis on left upper arm; gold warmth under left forearm tattoo",
+          "panel_value": "gold mark",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "29-year-old; is 29; young face; young man",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "age",
+          "sheet_value": "29",
+          "panel_value": "is 29; young face",
+          "status": "match"
+        }
+      ]
+    },
+    {
+      "character": "Helena Rennick",
+      "name": "Helena",
+      "sheet": "canon/CHR-002.md",
+      "sheet_values": {
+        "age": "24",
+        "hair": "hair bound",
+        "build": "",
+        "marks": ""
+      },
+      "counts": {
+        "flagged": 0,
+        "unstated": 137,
+        "matched": 7
+      },
+      "rows": [
+        {
+          "issue": "issue-01",
+          "panel": "p05",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p05",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p07",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p07",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p08",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p08",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p21",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p21",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p22",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p22",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p23",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p23",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p24",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p24",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p33",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p33",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p34",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p34",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p35",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p35",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p36",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p36",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p09",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p09",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p10",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p10",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p11",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p11",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p12",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p12",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p14",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p14",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p15",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p15",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p16",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p16",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p17",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p17",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p19",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p19",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p20",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p20",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p21",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p21",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p22",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p22",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p23",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p23",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p25",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p25",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p27",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p27",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p28",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p28",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p29",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p29",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p32",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p32",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p33",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p33",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p34",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p35",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p35",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p36",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p36",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p37",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p37",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p38",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p38",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p39",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p39",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p40",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p40",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p01",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p01",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p02",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p02",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p03",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p03",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p04",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p04",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p05",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p05",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p06",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p06",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p07",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p07",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p08",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p08",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p09",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p10",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p10",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p11",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p11",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair wet",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p12",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p12",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair plastered",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p13",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p13",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p14",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p14",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p15",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p16",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p16",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p17",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p17",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p18",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p19",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p19",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p23",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p23",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p24",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p24",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p34",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p34",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "dark hair",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p34",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair tied",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p09",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair bound",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p15",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair bound",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p18",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair bound",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "hair",
+          "sheet_value": "hair bound",
+          "panel_value": "hair in a bun",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "young woman",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "age",
+          "sheet_value": "24",
+          "panel_value": "young lean",
+          "status": "match"
+        }
+      ]
+    },
+    {
+      "character": "Nephra Ity",
+      "name": "Nephra",
+      "sheet": "canon/CHR-003.md",
+      "sheet_values": {
+        "age": "looks 36 (actually 88)",
+        "hair": "auburn hair",
+        "build": "",
+        "marks": "thin gold ring"
+      },
+      "counts": {
+        "flagged": 2,
+        "unstated": 31,
+        "matched": 3
+      },
+      "rows": [
+        {
+          "issue": "issue-01",
+          "panel": "p23",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "older than 36",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p48",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "reads about 26",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p21",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p21",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p21",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p22",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p22",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p23",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p23",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p40",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p40",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p45",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p45",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p45",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p46",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p46",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p47",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p47",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p47",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p48",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p48",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p25",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p25",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p25",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p26",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p26",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p26",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p36",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p36",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p36",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p40",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p40",
+          "field": "hair",
+          "sheet_value": "auburn hair",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p40",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p22",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "thin gold ring",
+          "status": "match"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p40",
+          "field": "age",
+          "sheet_value": "looks 36 (actually 88)",
+          "panel_value": "face near thirty-six",
+          "status": "match"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p46",
+          "field": "marks",
+          "sheet_value": "thin gold ring",
+          "panel_value": "thin gold ring",
+          "status": "match"
+        }
+      ]
+    },
+    {
+      "character": "Rhoric",
+      "name": "Rhoric",
+      "sheet": "canon/CHR-004.md",
+      "sheet_values": {
+        "age": "",
+        "hair": "",
+        "build": "tiger cub",
+        "marks": "amber eyes; striped fur"
+      },
+      "counts": {
+        "flagged": 0,
+        "unstated": 12,
+        "matched": 4
+      },
+      "rows": [
+        {
+          "issue": "issue-02",
+          "panel": "p22",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p22",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p24",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p24",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p21",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p21",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p36",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p36",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "build",
+          "sheet_value": "tiger cub",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p20",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "amber eyes; striped fur",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p22",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "amber eyes",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p32",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "amber eyes; striped fur",
+          "status": "match"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p39",
+          "field": "marks",
+          "sheet_value": "amber eyes; striped fur",
+          "panel_value": "striped fur",
+          "status": "match"
+        }
+      ]
+    },
+    {
+      "character": "Vharia Senn",
+      "name": "Vharia",
+      "sheet": "canon/CHR-005.md",
+      "sheet_values": {
+        "age": "40s",
+        "hair": "",
+        "build": "",
+        "marks": ""
+      },
+      "counts": {
+        "flagged": 3,
+        "unstated": 14,
+        "matched": 1
+      },
+      "rows": [
+        {
+          "issue": "issue-01",
+          "panel": "p18",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "reads about 70",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p29",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "reads younger",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-01",
+          "panel": "p34",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "reads about 65",
+          "status": "mismatch"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p10",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p11",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p13",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p15",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p17",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-02",
+          "panel": "p18",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p25",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p26",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p27",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p28",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p29",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p30",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p31",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p37",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "unstated",
+          "status": "unstated"
+        },
+        {
+          "issue": "issue-03",
+          "panel": "p38",
+          "field": "age",
+          "sheet_value": "40s",
+          "panel_value": "in her forties",
+          "status": "match"
+        }
+      ]
+    },
+    {
+      "character": "Denise Rennick",
+      "name": "Denise",
+      "sheet": "docs/SERIES-BIBLE.md",
+      "sheet_values": {
+        "age": "",
+        "hair": "",
+        "build": "",
+        "marks": ""
+      },
+      "counts": {
+        "flagged": 0,
+        "unstated": 0,
+        "matched": 0
+      },
+      "rows": []
+    },
+    {
+      "character": "Miller Rennick",
+      "name": "Miller",
+      "sheet": "docs/SERIES-BIBLE.md",
+      "sheet_values": {
+        "age": "",
+        "hair": "",
+        "build": "",
+        "marks": ""
+      },
+      "counts": {
+        "flagged": 0,
+        "unstated": 0,
+        "matched": 0
+      },
+      "rows": []
+    }
+  ],
+  "totals": {
+    "characters": 7,
+    "rows": 442,
+    "flagged": 16,
+    "unstated": 367,
+    "matched": 59
+  },
+  "flagged": [
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p25",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p26",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p27",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p28",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p29",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p30",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p31",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p32",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p33",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p37",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vacua",
+      "issue": "issue-03",
+      "panel": "p39",
+      "field": "hair",
+      "sheet_value": "shaved head",
+      "panel_value": "short dark hair",
+      "status": "mismatch"
+    },
+    {
+      "character": "Nephra Ity",
+      "issue": "issue-01",
+      "panel": "p23",
+      "field": "age",
+      "sheet_value": "looks 36 (actually 88)",
+      "panel_value": "older than 36",
+      "status": "mismatch"
+    },
+    {
+      "character": "Nephra Ity",
+      "issue": "issue-01",
+      "panel": "p48",
+      "field": "age",
+      "sheet_value": "looks 36 (actually 88)",
+      "panel_value": "reads about 26",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vharia Senn",
+      "issue": "issue-01",
+      "panel": "p18",
+      "field": "age",
+      "sheet_value": "40s",
+      "panel_value": "reads about 70",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vharia Senn",
+      "issue": "issue-01",
+      "panel": "p29",
+      "field": "age",
+      "sheet_value": "40s",
+      "panel_value": "reads younger",
+      "status": "mismatch"
+    },
+    {
+      "character": "Vharia Senn",
+      "issue": "issue-01",
+      "panel": "p34",
+      "field": "age",
+      "sheet_value": "40s",
+      "panel_value": "reads about 65",
+      "status": "mismatch"
+    }
+  ]
+}

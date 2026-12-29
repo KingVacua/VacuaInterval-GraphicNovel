@@ -181,6 +181,25 @@ names an issue, panel or fault that is not in the queue, uses another
 choice, or answers a row more than once. The check runs in the `panel art`
 gate of `scripts/check_all.py`; the gate stays at 15 checks.
 
+## Character continuity across panels
+
+Run `python scripts/art_character_check.py` to write
+`docs/art-review/art-character-check.json` and
+`docs/art-review/art-character-check.md`. The check reads the one character
+sheet for each character in `canon/CHR-NNN.md`, or the cast entry in
+`docs/SERIES-BIBLE.md` when a character has no full sheet. For every panel
+record in issue-01, issue-02 and issue-03 it finds each named character and
+compares the age, hair, build and fixed marks that the record states or
+implies with that sheet. A real disagreement is flagged with the issue,
+panel, field, sheet value and panel value. A field the panel states nothing
+about is reported as unstated, not as a fault. Rows are grouped by
+character.
+
+Run `python scripts/art_character_check.py --check` to fail when the two
+report files are missing or stale against the records and sheets. The check
+runs in the `panel art` gate of `scripts/check_all.py`; the gate stays at 15
+checks. It only reads; it never edits art, records or canon.
+
 The story briefs in `scenes/` and the panel descriptions in `script/` are
 Jermont's. These tools only read them. They never edit `scenes/`, `script/`,
 canon or any drawn picture.

@@ -46,6 +46,7 @@ NON_CHECK_SCRIPTS = {
     "art_record_fault_scan.py",
     "art_repair_queue.py",
     "art_decisions_report.py",
+    "art_character_check.py",
     "book_rehearsal.py",
     "book_rehearsal_cases.py",
     "ready_digest.py",

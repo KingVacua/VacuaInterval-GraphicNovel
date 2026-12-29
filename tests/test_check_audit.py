@@ -315,6 +315,15 @@ class CheckAudit(unittest.TestCase):
         )
         if result.returncode != 0:
             raise AssertionError(result.stdout + result.stderr)
+        result = subprocess.run(
+            [sys.executable, "scripts/art_character_check.py", "--write"],
+            cwd=repo,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if result.returncode != 0:
+            raise AssertionError(result.stdout + result.stderr)
         subprocess.run(
             ["git", "init", "-q"],
             cwd=repo,
