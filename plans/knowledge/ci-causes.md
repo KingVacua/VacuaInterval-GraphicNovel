@@ -383,3 +383,23 @@ Guard: manual - no current P rule covers this repository-specific cause; the tes
 Prevention (K-163): keep all art decision rows on one generated page from the queue and character check, and check the page, both sources and the answers in one guard against the current records. Accept both scene and character row shapes in the answer schema, test a whole-group character answer and a bad field, and rebuild with `--write` before `--check`.
 
 Status: closed.
+
+## 2026-12-31 - answering art decision rows needed hand-written JSON (K-164) - VacuaInterval-GraphicNovel
+
+Seen: 2026-12-31
+
+Symptom: the 51 art decision rows in `docs/art-review/art-decisions.md` had to be answered by hand in `docs/art-review/art-decisions-answers.json` with issue and fault, or character and field, plus choice and panels. A short reply in a text message had no stable handle to a row, and list order gave no number that stayed with the row across rebuilds.
+
+Cause (K-164): the answers file had no short stable key per row. Row identity came from issue, panel, fault or character and field, and nothing stored a stable number across rebuilds. A reply like "12 redraw" had no checked-in map to one row.
+
+Evidence: `scripts/art_answer_sheet.py --write` builds `docs/art-review/art-decisions-numbered.md` with 51 numbered rows: 35 scene fault rows and 16 character fact rows. The number for each row is stored in `docs/art-review/art-decision-numbers.json`. `--from-answers` reads lines like `12 redraw`, `13 correct_record` and `14 skip` and writes the normal answers JSON. It refuses an unknown number, a retired number, a duplicate number and a bad choice, and names the line number. `--check` fails when the numbered sheet is stale, a live row has no number, or an answer number is not live.
+
+Fixed by: added `scripts/art_answer_sheet.py` with `--write`, `--from-answers FILE [--replace]` and `--check`, and the checked-in number map in `docs/art-review/art-decision-numbers.json`. A row that disappears retires its number and a new row takes the next unused number. Added tests for a full round trip through `scripts/art_decisions_report.py`, a retired number, a duplicate number, a bad choice, an overwritten answer and a stale sheet. Wired `--check` into the `panel art` gate of `scripts/check_all.py` as another command under the same gate entry (gate stays at 15 checks), plus wiring lists, template fixtures, docs and tests. No art, record or canon was changed. No row was marked answered and no default choice was chosen.
+
+Did not work: No separate failed attempt was recorded; the fixture round-trip tests closed the gap.
+
+Guard: manual - no current P rule covers this repository-specific cause; the tests or checks named in Prevention guard it.
+
+Prevention (K-164): give every decision row a checked-in stable number and retire the number when the row disappears. Accept short numbered text lines and write the normal answers JSON, refusing unknown, retired and duplicate numbers and bad choices with the line number. Check the numbered sheet, live numbers and answer numbers against the rows in one guard, test a full round trip through the report plus all refusals, and rebuild with `--write` before `--check`.
+
+Status: closed.

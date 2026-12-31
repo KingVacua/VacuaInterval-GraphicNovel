@@ -192,6 +192,31 @@ uses another choice, or answers a row more than once. The check runs in
 the `panel art` gate of `scripts/check_all.py`; the gate stays at 15
 checks.
 
+## Numbered answer sheet
+
+Run `python scripts/art_answer_sheet.py --write` to build
+`docs/art-review/art-decisions-numbered.md` from the current decision rows.
+Each row has a stable number, issue, panel, the question, the brief or sheet
+value, the panel value and the two choices. The number for each row is stored
+in `docs/art-review/art-decision-numbers.json`, not taken from list order. If
+a row disappears, its number is retired and never used again.
+
+Write one answer per line in a plain text file, for example `12 redraw`,
+`13 correct_record` or `14 skip`, then run
+`python scripts/art_answer_sheet.py --from-answers FILE`. The tool writes
+`docs/art-review/art-decisions-answers.json` in the normal answer schema. It
+refuses an unknown number, a retired number, a duplicate number and a choice
+that is not `correct_record`, `redraw` or `skip`, and names the line number.
+`skip` leaves a row open. It never overwrites an existing answer unless
+`--replace` is given; `--replace` rebuilds the answers file from the text file.
+
+Run `python scripts/art_answer_sheet.py --check` to fail when the numbered
+sheet is stale against the rows, when a live row has no number, or when the
+answers file holds a number that is not live. The check runs in the
+`panel art` gate of `scripts/check_all.py` under the same gate entry; the
+gate stays at 15 checks. This tool never chooses an answer and never changes
+art, records or canon.
+
 ## Character continuity across panels
 
 Run `python scripts/art_character_check.py` to write

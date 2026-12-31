@@ -48,6 +48,7 @@ EXTRA_RULES = {
         [sys.executable, "scripts/art_repair_queue.py", "--check"],
         [sys.executable, "scripts/art_decisions_report.py", "--check"],
         [sys.executable, "scripts/art_character_check.py", "--check"],
+        [sys.executable, "scripts/art_answer_sheet.py", "--check"],
         [sys.executable, "scripts/preflight.py"],
         [
             sys.executable,
